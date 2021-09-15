@@ -1,0 +1,55 @@
+﻿
+@using RAPID_Angular.Resources
+@using RAPID_Angular.Helper
+
+<style>
+    #salesupload_product_and_payment .col-sm-1, .col-sm-2, .col-sm-3, .col-sm-4, .col-sm-5, .col-sm-6,
+    .col-sm-7, .col-sm-8, .col-sm-9, .col-sm-10, .col-sm-11, .col-sm-12 {
+        padding-left: 7px;
+    }
+
+    
+    /*#product_details .col-sm-1 {
+        width: 10%;
+    }
+
+    #product_details .col-sm-2 {
+        width: 12%;
+    }
+
+       #product_details .col-sm-3{
+        width: 18%;
+    }
+
+      #product_details .col-sm-4{
+        width: 35%;
+    }
+    #product_details .col-sm-5 {
+        width: 39%;
+    }*/
+</style>
+
+
+<div id="salesupload_product_and_payment" ng-class="{ 'pointer-disabled':  isZeroRecord() }">
+    @Html.Partial("partial_sales_record_details")
+
+    <div class="col-sm-6" style="padding-right:7px;">
+        @Html.Partial("partial_subform_payment")
+     </div>
+
+    <div class="col-sm-6" style="padding-left:14px;">
+        @Html.Partial("partial_subform_product")
+    </div>
+
+</div>
+        
+<div class="row">
+    <div class="col-sm-12">
+        <hr class="hr-rapid" />
+    </div>
+</div>
+
+@Html.Partial("../Shared/__CreatedByUpdatedBy")
+
+
+  

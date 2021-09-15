@@ -1,0 +1,52 @@
+﻿@using RAPID_Angular.Resources
+@using RAPID_Angular.Helper
+
+<div>
+
+    <div class="row">
+        <div class="col-sm-12">
+            <div class="line-header">
+                <span>@Resource.lbl_BeneficiaryDetails</span>
+            </div>
+        </div>
+    </div>
+
+    @*row 1*@
+    <div class="row">
+        <div class="col-sm-4">
+            <span class="form-caption">@Resource.lbl_BeneficiaryPercentage </span>
+        </div>
+        <div class="col-sm-3">
+            <input class="form-control2" 
+                   ng-model="Selected.BeneficiaryPercentage" 
+                   currency-symbol=""
+                   ng-currency 
+                   fraction="2"
+                   ng-disabled="!perm.u || $root.isConfirmShowAllUsers" />
+        </div>
+    </div>
+
+    @*row 2*@
+    <div class="row">
+        <div class="col-sm-4">
+            <span class="form-caption">@Resource.lbl_BeneficiaryAge </span>
+        </div>
+        <div class="col-sm-3">
+            <input class="form-control2" ng-model="Selected.BeneficiaryAge" ng-disabled="!perm.u || $root.isConfirmShowAllUsers" />
+        </div>
+    </div>
+
+    @*row 3*@
+    <div class="row">
+        <div class="col-sm-4"><span class="form-caption">@Resource.lbl_BeneficiaryRelationship</span></div>
+        <div class="col-sm-6">
+            <select class="form-control2"
+                    ng-model="Selected.BeneficiaryRelationship"
+                    sfu-select-handler="lov_beneficiaryrelationship"
+                    ng-disabled="!perm.u || $root.isConfirmShowAllUsers"
+                    ng-options="x.value as x.value for x in lov_beneficiaryrelationship"></select>
+        </div>
+    </div>
+
+</div>
+

@@ -1,0 +1,25 @@
+﻿@using RAPID_Angular.Helper
+@using RAPID_Angular.Resources
+<div ng-app="app" ng-controller="appCtrlContactRelated">
+    <div class="line-header">
+        <span>@Resource.lbl_RelatedContactsDetails</span>
+    </div>
+    <grid-wrapper time-zone="@ValueFormat.TimeZone"
+                  items="cvRelatedContact"
+                  ctrl-name="dgRelatedContact"
+                  dg-setup="dgSetup"
+                  column-definitions="partial_rlt.dgc"
+                  form-name="partial_rlt.perm.form"
+                  app-path="url.appPath"
+                  token-header="tokenHeader"
+                  @*itm-fmt="dgItemFormatter(panel, r, c, cell)"*@
+                  @*sel-changing="dgSelectionChanging(s,e)"*@>
+    </grid-wrapper>
+    <div>
+        <p class="loading-status pull-left" style="margin-left:5px;" ng-if="loadingStatus">
+            <span class="glyphicon glyphicon-refresh glyphicon-refresh-animate"></span>
+            <span style="margin-left:5px;" ng-bind="loadingStatus"></span>
+        </p>
+    </div>
+</div>
+

@@ -1,0 +1,44 @@
+﻿@using RAPID_Angular.Resources
+@{
+    Layout = "~/Views/Shared/__Layout.cshtml";
+}
+
+
+<style>
+
+        /* Move CSS to rapid.css */
+
+  
+</style>
+
+<!-- SLM Customization -->
+<div ng-app="app" ng-controller="appCtrlLookupValue">
+    <div style="font-size:12px" >
+
+        @Html.Partial("partial_maingrid")
+
+        <div id="tabcontent" class="container" style="width:100%;padding-left:0px; padding-right:0px">
+            <ul class="nav nav-tabs" id="MainTab"
+                ng-class="{ 'pointer-disabled': lockScreen, 'pointer-enabled': !lockScreen }">
+                <nav-tab ng-repeat="x in tabItems">
+                </nav-tab>
+            </ul>
+            <div class="tab-content">
+                <nav-pane ng-repeat="x in tabItems">
+                </nav-pane>
+            </div>
+        </div>
+
+        <!-- app scripts and styles -->
+        @Scripts.Render("~/Scripts/angularjs_lookupvalue")
+
+    </div>
+
+    <!-- Context Menu -->
+    <wj-menu id="mnu_lov"
+             ng-show="false"
+             display-member-path="header"
+             item-clicked="onClickContextMenu(s, e)">
+    </wj-menu>
+</div>
+

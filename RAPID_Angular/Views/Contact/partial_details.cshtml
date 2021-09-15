@@ -1,0 +1,77 @@
+﻿@using RAPID_Angular.Resources
+@using RAPID_Angular.Helper
+
+<style>
+
+     /*#contact_details .row {
+        padding-left: 9px;
+    }
+
+    #contact_details .col-sm-1, .col-sm-2, .col-sm-3, .col-sm-4, .col-sm-5, .col-sm-6,
+    .col-sm-7, .col-sm-8, .col-sm-9, .col-sm-10, .col-sm-11, .col-sm-12 {
+        padding-left: 7px;
+    }
+
+    #contact_details .col-sm-1 {
+        width: 11.0%
+    }
+    #contact_details .col-sm-2 {
+        width: 14.0%
+    }
+    #contact_details .col-sm-3 {
+        width: 22.333%
+    }
+     #contact_details .col-sm-4 {
+        width: 30.666%
+    }*/
+</style>
+
+<div id="contact_details" ng-class="{ 'pointer-disabled':  isZeroRecord() }">
+
+    <div class="row" style="margin-bottom:0px;margin-top:0px;">
+        <div class="col-sm-12">
+            <div class="line-header" style="margin-left:0px;margin-right:2px;">
+                <span>@Resource.lbl_ContactDetails</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-sm-9"></div>
+        <div class="col-sm-3" style="width:25%;">
+            <div id="responder-id-section">
+                <span>{{shortFormResponderId('responder-id-section','responder-id', 195.0) ? '@Resource.lbl_ShortFormResponderId' : '@Resource.lbl_ContactId'}} </span>
+                <span id="responder-id">&nbsp;{{Selected.ContactId}}</span>
+                <div class="pull-right btn-group-width">
+                    <div class="btn-group-justified" role="group" id="cc_btn_grp">
+                        <div id="btn_confirm" class="btn-group" role="group">
+                            <button type="button" class="btn btn-xs" ng-click="onClickConfirm()" ng-disabled="!isEnabled.confirm">
+                                @Resource.btn_Confirm
+                            </button>
+                        </div>
+                        <div id="btn_cancel" class="btn-group" role="group">
+                            <button type="button" class="btn btn-xs" ng-click="onClickCancel()" ng-disabled="!isEnabled.cancel">
+                                @Resource.btn_Cancel
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+          
+        </div>
+    </div>
+
+     @*2.0.11.0 (2019-12-9)*@  
+    @Html.Partial("partial_details_contact_shared")
+
+
+    <div class="row">
+        <div class="col-sm-12">
+            <hr class="hr-rapid" />
+        </div>
+    </div>
+
+   @Html.Partial("../Shared/__CreatedByUpdatedBy")
+
+    @*<link href="~/Content/contact_module.css" rel="stylesheet" />*@
+</div>

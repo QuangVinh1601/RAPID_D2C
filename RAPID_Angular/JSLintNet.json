@@ -1,0 +1,10 @@
+﻿{
+  "version": "2.3.0",
+  "ignore": [],
+  "options": {
+    "bitwise": true,
+    "single": true,
+    "white": true
+  },
+  "globalVariables": []
+}

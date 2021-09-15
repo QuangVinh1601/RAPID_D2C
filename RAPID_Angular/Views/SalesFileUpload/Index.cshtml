@@ -1,0 +1,36 @@
+﻿
+@using RAPID_Angular.Resources
+@using RAPID_Angular.Helper
+@{
+    Layout = "~/Views/Shared/__Layout.cshtml";
+}
+<style>
+   
+</style>
+<!-- tooltip template for uib-tooltip -->
+<script type="text/ng-template" id="tooltip_delete_sfu_rec.html">
+    <div style="text-align:left;">
+        @Resource.tooltip_DeleteSFURecords
+    </div>
+</script>
+<div style="font-size:12px" ng-app="app" ng-controller="appCtrlSalesFileUpload">
+    <div style="height:27px;"><br /></div>
+    <div class="container" style="width:100%;padding-left:0px; padding-right:0px">
+
+        <ul class="nav nav-tabs" id="sfuTab"
+            ng-class="{ 'pointer-disabled': lockScreen, 'pointer-enabled': !lockScreen }">
+            <nav-tab ng-repeat="x in tabItemsMaster">
+            </nav-tab>
+        </ul>
+        <div class="tab-content">
+            <nav-pane ng-repeat="x in tabItemsMaster">
+            </nav-pane>
+        </div>
+
+
+      </div>
+
+
+    <!-- app scripts and styles -->
+    @Scripts.Render("~/Scripts/angularjs_salesfileupload")
+</div>

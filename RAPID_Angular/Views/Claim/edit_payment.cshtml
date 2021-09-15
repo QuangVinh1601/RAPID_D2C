@@ -1,0 +1,336 @@
+﻿
+@using RAPID_Angular.Resources
+@using RAPID_Angular.Helper
+<!DOCTYPE html>
+<!-- tooltip template for uib-tooltip -->
+<script type="text/ng-template" id="tooltip_create_epayment.html">
+    <div style="text-align:left;">
+        <span  >
+            @Resource.tooltip_Create_ePaymentAccount
+        </span>
+    </div>
+</script>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+</head>
+<body>
+    <form class="modal-content" style="width:1000px;  font-size:12px;">
+        <div class="modal-header">
+            <span>
+                {{ isCreateMode() ? "@Resource.msg_title_Insert_ClaimPayment" : "@Resource.msg_title_Update_ClaimPayment" }}
+            </span>
+            <button type="button" tabindex="-1" class="close" ng-click="onClickCancel(s,e)" ng-disabled="isRunning">&times;</button>
+        </div>
+        <div class="modal-body">
+            <div class="container" style="padding-right:0px">
+                <div class="row">
+                    {{ isCreateMode() ?  (isCNR ? "@Resource.lbl_AddNewRecord_CNR" : "@Resource.lbl_AddNewRecord")  : "@Resource.lbl_EditRecord" }}
+                </div>
+              
+
+                <!-- Amount -->
+                <div class="row">
+                    <div class="col-sm-2">
+                        <span class="form-caption">@Resource.lbl_Amount</span>
+                    </div>
+                    <div class="col-sm-2">
+                        <input class="form-control2"
+                               autocomplete="off"
+                               ng-if="isCreateMode()"
+                               ng-model="SubSelected.Amount"
+                               ng-model-options="{debounce: 200}"
+                               ng-disabled="!partial_pay.perm.u"
+                               currency-symbol=""
+                               ng-currency
+                               fraction="2" />
+                        <span class="form-control2"
+                              ng-if="!isCreateMode()"
+                              ng-bind="SubSelected.Amount  | currency : @ValueFormat.AngularCurrency" />
+                    </div>
+                    <div class="col-sm-2">
+                        <span class="form-control2" ng-if="isCreateMode()">@Resource.lbl_Total_Fund</span>
+                    </div>
+                    <div class="col-sm-2">
+                        <span class="form-control2"
+                              ng-if="isCreateMode()"
+                              ng-class="{ 'black-text': isTotalFundEqual(), 'red-text': !isTotalFundEqual() }"
+                              ng-bind="SubSelected.Total_Fund  | currency : @ValueFormat.AngularCurrency" />
+                    </div>
+                    <div class="col-sm-2">
+                    </div>
+                    <div class="col-sm-2">
+                    </div>
+                </div>
+
+                <!-- Funds -->
+                <div class="row">
+                    <div class="col-sm-2">
+                        <span class="form-caption">@Resource.lbl_Tabarru_Fund</span>
+                    </div>
+                    <div class="col-sm-2">
+                        <input class="form-control2"
+                               autocomplete="off"
+                               ng-if="isCreateMode()"
+                               ng-model="SubSelected.Tabarru_Fund"
+                               ng-model-options="{debounce: 200}"
+                               ng-disabled="!partial_pay.perm.u"
+                               ng-change="onFundValueChanged()"
+                               currency-symbol=""
+                               ng-currency
+                               fraction="2" />
+                        <span class="form-control2"
+                              ng-if="!isCreateMode()"
+                              ng-bind="SubSelected.Tabarru_Fund  | currency : @ValueFormat.AngularCurrency" />
+                    </div>
+                    <div class="col-sm-2">
+                        <span class="form-caption">@Resource.lbl_PA_Fund</span>
+                    </div>
+                    <div class="col-sm-2">
+                        <input class="form-control2"
+                               autocomplete="off"
+                               ng-if="isCreateMode()"
+                               ng-model="SubSelected.PA_Fund"
+                               ng-model-options="{debounce: 200}"
+                               ng-disabled="!partial_pay.perm.u"
+                               ng-change="onFundValueChanged()"
+                               currency-symbol=""
+                               ng-currency
+                               fraction="2" />
+                        <span class="form-control2"
+                              ng-if="!isCreateMode()"
+                              ng-bind="SubSelected.PA_Fund  | currency : @ValueFormat.AngularCurrency" />
+                    </div>
+
+                    <div class="col-sm-2">
+                        <span class="form-caption">@Resource.lbl_ShareHolder_Fund</span>
+                    </div>
+                    <div class="col-sm-2">
+                        <input class="form-control2"
+                               autocomplete="off"
+                               ng-if="isCreateMode()"
+                               ng-model="SubSelected.ShareHolder_Fund"
+                               ng-model-options="{debounce: 200}"
+                               ng-disabled="!partial_pay.perm.u"
+                               ng-change="onFundValueChanged()"
+                               currency-symbol=""
+                               ng-currency
+                               fraction="2" />
+                        <span class="form-control2"
+                              ng-if="!isCreateMode()"
+                              ng-bind="SubSelected.ShareHolder_Fund  | currency : @ValueFormat.AngularCurrency" />
+
+                    </div>
+                </div>
+
+
+                <!-- hr -->
+                <div class="row" >
+                    <hr style="margin:5px 0px" />
+                </div>
+
+                <!-- EPAYMENT Method -->
+                <div class="row" >
+                    <div class="col-sm-2">
+                        <span class="form-caption">@Resource.lbl_ePaymentMethod</span>
+                    </div>
+                    <div class="col-sm-2">
+                        <select class="form-control2"
+                                ng-if="isCreateMode()"
+                                ng-change="onOFSPaymentMethodChanged(SubSelected.OFS_PaymentMethod)"
+                                ng-disabled="!partial_pay.perm.u"
+                                ng-model="SubSelected.OFS_PaymentMethod"
+                                ng-options="x.value as x.value for x in lov_ofspaymentmethod"></select>
+                        <span class="form-control2"
+                              ng-if="!isCreateMode()"
+                              ng-bind="SubSelected.OFS_PaymentMethod" />
+                    </div>
+                    <div class="col-sm-2">
+                    </div>
+                    <div class="col-sm-2">
+                        <span class="form-control2" ng-if="!isCreateMode()">@Resource.lbl_CNR</span>
+                    </div>
+                    <div class="col-sm-4">
+                        <input ng-if="!isCreateMode()"  type="checkbox" ng-model="SubSelected.CNR" ng-disabled="true" />
+                    </div>
+                </div>
+
+                <!-- ePayment Account for EPAY only)-->
+                <div class="row" ng-if="isOFSPaymentMethod(SubSelected.OFS_PaymentMethod, 'IDX_OFSPAYMENTMETHOD_EPAY')">
+                    <div class="col-sm-2">
+                        <span class="form-caption">@Resource.lbl_ePaymentAccount</span>
+                    </div>
+                    <div class="col-sm-10">
+
+                        <span class="form-control2" ng-if="!isCreateMode()">{{ePaymentAccount(SubSelected.PolicyAltAccountId)}}</span>
+
+                        <select style="display: inline-block;vertical-align: middle;width:95%"
+                                ng-if="isCreateMode()"
+                                ng-disabled="!partial_pay.perm.u"
+                                ng-model="SubSelected.PolicyAltAccountId">
+                            <option ng-repeat="x in lov_alt_accnt track by x.id"
+                                    ng-class="{ 'blue-text' : x.isdefault, 'black-text' : !x.isdefault }"
+                                    ng-value="x.id">
+                                {{x.value}}
+                            </option>
+                        </select>
+                        <span style="display: inline-block;vertical-align: middle;" ng-if="isCreateMode()">
+                            <button class="btn btn-xs"
+                                    uib-tooltip-template="'tooltip_create_epayment.html'"
+                                    tooltip-trigger="focus"
+                                    tooltip-placement="left-top"
+                                    type="button"
+                                    ng-click="create_epayment()"
+                                    id="createEPaymentBtn">
+                                <i class="glyphicon glyphicon-option-horizontal"></i>
+                            </button>
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Payee Name and Payee NRIC for Cheque -->
+                <div class="row" ng-if="isOFSPaymentMethod(SubSelected.OFS_PaymentMethod, 'IDX_OFSPAYMENTMETHOD_CHEQUE')">
+                    <div class="col-sm-2">
+                        <span class="form-caption">@Resource.lbl_PayeeName</span>
+                    </div>
+                    <div class="col-sm-4">
+                        <div class="input-group" ng-if="isCreateMode()">
+                            <input class="form-control2"
+                                   readonly
+                                   ng-model="SubSelected.AccountHolder"
+                                   ng-disabled="!partial_pay.perm.u" />
+                            <span class="input-group-btn">
+                                <button class="btn btn-xs"
+                                        type="button"
+                                        ng-click="initContactSearch(nric, 'cheque')"
+                                        id="searchPayeeBtn">
+                                    <i class="glyphicon glyphicon-option-horizontal"></i>
+                                </button>
+                            </span>
+
+                        </div>
+                        <span class="form-control2"
+                              ng-if="!isCreateMode()"
+                              ng-bind="SubSelected.AccountHolder" />
+                        <wj-popup show-trigger="Click"
+                                  owner="#searchPayeeBtn"
+                                  control="SearchContact.cheque"
+                                  hide-trigger="Click"
+                                  fade-in="false"
+                                  fade-out="false">
+                            <ng-include src="'@Url.Content("~/Home/LoadPartialView?form=searchcontactDialog")'"></ng-include>
+                        </wj-popup>
+
+                    </div>
+                    <div class="col-sm-2">
+                        <span class="form-caption">@Resource.lbl_PayeeNRIC</span>
+                    </div>
+                    <div class="col-sm-4">
+                        <input class="form-control2"
+                               ng-if="isCreateMode()"
+                               ng-model="SubSelected.AccountHolderId"
+                               ng-model-options="{debounce: 200}"
+                               ng-disabled="!partial_pay.perm.u" />
+                        <span class="form-control2"
+                              ng-if="!isCreateMode()"
+                              ng-bind="SubSelected.AccountHolderId" />
+                    </div>
+                </div>
+
+                <!-- ePayment Type Desc and Remark -->
+                <div class="row" >
+                    <div class="col-sm-2">
+                        <span class="form-caption">@Resource.lbl_ePaymentTypeDesc</span>
+                    </div>
+                    <div class="col-sm-4">
+                        <select class="form-control2"
+                                ng-if="isCreateMode()"
+                                ng-model="SubSelected.OFS_PaymentTypeDesc"
+                                ng-options="x.value as x.value for x in lov_ofspaymenttype"
+                                ng-disabled="!partial_pay.perm.u"></select>
+                        <span class="form-control2"
+                              ng-if="!isCreateMode()"
+                              ng-bind="SubSelected.OFS_PaymentTypeDesc" />
+                    </div>
+                    <div class="col-sm-2">
+                        <span class="form-caption">@Resource.lbl_ePaymentRemark</span>
+                    </div>
+                    <div class="col-sm-4">
+                        <input class="form-control2"
+                               autocomplete="off"
+                               ng-if="isCreateMode()"
+                               ng-model="SubSelected.OFS_Remark"
+                               ng-model-options="{debounce: 200}"
+                               ng-disabled="!partial_pay.perm.u" />
+                        <span class="form-control2"
+                              ng-if="!isCreateMode()"
+                              ng-bind="SubSelected.OFS_Remark" />
+                    </div>
+                </div>
+
+
+                <!-- PV Information -->
+               
+
+                <div class="row" ng-if="SubSelected.OFS_InvoiceNumber !== null">
+                    <div class="col-sm-2">
+                        <span class="form-caption">@Resource.lbl_OFS_InvoiceNumber</span>
+                    </div>
+                    <div class="col-sm-4">
+                        <span class="form-control2 blue-text" ng-bind="SubSelected.OFS_InvoiceNumber" />
+                    </div>
+                    <div class="col-sm-2">
+                        <span class="form-caption">@Resource.lbl_PaymentVoucherStatus</span>
+                    </div>
+                    <div class="col-sm-4">
+                        <span class="form-control2 blue-text" ng-bind="SubSelected.PV_Status" />
+                    </div>
+                </div>
+
+                <div class="row" ng-if="SubSelected.OFS_InvoiceNumber !== null">
+                    <div class="col-sm-2">
+                        <span class="form-caption">@Resource.lbl_PaymentVoucherCreator</span>
+                    </div>
+                    <div class="col-sm-4">
+                        <span class="form-control2 blue-text" ng-bind="SubSelected.PV_CreatorName" />
+                    </div>
+                    <div class="col-sm-2">
+                        <span class="form-caption">@Resource.lbl_PaymentVoucherApprover</span>
+                    </div>
+                    <div class="col-sm-4">
+                        <span class="form-control2 blue-text" ng-bind="SubSelected.PaymentVoucherApprover" />
+                    </div>
+                </div>
+
+            </div>
+        </div>
+        <!--Footer -->
+        <div class="modal-footer">
+            <div class="row">
+                <div class="col-sm-7">
+
+                </div>
+                <div class="col-sm-2">
+
+                </div>
+                <div class="col-sm-1">
+                </div>
+                <div class="col-sm-2">
+                    <div class="btn-group-justified" role="group" id="cc_btn_grp">
+                        <div class="btn-group" role="group">
+                            <button type="button" class="btn btn-xs" ng-click="onClickConfirm(s,e)" ng-disabled="!partial_pay.perm.u || !isCreateMode() || isRunning">
+                                @Resource.btn_Confirm
+                            </button>
+                        </div>
+                        <div class="btn-group" role="group">
+                            <button type="button" class="btn btn-xs" ng-click="onClickCancel(s,e)" ng-disabled="isRunning">
+                                @Resource.btn_Cancel
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </form>
+</body>
+</html>

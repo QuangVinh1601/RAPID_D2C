@@ -1,0 +1,15 @@
+[
+  {
+    "outputFileName": "Content/rapid_bundle.css",
+    "inputFiles": [
+      "Content/angucomplete-alt.min.css",
+      "Content/app.min.css",
+      "Content/bootstrap.min.css",
+      "Content/wijmo.min.css",
+      "Content/rapid.min.css",
+      "Content/font-awesome.min.css",
+      "Content/contact_module.min.css",
+      "Content/pretty-checkbox.min.css"
+    ]
+  }
+]

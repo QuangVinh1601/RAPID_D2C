@@ -1,0 +1,35 @@
+﻿
+@using RAPID_Angular.Resources
+@using RAPID_Angular.Helper
+
+<div  ng-app="app" ng-controller="appCtrlUserSetup_Template">
+     @*Information Bar*@ 
+    <div id="info" class="row" style="padding-right:7px">
+        <div class="col-sm-12" style="margin-left:9px;font-size:14px;">
+            <div style="float:left;">
+                <span>@Resource.info_Templates - </span>
+                <span ng-bind="Selected.FullName"> </span>
+            </div>
+
+            <div style="float:right;font-size:14px;">
+                @Resource.lbl_infobar_count {{ paging.totalCount | number}}
+            </div>
+        </div>
+    </div>
+
+
+    @Html.Partial("partial_template_maingrid")
+
+    <div id="tabcontent_template" class="container" style="width:100%;padding-left:0px; padding-right:0px">
+        <ul class="nav nav-tabs">
+            <li class="active"><a data-toggle="tab" href="#Details">@Resource.tab_Details</a></li>
+        </ul>
+
+        <div class="tab-content">
+            <div id="Details" class="tab-pane fade in active">
+                @Html.Partial("partial_template_details")
+            </div>
+        </div>
+    </div>
+
+</div>

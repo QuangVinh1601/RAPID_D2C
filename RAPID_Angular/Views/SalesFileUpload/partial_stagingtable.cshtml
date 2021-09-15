@@ -1,0 +1,35 @@
+﻿<div style="font-size:12px" ng-app="app" ng-controller="appCtrlSalesFileUpload_StagingTable_D2C">
+
+    <!-- 1.9.5.0-->
+    <div id="info" class="row" style="padding-right:7px" ng-if="!deleteMode">
+        <div class="col-sm-12" style="margin-left:9px;font-size:14px;">
+            <!--Information -->
+            <div style="float:left;">
+                <span>{{updateInfoBar()}}</span>
+            </div>
+
+            <!-- Paging -->
+            @Html.Partial("../Shared/__Paging")
+        </div>
+    </div>
+
+    @Html.Partial("partial_show_all_users")
+
+    <!-- 1.9.5.0-->
+    @Html.Partial("partial_delete_records")
+
+    @Html.Partial("partial_maingrid")
+
+    <!-- 1.9.5.0-->
+    <div id="tabcontent" class="container" style="width:100%;padding-left:0px; padding-right:0px" ng-if="!deleteMode">
+        <ul class="nav nav-tabs" id="MainTab"
+            ng-class="{ 'pointer-disabled': lockScreen, 'pointer-enabled': !lockScreen }">
+            <nav-tab ng-repeat="x in tabItems">
+            </nav-tab>
+        </ul>
+        <div class="tab-content">
+            <nav-pane ng-repeat="x in tabItems">
+            </nav-pane>
+        </div>
+    </div>
+</div>

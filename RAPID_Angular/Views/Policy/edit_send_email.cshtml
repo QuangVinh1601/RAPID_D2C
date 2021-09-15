@@ -1,0 +1,105 @@
+﻿@using RAPID_Angular.Resources
+@using RAPID_Angular.Helper
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <style>
+        .invalid-email-addr {
+            background:pink;
+            border: 1px solid red;
+        }
+    </style>
+</head>
+<body>
+    <form class="modal-content" style="width:800px;  font-size:12px;">
+        <div class="modal-header" >
+            <span>
+                {{send_mode == 1 ? "@Resource.msg_title_Send_ePolicy" : "@Resource.msg_title_Send_eCorrespondence"  }}
+               
+            </span>
+            <button type="button" tabindex="-1" class="close" ng-click="onCancelSend(s,e)" ng-disabled="isRunning" >&times;</button>
+        </div>
+        <div class="modal-body">
+            <div class="container" style="padding-right:0px">
+              
+                <div class="row">
+                    <p ng-bind-html="msgSend_eMailDetails" style="margin:0px;word-break: keep-all;"></p>
+                </div>
+
+                <!-- hr -->
+                <div class="row">
+                    <hr style="margin:5px 0px" />
+                </div>
+
+                 @*2.0.6.0 (2019-4-8)*@ 
+                <!-- row 1 -->
+                <div class="row">
+                    <div class="col-sm-3">
+                        @Resource.lbl_EmailAddress
+                    </div>
+                    <div ng-class="{ 'invalid-email-addr':  !isValidEmailFormat() }" class="col-sm-9" style="padding-right: 0px">
+                        <span class="form-control2" ng-bind="email.email_address"></span>
+                    </div>
+                </div>
+
+
+                <!-- row 2-->
+                <div class="row">
+                    <div class="col-sm-3">
+                        @Resource.lbl_To&colon;
+                    </div>
+                    <div class="col-sm-9"  style="padding-right: 0px">
+                        <span class="form-control2" ng-bind="email.policy_holder"></span>
+                    </div>
+                </div>
+
+                <!-- row 3-->
+                <div class="row">
+                    <div class="col-sm-3">
+                        @Resource.lbl_AttachFile
+                    </div>
+                    <div class="col-sm-9"  style="padding-right: 0px">
+                        <span class="form-control2" ng-bind="email.attachment_file"></span>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+        <!--Footer -->
+        <div class="modal-footer">
+            <div class="row">
+                <div class="col-sm-9">
+                    <p class="loading-status pull-left" style="padding-left:15px;color:#576f94;" ng-if="isRunning">
+                        <span class="glyphicon glyphicon-refresh glyphicon-refresh-animate"></span>
+                        <span style="margin-left:5px;">@Resource.str_sending_email_policyholder</span>
+                    </p>
+                    <p class="loading-status pull-left" style="padding-left:15px;color:black;" ng-if="!isValidEmailFormat()">
+                        <span style="margin-left:5px;">@Resource.str_invalid_email_address</span>
+                    </p>
+                </div>
+                <div class="col-sm-3">
+                    <div class="btn-group-justified" role="group" id="cc_btn_grp">
+                        <div id="btn_confirm" class="btn-group" role="group">
+                             @*2.0.6.0 (2019-4-8)*@ 
+                            <button type="button" class="btn btn-padding btn-success" ng-click="onConfirmSend()" ng-disabled="isRunning || !isValidEmailFormat()" >
+                                <i class="fa fa-envelope" style="padding-right: 3px; font-size: 1em;"></i>
+                                @Resource.btn_Send
+                            </button>
+                        </div>
+                        <div id="btn_cancel" class="btn-group" role="group">
+                            <button type="button" class="btn btn-xs" ng-click="onCancelSend()" ng-disabled="isRunning" >
+                                @Resource.btn_Cancel
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </form>
+</body>
+</html>
+
+
+

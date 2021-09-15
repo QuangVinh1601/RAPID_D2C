@@ -1,0 +1,422 @@
+﻿using RAPID_Angular.Models;
+using System;
+using System.Collections.Generic;
+using System.Data.Entity.Infrastructure;
+using System.Data.Entity.Core.Objects;
+using System.Linq;
+using System.Web;
+using System.Web.Mvc;
+using System.Diagnostics;
+using RAPID_Angular.Resources;
+using RAPID_Angular.Helper;
+using System.Reflection;
+using System.Data.Entity;
+using System.Text;
+using JWT.Algorithms;
+using JWT.Builder;
+using JWT.Serializers;
+using JWT;
+using System.Net;
+
+namespace RAPID_Angular.Controllers
+{
+
+    [Permission(form_name = Permission.Claim, form_name2 = Permission.Claim_Attachment)]
+    public class ClaimAttachmentController : RapidBaseController
+    {
+        // 2.1.5.0 (2021-8-25)  Fix Pen Test: APPLICATION ERROR
+        #region "GetData"
+        [ValidateFormToken]
+        public ActionResult GetData(int? claimId)
+        {
+            try {
+                if (!claimId.HasValue || claimId.Value < 0) throw new ArgumentOutOfRangeException();  // 2.1.5.0 (2021-8-25)  Fix Pen Test: APPLICATION ERROR
+                var db = new RL2_Entities();
+                ObjectContext objContext = ((IObjectContextAdapter)db).ObjectContext;
+                ObjectQuery<Scr_ClaimAttachment> query = new ObjectQuery<Scr_ClaimAttachment>("RL2_Entities.Scr_ClaimAttachment", objContext);
+                IOrderedQueryable<Scr_ClaimAttachment> ioq = query.Where(c => c.ClaimId == claimId).OrderByDescending(c => c.Created);
+                return GetQuerySubData(ioq);
+            }
+            catch (Exception ex) {
+                return new HttpStatusCodeResult(HttpStatusCode.BadRequest);  // 2.1.5.0 (2021-8-25)  Fix Pen Test: APPLICATION ERROR
+            }
+           
+
+        }
+        #endregion
+
+        #region"LoadDgcInfo"
+        static public List<dgcInfo> LoadDgcInfo()
+        {
+
+            // Default Order
+            List<dgcInfo> dgci = new List<dgcInfo> {
+             new dgcInfo { order=1, header=Resource.dgc_Created, binding="Created", width="150", readOnly="true" , datatype="Date", format=ValueFormat.ShortDate},
+             new dgcInfo { order=2, header=Resource.dgc_FileName, binding="FileName", width="150", readOnly="true" },
+             new dgcInfo { order=3, header=Resource.dgc_Comments, binding="Comments", width="350", readOnly="true" },
+             new dgcInfo { order=4, header=Resource.dgc_Location, binding="Location", width="300", readOnly="true" },
+             new dgcInfo { order=5, header=Resource.dgc_Updated, binding="Updated", width="150", readOnly="true", datatype="Date", format=ValueFormat.LongDate },
+             new dgcInfo { order=6, header=Resource.dgc_UpdatedBy, binding="UpdatedBy", width="200", readOnly="true" }
+            };
+
+            // Revise Order and Width based on UserProfile
+            string edit_form = Permission.Claim_Attachment;
+            SetDgcOrder_Width(ref dgci, edit_form);
+
+            // Fields that may use Hyperlink
+            if (SessionManager.CheckPermission(Permission.Claim_Attachment, CRUD.Update)) {     // 2.1.4.0 (2021-7-26)  Need Edit Right
+                var col = dgci.Where(c => c.binding == "FileName").FirstOrDefault();
+                if (col != null) {
+                    col.href = true;
+                }
+            }
+
+
+
+
+            // Send Result
+            return dgci.OrderBy(c => c.order).ToList();
+        }
+
+        #endregion
+
+        #region "LoadCxtMenu"
+        static public List<cxtMenu> LoadCxtMenu()
+        {
+            var cxtMenus = new List<cxtMenu>();
+            var perm = SessionManager.LoadLOVPermission(Permission.Claim_Attachment);
+            if (perm != null) {
+                // Add New 
+                cxtMenus.Add(new cxtMenu()
+                {
+                    header = Resource.popup_menuAddNew,
+                    action = "addnew",
+                    isAllow = perm.Add.Value
+                });
+                // Edit
+                cxtMenus.Add(new cxtMenu()
+                {
+                    header = Resource.popup_menuEdit,
+                    action = "edit",
+                    isAllow = perm.Edit.Value
+                });
+                // Seperator
+                cxtMenus.Add(new cxtMenu() { isSeperator = true });
+                // Delete
+                cxtMenus.Add(new cxtMenu()
+                {
+                    header = Resource.popup_menuDelete,
+                    action = "delete",
+                    isAllow = perm.Delete.Value
+                });
+            }
+            return cxtMenus;
+        }
+        #endregion
+
+        // 2.1.5.0 (2021-8-25)  Fix Pen Test: APPLICATION ERROR
+        #region "NewRecord"
+        [ValidateFormToken]
+        public ActionResult NewRecord(int? claimId)
+        {
+
+            try {
+                if (!claimId.HasValue || claimId.Value < 0) throw new ArgumentOutOfRangeException();  // 2.1.5.0 (2021-8-25)  Fix Pen Test: APPLICATION ERROR
+
+                var db = new RL2_Entities();
+
+                // New Record
+                var rec = new Scr_ClaimAttachment();
+
+                SetRecordDefaultValue(ref rec);
+
+                // ClaimId
+                rec.ClaimId = claimId;
+
+                // PolicyId
+                rec.PolicyId = db.Scr_ClaimPolicy.Where(c => c.ClaimId == claimId).Select(c => c.PolicyId).FirstOrDefault();
+
+
+                DoEncryptTextField(rec);   // 2.1.5.0 (2021-9-8)    AppScan Fix: Unencrypted Connection
+
+                // Output Result
+                return new ContentResult { Content = JsonSerialization(rec), ContentType = "application/json" };
+            }
+            catch (Exception ex) {
+                return new HttpStatusCodeResult(HttpStatusCode.BadRequest);  // 2.1.5.0 (2021-8-25)  Fix Pen Test: APPLICATION ERROR
+            }
+           
+
+        }
+        #endregion
+
+        // 2.0.8.0 (2019-7-10)      Change to use AttachmentOptions and Support Attach Multi Files
+        // 2.1.3.0 (2021-7-8)       Pen Test fix: File Path Traversal
+        #region "AddNew"
+        [ValidateFormToken]
+        [SchudulerJobRunning]
+        public ActionResult AddNew(SaveModel<Scr_ClaimAttachment, IEnumerable<AttachmentOptions>> data)
+        {
+            DoDecryptTextField(data.rec1);   // 2.1.5.0 (2021-9-8)    AppScan Fix: Unencrypted Connection
+
+            var strErr = new StringBuilder();
+            bool isOK = true;
+            dynamic selected = null;
+
+            // List of Upload files
+            var upload_files = new List<string>();
+            if (data.rec2 != null) {
+                var values = data.rec2.Where(c => c.key == "local_path").Select(c => c.values).FirstOrDefault();
+                if (values.Count() > 0) {
+                    upload_files.AddRange(values.ToList());
+                }
+            }
+
+
+            // Save Record
+            if (isOK) {
+
+                try {
+
+                    int claim_id = data.rec1.ClaimId.Value;
+
+                    using (var db = new RL2_Entities()) {
+
+
+                        string srv_folder = db.Scr_SystemSetting.Where(c => c.Argument == "ServerAttFilePath").Select(c => c.ControlValue).FirstOrDefault();
+
+                        // 2.1.3.0 (2021-7-8)
+                        foreach (string file in upload_files) {
+
+                            // Clone Record and upload related FileName
+                            var rec = (Scr_ClaimAttachment)data.rec1.Clone();
+                            rec.FileName = file;          // 2.1.3.0 (2021-7-8)
+
+                            // Save Record
+                            db.Scr_ClaimAttachment.Add(rec);
+                            db.SaveChanges();
+
+                            // Check New AttachmentId and Encrypt files
+                            string filename = string.Format("Clm_{0}.att", rec.ClaimAttachmentId.ToString().PadLeft(7, '0'));
+                            string output_path = FileUtilities.Combine(srv_folder, filename);
+
+
+                            // 2.1.3.0 (2021-7-8)
+                            string upload_path = Server.MapPath("~/Uploads");
+                            string input_path = FileUtilities.Combine(upload_path, rec.FileName);
+
+                            var afu = new AttachmentFile_Util();
+                            string enc_result = afu.EncryptFile(input_path, output_path);
+                            if (!string.IsNullOrWhiteSpace(enc_result)) {
+                                isOK = false;
+                                strErr.AppendLine(enc_result);
+                            }
+
+                            // Delete uploaded file at input_path (~/Uploads)
+                            FileUtilities.Delete(input_path);
+
+                        }
+
+                        // Get Contact record that may have some fields updated afterwards
+                        selected = ClaimController.GetClaim(claim_id, db);
+                    }
+
+                }
+                catch (Exception ex) {
+                    isOK = false;
+                    strErr.AppendLine(ParseException(ex, GetMethodName()));      // 2.0.8.0
+                }
+
+            }
+
+            // Output Result 
+            dynamic result = new
+            {
+                isOK = isOK,
+                selected = selected
+            };
+            if (!isOK) {
+                string title = Resource.msg_title_Insert_ClaimAttachment;
+                dynamic dlg = new
+                {
+                    title = title,
+                    content = TextToHtml(strErr.ToString()),
+                    button1 = Resource.btn_OK
+                };
+                result = TypeMerger.Merger.Merge(result, dlg);
+            }
+
+            return new ContentResult { Content = JsonSerialization(result), ContentType = "application/json" };
+
+        }
+        #endregion
+
+        #region "Update"
+        [ValidateFormToken]
+        [SchudulerJobRunning]
+        public ActionResult Update(SaveModel<Scr_ClaimAttachment, IEnumerable<Options>> data)
+        {
+            DoDecryptTextField(data.rec1);   // 2.1.5.0 (2021-9-8)    AppScan Fix: Unencrypted Connection
+
+            // Note: There is no option for save yet that reserve for future
+
+            var strErr = new StringBuilder();
+            bool isOK = true;
+            dynamic selected = null;
+
+
+            // Save Record
+            if (isOK) {
+
+                try {
+
+                    int claim_id = data.rec1.ClaimId.Value;
+
+                    using (var db = new RL2_Entities()) {
+
+                        // UPDATE UpdatedBy
+                        RapidSession rs = SessionManager.Get<RapidSession>("rapid_session");
+                        if (rs != null) {
+                            data.rec1.UpdatedBy = rs._UserName;
+                        }
+
+                        // Save AddNew
+                        db.Entry(data.rec1).State = EntityState.Modified;
+                        db.SaveChanges();
+
+                        // Get Contact record that may have some fields updated afterwards
+                        selected = ClaimController.GetClaim(claim_id, db);
+                    }
+
+                }
+                catch (Exception ex) {
+                    isOK = false;
+                    strErr.AppendLine(ParseException(ex, GetMethodName()));      // 2.1.4.0 (2021-8-4)
+                }
+
+            }
+
+            // Output Result 
+            dynamic result = new
+            {
+                isOK = isOK,
+                selected = selected
+            };
+            if (!isOK) {
+                string title = Resource.msg_title_Update_ClaimAttachment;
+                dynamic dlg = new
+                {
+                    title = title,
+                    content = TextToHtml(strErr.ToString()),
+                    button1 = Resource.btn_OK
+                };
+                result = TypeMerger.Merger.Merge(result, dlg);
+            }
+
+            return new ContentResult { Content = JsonSerialization(result), ContentType = "application/json" };
+
+        }
+        #endregion
+
+        #region "Delete"
+        [ValidateFormToken]
+        [SchudulerJobRunning]
+        public ActionResult Delete(Scr_ClaimAttachment rec)
+        {
+            DoDecryptTextField(rec);   // 2.1.5.0 (2021-9-8)    AppScan Fix: Unencrypted Connection
+
+            var strErr = new StringBuilder();
+            bool isOK = true;
+            dynamic selected = null;
+
+
+            // Delete Record
+            if (isOK) {
+
+                try {
+
+                    int claim_id = rec.ClaimId.Value;
+
+                    using (var db = new RL2_Entities()) {
+
+                        // UPDATE UpdatedBy
+                        RapidSession rs = SessionManager.Get<RapidSession>("rapid_session");
+                        if (rs != null) {
+                            rec.UpdatedBy = rs._UserName;
+                        }
+
+                        // Delete
+                        db.Entry(rec).State = EntityState.Deleted;
+                        db.SaveChanges();
+
+                        // Get Contact record that may have some fields updated afterwards
+                        selected = ClaimController.GetClaim(claim_id, db);
+                    }
+
+                }
+                catch (Exception ex) {
+                    isOK = false;
+                    strErr.AppendLine(ParseException(ex, GetMethodName()));      // 2.1.4.0 (2021-8-4)
+                }
+
+            }
+
+            // Output Result 
+            dynamic result = new
+            {
+                isOK = isOK,
+                selected = selected
+            };
+            if (!isOK) {
+                string title = Resource.msg_title_Delete_ClaimAttachment;
+                dynamic dlg = new
+                {
+                    title = title,
+                    icon = "error",
+                    content = TextToHtml(strErr.ToString()),
+                    button1 = Resource.btn_OK
+                };
+                result = TypeMerger.Merger.Merge(result, dlg);
+            }
+
+            return new ContentResult { Content = JsonSerialization(result), ContentType = "application/json" };
+        }
+        #endregion
+
+        // 2.1.5.0 (2021-8-25)  Fix Pen Test: APPLICATION ERROR
+        #region "DownloadAndDecryptFile"
+        [ValidateFormToken]
+        public ActionResult DownloadAndDecryptFile(int? id)
+        {
+
+            try {
+
+                if (!id.HasValue || id.Value < 0) throw new ArgumentOutOfRangeException();  // 2.1.5.0 (2021-8-25)  Fix Pen Test: APPLICATION ERROR
+
+                var db = new RL2_Entities();
+                db.Configuration.ProxyCreationEnabled = false;
+                var att = db.Scr_ClaimAttachment.Where(c => c.ClaimAttachmentId == id).FirstOrDefault();
+                var sys = db.Scr_SystemSetting.Where(c => c.Argument == "ServerAttFilePath").FirstOrDefault();
+                string filename = string.Format("Clm_{0}.att", id.ToString().PadLeft(7, '0'));
+                string srv_folder = sys.ControlValue.EndsWith("\\") ? sys.ControlValue : sys.ControlValue + "\\";
+                string fullpath = srv_folder + filename;
+                if (!FileUtilities.Exists(fullpath)) {
+                    return new HttpStatusCodeResult(404, string.Format(Resource.msg_msg_DownloadFileNotExist, att.FileName));
+                }
+                string decryptfilename = att.FileName;
+                var afu = new AttachmentFile_Util();
+                return File(afu.DecryptFile(fullpath), "application/octet-stream", decryptfilename);
+
+            }
+            catch (Exception ex) {
+                return new HttpStatusCodeResult(HttpStatusCode.BadRequest);  // 2.1.5.0 (2021-8-25)  Fix Pen Test: APPLICATION ERROR
+            }
+
+            
+        }
+        #endregion
+   
+    }
+
+
+}

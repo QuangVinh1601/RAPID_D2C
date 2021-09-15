@@ -1,0 +1,17 @@
+﻿<div class="container" style="width:100%;padding-right:0px;" ng-app="app" ng-controller="appCtrlSalesFileUpload_UploadEvents">
+
+    <div class="row" id="processtype_and_status">
+        <!-- Process Type Panel -->
+        <div class="col-sm-6 task-panel-left" style="padding-left:0px;padding-right:5px;">
+            @Html.Partial("partial_task_select")
+        </div>
+        <!-- Status Panel-->
+        <div class="col-sm-6 task-panel-right">
+            @Html.Partial("../Shared/__partial_task_status")
+        </div>
+    </div>
+    <!-- Event Log -->
+    <div class="row">
+        @Html.Partial("../Shared/__partial_task_event")
+    </div>
+</div>

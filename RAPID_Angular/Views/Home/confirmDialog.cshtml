@@ -1,0 +1,66 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <script>
+        //$(document).ready(function () {
+        //    document.getElementById("button2").focus();
+        //});
+
+        //document.getElementById("button2").focus();
+      
+       
+        //$('.modal').on('shown.bs.modal', function () {
+        //    console.log('dd');
+        //    $('#button2').focus();
+        //})
+
+    </script>
+</head>
+<body>
+    <form style="width:450px;margin-bottom:0px;" id="confirm_dlg_form">
+        <div class="modal-header">
+            <span>
+                {{dlgModel.title}}
+            </span>
+        </div>
+        <div class="modal-body">
+            <div class="container" style="padding-left: 10px; padding-right: 10px">
+                <div class="row" style="padding-left: 5px; padding-right:5px;">
+                    <div class="col-sm-2" style="padding: 5px">
+                        <span ng-if="dlgModel.icon == 'info'" class="glyphicon glyphicon-info-sign text-info" style="font-size: 45px;"></span>
+                        <span ng-if="dlgModel.icon == 'error'" class="glyphicon glyphicon-remove-sign text-danger" style="font-size: 45px;"></span>
+                        <span ng-if="dlgModel.icon == 'warning'" class="glyphicon glyphicon-exclamation-sign" style="font-size: 45px; color:orange"></span>
+                    </div>
+                    <div class="col-sm-10" style="padding-left: 5px; padding-right:5px;">
+                        <p ng-bind-html="dlgModel.content" style="word-break: keep-all;"></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <div class="row">
+                <div class="col-sm-8">
+                </div>
+                <div class="col-sm-4">
+                    <div class="btn-group-justified" role="group" id="cc_btn_grp">
+                        <div class="btn-group"  ng-if="dlgModel.button2 == null">
+
+                        </div>
+                        <div class="btn-group" >
+                            <button id="confirm_dlg_button1" class="btn btn-xs " ng-style="dlgModel.style_btn1" ng-click="handleButton1()">
+                                {{dlgModel.button1}}
+                            </button>
+                        </div>
+                        <div class="btn-group"  ng-if="dlgModel.button2 !== null">
+                            <button id="confirm_dlg_button2" class="btn btn-xs" ng-style="dlgModel.style_btn2"  ng-click="handleButton2()">
+                                {{dlgModel.button2}}
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </form>
+</body>
+</html>

@@ -1,0 +1,28 @@
+﻿@using RAPID_Angular.Resources
+@using RAPID_Angular.Helper
+@{
+    Layout = "~/Views/Shared/__Layout.cshtml";
+}
+
+<div style="font-size:12px" ng-app="app" ng-controller="appCtrlExecBilling">
+    <br />
+    <br />
+    <div class="row" id="processtype_and_status">
+        <!-- Process Type Panel -->
+        <div class="col-sm-6 task-panel-left" style="padding-left:0px;padding-right:5px;">
+            @Html.Partial("partial_task_select")
+        </div>
+        <!-- Status Panel-->
+        <div class="col-sm-6 task-panel-right">
+            @Html.Partial("partial_task_status")
+        </div>
+    </div>
+    <!-- Event Log -->
+    <div class="row">
+        @Html.Partial("../Shared/__partial_task_event")
+    </div>
+
+   
+    <!-- app scripts and styles -->
+    @Scripts.Render("~/Scripts/angularjs_execbilling")
+</div>

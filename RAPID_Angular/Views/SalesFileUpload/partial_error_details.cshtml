@@ -1,0 +1,28 @@
+﻿@using RAPID_Angular.Resources
+@using RAPID_Angular.Helper
+
+<div class="line-header">
+    <span>@Resource.lbl_ErrorDetails</span>
+</div>
+<div ng-app="app" ng-controller="appCtrlSalesUploadErrorDetails">
+    <grid-wrapper time-zone="@ValueFormat.TimeZone"
+                  items="cvSalesUploadErrorDetails"
+                  ctrl-name="dgSalesUploadErrorDetails"
+                  dg-setup="dgSetup"
+                  column-definitions="partial_salesuploaderrordetails.dgc"
+                  form-name="partial_salesuploaderrordetails.perm.form"
+                  app-path="url.appPath"
+                  token-header="tokenHeader"
+                  cell-edit-ending="cellEditEnding(s, e)"
+                  itm-fmt="dgItemFormatter(panel, r, c, cell)"
+                  dbl-click="dgDblClick(s, e)">
+    </grid-wrapper>
+    <div>
+        <p class="loading-status pull-left" style="margin-left:5px;" ng-if="loadingStatus">
+            <span class="glyphicon glyphicon-refresh glyphicon-refresh-animate"></span>
+            <span style="margin-left:5px;" ng-bind="loadingStatus"></span>
+        </p>
+ 
+    </div>
+</div>
+

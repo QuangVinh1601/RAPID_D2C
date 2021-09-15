@@ -1,0 +1,120 @@
+﻿
+
+@using RAPID_Angular.Resources
+@using RAPID_Angular.Helper
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <style>
+    </style>
+</head>
+<body>
+    <form class="modal-content" style="width:500px;  font-size:12px;">
+        <div class="modal-header">
+            <span>
+                @Resource.msg_title_Claim_PolicySearch
+            </span>
+            <button type="button" tabindex="-1" class="close wj-hide">&times;</button>
+        </div>
+        <div class="modal-body">
+            <div class="container" style="padding-right:0px">
+
+                <!-- row 1 -->
+                <div class="row" ng-keydown="onPressKeyPolicySearching($event)">
+                    <div class="col-sm-5">
+                        <select class="form-control2"
+                                ng-change="onPolicySearchFieldChanged()"
+                                ng-model="policySearch.field" >
+                            <option ng-repeat="x in lov_search_pol track by x.field"
+                                    ng-class="{ 'is-hitcount' : x.hitcount, 'not-hitcount' : !x.hitcount }"
+                                    ng-value="x.field">
+                                {{x.name}}
+                            </option>
+                        </select>  
+                    </div>
+                    <div class="col-sm-5" style="padding-right: 0px">
+                        <input ng-if="policySearch.type == 'String' || policySearch.type == 'DoubleOrInt32'"
+                               class="form-control2"
+                               type="text"
+                               autocomplete="off"
+                               ng-model="policySearch.parameter"
+                               />
+                        <input type="checkbox"
+                               style="margin-left:25px;"
+                               ng-if="policySearch.type == 'Boolean'"
+                               ng-model="policySearch.parameter"
+                               />
+                        <date-input-popup class="form-control2"
+                                          model="policySearch.parameter"
+                                          date-format="@ValueFormat.ShortDate"
+                                          time-zone="@ValueFormat.TimeZone"
+                                          enabled="'true'"
+                                          show="policySearch.type == 'DateTime'"
+                                          >
+                        </date-input-popup>
+                    </div>
+                    <div class="col-sm-2">
+                        <button 
+                                type="button"
+                                class="btn btn-xs"
+                                ng-click="onPolicySearching()"
+                                >
+                            @Resource.btn_Search
+                        </button>
+                    </div>
+                </div>
+
+                  @*2.0.5.0 (2019-3-11)  BSOMPO: Change Caption - Policy No. => Cover Note No.*@ 
+                <!-- row 2 -->
+                <div class="row" >
+                    <div class="col-sm-12">
+                        <span class="form-caption">
+                            {{ client === "BSOMPO" ? "@Resource.lbl_Claim_PolicySearchFields_BSOMPO" : "@Resource.lbl_Claim_PolicySearchFields" }}
+                        </span>
+                    </div>
+                </div>
+
+                <!-- row 4 -->
+                <div class="row">
+                    <div class="col-sm-12">
+                        <wj-list-box 
+                                     ng-dblclick="onDblClickPolicyList()"
+                                     class="form-control2"
+                                     style="height:150px"
+                                     items-source="policySearch.cvlist"
+                                     ng-model="policySearch.Selected"
+                                     
+                                     >
+                            <wj-item-template>
+                                <div>
+                                    <span style="color:black;">{{$item.ProductCode}}</span>
+                                    <span style="color:blue;"> / </span>
+                                    <span style="color:red;">{{$item.PolicyNumber}}</span>
+                                    <span style="color:blue;"> / </span>
+                                    <span style="color:darkblue;">{{$item.PolicyHolderName}}</span>
+                                    <span style="color:blue;"> / </span>
+                                    <span style="color:chocolate;">{{$item.IntegrationId}}</span>
+                                    <span style="color:blue;"> / </span>
+                                    <span style="color:green;">{{$item.EffectiveDate | date: '@ValueFormat.AngularShortDate'  : '@ValueFormat.TimeZone'}}</span>
+                                </div>
+                            </wj-item-template>
+                        </wj-list-box>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+        <!--Footer -->
+        <div class="modal-footer">
+            <div class="row">
+                <div class="col-sm-12" align="left">
+                    @*<span class="form-control2" style="margin-left:10px;">{{SearchContact.footerMsg}}</span>*@
+                </div>
+            </div>
+        </div>
+    </form>
+</body>
+</html>
+
+

@@ -1,0 +1,150 @@
+﻿
+@using RAPID_Angular.Resources
+@using RAPID_Angular.Helper
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <style>
+
+
+    </style>
+</head>
+<body>
+    <form class="modal-content" style="width:600px;  font-size:12px;">
+        <div class="modal-header">
+            <span>
+               @Resource.msg_title_ReinstatementPreCalculation
+            </span>
+            <button type="button" tabindex="-1" class="close" ng-click="onCancelReinstate()">&times;</button>
+        </div>
+        <div class="modal-body">
+            <div class="container" style="padding-right:0px">
+
+                <div class="row" >
+                     {{msgReinstatementPreCalc()}}
+                </div>
+        
+
+                <!-- hr -->
+                <div class="row" >
+                    <hr style="margin:5px 0px" />
+                </div>
+        
+                <!-- row 1-->
+                <div class="row">
+                    <div class="col-sm-5">
+                        @Resource.lbl_ReinstatementDate
+                    </div>
+                    <div class="col-sm-7" style="padding-right: 0px">
+                        <date-input-popup model="reinstate.reinstatement_date "
+                                          date-format="@ValueFormat.ShortDate"
+                                          time-zone="@ValueFormat.TimeZone"
+                                          enabled="perm.u"
+                                          show-button-bar="true"
+                                          allow-null="false"
+                                          close-text="@Resource.btn_Close"
+                                          clear-text="@Resource.btn_Clear"
+                                          current-text="@Resource.btn_Today">
+                        </date-input-popup>
+                    </div>
+                </div>
+
+                <!-- row 2-->
+                <div class="row">
+                    <div class="col-sm-5">
+                        @Resource.lbl_ScheduledBillDate
+                    </div>
+                    <div class="col-sm-7" style="padding-right: 0px">
+                        <date-input-popup model="reinstate.scheduled_bill_date "
+                                          date-format="@ValueFormat.ShortDate"
+                                          time-zone="@ValueFormat.TimeZone"
+                                          enabled="perm.u"
+                                          show-button-bar="true"
+                                          allow-null="false"
+                                          close-text="@Resource.btn_Close"
+                                          clear-text="@Resource.btn_Clear"
+                                          current-text="@Resource.btn_Today">
+                        </date-input-popup>
+                    </div>
+                </div>
+
+                <!-- row 3-->
+                <div class="row" ng-if="client == 'D2C'">
+                    <div class="col-sm-5">
+                        @Resource.lbl_PremiumWaived
+                    </div>
+                    <div class="col-sm-7" style="padding-right: 0px">
+                        <input type="checkbox" 
+                               ng-model="reinstate.premium_waived" 
+                               ng-click="resetTotalOutstandingAmt()"
+                               ng-disabled="!perm.u" />
+                    </div>
+                </div>
+
+                <!-- hr -->
+                <div class="row">
+                    <hr style="margin:5px 0px" />
+                </div>
+
+                <!-- row 4-->
+                <div class="row">
+                    <div class="col-sm-5">
+                        @Resource.lbl_TotalOutstandingAmt
+                    </div>
+                    <div class="col-sm-7" style="padding-right: 0px">
+                        <span>
+                            {{reinstate.total_outstanding_amt  ? (reinstate.total_outstanding_amt | currency: @ValueFormat.AngularCurrency) : "---------"}}
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!--Footer -->
+        <div class="modal-footer">
+
+            <div class="row">
+                <div class="col-sm-7">
+
+
+                </div>
+
+                <div class="col-sm-5">
+                    <div class="btn-group-justified" role="group" id="cc_btn_grp">
+                        <div class="btn-group" role="group">
+                            <button
+                                    type="button"
+                                    ng-click="onReinstatementCalc()"
+                                    class="btn btn-padding btn-success">
+                                @Resource.btn_Calculate
+                            </button>
+                        </div>
+                        <div class="btn-group" role="group">
+                            <button type="button"
+                                    ng-click="onDoReinstatement()"
+                                    ng-disabled="!reinstate.total_outstanding_amt"
+                                    class="btn btn-padding btn-danger">
+                                @Resource.btn_Reinstatement
+                            </button>
+                        </div>
+                        <div class="btn-group" role="group">
+                            <button type="button"
+                                    ng-click="onCancelReinstate()"
+                                    class="btn btn-xs">
+                                @Resource.btn_Cancel
+                            </button>
+                        </div>
+                    </div>
+
+                </div>
+               
+
+            </div>
+
+
+           
+        </div>
+    </form>
+</body>
+</html>
+

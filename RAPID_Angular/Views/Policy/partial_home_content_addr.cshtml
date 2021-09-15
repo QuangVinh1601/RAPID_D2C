@@ -1,0 +1,174 @@
+﻿
+@using RAPID_Angular.Resources
+@using RAPID_Angular.Helper
+
+<style>
+    #policy_home_content_addr .col-sm-1, .col-sm-2, .col-sm-3, .col-sm-4, .col-sm-5, .col-sm-6,
+    .col-sm-7, .col-sm-8, .col-sm-9, .col-sm-10, .col-sm-11, .col-sm-12 {
+        padding-left: 7px;
+    }
+
+     #policy_home_content_addr .row {
+        padding-left: 9px;
+    }
+   
+
+</style>
+
+
+<div id="policy_home_content_addr" ng-app="app" ng-controller="appCtrlPolicyHomeContentAddr" ng-class="{ 'pointer-disabled':  isZeroRecord() }">
+
+
+    <div class="row">
+        <div class="col-sm-12">
+            <div class="line-header">
+                <span>@Resource.lbl_HomeContentAddressDetails</span>
+            </div>
+        </div>
+    </div>
+
+    <div>
+
+        <div class="row">
+            <div class="col-sm-9"></div>
+            <div class="col-sm-3">
+                <div class="pull-right" style="width:125px;">
+                    <div class="btn-group-justified" role="group" id="cc_btn_grp">
+                        <div id="btn_confirm" class="btn-group" role="group">
+                            <button type="button" class="btn btn-xs" ng-disabled="!isEnabled.confirm || !perm.u" ng-click="onClickConfirm()">
+                                @Resource.btn_Confirm
+                            </button>
+                        </div>
+                        <div id="btn_cancel" class="btn-group" role="group">
+                            <button type="button" class="btn btn-xs" ng-disabled="!isEnabled.cancel || !perm.u" ng-click="onClickCancel()">
+                                @Resource.btn_Cancel
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <div class="row">
+            <div class="col-sm-3">
+                <span class="form-caption">@Resource.lbl_ChangeHomeContentAddress </span>
+            </div>
+            <div class="col-sm-7">
+                <select class="form-control2"
+                        id="home_content_addr_sel"
+                        select-place-holder="@Resource.str_HomeContentAddr_PlaceHolder|lst_hca"
+                        ng-change="onChangeHomeContentAddr()"
+                        ng-disabled="!perm.u"
+                        ng-model="sel_hca"
+                        ng-options="x as x.value for x in lst_hca"></select>
+               
+            </div>
+        </div>
+
+        <br />
+
+        @*row 1*@
+        <div class="row">
+            <div class="col-sm-2">
+                <span class="form-caption">@Resource.lbl_PropertyType </span>
+            </div>
+            <div class="col-sm-3">
+                <span class="form-control2" ng-bind="hca.AddressType"> </span>
+            </div>
+        </div>
+
+        @*row 2*@
+        <div class="row">
+            <div class="col-sm-2">
+                <span class="form-caption">@Resource.lbl_Address1 </span>
+            </div>
+            <div class="col-sm-5">
+                <span class="form-control2" ng-bind="hca.Address1"> </span>
+            </div>
+        </div>
+
+        @*row 3*@
+        <div class="row">
+            <div class="col-sm-2">
+                <span class="form-caption">@Resource.lbl_Address2 </span>
+            </div>
+            <div class="col-sm-5">
+                <span class="form-control2" ng-bind="hca.Address2"> </span>
+            </div>
+        </div>
+
+        @*row 4*@
+        <div class="row">
+            <div class="col-sm-2">
+                <span class="form-caption">@Resource.lbl_Address3 </span>
+            </div>
+            <div class="col-sm-5">
+                <span class="form-control2" ng-bind="hca.Address3"> </span>
+            </div>
+        </div>
+
+        <!-- D2C:  Address4 => County -->
+        @*row 5*@
+        <div class="row">
+            <div class="col-sm-2">
+                <span class="form-caption">@Resource.lbl_Address4 </span>
+            </div>
+            <div class="col-sm-5">
+                <span class="form-control2" ng-bind="hca.County"> </span>
+            </div>
+        </div>
+
+        <!-- D2C: City => Address4 -->
+        @*row 6*@
+        <div class="row">
+            <div class="col-sm-2">
+                <span class="form-caption">@Resource.lbl_City </span>
+            </div>
+            <div class="col-sm-5">
+                <span class="form-control2" ng-bind="hca.Address4"> </span>
+            </div>
+        </div>
+
+        @*row 7*@
+        <div class="row">
+            <div class="col-sm-2">
+                <span class="form-caption">@Resource.lbl_PostCode </span>
+            </div>
+            <div class="col-sm-2">
+                <span class="form-control2" ng-bind="hca.PostCode"> </span>
+            </div>
+        </div>
+
+        @*row 8*@
+        <div class="row">
+            <div class="col-sm-2">
+                <span class="form-caption">@Resource.lbl_State </span>
+            </div>
+            <div class="col-sm-3">
+                <span class="form-control2" ng-bind="hca.State"> </span>
+            </div>
+        </div>
+
+        @*row 9*@
+        <div class="row">
+            <div class="col-sm-2">
+                <span class="form-caption">@Resource.lbl_Country</span>
+            </div>
+            <div class="col-sm-3">
+                <span class="form-control2" ng-bind="hca.Country"> </span>
+            </div>
+        </div>
+
+        <br />
+        <br />
+        <br />
+    </div>
+
+</div>
+
+
+
+
+
+  

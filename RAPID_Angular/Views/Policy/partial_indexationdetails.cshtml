@@ -1,0 +1,69 @@
+﻿@using RAPID_Angular.Helper
+@using RAPID_Angular.Resources
+
+<!DOCTYPE html>
+<!-- tooltip template for uib-tooltip -->
+<script type="text/ng-template" id="tooltip_indexationstatus.html">
+    <div style="text-align:left">
+        <span>
+            @Resource.lbl_IndexationStatus {{Selected.IndexationStatus}}
+        </span>
+    </div>
+</script>
+
+
+<style>
+    /*.mycontainer {
+        width: 400px;
+    }*/
+
+    .hrtoggle {
+        margin-top: 3px;
+        margin-bottom: 3px;
+    }
+</style>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+</head>
+<body>
+
+
+    <table class="expander">
+        <tr>
+            <td><span class="form-control2 expander-control">@Resource.lbl_IndexationStatus</span></td>
+            <td>
+                @*<select class="form-control2" ng-model="Selected.IndexationStatus" ng-disabled="!perm.u">
+                    <option ng-repeat="x in lov_indexationstatus" value="{{x.value}}">{{x.value}}</option>
+                 </select>*@
+
+                <select class="form-control2 expander-control"
+                        ng-model="Selected.IndexationStatus"
+                        ng-disabled="!(perm.u && Selected.Indexation)"
+                        ng-options="x.value as x.value for x in lov_indexationstatus">
+                </select>
+            </td>
+        </tr>
+        <tr>
+            <td><span class="form-control2 expander-control">@Resource.lbl_LastReindexationDate</span></td>
+            <td><span class="form-control2 expander-control" ng-bind="Selected.LastReindexationDate  | date: '@ValueFormat.AngularShortDate'  : '@ValueFormat.TimeZone'" /></td>
+        </tr>
+        <tr>
+            <td><span class="form-control2 expander-control">@Resource.lbl_IndexationFreezeDate</span></td>
+            <td><span class="form-control2 expander-control" ng-bind="Selected.IndexationFreezeDate  | date: '@ValueFormat.AngularShortDate'  : '@ValueFormat.TimeZone'" /></td>
+        </tr>
+        <tr>
+            <td><span class="form-control2 expander-control">@Resource.lbl_IndexationYear</span></td>
+            <td><span class="form-control2 expander-control" ng-bind="Selected.IndexationYear" /></td>
+        </tr>
+        <tr>
+            <td><span class="form-control2 expander-control">@Resource.lbl_MaxIndexYears</span></td>
+            <td><span class="form-control2 expander-control" ng-bind="Selected.MaxIndexYears" /></td>
+        </tr>
+
+    </table>
+
+
+
+</body>
+</html>

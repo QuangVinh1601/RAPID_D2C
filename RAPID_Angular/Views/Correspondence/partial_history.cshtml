@@ -1,0 +1,19 @@
+﻿@using RAPID_Angular.Resources
+@using RAPID_Angular.Helper
+
+<div >
+    <grid-wrapper 
+                  @*id="task_event"*@
+                  time-zone="@ValueFormat.TimeZone"
+                  items="cvHistories"
+                  ctrl-name="dgHistories"
+                  dg-setup="dgSetupHistories"
+                  column-definitions="dgcHistories"
+                  form-name="permHistories.form"
+                  app-path="url.appPath"
+                  token-header="tokenHeader"
+                  lock-screen="isRunning"
+                  itm-fmt="dgItemFormatterHistory(panel, r, c, cell)">
+    </grid-wrapper>
+ </div>
+

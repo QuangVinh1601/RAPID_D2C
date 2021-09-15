@@ -1,0 +1,17 @@
+﻿@using RAPID_Angular.Resources
+@using RAPID_Angular.Helper
+
+
+<div >
+    <grid-wrapper time-zone="@ValueFormat.TimeZone"
+                  items="cvReport"
+                  ctrl-name="dgReport"
+                  dg-setup="dgSetupReport"
+                  column-definitions="partial_report.dgc"
+                  form-name="partial_report.perm.form"
+                  app-path="url.appPath"
+                  token-header="tokenHeader"
+                  cell-edit-ending="cellEditEnding_CorrRpt(s, e)">
+    </grid-wrapper>
+</div>
+

@@ -1,0 +1,256 @@
+﻿
+@using RAPID_Angular.Resources
+@using RAPID_Angular.Helper
+
+<style>
+    
+
+  
+  
+
+    #dib_forms .col-sm-1 {
+        width: 12.5%
+    }
+
+    #dib_forms .col-sm-3 {
+        width: 20.8333%
+    }
+
+    #dib_forms .col-sm-5 {
+        width: 37.5%
+    }
+
+    #dib_forms .col-sm-7 {
+        width: 54.16667%
+    }
+
+      /*#dib_forms .col-sm-4 {
+        width: 33.333%
+    }*/
+
+     #dib_forms .col-sm-11 {
+        width: 87.5%
+    }
+
+ 
+
+</style>
+<div id="dib_forms">
+
+    <div class="row">
+        <div class="col-sm-1" >
+            <span class="form-caption">@Resource.lbl_InsuredName</span>
+        </div>
+        <div class="col-sm-11">
+            <span class="form-control2" ng-bind="SelectedDetails.InsuredName"> </span>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-sm-1">
+            <span class="form-caption">@Resource.lbl_ClaimReceiveDate</span>
+        </div>
+        <div class="col-sm-3">
+            <date-input-popup model="SelectedDetails.ClaimReceiveDate"
+                              date-format="@ValueFormat.ShortDate"
+                              time-zone="@ValueFormat.TimeZone"
+                              enabled="perm.u"
+                              show-button-bar="true"
+                              allow-null="false"
+                              close-text="@Resource.btn_Close"
+                              clear-text="@Resource.btn_Clear"
+                              current-text="@Resource.btn_Today">
+        </div>
+        <div class="col-sm-1">
+            <span class="form-caption">@Resource.lbl_ClaimSubmitDate</span>
+        </div>
+        <div class="col-sm-3">
+            <date-input-popup model="SelectedDetails.ClaimSubmitDate"
+                              date-format="@ValueFormat.ShortDate"
+                              time-zone="@ValueFormat.TimeZone"
+                              enabled="perm.u"
+                              show-button-bar="true"
+                              allow-null="false"
+                              close-text="@Resource.btn_Close"
+                              clear-text="@Resource.btn_Clear"
+                              current-text="@Resource.btn_Today">
+        </div>
+        <div class="col-sm-1">
+            <span class="form-caption">@Resource.lbl_AccidentDate</span>
+        </div>
+        <div class="col-sm-3">
+            <div class="date-div">
+                <date-input-popup model="SelectedDetails.IncidentDate"
+                                  date-format="@ValueFormat.ShortDate"
+                                  time-zone="@ValueFormat.TimeZone"
+                                  enabled="perm.u"
+                                  show-button-bar="true"
+                                  allow-null="false"
+                                  close-text="@Resource.btn_Close"
+                                  clear-text="@Resource.btn_Clear"
+                                  current-text="@Resource.btn_Today">
+
+
+            </div>
+            <div class="time-div">
+                <!-- button value should store control name of wj-pop-up -->
+                <div class="input-group" style="width:100px">
+                    <input id="details_dib_IncidentDate"
+                           class="tm-popup-txt"
+                           readonly
+                           time-only-format
+                           placeholder="@ValueFormat.AngularTimePickerFormat"
+                           show-meridian="@ValueFormat.AngularMeridian"
+                           uib-timepicker-timezone="@ValueFormat.TimeZone"
+                           ng-model="SelectedDetails.IncidentDate"
+                           ng-disabled="!perm.u" />
+                    <span class="input-group-btn">
+                        <button class="btn btn-xs tm-popup-btn"
+                                type="button"
+                                value="dib_timepicker"
+                                ng-disabled="!perm.u"
+                                ng-click="clickTimePicker($event, SelectedDetails.IncidentDate)">
+                            <i class="glyphicon glyphicon-time"></i>
+                        </button>
+                    </span>
+                </div>
+                <wj-popup show-trigger="None"
+                          owner="#details_dib_IncidentDate"
+                          control="dialogs.dib_timepicker"
+                          hide-trigger="None"
+                          fade-in="false"
+                          fade-out="false">
+                    <div class="popover-content">
+                        <div uib-timepicker
+                             class="time-picker"
+                             uib-timepicker-timezone="@ValueFormat.TimeZone"
+                             ng-model="SelectedDetails.IncidentDate"
+                             hour-step="@ValueFormat.AngularTimePickerHourStep"
+                             minute-step="@ValueFormat.AngularTimePickerMinStep"
+                             show-meridian="@ValueFormat.AngularMeridian">
+                        </div>
+                        <div><hr style="margin:5px 0px" /></div>
+                        <div>
+                            <button type="button"
+                                    value="dib_timepicker"
+                                    class="btn btn-sm btn-success pull-right uib-close"
+                                    ng-click="clickTimePicker($event, SelectedDetails.IncidentDate)"
+                                    style="padding:3px 6px;margin-bottom:5px;">
+                                @Resource.btn_Close
+                            </button>
+                        </div>
+                    </div>
+                </wj-popup>
+               
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-sm-1">
+            <span class="form-caption">@Resource.lbl_HospitalizedDate</span>
+        </div>
+        <div class="col-sm-5">
+            <div class="hospital-date-div">
+                <div class="hospital-date-caption-div">
+                    <span class="form-control2">
+                        @Resource.lbl_From
+                    </span>
+                </div>
+                <div class="hospital-date-control-div">
+                    <date-input-popup model="SelectedDetails.HospitalizedStartDate"
+                                      date-format="@ValueFormat.ShortDate"
+                                      time-zone="@ValueFormat.TimeZone"
+                                      enabled="perm.u"
+                                      show-button-bar="true"
+                                      allow-null="true"
+                                      close-text="@Resource.btn_Close"
+                                      clear-text="@Resource.btn_Clear"
+                                      current-text="@Resource.btn_Today">
+                </div>
+            </div>
+            <div class="hospital-date-div">
+                <div class="hospital-date-caption-div">
+                    <span class="form-control2">
+                        @Resource.lbl_To
+                    </span>
+                </div>
+                <div class="hospital-date-control-div">
+                    <date-input-popup model="SelectedDetails.HospitalizedEndDate"
+                                      date-format="@ValueFormat.ShortDate"
+                                      time-zone="@ValueFormat.TimeZone"
+                                      enabled="perm.u"
+                                      show-button-bar="true"
+                                      allow-null="true"
+                                      close-text="@Resource.btn_Close"
+                                      clear-text="@Resource.btn_Clear"
+                                      current-text="@Resource.btn_Today">
+                </div>
+            </div>
+        </div>
+        <div class="col-sm-1">
+        </div>
+        <div class="col-sm-5">
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-sm-1">
+            <span class="form-caption">@Resource.lbl_Description</span>
+        </div>
+        <div class="col-sm-11" style="padding-right: 0px">
+            <textarea rows="3"
+                      class="form-control2"
+                      ng-model="SelectedDetails.Comments"
+                      ng-model-options="{debounce: 200}"
+                      ng-disabled="!perm.u"></textarea>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-sm-1">
+            <span class="form-caption">@Resource.lbl_BenefitUnit</span>
+        </div>
+        <div class="col-sm-3">
+            <span class="form-control2" ng-bind="SelectedDetails.Unit_Benefit || 0.00 | currency : @ValueFormat.AngularCurrency" />
+        </div>
+        <div class="col-sm-1">
+            <span class="form-caption">@Resource.lbl_TotalClaimAmount</span>
+        </div>
+        <div class="col-sm-7">
+            <div class="hip-total-amount-div">
+                <input style="text-align:right"
+                       ng-model="SelectedDetails.TotalClaimsAmount"
+                       ng-model-options="{debounce: 200}"
+                       currency-symbol=""
+                       ng-currency
+                       fraction="2"
+                       ng-disabled="!perm.u" />
+                
+            </div>
+            <div class="hip-calc-amount-div">
+                <span class="red-text" ng-if="SelectedDetails.TotalClaimsAmount !== hip.calc_amount">**</span>
+                <span class="gray-text">( {{hip.unit || 0.00 | currency : @ValueFormat.AngularCurrency}} x {{hip.calc_day}}  @Resource.lbl_Day = {{hip.calc_amount || 0.00 | currency : @ValueFormat.AngularCurrency}} )</span>
+            </div>
+        </div>
+       
+    </div>
+
+    <div class="row" style="margin-bottom:0px;margin-top:0px;">
+        <div class="col-sm-12">
+            <div class="line-header" style="margin-left:0px;margin-right:2px;">
+                <span>@Resource.lbl_RelatedCase</span>
+            </div>
+        </div>
+    </div>
+
+    <wj-tree-view class="related-case-tv"
+                  control="dialogs.partial_details_dib_forms_tv"
+                  items-source="cvRelatedCase"
+                  display-member-path="'header'"
+                  child-items-path="'items'"
+                  format-item="tvFormatItem(s, e)">
+    </wj-tree-view>
+
+</div>
+

@@ -1,0 +1,60 @@
+﻿@using RAPID_Angular.Resources
+@{
+    ViewBag.Title = "test";
+    Layout = "~/Views/Shared/__Layout.cshtml";
+}
+
+<script>
+
+    //var activeTab = null;
+    //$('a[data-toggle="tab"]').on('shown', function (e) {
+    //    activeTab = e.target;
+    //    alert(activeTab);
+    //})
+</script>
+<style>
+
+        /* Move CSS to rapid.css */
+
+  
+</style>
+
+<div ng-app="app" ng-controller="appCtrlContact_D2C">
+    <div style="font-size:12px" >
+
+        @Html.Partial("partial_maingrid")
+        @*<hr />*@
+
+        <div id="tabcontent" class="container" style="width:100%;padding-left:0px; padding-right:0px">
+            <ul class="nav nav-tabs" id="MainTab"
+                ng-class="{ 'pointer-disabled': lockScreen, 'pointer-enabled': !lockScreen }">
+                <nav-tab ng-repeat="x in tabItems">
+                </nav-tab>
+            </ul>
+            <div class="tab-content">
+                <nav-pane ng-repeat="x in tabItems">
+                </nav-pane>
+            </div>
+        </div>
+        @*<hr />*@
+
+
+
+
+        <!-- app scripts and styles -->
+        @Scripts.Render("~/Scripts/angularjs_contact")
+
+
+    </div>
+
+
+    <wj-popup show-trigger="None"
+              control="dialogs.ChangeDOB"
+              fade-in="false"
+              fade-out="false"
+              hide-trigger="None">
+        <ng-include src="'@Url.Content("~/Contact/LoadPartialView?form=dobChngDialog")'"></ng-include>
+    </wj-popup>
+
+</div>
+

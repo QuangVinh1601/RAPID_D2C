@@ -1,0 +1,243 @@
+﻿
+@using RAPID_Angular.Resources
+@using RAPID_Angular.Helper
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <style>
+        #policy_ddprocess .col-sm-4 {
+            padding-right:10px;
+        }
+        #policy_ddprocess .col-sm-1 {
+            padding-left: 7px;
+        }
+
+     
+    </style>
+</head>
+<body>
+    <form class="modal-content" style="width:950px;  font-size:12px;">
+        <div class="modal-header">
+            <span>
+                {{ isCreateMode() ? "@Resource.msg_title_DDProcess_AddNew" : "@Resource.msg_title_DDProcess_Staging" }}
+            </span>
+            <button type="button" tabindex="-1" class="close" ng-click="onClickCancel(s,e)">&times;</button>
+        </div>
+        <div class="modal-body" id="policy_ddprocess">
+            <div class="container" style="padding-right:0px">
+                <div class="row">
+                    {{ isCreateMode() ? "@Resource.lbl_AddNewRecord" : "@Resource.lbl_EditRecord" }}
+                </div>
+
+                <!-- row 1 -->
+                <div class="row">
+                    <div class="col-sm-2">
+                        <span class="form-caption">@Resource.lbl_AccountHolder</span>
+                    </div>
+                    <div class="col-sm-4">
+                        <input class="form-control2" ng-model="SubSelected.AccountHolder" ng-model-options="{debounce: 200}" ng-disabled="!partial_dd.perm.u || disabledUI()" />
+                    </div>
+                  
+                    <div class="col-sm-2">
+                        <span class="form-caption">@Resource.lbl_AccountHolderId</span>
+                    </div>
+                    <div class="col-sm-4">
+                        <input class="form-control2" ng-model="SubSelected.AccountHolderId" ng-model-options="{debounce: 200}" ng-disabled="!partial_dd.perm.u || disabledUI()" />
+                    </div>
+                </div>
+
+                <!-- row 2 -->
+                <div class="row">
+                    <div class="col-sm-2">
+                        <span class="form-caption">@Resource.lbl_AccountType</span>
+                    </div>
+                    <div class="col-sm-4">
+                        <select class="form-control2"
+                                ng-model="SubSelected.AccountType"
+                                ng-disabled="!partial_dd.perm.u || disabledUI()">
+                            <option ng-repeat="x in lov_accounttype | filter: criteriaDDProcess(SubSelected.ProductCode) track by x.id" 
+                                    value="{{x.value}}">
+                                    {{x.value}}
+                            </option>
+                        </select>
+                    </div>
+
+                    <div class="col-sm-2">
+                        <span class="form-caption">@Resource.lbl_AccountNumber</span>
+                    </div>
+                    <div class="col-sm-4">
+                        <input class="form-control2" 
+                               autocomplete="off"
+                               ng-model="SubSelected.AccountNumber" 
+                               ng-model-options="{debounce: 200}" 
+                               ng-disabled="!partial_dd.perm.u || disabledUI()" />
+                    </div>
+                </div>
+
+                <!-- row 3 -->
+                <div class="row">
+                    <div class="col-sm-2">
+                        <span class="form-caption">@Resource.lbl_BankCode</span>
+                    </div>
+                    <div class="col-sm-4">
+                        <input id="txtBankCode"
+                               name="txtBankCode"
+                               class="form-control2"
+                               autocomplete="off"
+                               type="text"
+                               ng-model="SubSelected.BankCode"
+                               ng-model-options="{ debounce: 200}"
+                               ng-blur="onBankCodeBlur($event)"
+                               list="lst_bankcode"
+                               ng-disabled="!partial_dd.perm.u || disabledUI()" />
+                        <datalist id="lst_bankcode">
+                            <option ng-repeat="x in lov_bankcode track by x.id" value="{{x.value}}">
+                        </datalist>
+
+
+                    </div>
+
+                    <div class="col-sm-2">
+                        <span class="form-caption">@Resource.lbl_BranchCode</span>
+                    </div>
+                    <div class="col-sm-4">
+                        <input class="form-control2" ng-model="SubSelected.BranchCode" ng-model-options="{debounce: 200}" ng-disabled="!partial_dd.perm.u || disabledUI()" />
+                    </div>
+                </div>
+
+                <!-- row 4 -->
+                <div class="row">
+                    <div class="col-sm-2">
+                        <span class="form-caption">@Resource.lbl_ApplicationReceivedDate</span>
+                    </div>
+                    <div class="col-sm-4">
+                        <date-input-popup 
+                                          model="SubSelected.ApplicationReceivedDate"
+                                          date-format="@ValueFormat.ShortDate"
+                                          time-zone="@ValueFormat.TimeZone"
+                                          enabled="partial_dd.perm.u && !disabledUI()"
+                                          scroll-to-bottom="true"
+                                          show-button-bar="true"
+                                          allow-null="true" 
+                                          close-text="@Resource.btn_Close"
+                                          clear-text="@Resource.btn_Clear"
+                                          current-text="@Resource.btn_Today" />
+                    </div>
+
+                    <div class="col-sm-2">
+                        <span class="form-caption">@Resource.lbl_IssueToBankDate</span>
+                    </div>
+                    <div class="col-sm-4">
+                        <date-input-popup model="SubSelected.IssueToBankDate"
+                                          date-format="@ValueFormat.ShortDate"
+                                          time-zone="@ValueFormat.TimeZone"
+                                          enabled="partial_dd.perm.u && !isCreateMode() && !disabledUI()"
+                                          scroll-to-bottom="true"
+                                          show-button-bar="true"
+                                          allow-null="true"
+                                          close-text="@Resource.btn_Close"
+                                          clear-text="@Resource.btn_Clear"
+                                          current-text="@Resource.btn_Today" />
+                    </div>
+                </div>
+
+                <!-- row 5 -->
+                <div class="row">
+                    <div class="col-sm-2">
+                        <span class="form-caption">@Resource.lbl_SignatureStatus</span>
+                    </div>
+                    <div class="col-sm-4">
+                        <select class="form-control2"
+                                ng-model="SubSelected.SignatureStatus"
+                                ng-disabled="!partial_dd.perm.u || isCreateMode() || disabledUI()"
+                                ng-options="x.value as x.value for x in lov_signaturestatus"></select>
+                    </div>
+                    <div class="col-sm-2">
+                        <span class="form-caption">@Resource.lbl_SignatureReceivedDate</span>
+                    </div>
+                    <div class="col-sm-4">
+                        <date-input-popup model="SubSelected.SignatureReceivedDate"
+                                          date-format="@ValueFormat.ShortDate"
+                                          time-zone="@ValueFormat.TimeZone"
+                                          enabled="partial_dd.perm.u && !isCreateMode() && !disabledUI()"
+                                          scroll-to-bottom="true"
+                                          show-button-bar="true"
+                                          allow-null="true"
+                                          close-text="@Resource.btn_Close"
+                                          clear-text="@Resource.btn_Clear"
+                                          current-text="@Resource.btn_Today" />
+                    </div>
+                </div>
+
+                <!-- row 6 -->
+                <div class="row">
+                    <div class="col-sm-2">
+                        <span class="form-caption">@Resource.lbl_RejectReason</span>
+                    </div>
+                    <div class="col-sm-4">
+                        <input id="txtRejectReasonCode"
+                               name="txtRejectReasonCode"
+                               class="form-control2"
+                               autocomplete="off"
+                               type="text"
+                               ng-model="SubSelected.RejectReasonCode"
+                               ng-model-options="{ debounce: 200}"
+                               ng-blur="onRejectedReasonBlur($event)"
+                               list="lst_rejectedreason"
+                               ng-disabled="!partial_dd.perm.u || isCreateMode() || disabledUI()" />
+                        <datalist id="lst_rejectedreason">
+                            <option ng-repeat="x in lov_ddrejectedreason track by x.id" value="{{x.value}}">
+                        </datalist>
+                    </div>
+                    <div class="col-sm-2">
+                    </div>
+                    <div class="col-sm-4">
+                    </div>
+                </div>
+
+            </div>
+        </div>
+        <!--Footer -->
+        <div class="modal-footer" id="policy_ddprocess_footer">
+
+            <div class="row">
+                <div class="col-sm-7">
+
+                </div>
+
+
+                <div class="col-sm-2">
+
+                </div>
+                <div class="col-sm-1">
+
+                </div>
+
+                <div class="col-sm-2">
+                    <div class="btn-group-justified" role="group" id="cc_btn_grp" >
+                        <div id="btn_confirm" class="btn-group" role="group">
+                            <button 
+                                    type="button"
+                                    ng-click="onClickConfirm(s,e)"
+                                    ng-disabled="!partial_dd.perm.u || disabledUI()"
+                                    class="btn btn-xs btn-primary">
+                                @Resource.btn_Confirm
+                            </button>
+                        </div>
+                        <div id="btn_cancel" class="btn-group" role="group">
+                            <button ng-click="onClickCancel(s,e)"
+                                    type="button"
+                                    class="btn btn-xs btn-primary">
+                                @Resource.btn_Cancel
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            </div>
+    </form>
+</body>
+</html>
+

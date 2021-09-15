@@ -1,0 +1,71 @@
+﻿
+@using RAPID_Angular.Resources
+@using RAPID_Angular.Helper
+
+<style>
+
+</style>
+
+<div style="padding-left: 7px;" ng-class="{ 'pointer-disabled':  isZeroRecord() }">
+
+
+    <div class="row" style="margin-top:10px;margin-bottom:0px;">
+        <div class="col-sm-9">
+        </div>
+        <div class="col-sm-3">
+            <div class="pull-right" style="width:125px;">
+                <div class="btn-group-justified" role="group" id="cc_btn_grp">
+                    <div id="btn_confirm" class="btn-group" role="group">
+                        <button type="button" class="btn btn-xs" ng-disabled="!isEnabled.confirm" ng-click="onClickConfirm_CorrRpt()">
+                            @Resource.btn_Confirm
+                        </button>
+                    </div>
+                    <div id="btn_cancel" class="btn-group" role="group">
+                        <button type="button" class="btn btn-xs" ng-disabled="!isEnabled.cancel" ng-click="onClickCancel_CorrRpt()">
+                            @Resource.btn_Cancel
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-sm-6" style="padding-right:7px;">
+            <div class="line-header">
+                <span>@Resource.lbl_CorrespondenceDetails</span>
+            </div>
+          
+
+            @Html.Partial("partial_role_corr_rpt_correspondence")
+
+            <div >
+                <span><a style="text-decoration: underline;" a-disabled="!perm.u" ng-click="onSelectAll_Corr()">@Resource.btn_SelectAll</a></span>
+                &nbsp;&nbsp;&nbsp;&nbsp;
+                <span><a style="text-decoration: underline;" a-disabled="!perm.u" ng-click="onUnselectAll_Corr()">@Resource.btn_UnselectAll</a></span>
+            </div>
+        </div>
+
+        <div class="col-sm-6" style="padding-left:14px;">
+            <div class="line-header">
+                <span>@Resource.lbl_ReportDetails</span>
+            </div>
+           
+
+            @Html.Partial("partial_role_corr_rpt_report")
+
+            <div>
+                <span><a style="text-decoration: underline;" a-disabled="!perm.u" ng-click="onSelectAll_Rpt()">@Resource.btn_SelectAll</a></span>
+                &nbsp;&nbsp;&nbsp;&nbsp;
+                <span><a style="text-decoration: underline;" a-disabled="!perm.u" ng-click="onUnselectAll_Rpt()">@Resource.btn_UnselectAll</a></span>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="row">
+        <div class="col-sm-12">
+            &nbsp; &nbsp;
+        </div>
+    </div>
+</div>

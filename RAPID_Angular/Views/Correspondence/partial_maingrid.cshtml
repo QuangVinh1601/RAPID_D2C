@@ -1,0 +1,22 @@
+﻿
+@using RAPID_Angular.Resources
+@using RAPID_Angular.Helper
+<style>
+   
+</style>
+<div >
+    <grid-wrapper id="main_grid"
+              time-zone="@ValueFormat.TimeZone"
+              items="cvMain"
+              ctrl-name="mainGrid"
+              column-definitions="dgColumns"
+              app-path="url.appPath"
+              token-header="tokenHeader"
+              form-name="perm.form"
+              dg-setup="dgSetup"
+              lock-screen="isRunning"
+              style="margin:0px;"
+                  >
+    </grid-wrapper>
+</div>
+

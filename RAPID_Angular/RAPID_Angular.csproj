@@ -1,0 +1,2032 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="14.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="..\packages\Microsoft.Net.Compilers.3.11.0\build\Microsoft.Net.Compilers.props" Condition="Exists('..\packages\Microsoft.Net.Compilers.3.11.0\build\Microsoft.Net.Compilers.props')" />
+  <Import Project="..\packages\EntityFramework.6.4.4\build\EntityFramework.props" Condition="Exists('..\packages\EntityFramework.6.4.4\build\EntityFramework.props')" />
+  <Import Project="$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)\TypeScript\Microsoft.TypeScript.Default.props" Condition="Exists('$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)\TypeScript\Microsoft.TypeScript.Default.props')" />
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>
+    </ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{F9B11AF3-E8A6-4010-804E-6D21B6A42ED0}</ProjectGuid>
+    <ProjectTypeGuids>{349c5851-65df-11da-9384-00065b846f21};{fae04ec0-301f-11d3-bf4b-00c04f79efbc}</ProjectTypeGuids>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>RAPID_Angular</RootNamespace>
+    <AssemblyName>RAPID_Angular</AssemblyName>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <MvcBuildViews>false</MvcBuildViews>
+    <UseIISExpress>true</UseIISExpress>
+    <IISExpressSSLPort />
+    <IISExpressAnonymousAuthentication />
+    <IISExpressWindowsAuthentication />
+    <IISExpressUseClassicPipelineMode />
+    <UseGlobalApplicationHostFile />
+    <NuGetPackageImportStamp>
+    </NuGetPackageImportStamp>
+    <SccProjectName>SAK</SccProjectName>
+    <SccLocalPath>SAK</SccLocalPath>
+    <SccAuxPath>SAK</SccAuxPath>
+    <SccProvider>SAK</SccProvider>
+    <TypeScriptToolsVersion>1.8</TypeScriptToolsVersion>
+    <Use64BitIISExpress />
+    <TargetFrameworkProfile />
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Antlr3.Runtime, Version=3.5.0.2, Culture=neutral, PublicKeyToken=eb42632606e9261f, processorArchitecture=MSIL">
+      <HintPath>..\packages\Antlr.3.5.0.2\lib\Antlr3.Runtime.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="EcmaScript.NET, Version=2.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\EcmaScript.NET.2.0.0\lib\net45\EcmaScript.NET.dll</HintPath>
+    </Reference>
+    <Reference Include="EntityFramework, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <HintPath>..\packages\EntityFramework.6.4.4\lib\net45\EntityFramework.dll</HintPath>
+    </Reference>
+    <Reference Include="EntityFramework.SqlServer, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <HintPath>..\packages\EntityFramework.6.4.4\lib\net45\EntityFramework.SqlServer.dll</HintPath>
+    </Reference>
+    <Reference Include="JWT, Version=8.0.0.0, Culture=neutral, PublicKeyToken=6f98bca0f40f2ecf, processorArchitecture=MSIL">
+      <HintPath>..\packages\JWT.8.4.0\lib\net46\JWT.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AI.Agent.Intercept, Version=2.4.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.ApplicationInsights.Agent.Intercept.2.4.0\lib\net45\Microsoft.AI.Agent.Intercept.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Microsoft.AI.DependencyCollector, Version=2.18.0.315, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.ApplicationInsights.DependencyCollector.2.18.0\lib\net452\Microsoft.AI.DependencyCollector.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AI.PerfCounterCollector, Version=2.18.0.315, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.ApplicationInsights.PerfCounterCollector.2.18.0\lib\net452\Microsoft.AI.PerfCounterCollector.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AI.ServerTelemetryChannel, Version=2.18.0.315, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.ApplicationInsights.WindowsServer.TelemetryChannel.2.18.0\lib\net452\Microsoft.AI.ServerTelemetryChannel.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AI.Web, Version=2.18.0.315, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.ApplicationInsights.Web.2.18.0\lib\net452\Microsoft.AI.Web.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AI.WindowsServer, Version=2.18.0.315, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.ApplicationInsights.WindowsServer.2.18.0\lib\net452\Microsoft.AI.WindowsServer.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.ApplicationInsights, Version=2.18.0.315, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.ApplicationInsights.2.18.0\lib\net46\Microsoft.ApplicationInsights.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AspNet.Identity.Core, Version=2.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.Identity.Core.2.2.3\lib\net45\Microsoft.AspNet.Identity.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AspNet.Identity.EntityFramework, Version=2.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.Identity.EntityFramework.2.2.3\lib\net45\Microsoft.AspNet.Identity.EntityFramework.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AspNet.Identity.Owin, Version=2.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.Identity.Owin.2.2.3\lib\net45\Microsoft.AspNet.Identity.Owin.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AspNet.SignalR.Core, Version=2.4.2.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.SignalR.Core.2.4.2\lib\net45\Microsoft.AspNet.SignalR.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AspNet.SignalR.SystemWeb, Version=2.4.2.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.SignalR.SystemWeb.2.4.2\lib\net45\Microsoft.AspNet.SignalR.SystemWeb.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AspNet.TelemetryCorrelation, Version=1.0.8.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.TelemetryCorrelation.1.0.8\lib\net45\Microsoft.AspNet.TelemetryCorrelation.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.CodeDom.Providers.DotNetCompilerPlatform, Version=3.6.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.3.6.0\lib\net45\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="Microsoft.Data.Edm, Version=5.8.4.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Data.Edm.5.8.4\lib\net40\Microsoft.Data.Edm.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Data.OData, Version=5.8.4.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Data.OData.5.8.4\lib\net40\Microsoft.Data.OData.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Data.Services.Client, Version=5.8.4.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Data.Services.Client.5.8.4\lib\net40\Microsoft.Data.Services.Client.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Owin, Version=4.2.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Owin.4.2.0\lib\net45\Microsoft.Owin.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Owin.Host.SystemWeb, Version=4.2.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Owin.Host.SystemWeb.4.2.0\lib\net45\Microsoft.Owin.Host.SystemWeb.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Owin.Security, Version=4.2.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Owin.Security.4.2.0\lib\net45\Microsoft.Owin.Security.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Owin.Security.Cookies, Version=4.2.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Owin.Security.Cookies.4.2.0\lib\net45\Microsoft.Owin.Security.Cookies.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Owin.Security.Facebook, Version=4.2.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Owin.Security.Facebook.4.2.0\lib\net45\Microsoft.Owin.Security.Facebook.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Owin.Security.Google, Version=4.2.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Owin.Security.Google.4.2.0\lib\net45\Microsoft.Owin.Security.Google.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Owin.Security.MicrosoftAccount, Version=4.2.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Owin.Security.MicrosoftAccount.4.2.0\lib\net45\Microsoft.Owin.Security.MicrosoftAccount.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Owin.Security.OAuth, Version=4.2.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Owin.Security.OAuth.4.2.0\lib\net45\Microsoft.Owin.Security.OAuth.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Owin.Security.Twitter, Version=4.2.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Owin.Security.Twitter.4.2.0\lib\net45\Microsoft.Owin.Security.Twitter.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Win32.Primitives, Version=4.0.2.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Win32.Primitives.4.3.0\lib\net46\Microsoft.Win32.Primitives.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Newtonsoft.Json, Version=13.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
+      <HintPath>..\packages\Newtonsoft.Json.13.0.1\lib\net45\Newtonsoft.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="SimpleImpersonation, Version=3.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\SimpleImpersonation.3.0.0\lib\net46\SimpleImpersonation.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.AppContext, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.AppContext.4.3.0\lib\net46\System.AppContext.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Buffers, Version=4.0.3.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Buffers.4.5.1\lib\net461\System.Buffers.dll</HintPath>
+    </Reference>
+    <Reference Include="System.ComponentModel.Composition" />
+    <Reference Include="System.Console, Version=4.0.1.1, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Console.4.3.1\lib\net46\System.Console.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Data" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="System.Data.Linq" />
+    <Reference Include="System.Diagnostics.DiagnosticSource, Version=5.0.0.1, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Diagnostics.DiagnosticSource.5.0.1\lib\net46\System.Diagnostics.DiagnosticSource.dll</HintPath>
+    </Reference>
+    <Reference Include="System.DirectoryServices" />
+    <Reference Include="System.DirectoryServices.AccountManagement" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Globalization.Calendars, Version=4.0.2.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Globalization.Calendars.4.3.0\lib\net46\System.Globalization.Calendars.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.IO.Compression, Version=4.1.2.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.IO.Compression.4.3.0\lib\net46\System.IO.Compression.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.IO.Compression.FileSystem" />
+    <Reference Include="System.IO.Compression.ZipFile, Version=4.0.2.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.IO.Compression.ZipFile.4.3.0\lib\net46\System.IO.Compression.ZipFile.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.IO.FileSystem, Version=4.0.2.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.IO.FileSystem.4.3.0\lib\net46\System.IO.FileSystem.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.IO.FileSystem.Primitives, Version=4.0.2.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.IO.FileSystem.Primitives.4.3.0\lib\net46\System.IO.FileSystem.Primitives.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Management" />
+    <Reference Include="System.Memory, Version=4.0.1.1, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Memory.4.5.4\lib\net461\System.Memory.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Net.Http, Version=4.1.1.3, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Net.Http.4.3.4\lib\net46\System.Net.Http.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Net.Http.Formatting, Version=5.2.7.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.WebApi.Client.5.2.7\lib\net45\System.Net.Http.Formatting.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Net.Sockets, Version=4.1.1.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Net.Sockets.4.3.0\lib\net46\System.Net.Sockets.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Numerics" />
+    <Reference Include="System.Numerics.Vectors, Version=4.1.4.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Numerics.Vectors.4.5.0\lib\net46\System.Numerics.Vectors.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Runtime.Caching" />
+    <Reference Include="System.Runtime.CompilerServices.Unsafe, Version=5.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Runtime.CompilerServices.Unsafe.5.0.0\lib\net45\System.Runtime.CompilerServices.Unsafe.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Runtime.InteropServices.RuntimeInformation, Version=4.0.1.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Runtime.InteropServices.RuntimeInformation.4.3.0\lib\net45\System.Runtime.InteropServices.RuntimeInformation.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Runtime.Serialization" />
+    <Reference Include="System.Security" />
+    <Reference Include="System.Security.Cryptography.Algorithms, Version=4.1.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Security.Cryptography.Algorithms.4.3.1\lib\net461\System.Security.Cryptography.Algorithms.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Security.Cryptography.Encoding, Version=4.0.1.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Security.Cryptography.Encoding.4.3.0\lib\net46\System.Security.Cryptography.Encoding.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Security.Cryptography.Primitives, Version=4.0.1.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Security.Cryptography.Primitives.4.3.0\lib\net46\System.Security.Cryptography.Primitives.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Security.Cryptography.X509Certificates, Version=4.1.1.2, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Security.Cryptography.X509Certificates.4.3.2\lib\net461\System.Security.Cryptography.X509Certificates.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Security.Principal.Windows, Version=5.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Security.Principal.Windows.5.0.0\lib\net461\System.Security.Principal.Windows.dll</HintPath>
+    </Reference>
+    <Reference Include="System.ServiceModel" />
+    <Reference Include="System.Spatial, Version=5.8.4.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Spatial.5.8.4\lib\net40\System.Spatial.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.DynamicData" />
+    <Reference Include="System.Web.Entity" />
+    <Reference Include="System.Web.ApplicationServices" />
+    <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System.Web.Extensions" />
+    <Reference Include="System.Web.Helpers, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.WebPages.3.2.7\lib\net45\System.Web.Helpers.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Http, Version=5.2.7.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.WebApi.Core.5.2.7\lib\net45\System.Web.Http.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Http.WebHost, Version=5.2.7.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.WebApi.WebHost.5.2.7\lib\net45\System.Web.Http.WebHost.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Mvc, Version=5.2.7.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.Mvc.5.2.7\lib\net45\System.Web.Mvc.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Razor, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.Razor.3.2.7\lib\net45\System.Web.Razor.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.WebPages, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.WebPages.3.2.7\lib\net45\System.Web.WebPages.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.WebPages.Deployment, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.WebPages.3.2.7\lib\net45\System.Web.WebPages.Deployment.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.WebPages.Razor, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.WebPages.3.2.7\lib\net45\System.Web.WebPages.Razor.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web" />
+    <Reference Include="System.Web.Abstractions" />
+    <Reference Include="System.Web.Routing" />
+    <Reference Include="System.Xml" />
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.Web.Services" />
+    <Reference Include="System.EnterpriseServices" />
+    <Reference Include="Microsoft.Web.Infrastructure, Version=1.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>..\packages\Microsoft.Web.Infrastructure.1.0.0.0\lib\net40\Microsoft.Web.Infrastructure.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Net.Http.WebRequest">
+    </Reference>
+    <Reference Include="System.Web.Optimization">
+      <HintPath>..\packages\Microsoft.AspNet.Web.Optimization.1.1.3\lib\net40\System.Web.Optimization.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Xml.ReaderWriter, Version=4.1.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Xml.ReaderWriter.4.3.1\lib\net46\System.Xml.ReaderWriter.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="UAParser, Version=3.1.47.0, Culture=neutral, PublicKeyToken=f7377bf021646069, processorArchitecture=MSIL">
+      <HintPath>..\packages\UAParser.3.1.47\lib\net45\UAParser.dll</HintPath>
+    </Reference>
+    <Reference Include="WebGrease, Version=1.6.5135.21930, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\WebGrease.1.6.0\lib\WebGrease.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="WFC_wcf_ClientLib, Version=1.0.1.5, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>dll\WFC_wcf_ClientLib.dll</HintPath>
+    </Reference>
+    <Reference Include="Yahoo.Yui.Compressor, Version=3.1.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\YUICompressor.NET.3.1.0\lib\net452\Yahoo.Yui.Compressor.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="Owin">
+      <HintPath>..\packages\Owin.1.0\lib\net40\Owin.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="App_Start\BundleConfig.cs" />
+    <Compile Include="App_Start\FilterConfig.cs" />
+    <Compile Include="App_Start\IdentityConfig.cs" />
+    <Compile Include="App_Start\PermissionConfig.cs" />
+    <Compile Include="App_Start\RouteConfig.cs" />
+    <Compile Include="App_Start\Startup.Auth.cs" />
+    <Compile Include="App_Start\WebApiConfig.cs" />
+    <Compile Include="Controllers\AccessDenied\AccessDeniedController.cs" />
+    <Compile Include="Controllers\AccountController.cs" />
+    <Compile Include="Controllers\AllTransaction\AllTransactionController.cs" />
+    <Compile Include="Controllers\CheckBrowser\CheckBrowserController.cs" />
+    <Compile Include="Controllers\Claim\ClaimAttachmentController.cs" />
+    <Compile Include="Controllers\Claim\ClaimActivityController.cs" />
+    <Compile Include="Controllers\Claim\ClaimPendingItemsController.cs" />
+    <Compile Include="Controllers\Claim\ClaimServiceRequestController.cs" />
+    <Compile Include="Controllers\Claim\ClaimPolicyInformationController.cs" />
+    <Compile Include="Controllers\Claim\ClaimPaymentController.cs" />
+    <Compile Include="Controllers\Claim\ClaimAssessmentController.cs" />
+    <Compile Include="Controllers\Claim\ClaimClaimantController.cs" />
+    <Compile Include="Controllers\Claim\ClaimController.cs" />
+    <Compile Include="Controllers\Contact\ContactActivitiesController.cs" />
+    <Compile Include="Controllers\Contact\ContactBillingsController.cs" />
+    <Compile Include="Controllers\Contact\ContactClaimsController.cs" />
+    <Compile Include="Controllers\Contact\ContactController.cs" />
+    <Compile Include="Controllers\Contact\ContactAddressController.cs" />
+    <Compile Include="Controllers\Contact\ContactAttachmentController.cs" />
+    <Compile Include="Controllers\Contact\ContactPoliciesController.cs" />
+    <Compile Include="Controllers\Contact\ContactRelatedController.cs" />
+    <Compile Include="Controllers\Contact\ContactSegmentationDataController.cs" />
+    <Compile Include="Controllers\Contact\ContactServiceRequestsController.cs" />
+    <Compile Include="Controllers\Contact\ContactTransactionsController.cs" />
+    <Compile Include="Controllers\Correspondence\CorrespondenceController.cs" />
+    <Compile Include="Controllers\DDProcess\DDProcessController.cs" />
+    <Compile Include="Controllers\ExecBilling\ExecBillingController.cs" />
+    <Compile Include="Controllers\ExportBillFile\ExportBillFileArchiveController.cs" />
+    <Compile Include="Controllers\ExportBillFile\ExportBillFileController.cs" />
+    <Compile Include="Controllers\HomeController.cs" />
+    <Compile Include="Controllers\ImageViewer\ImageViewerController.cs" />
+    <Compile Include="Controllers\ImportReconFile\ImportReconFileController.cs" />
+    <Compile Include="Controllers\IndividualCorrespondence\IndividualCorrespondenceController.cs" />
+    <Compile Include="Controllers\InvalidAccess\InvalidAccessController.cs" />
+    <Compile Include="Controllers\InternalAccess\InternalAccessController.cs" />
+    <Compile Include="Controllers\LookupValue\LookupValueController.cs" />
+    <Compile Include="Controllers\PasswordReset\PasswordResetController.cs" />
+    <Compile Include="Controllers\PdfViewer\PdfViewerController.cs" />
+    <Compile Include="Controllers\Policy\PolicyController.cs" />
+    <Compile Include="Controllers\Policy\PolicyActivityController.cs" />
+    <Compile Include="Controllers\Policy\PolicyAttachmentController.cs" />
+    <Compile Include="Controllers\Policy\PolicyBeneficiaryController.cs" />
+    <Compile Include="Controllers\Policy\PolicyBillingController.cs" />
+    <Compile Include="Controllers\Policy\PolicyClaimController.cs" />
+    <Compile Include="Controllers\Policy\PolicyBenefitController.cs" />
+    <Compile Include="Controllers\Policy\PolicyServiceRequestsController.cs" />
+    <Compile Include="Controllers\Policy\PolicyDirectDebitProcessController.cs" />
+    <Compile Include="Controllers\Policy\PolicyInsuredController.cs" />
+    <Compile Include="Controllers\Policy\PolicyTakafulController.cs" />
+    <Compile Include="Controllers\Policy\PolicyTransactionController.cs" />
+    <Compile Include="Controllers\PostRecon\PostReconController.cs" />
+    <Compile Include="Controllers\Product\ProductBenefitCodeDescController.cs" />
+    <Compile Include="Controllers\Product\ProductCampaignController.cs" />
+    <Compile Include="Controllers\Product\ProductQuestionsController.cs" />
+    <Compile Include="Controllers\Product\ProductReinsuranceController.cs" />
+    <Compile Include="Controllers\Product\ProductTransactionChargesController.cs" />
+    <Compile Include="Controllers\Product\ProductPaymentMethodController.cs" />
+    <Compile Include="Controllers\Product\ProductNCBScheduleController.cs" />
+    <Compile Include="Controllers\Product\ProductClaimClaimSetupController.cs" />
+    <Compile Include="Controllers\Product\ProductClaimBenefitLevelController.cs" />
+    <Compile Include="Controllers\Product\ProductBenefitLevelController.cs" />
+    <Compile Include="Controllers\Product\ProductCoverageOptionController.cs" />
+    <Compile Include="Controllers\Product\ProductIndividualRateController.cs" />
+    <Compile Include="Controllers\Product\ProductTakafulController.cs" />
+    <Compile Include="Controllers\Product\ProductController.cs" />
+    <Compile Include="Controllers\RapidBaseController.cs" />
+    <Compile Include="Controllers\Report\ReportController.cs" />
+    <Compile Include="Controllers\SalesFileUpload\SalesFileUploadController.cs" />
+    <Compile Include="Controllers\SalesFileUpload\SalesFileUploadErrorDetailsController.cs" />
+    <Compile Include="Controllers\SalesFileUpload\SalesFileUploadPreCheckUploadController.cs" />
+    <Compile Include="Controllers\SalesFileUpload\SalesFileUploadUploadEventsController.cs" />
+    <Compile Include="Controllers\ScheduledTaskLog\ScheduledTaskLogController.cs" />
+    <Compile Include="Controllers\SystemSetting\SystemSettingController.cs" />
+    <Compile Include="Controllers\UploadFileController.cs" />
+    <Compile Include="Controllers\UserSetup\RoleController.cs" />
+    <Compile Include="Controllers\UserSetup\UserHistoryController.cs" />
+    <Compile Include="Controllers\UserSetup\UserSetupController.cs" />
+    <Compile Include="Controllers\UserSetup\TemplateController.cs" />
+    <Compile Include="Customize\D2C\Controllers\AllTransaction\AllTransactionController.cs" />
+    <Compile Include="Customize\D2C\Controllers\ChangeRequest\ChangeRequestController.cs" />
+    <Compile Include="Customize\D2C\Controllers\Claim\ClaimAssessmentController.cs" />
+    <Compile Include="Customize\D2C\Controllers\Claim\ClaimController.cs" />
+    <Compile Include="Customize\D2C\Controllers\Claim\ClaimHomeContentAddrController.cs" />
+    <Compile Include="Customize\D2C\Controllers\Claim\ClaimPaymentController.cs" />
+    <Compile Include="Customize\D2C\Controllers\Contact\ContactActivitiesController.cs" />
+    <Compile Include="Customize\D2C\Controllers\Contact\ContactAddressController.cs" />
+    <Compile Include="Customize\D2C\Controllers\Contact\ContactBillingsController.cs" />
+    <Compile Include="Customize\D2C\Controllers\Contact\ContactClaimsController.cs" />
+    <Compile Include="Customize\D2C\Controllers\Contact\ContactController.cs" />
+    <Compile Include="Customize\D2C\Controllers\Contact\ContactPoliciesController.cs" />
+    <Compile Include="Customize\D2C\Controllers\Contact\ContactSegmentationDataController.cs" />
+    <Compile Include="Customize\D2C\Controllers\Contact\ContactServiceRequestsController.cs" />
+    <Compile Include="Customize\D2C\Controllers\Contact\ContactTransactionsController.cs" />
+    <Compile Include="Customize\D2C\Controllers\HomeController.cs" />
+    <Compile Include="Customize\D2C\Controllers\ImportReconFile\ImportReconFileController.cs" />
+    <Compile Include="Customize\D2C\Controllers\PaymentExpress\PaymentExpressController.cs" />
+    <Compile Include="Customize\D2C\Controllers\Policy\PolicyActivityController.cs" />
+    <Compile Include="Customize\D2C\Controllers\Policy\PolicyAttachmentController.cs" />
+    <Compile Include="Customize\D2C\Controllers\Policy\PolicyBeneficiaryController.cs" />
+    <Compile Include="Customize\D2C\Controllers\Policy\PolicyBenefitController.cs" />
+    <Compile Include="Customize\D2C\Controllers\Policy\PolicyBillingController.cs" />
+    <Compile Include="Customize\D2C\Controllers\Policy\PolicyClaimController.cs" />
+    <Compile Include="Customize\D2C\Controllers\Policy\PolicyController.cs" />
+    <Compile Include="Customize\D2C\Controllers\Policy\PolicyDirectDebitProcessController.cs" />
+    <Compile Include="Customize\D2C\Controllers\Policy\PolicyHomeContentAddrController.cs" />
+    <Compile Include="Customize\D2C\Controllers\Policy\PolicyInsuredController.cs" />
+    <Compile Include="Customize\D2C\Controllers\Policy\PolicyLoanInfoController.cs" />
+    <Compile Include="Customize\D2C\Controllers\Policy\PolicyPrintInvoiceCreditNoteController.cs" />
+    <Compile Include="Customize\D2C\Controllers\Policy\PolicyPrintInvoiceTaxInvoiceController.cs" />
+    <Compile Include="Customize\D2C\Controllers\Policy\PolicyServiceRequestsController.cs" />
+    <Compile Include="Customize\D2C\Controllers\Policy\PolicySMSController.cs" />
+    <Compile Include="Customize\D2C\Controllers\Policy\PolicyTransactionController.cs" />
+    <Compile Include="Customize\D2C\Controllers\Product\ProductBenefitLevelController.cs" />
+    <Compile Include="Customize\D2C\Controllers\Product\ProductComponentController.cs" />
+    <Compile Include="Customize\D2C\Controllers\Product\ProductController.cs" />
+    <Compile Include="Customize\D2C\Controllers\Product\ProductIndividualRateController.cs" />
+    <Compile Include="Customize\D2C\Controllers\Product\ProductRefundableScheduleController.cs" />
+    <Compile Include="Customize\D2C\Controllers\SalesFileUpload\SalesFileUploadController.cs" />
+    <Compile Include="Customize\D2C\Helper\AutoCompleteData.cs" />
+    <Compile Include="Customize\D2C\Helper\LoadLOV.cs" />
+    <Compile Include="Customize\D2C\Helper\StoredProcedure_SV.cs" />
+    <Compile Include="Customize\D2C\Helper\TaskProgressStatusHandler.cs" />
+    <Compile Include="Customize\D2C\Models\MenuItem.cs" />
+    <Compile Include="Customize\D2C\Models\PolicyRerateResult.cs" />
+    <Compile Include="Customize\D2C\Models\PxPay.cs" />
+    <Compile Include="Customize\D2C\Models\RL2_Model_AdditionField.cs" />
+    <Compile Include="Customize\D2C\Models\ValidateModel.cs" />
+    <Compile Include="Customize\D2C\Models\WidgetModel.cs" />
+    <Compile Include="Global.asax.cs">
+      <DependentUpon>Global.asax</DependentUpon>
+    </Compile>
+    <Compile Include="Helper\AttachmentFile_Util.cs" />
+    <Compile Include="Helper\Authentication.cs" />
+    <Compile Include="Helper\AutoCompleteData.cs" />
+    <Compile Include="Helper\CheckBrowserCompatibilityAttribute.cs" />
+    <Compile Include="Helper\ConcurrentUser.cs" />
+    <Compile Include="Helper\ConnectionMapping.cs" />
+    <Compile Include="Helper\ConvertData.cs" />
+    <Compile Include="Helper\CryptoJS.cs" />
+    <Compile Include="Helper\Enum.cs" />
+    <Compile Include="Helper\FileUtilities.cs" />
+    <Compile Include="Helper\IndexViewAttribute.cs" />
+    <Compile Include="Helper\IPAddressHelper.cs" />
+    <Compile Include="Helper\LoadLOV.cs" />
+    <Compile Include="Helper\LogFile.cs" />
+    <Compile Include="Helper\Merger.cs" />
+    <Compile Include="Helper\NoAccessHandler.cs" />
+    <Compile Include="Helper\NoCacheAttribute.cs" />
+    <Compile Include="Helper\PasswordUtil.cs" />
+    <Compile Include="Helper\PathToken.cs" />
+    <Compile Include="Helper\PermissionAttribute.cs" />
+    <Compile Include="Helper\RapidHelper.cs" />
+    <Compile Include="Helper\RapidHubAuthorizeAttribute.cs" />
+    <Compile Include="Helper\RapidTimer.cs" />
+    <Compile Include="Helper\RapidEncrypt.cs" />
+    <Compile Include="Helper\SchudulerJobRunningAttribute.cs" />
+    <Compile Include="Helper\SessionExpire.cs" />
+    <Compile Include="Helper\SessionManager.cs" />
+    <Compile Include="Helper\StoredProcedure_SV.cs" />
+    <Compile Include="Helper\TaskProgressStatusHandler.cs" />
+    <Compile Include="Helper\RapidCookie.cs" />
+    <Compile Include="Helper\TypeMergerPolicy.cs" />
+    <Compile Include="Helper\UploadMultipartFormProvider.cs" />
+    <Compile Include="Helper\ValidateAntiForgeryHeader.cs" />
+    <Compile Include="Helper\ValueFormat.cs" />
+    <Compile Include="Helper\WFC_Crypto.cs" />
+    <Compile Include="Helper\WorkHandlerClass.cs" />
+    <Compile Include="Hubs\RapidTaskHub.cs" />
+    <Compile Include="Models\AccountViewModels.cs" />
+    <Compile Include="Models\ClaimModels.cs" />
+    <Compile Include="Models\DefaultValues.cs" />
+    <Compile Include="Models\ExportFileInfo.cs" />
+    <Compile Include="Models\LOV_AccountHolderRelationship.cs">
+      <DependentUpon>LOV.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\LOV_ADUserName.cs">
+      <DependentUpon>LOV.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\LOV_BankCode_Billing.cs">
+      <DependentUpon>LOV.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\LOV_CCMProcessMethod.cs">
+      <DependentUpon>LOV.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\LOV_ChangePlanRule.cs">
+      <DependentUpon>LOV.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\LOV_ChangeRequestStatus.cs">
+      <DependentUpon>LOV.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\LOV_ChangeRequestSubType.cs">
+      <DependentUpon>LOV.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\LOV_ChangeRequestType.cs">
+      <DependentUpon>LOV.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\LOV_City.cs">
+      <DependentUpon>LOV.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\LOV_ClaimCondition.cs">
+      <DependentUpon>LOV.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\LOV_ClaimOfficeBranch.cs">
+      <DependentUpon>LOV.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\LOV_Claim_CauseOfRisk.cs">
+      <DependentUpon>LOV.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\LOV_ContactNameTypeIndicator.cs">
+      <DependentUpon>LOV.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\LOV_DisclosureIndicator.cs">
+      <DependentUpon>LOV.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\LOV_District.cs">
+      <DependentUpon>LOV.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\LOV_DMCPhoneType.cs">
+      <DependentUpon>LOV.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\LOV_HeightUnit.cs">
+      <DependentUpon>LOV.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\LOV_Nationality.cs">
+      <DependentUpon>LOV.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\LOV_OccupationClass.cs">
+      <DependentUpon>LOV.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\LOV_PersonalIDType.cs">
+      <DependentUpon>LOV.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\LOV_ProductUnderwritingType.cs">
+      <DependentUpon>LOV.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\LOV_ReligionStatus.cs">
+      <DependentUpon>LOV.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\LOV_SmokingStatus.cs">
+      <DependentUpon>LOV.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\LOV_WeightUnit.cs">
+      <DependentUpon>LOV.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\LOV_ZipCode.cs">
+      <DependentUpon>LOV.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\PolicyRerateResult.cs" />
+    <Compile Include="Models\ProductModel.cs" />
+    <Compile Include="Models\RL2_Model_AdditionField.cs" />
+    <Compile Include="Models\Scr_ChangeRequest.cs">
+      <DependentUpon>RL2.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Scr_ClaimHomeContent.cs">
+      <DependentUpon>RL2.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Scr_PaymentExpressLog.cs">
+      <DependentUpon>RL2.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Scr_PolicyContract.cs">
+      <DependentUpon>RL2.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Scr_PolicyInsuredPending.cs">
+      <DependentUpon>RL2.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Scr_Policy_UnderWriting.cs">
+      <DependentUpon>RL2.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Scr_Policy_UnderWriting_InsuredDetails.cs">
+      <DependentUpon>RL2.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Scr_Product_ProductComponent.cs">
+      <DependentUpon>RL2.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Scr_Product_RefundableSchedule.cs">
+      <DependentUpon>RL2.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\TaskProgressStatus.cs" />
+    <Compile Include="Models\ValidateModel.cs" />
+    <Compile Include="Models\WidgetModel.cs" />
+    <Compile Include="Models\IdentityModels.cs" />
+    <Compile Include="Models\LOV.Context.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>LOV.Context.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\LOV.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>LOV.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\LOV.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>LOV.edmx</DependentUpon>
+    </Compile>
+    <Compile Include="Models\LOV_AccountNum_Mask.cs">
+      <DependentUpon>LOV.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\LOV_AccountType.cs">
+      <DependentUpon>LOV.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\LOV_AccountType_Product.cs">
+      <DependentUpon>LOV.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\LOV_AddressType.cs">
+      <DependentUpon>LOV.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\LOV_AnnualIncome.cs">
+      <DependentUpon>LOV.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\LOV_BankCode.cs">
+      <DependentUpon>LOV.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\LOV_BankRejectReason.cs">
+      <DependentUpon>LOV.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\LOV_BeneficiaryRelationship.cs">
+      <DependentUpon>LOV.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\LOV_BeneficiaryType.cs">
+      <DependentUpon>LOV.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\LOV_BenefitLevel.cs">
+      <DependentUpon>LOV.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\LOV_BillAdjustmentReason.cs">
+      <DependentUpon>LOV.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\LOV_BillingType.cs">
+      <DependentUpon>LOV.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\LOV_BillMethod.cs">
+      <DependentUpon>LOV.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\LOV_Campaign.cs">
+      <DependentUpon>LOV.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\LOV_CampaignStatus.cs">
+      <DependentUpon>LOV.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\LOV_CancelReason.cs">
+      <DependentUpon>LOV.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\LOV_CardType.cs">
+      <DependentUpon>LOV.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\LOV_ChargeType.cs">
+      <DependentUpon>LOV.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\LOV_ClaimAdviseOnRenew.cs">
+      <DependentUpon>LOV.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\LOV_ClaimAssessmentStatus.cs">
+      <DependentUpon>LOV.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\LOV_ClaimBenefit.cs">
+      <DependentUpon>LOV.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\LOV_ClaimBillType.cs">
+      <DependentUpon>LOV.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\LOV_ClaimDeclineReason.cs">
+      <DependentUpon>LOV.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\LOV_ClaimMappingForms.cs">
+      <DependentUpon>LOV.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\LOV_ClaimNature.cs">
+      <DependentUpon>LOV.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\LOV_ClaimPaymentStatus.cs">
+      <DependentUpon>LOV.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\LOV_ClaimPaymentType.cs">
+      <DependentUpon>LOV.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\LOV_ClaimPendingItem.cs">
+      <DependentUpon>LOV.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\LOV_ClaimReason.cs">
+      <DependentUpon>LOV.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\LOV_ComplaintResolution.cs">
+      <DependentUpon>LOV.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\LOV_ComplaintType.cs">
+      <DependentUpon>LOV.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\LOV_Contact.cs">
+      <DependentUpon>LOV.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\LOV_ContactChannel.cs">
+      <DependentUpon>LOV.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\LOV_CorrespondenceType.cs">
+      <DependentUpon>LOV.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\LOV_Country.cs">
+      <DependentUpon>LOV.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\LOV_Coverage.cs">
+      <DependentUpon>LOV.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\LOV_CoverCode.cs">
+      <DependentUpon>LOV.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\LOV_CoverDuration.cs">
+      <DependentUpon>LOV.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\LOV_CoverStartBasis.cs">
+      <DependentUpon>LOV.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\LOV_CurrencyCode.cs">
+      <DependentUpon>LOV.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\LOV_DDProcessMethod.cs">
+      <DependentUpon>LOV.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\LOV_DDRejectedReason.cs">
+      <DependentUpon>LOV.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\LOV_DDSetupMethod.cs">
+      <DependentUpon>LOV.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\LOV_DefaultEditForms.cs">
+      <DependentUpon>LOV.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\LOV_DepartmentalCategory.cs">
+      <DependentUpon>LOV.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\LOV_EditFormPermission.cs">
+      <DependentUpon>LOV.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\LOV_EducationalLevel.cs">
+      <DependentUpon>LOV.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\LOV_EmploymentStatus.cs">
+      <DependentUpon>LOV.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\LOV_FunctionalCategory.cs">
+      <DependentUpon>LOV.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\LOV_Gender.cs">
+      <DependentUpon>LOV.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\LOV_IndexationOption.cs">
+      <DependentUpon>LOV.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\LOV_IndexationStatus.cs">
+      <DependentUpon>LOV.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\LOV_InsuredType.cs">
+      <DependentUpon>LOV.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\LOV_MaritalStatus.cs">
+      <DependentUpon>LOV.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\LOV_MaturityOn.cs">
+      <DependentUpon>LOV.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\LOV_OccupationalCategory.cs">
+      <DependentUpon>LOV.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\LOV_PaidOn.cs">
+      <DependentUpon>LOV.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\LOV_PaymentFrequency.cs">
+      <DependentUpon>LOV.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\LOV_PaymentMedia.cs">
+      <DependentUpon>LOV.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\LOV_PaymentStatus.cs">
+      <DependentUpon>LOV.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\LOV_Permission.cs">
+      <DependentUpon>LOV.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\LOV_PolicyOption.cs">
+      <DependentUpon>LOV.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\LOV_PolicyStatus.cs">
+      <DependentUpon>LOV.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\LOV_PolicyStatusCancelFields.cs">
+      <DependentUpon>LOV.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\LOV_PolicyStatusManualUW.cs">
+      <DependentUpon>LOV.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\LOV_PolicyStatusMovement.cs">
+      <DependentUpon>LOV.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\LOV_PolicyStatus_CCValidate.cs">
+      <DependentUpon>LOV.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\LOV_PrefCommChannel.cs">
+      <DependentUpon>LOV.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\LOV_PremiumTaxSpec.cs">
+      <DependentUpon>LOV.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\LOV_PrintCorrespondence.cs">
+      <DependentUpon>LOV.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\LOV_PrintReport.cs">
+      <DependentUpon>LOV.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\LOV_ProcessingMethod.cs">
+      <DependentUpon>LOV.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\LOV_ProcessStatus.cs">
+      <DependentUpon>LOV.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\LOV_ProcessType.cs">
+      <DependentUpon>LOV.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\LOV_Product.cs">
+      <DependentUpon>LOV.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\LOV_ProductRateType.cs">
+      <DependentUpon>LOV.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\LOV_ProductTaxCategory.cs">
+      <DependentUpon>LOV.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\LOV_ProductType.cs">
+      <DependentUpon>LOV.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\LOV_Race.cs">
+      <DependentUpon>LOV.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\LOV_RatePlanOption.cs">
+      <DependentUpon>LOV.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\LOV_Reinsurance.cs">
+      <DependentUpon>LOV.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\LOV_RerateType.cs">
+      <DependentUpon>LOV.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\LOV_Salutation.cs">
+      <DependentUpon>LOV.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\LOV_ServicePriority.cs">
+      <DependentUpon>LOV.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\LOV_ServiceRequest_Contact.cs">
+      <DependentUpon>LOV.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\LOV_ServiceStatus.cs">
+      <DependentUpon>LOV.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\LOV_ServiceSubType.cs">
+      <DependentUpon>LOV.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\LOV_ServiceType.cs">
+      <DependentUpon>LOV.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\LOV_SFU_RecordStructure.cs">
+      <DependentUpon>LOV.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\LOV_SignatureStatus.cs">
+      <DependentUpon>LOV.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\LOV_Sponsor.cs">
+      <DependentUpon>LOV.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\LOV_State.cs">
+      <DependentUpon>LOV.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\LOV_SystemConfiguration.cs">
+      <DependentUpon>LOV.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\LOV_SystemMessagingTable.cs">
+      <DependentUpon>LOV.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\LOV_User.cs">
+      <DependentUpon>LOV.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\LOV_UserName.cs">
+      <DependentUpon>LOV.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\LOV_UserProfiles.cs">
+      <DependentUpon>LOV.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\ManageViewModels.cs" />
+    <Compile Include="Models\MenuItem.cs" />
+    <Compile Include="Models\Paging.cs" />
+    <Compile Include="Models\RapidSession.cs" />
+    <Compile Include="Models\RL2.Context.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>RL2.Context.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\RL2.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>RL2.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\RL2.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>RL2.edmx</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Scr_Claim.cs">
+      <DependentUpon>RL2.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Scr_ClaimActivity.cs">
+      <DependentUpon>RL2.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Scr_ClaimAssessment.cs">
+      <DependentUpon>RL2.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Scr_ClaimAttachment.cs">
+      <DependentUpon>RL2.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Scr_ClaimBenefitCode.cs">
+      <DependentUpon>RL2.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Scr_ClaimBenefitCodeInsert.cs">
+      <DependentUpon>RL2.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Scr_ClaimClaimant.cs">
+      <DependentUpon>RL2.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Scr_ClaimDetails.cs">
+      <DependentUpon>RL2.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Scr_ClaimDetailsBeneficiary.cs">
+      <DependentUpon>RL2.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Scr_ClaimExpenseItem.cs">
+      <DependentUpon>RL2.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Scr_ClaimPayment.cs">
+      <DependentUpon>RL2.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Scr_ClaimPolicy.cs">
+      <DependentUpon>RL2.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Scr_ClaimRelatedCase.cs">
+      <DependentUpon>RL2.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Scr_ClaimServiceRequest.cs">
+      <DependentUpon>RL2.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Scr_ClearCorrespondence.cs">
+      <DependentUpon>RL2.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Scr_Contact.cs">
+      <DependentUpon>RL2.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Scr_Contact_Activities.cs">
+      <DependentUpon>RL2.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Scr_Contact_Addresses.cs">
+      <DependentUpon>RL2.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Scr_Contact_Attachment.cs">
+      <DependentUpon>RL2.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Scr_Contact_Billings.cs">
+      <DependentUpon>RL2.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Scr_Contact_Claims.cs">
+      <DependentUpon>RL2.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Scr_Contact_Policies.cs">
+      <DependentUpon>RL2.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Scr_Contact_RelatedContacts.cs">
+      <DependentUpon>RL2.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Scr_Contact_SegmentationData.cs">
+      <DependentUpon>RL2.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Scr_Contact_ServiceRequests.cs">
+      <DependentUpon>RL2.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Scr_Contact_Transactions.cs">
+      <DependentUpon>RL2.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Scr_CorrespondenceHistory.cs">
+      <DependentUpon>RL2.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Scr_DDProcess_NewAdded.cs">
+      <DependentUpon>RL2.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Scr_DDProcess_StagingTable.cs">
+      <DependentUpon>RL2.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Scr_Followup.cs">
+      <DependentUpon>RL2.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Scr_LookupValue.cs">
+      <DependentUpon>RL2.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Scr_LookupValue_Details.cs">
+      <DependentUpon>RL2.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Scr_Policy.cs">
+      <DependentUpon>RL2.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Scr_PolicyActivity.cs">
+      <DependentUpon>RL2.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Scr_PolicyAttachment.cs">
+      <DependentUpon>RL2.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Scr_PolicyBeneficiary.cs">
+      <DependentUpon>RL2.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Scr_PolicyBilling.cs">
+      <DependentUpon>RL2.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Scr_PolicyBilling_PaidDebit.cs">
+      <DependentUpon>RL2.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Scr_PolicyClaims.cs">
+      <DependentUpon>RL2.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Scr_PolicyInsured.cs">
+      <DependentUpon>RL2.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Scr_PolicyPrintInvoice_CreditNote.cs">
+      <DependentUpon>RL2.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Scr_PolicyPrintInvoice_TaxInvoice.cs">
+      <DependentUpon>RL2.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Scr_PolicyServiceRequest.cs">
+      <DependentUpon>RL2.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Scr_PolicyTakafulAllocation.cs">
+      <DependentUpon>RL2.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Scr_PolicyTransaction.cs">
+      <DependentUpon>RL2.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Scr_Policy_BenefitCode.cs">
+      <DependentUpon>RL2.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Scr_ProcessLog.cs">
+      <DependentUpon>RL2.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Scr_Product.cs">
+      <DependentUpon>RL2.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Scr_Product_BenefitCodeDesc.cs">
+      <DependentUpon>RL2.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Scr_Product_BenefitLevel.cs">
+      <DependentUpon>RL2.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Scr_Product_Campaign.cs">
+      <DependentUpon>RL2.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Scr_Product_CampaignQuestions.cs">
+      <DependentUpon>RL2.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Scr_Product_ClaimSetup.cs">
+      <DependentUpon>RL2.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Scr_Product_CoverageOption.cs">
+      <DependentUpon>RL2.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Scr_Product_IndividualRate.cs">
+      <DependentUpon>RL2.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Scr_Product_NCBSchedule.cs">
+      <DependentUpon>RL2.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Scr_Product_PaymentMethod.cs">
+      <DependentUpon>RL2.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Scr_Product_Reinsurance.cs">
+      <DependentUpon>RL2.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Scr_Product_TransactionCharges.cs">
+      <DependentUpon>RL2.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Scr_PSC_ErrorList.cs">
+      <DependentUpon>RL2.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Scr_Reconciliation.cs">
+      <DependentUpon>RL2.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Scr_Role.cs">
+      <DependentUpon>RL2.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Scr_Role_Correspondence.cs">
+      <DependentUpon>RL2.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Scr_Role_Permission.cs">
+      <DependentUpon>RL2.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Scr_Role_Report.cs">
+      <DependentUpon>RL2.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Scr_SalesFileUpload_ErrorList.cs">
+      <DependentUpon>RL2.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Scr_SalesUpload_StagingTable.cs">
+      <DependentUpon>RL2.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Scr_ScheduledTask.cs">
+      <DependentUpon>RL2.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Scr_SystemSetting.cs">
+      <DependentUpon>RL2.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Scr_Takaful.cs">
+      <DependentUpon>RL2.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Scr_UserLog.cs">
+      <DependentUpon>RL2.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Scr_Users.cs">
+      <DependentUpon>RL2.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Scr_User_Correspondence.cs">
+      <DependentUpon>RL2.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Scr_User_Permission.cs">
+      <DependentUpon>RL2.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Scr_User_Report.cs">
+      <DependentUpon>RL2.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Scr_User_Role.cs">
+      <DependentUpon>RL2.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\SearchModels.cs" />
+    <Compile Include="Models\StoredProd.designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>StoredProd.dbml</DependentUpon>
+    </Compile>
+    <Compile Include="Models\UserProfile.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Resource\Resource.es-ES1.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Resource.es-ES.resx</DependentUpon>
+    </Compile>
+    <Compile Include="Resource\Resource.zh-CN.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Resource.zh-CN.resx</DependentUpon>
+    </Compile>
+    <Compile Include="Resource\Resource1.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Resource.resx</DependentUpon>
+    </Compile>
+    <Compile Include="Startup.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Content\angucomplete-alt.css" />
+    <Content Include="Content\angucomplete-alt.min.css" />
+    <Content Include="Content\app.css" />
+    <Content Include="Content\app.min.css" />
+    <Content Include="Content\app_nav.css" />
+    <Content Include="Content\bootstrap-theme.css" />
+    <Content Include="Content\bootstrap-theme.min.css" />
+    <Content Include="Content\bootstrap.css" />
+    <Content Include="Content\bootstrap.min.css" />
+    <Content Include="Content\contact_module.css" />
+    <Content Include="Content\contact_module.min.css" />
+    <Content Include="Content\css-loader.css" />
+    <Content Include="Content\font-awesome.css" />
+    <Content Include="Content\font-awesome.min.css" />
+    <Content Include="Content\images\annotation-check.svg" />
+    <Content Include="Content\images\annotation-comment.svg" />
+    <Content Include="Content\images\annotation-help.svg" />
+    <Content Include="Content\images\annotation-insert.svg" />
+    <Content Include="Content\images\annotation-key.svg" />
+    <Content Include="Content\images\annotation-newparagraph.svg" />
+    <Content Include="Content\images\annotation-noicon.svg" />
+    <Content Include="Content\images\annotation-note.svg" />
+    <Content Include="Content\images\annotation-paragraph.svg" />
+    <Content Include="Content\images\findbarButton-next%402x.png" />
+    <Content Include="Content\images\findbarButton-next.png" />
+    <Content Include="Content\images\findbarButton-previous%402x.png" />
+    <Content Include="Content\images\findbarButton-previous.png" />
+    <Content Include="Content\images\grab.cur" />
+    <Content Include="Content\images\grabbing.cur" />
+    <Content Include="Content\images\loading-icon.gif" />
+    <Content Include="Content\images\loading-small%402x.png" />
+    <Content Include="Content\images\loading-small.png" />
+    <Content Include="Content\images\secondaryToolbarButton-documentProperties%402x.png" />
+    <Content Include="Content\images\secondaryToolbarButton-documentProperties.png" />
+    <Content Include="Content\images\secondaryToolbarButton-firstPage%402x.png" />
+    <Content Include="Content\images\secondaryToolbarButton-firstPage.png" />
+    <Content Include="Content\images\secondaryToolbarButton-handTool%402x.png" />
+    <Content Include="Content\images\secondaryToolbarButton-handTool.png" />
+    <Content Include="Content\images\secondaryToolbarButton-lastPage%402x.png" />
+    <Content Include="Content\images\secondaryToolbarButton-lastPage.png" />
+    <Content Include="Content\images\secondaryToolbarButton-rotateCcw%402x.png" />
+    <Content Include="Content\images\secondaryToolbarButton-rotateCcw.png" />
+    <Content Include="Content\images\secondaryToolbarButton-rotateCw%402x.png" />
+    <Content Include="Content\images\secondaryToolbarButton-rotateCw.png" />
+    <Content Include="Content\images\secondaryToolbarButton-scrollHorizontal%402x.png" />
+    <Content Include="Content\images\secondaryToolbarButton-scrollHorizontal.png" />
+    <Content Include="Content\images\secondaryToolbarButton-scrollVertical%402x.png" />
+    <Content Include="Content\images\secondaryToolbarButton-scrollVertical.png" />
+    <Content Include="Content\images\secondaryToolbarButton-scrollWrapped%402x.png" />
+    <Content Include="Content\images\secondaryToolbarButton-scrollWrapped.png" />
+    <Content Include="Content\images\secondaryToolbarButton-selectTool%402x.png" />
+    <Content Include="Content\images\secondaryToolbarButton-selectTool.png" />
+    <Content Include="Content\images\secondaryToolbarButton-spreadEven%402x.png" />
+    <Content Include="Content\images\secondaryToolbarButton-spreadEven.png" />
+    <Content Include="Content\images\secondaryToolbarButton-spreadNone%402x.png" />
+    <Content Include="Content\images\secondaryToolbarButton-spreadNone.png" />
+    <Content Include="Content\images\secondaryToolbarButton-spreadOdd%402x.png" />
+    <Content Include="Content\images\secondaryToolbarButton-spreadOdd.png" />
+    <Content Include="Content\images\shadow.png" />
+    <Content Include="Content\images\texture.png" />
+    <Content Include="Content\images\toolbarButton-bookmark%402x.png" />
+    <Content Include="Content\images\toolbarButton-bookmark.png" />
+    <Content Include="Content\images\toolbarButton-download%402x.png" />
+    <Content Include="Content\images\toolbarButton-download.png" />
+    <Content Include="Content\images\toolbarButton-menuArrows%402x.png" />
+    <Content Include="Content\images\toolbarButton-menuArrows.png" />
+    <Content Include="Content\images\toolbarButton-openFile%402x.png" />
+    <Content Include="Content\images\toolbarButton-openFile.png" />
+    <Content Include="Content\images\toolbarButton-pageDown%402x.png" />
+    <Content Include="Content\images\toolbarButton-pageDown.png" />
+    <Content Include="Content\images\toolbarButton-pageUp%402x.png" />
+    <Content Include="Content\images\toolbarButton-pageUp.png" />
+    <Content Include="Content\images\toolbarButton-presentationMode%402x.png" />
+    <Content Include="Content\images\toolbarButton-presentationMode.png" />
+    <Content Include="Content\images\toolbarButton-print%402x.png" />
+    <Content Include="Content\images\toolbarButton-print.png" />
+    <Content Include="Content\images\toolbarButton-search%402x.png" />
+    <Content Include="Content\images\toolbarButton-search.png" />
+    <Content Include="Content\images\toolbarButton-secondaryToolbarToggle%402x.png" />
+    <Content Include="Content\images\toolbarButton-secondaryToolbarToggle.png" />
+    <Content Include="Content\images\toolbarButton-sidebarToggle%402x.png" />
+    <Content Include="Content\images\toolbarButton-sidebarToggle.png" />
+    <Content Include="Content\images\toolbarButton-viewAttachments%402x.png" />
+    <Content Include="Content\images\toolbarButton-viewAttachments.png" />
+    <Content Include="Content\images\toolbarButton-viewOutline%402x.png" />
+    <Content Include="Content\images\toolbarButton-viewOutline.png" />
+    <Content Include="Content\images\toolbarButton-viewThumbnail%402x.png" />
+    <Content Include="Content\images\toolbarButton-viewThumbnail.png" />
+    <Content Include="Content\images\toolbarButton-zoomIn%402x.png" />
+    <Content Include="Content\images\toolbarButton-zoomIn.png" />
+    <Content Include="Content\images\toolbarButton-zoomOut%402x.png" />
+    <Content Include="Content\images\toolbarButton-zoomOut.png" />
+    <Content Include="Content\images\treeitem-collapsed%402x.png" />
+    <Content Include="Content\images\treeitem-collapsed.png" />
+    <Content Include="Content\images\treeitem-expanded%402x.png" />
+    <Content Include="Content\images\treeitem-expanded.png" />
+    <Content Include="Content\pdfviewer.css" />
+    <Content Include="Content\pdfviewer.min.css" />
+    <Content Include="Content\pretty-checkbox.min.css" />
+    <Content Include="Content\rapid.css" />
+    <Content Include="Content\rapid.min.css" />
+    <Content Include="Content\rapid_bundle.css" />
+    <Content Include="Content\ui-bootstrap-csp.css" />
+    <Content Include="Content\wijmo.min.css" />
+    <Content Include="dll\WFC_wcf_ClientLib.dll" />
+    <Content Include="favicon.ico" />
+    <Content Include="fonts\fontawesome-webfont.svg" />
+    <Content Include="fonts\glyphicons-halflings-regular.svg" />
+    <Content Include="Global.asax" />
+    <Content Include="Content\Site.css" />
+    <Content Include="images\collapsed.png" />
+    <Content Include="images\doc.png" />
+    <Content Include="images\expanded.png" />
+    <Content Include="images\h-sizegrip.svg" />
+    <Content Include="images\hsizegrip.png" />
+    <Content Include="images\loader.gif" />
+    <Content Include="images\pdf.png" />
+    <Content Include="images\questionicon.png" />
+    <Content Include="images\Rapid-icon-2020.png" />
+    <Content Include="images\Rapid-Logo-Family-2020.svg" />
+    <Content Include="images\Rapid-logo-reverse-2020.svg" />
+    <Content Include="images\rapid1.ico" />
+    <Content Include="images\rapid_icon.png" />
+    <Content Include="images\RAPID_Logo.svg" />
+    <Content Include="images\remarklogo.JPG" />
+    <Content Include="images\remark_logo.svg" />
+    <Content Include="images\ReMark_Logo_New.svg" />
+    <Content Include="images\select-arrow.svg" />
+    <Content Include="images\txt.png" />
+    <Content Include="images\v-sizegrip.svg" />
+    <Content Include="images\vsizegrip.png" />
+    <Content Include="images\warningicon.png" />
+    <Content Include="images\warningicon2.png" />
+    <Content Include="images\xls.png" />
+    <Content Include="images\zip.png" />
+    <Content Include="Models\LOV.Context.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <LastGenOutput>LOV.Context.cs</LastGenOutput>
+    </Content>
+    <Content Include="Models\LOV.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <LastGenOutput>LOV.cs</LastGenOutput>
+    </Content>
+    <Content Include="Models\RL2.Context.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <LastGenOutput>RL2.Context.cs</LastGenOutput>
+    </Content>
+    <Content Include="Models\RL2.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <LastGenOutput>RL2.cs</LastGenOutput>
+    </Content>
+    <Content Include="Scripts\aes.js" />
+    <Content Include="Scripts\angular-animate.js" />
+    <Content Include="Scripts\angular-animate.min.js" />
+    <Content Include="Scripts\angular-aria.js" />
+    <Content Include="Scripts\angular-aria.min.js" />
+    <Content Include="Scripts\angular-cookies.js" />
+    <Content Include="Scripts\angular-cookies.min.js" />
+    <Content Include="Scripts\angular-csp.css" />
+    <Content Include="Scripts\angular-loader.js" />
+    <Content Include="Scripts\angular-loader.min.js" />
+    <Content Include="Scripts\angular-message-format.js" />
+    <Content Include="Scripts\angular-message-format.min.js" />
+    <Content Include="Scripts\angular-messages.js" />
+    <Content Include="Scripts\angular-messages.min.js" />
+    <Content Include="Scripts\angular-mocks.js" />
+    <Content Include="Scripts\angular-parse-ext.js" />
+    <Content Include="Scripts\angular-parse-ext.min.js" />
+    <Content Include="Scripts\angular-resource.js" />
+    <Content Include="Scripts\angular-resource.min.js" />
+    <Content Include="Scripts\angular-route.js" />
+    <Content Include="Scripts\angular-route.min.js" />
+    <Content Include="Scripts\angular-sanitize.js" />
+    <Content Include="Scripts\angular-sanitize.min.js" />
+    <Content Include="Scripts\angular-scenario.js" />
+    <Content Include="Scripts\angular-touch.js" />
+    <Content Include="Scripts\angular-touch.min.js" />
+    <Content Include="Scripts\angular-ui\ui-bootstrap-tpls.js" />
+    <Content Include="Scripts\angular-ui\ui-bootstrap-tpls.min.js" />
+    <Content Include="Scripts\angular-ui\ui-bootstrap.js" />
+    <Content Include="Scripts\angular-ui\ui-bootstrap.min.js" />
+    <Content Include="Scripts\angular.js" />
+    <Content Include="Scripts\angular.min.js" />
+    <Content Include="Scripts\bootstrap.js" />
+    <Content Include="Scripts\bootstrap.min.js" />
+    <Content Include="Scripts\controllers\AllTransaction\appCtrlAllTransaction.js" />
+    <Content Include="Scripts\controllers\Base\baseCtrlAttachment.js" />
+    <Content Include="Scripts\controllers\Base\baseCtrlClaimInsert.js" />
+    <Content Include="Scripts\controllers\Base\baseCtrlCorrespondence.js" />
+    <Content Include="Scripts\controllers\Base\baseCtrlMainDataGrid.js" />
+    <Content Include="Scripts\controllers\Base\baseCtrlMainDataGridArchive.js" />
+    <Content Include="Scripts\controllers\Base\baseCtrlPaymentVoucher.js" />
+    <Content Include="Scripts\controllers\Base\baseCtrlPrintInvoice.js" />
+    <Content Include="Scripts\controllers\Base\baseCtrlServiceRequest.js" />
+    <Content Include="Scripts\controllers\Base\baseCtrlSubEditForm.js" />
+    <Content Include="Scripts\controllers\Base\baseCtrlTaskForm.js" />
+    <Content Include="Scripts\controllers\Claim\appCtrlClaim.js" />
+    <Content Include="Scripts\controllers\Claim\appCtrlClaimActivity.js" />
+    <Content Include="Scripts\controllers\Claim\appCtrlClaimAssessment.js" />
+    <Content Include="Scripts\controllers\Claim\appCtrlClaimAttachment.js" />
+    <Content Include="Scripts\controllers\Claim\appCtrlClaimClaimant.js" />
+    <Content Include="Scripts\controllers\Claim\appCtrlClaimPolicyInformation.js" />
+    <Content Include="Scripts\controllers\Claim\appCtrlClaimServiceRequest.js" />
+    <Content Include="Scripts\controllers\Claim\appCtrlClaimPendingItems.js" />
+    <Content Include="Scripts\controllers\Contact\appCtrlContactActivities.js" />
+    <Content Include="Scripts\controllers\Contact\appCtrlContactBillings.js" />
+    <Content Include="Scripts\controllers\Contact\appCtrlContactClaims.js" />
+    <Content Include="Scripts\controllers\Contact\appCtrlContactRelated.js" />
+    <Content Include="Scripts\controllers\Contact\appCtrlContactServiceRequest.js" />
+    <Content Include="Scripts\controllers\Contact\appCtrlContactTransactions.js" />
+    <Content Include="Scripts\controllers\Base\baseCtrlSubDataGrid.js" />
+    <Content Include="Scripts\controllers\Correspondence\appCtrlCorrespondence.js" />
+    <Content Include="Scripts\controllers\Customize\D2C\ChangeRequest\appCtrlChangeRequest.js" />
+    <Content Include="Scripts\controllers\Customize\D2C\Claim\appCtrlClaimAssessment_D2C.js" />
+    <Content Include="Scripts\controllers\Customize\D2C\Claim\appCtrlClaimPayment_D2C.js" />
+    <Content Include="Scripts\controllers\Customize\D2C\Claim\appCtrlClaim_D2C.js" />
+    <Content Include="Scripts\controllers\Customize\D2C\Claim\appCtrlClaimHomeContentAddr.js" />
+    <Content Include="Scripts\controllers\Customize\D2C\Contact\appCtrlContactAddress_D2C.js" />
+    <Content Include="Scripts\controllers\Customize\D2C\Contact\appCtrlContactSegmentationData_BSOMPO.js" />
+    <Content Include="Scripts\controllers\Customize\D2C\Contact\appCtrlContact_D2C.js" />
+    <Content Include="Scripts\controllers\Customize\D2C\PaymentExpress\appCtrlPaymentExpress.js" />
+    <Content Include="Scripts\controllers\Customize\D2C\Policy\appCtrlPolicyActivity_D2C.js" />
+    <Content Include="Scripts\controllers\Customize\D2C\Policy\appCtrlPolicyAttachment_D2C.js" />
+    <Content Include="Scripts\controllers\Customize\D2C\Policy\appCtrlPolicyBeneficiary_D2C.js" />
+    <Content Include="Scripts\controllers\Customize\D2C\Policy\appCtrlPolicyBenefit_BSOMPO.js" />
+    <Content Include="Scripts\controllers\Customize\D2C\Policy\appCtrlPolicyBilling_D2C.js" />
+    <Content Include="Scripts\controllers\Customize\D2C\Policy\appCtrlPolicyLoanInfo.js" />
+    <Content Include="Scripts\controllers\Customize\D2C\Policy\appCtrlPolicyHomeContentAddr.js" />
+    <Content Include="Scripts\controllers\Customize\D2C\Policy\appCtrlPolicySMS.js" />
+    <Content Include="Scripts\controllers\Customize\D2C\Policy\appCtrlPolicy_D2C.js" />
+    <Content Include="Scripts\controllers\Customize\D2C\Policy\applCtrlPolicyInsured_D2C.js" />
+    <Content Include="Scripts\controllers\Customize\D2C\Policy\baseCtrlClaimInsert_D2C.js" />
+    <Content Include="Scripts\controllers\Customize\D2C\Product\appCtrlProductComponent.js" />
+    <Content Include="Scripts\controllers\Customize\D2C\Product\appCtrlProductRefundableSchedule.js" />
+    <Content Include="Scripts\controllers\Customize\D2C\SalesFileUpload\appCtrlSalesFileUpload_StagingTable_D2C.js" />
+    <Content Include="Scripts\controllers\DDProcess\appCtrlDDProcess.js" />
+    <Content Include="Scripts\controllers\ExecBilling\appCtrlExecBilling.js" />
+    <Content Include="Scripts\controllers\ExportBillFile\appCtrlExportBillFile.js" />
+    <Content Include="Scripts\controllers\ExportBillFile\appCtrlExportBillFileArchive.js" />
+    <Content Include="Scripts\controllers\ExportBillFile\appCtrlExportBillFileEvent.js" />
+    <Content Include="Scripts\controllers\ImageViewer\appCtrlImageViewer.js" />
+    <Content Include="Scripts\controllers\ImageViewer\viewer.js" />
+    <Content Include="Scripts\controllers\ImportReconFile\appCtrlImportReconFile.js" />
+    <Content Include="Scripts\controllers\IndividualCorrespondence\appCtrlIndividualCorrespondence.js" />
+    <Content Include="Scripts\controllers\LookupValue\appCtrlLookupValue.js" />
+    <Content Include="Scripts\controllers\PasswordReset\appCtrlPasswordReset.js" />
+    <Content Include="Scripts\controllers\Policy\appCtrlPolicyActivity.js" />
+    <Content Include="Scripts\controllers\Policy\appCtrlPolicyAttachment.js" />
+    <Content Include="Scripts\controllers\Policy\appCtrlPolicyBeneficiary.js" />
+    <Content Include="Scripts\controllers\Policy\appCtrlPolicyClaim.js" />
+    <Content Include="Scripts\controllers\Policy\appCtrlPolicyPrintInvoice.js" />
+    <Content Include="Scripts\controllers\Policy\appCtrlPolicyServiceRequest.js" />
+    <Content Include="Scripts\controllers\Policy\appCtrlPolicyBenefit.js" />
+    <Content Include="Scripts\controllers\Policy\appCtrlPolicyBilling.js" />
+    <Content Include="Scripts\controllers\Policy\appCtrlPolicyDDProcess.js" />
+    <Content Include="Scripts\controllers\Policy\appCtrlPolicyEPayment.js" />
+    <Content Include="Scripts\controllers\Policy\appCtrlPolicyInsured.js" />
+    <Content Include="Scripts\controllers\Policy\appCtrlPolicyTakafulAllocation.js" />
+    <Content Include="Scripts\controllers\Policy\appCtrlPolicyTransaction.js" />
+    <Content Include="Scripts\controllers\PostRecon\appCtrlPostRecon.js" />
+    <Content Include="Scripts\controllers\Product\appCtrlProduct.js" />
+    <Content Include="Scripts\controllers\Product\appCtrlProductBenefitLevel.js" />
+    <Content Include="Scripts\controllers\Product\appCtrlProductCampaign.js" />
+    <Content Include="Scripts\controllers\Product\appCtrlProductClaimBenefitLevel.js" />
+    <Content Include="Scripts\controllers\Product\appCtrlProductIndividualRate.js" />
+    <Content Include="Scripts\controllers\Product\appCtrlProductNCBSchedule.js" />
+    <Content Include="Scripts\controllers\Product\appCtrlProductClaimSetup.js" />
+    <Content Include="Scripts\controllers\Product\appCtrlProductBenefitCodeDesc.js" />
+    <Content Include="Scripts\controllers\Product\appCtrlProductPaymentMethod.js" />
+    <Content Include="Scripts\controllers\Product\appCtrlProductCoverageOption.js" />
+    <Content Include="Scripts\controllers\Product\appCtrlProductQuestions.js" />
+    <Content Include="Scripts\controllers\Product\appCtrlProductReinsurance.js" />
+    <Content Include="Scripts\controllers\Product\appCtrlProductTakaful.js" />
+    <Content Include="Scripts\controllers\Product\appCtrlProductTransactionCharges.js" />
+    <Content Include="Scripts\controllers\Report\appCtrlReport.js" />
+    <Content Include="Scripts\controllers\SalesFileUpload\appCtrlSalesFileUpload.js" />
+    <Content Include="Scripts\controllers\SalesFileUpload\appCtrlSalesFilePreCheckUpload.js" />
+    <Content Include="Scripts\controllers\SalesFileUpload\appCtrlSalesFileUploadErrorDetails.js" />
+    <Content Include="Scripts\controllers\SalesFileUpload\appCtrlSalesFileUpload_StagingTable.js" />
+    <Content Include="Scripts\controllers\SalesFileUpload\appCtrlSalesFileUpload_UploadEvents.js" />
+    <Content Include="Scripts\controllers\ScheduledTaskLog\appCtrlScheduledTaskLog.js" />
+    <Content Include="Scripts\controllers\SystemSetting\appCtrlSystemSetting.js" />
+    <Content Include="Scripts\controllers\UserSetup\appCtrlUserSetup.js" />
+    <Content Include="Scripts\controllers\UserSetup\appCtrlUserSetup_History.js" />
+    <Content Include="Scripts\controllers\UserSetup\appCtrlUserSetup_Role.js" />
+    <Content Include="Scripts\controllers\UserSetup\appCtrlUserSetup_User_PaymentVoucher.js" />
+    <Content Include="Scripts\controllers\UserSetup\appCtrlUserSetup_Template.js" />
+    <Content Include="Scripts\controllers\UserSetup\appCtrlUserSetup_User.js" />
+    <Content Include="Scripts\datalist-polyfill.js" />
+    <Content Include="Scripts\directives\angucomplete-alt.js" />
+    <Content Include="Scripts\app.js" />
+    <Content Include="Scripts\controllers\Contact\appCtrlContact.js" />
+    <Content Include="Scripts\controllers\Contact\appCtrlContactAttachment.js" />
+    <Content Include="Scripts\controllers\appCtrlHome.js" />
+    <Content Include="Scripts\controllers\Policy\appCtrlPolicy.js" />
+    <Content Include="Scripts\controllers\Contact\appCtrlContactPolicies.js" />
+    <Content Include="Scripts\controllers\Contact\appCtrlContactSegmentationData.js" />
+    <Content Include="Scripts\controllers\Contact\appCtrlContactAddress.js" />
+    <Content Include="Scripts\controllers\Layout\navCtrl.js" />
+    <Content Include="Scripts\directives\appDctv.js" />
+    <Content Include="Scripts\directives\autoCompleteBox.js" />
+    <Content Include="Scripts\directives\datagridDctv.js" />
+    <Content Include="Scripts\directives\datepickerPopup.js" />
+    <Content Include="Scripts\directives\enum.js" />
+    <Content Include="Scripts\directives\navDctv.js" />
+    <Content Include="Properties\DataSources\System.Web.Security.MembershipProvider.datasource" />
+    <EntityDeploy Include="Models\RL2.edmx">
+      <Generator>EntityModelCodeGenerator</Generator>
+      <LastGenOutput>RL2.Designer.cs</LastGenOutput>
+    </EntityDeploy>
+    <EntityDeploy Include="Models\LOV.edmx">
+      <Generator>EntityModelCodeGenerator</Generator>
+      <LastGenOutput>LOV.Designer.cs</LastGenOutput>
+    </EntityDeploy>
+    <Content Include="Models\StoredProd.dbml">
+      <Generator>MSLinqToSQLGenerator</Generator>
+      <LastGenOutput>StoredProd.designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="JSLintNet.json" />
+    <Content Include="fonts\FontAwesome.otf" />
+    <Content Include="fonts\fontawesome-webfont.woff2" />
+    <Content Include="fonts\fontawesome-webfont.woff" />
+    <Content Include="fonts\fontawesome-webfont.ttf" />
+    <Content Include="fonts\fontawesome-webfont.eot" />
+    <Content Include="fonts\glyphicons-halflings-regular.woff2" />
+    <Content Include="fonts\glyphicons-halflings-regular.woff" />
+    <Content Include="fonts\glyphicons-halflings-regular.ttf" />
+    <Content Include="fonts\glyphicons-halflings-regular.eot" />
+    <Content Include="Content\bootstrap.min.css.map" />
+    <Content Include="Content\bootstrap.css.map" />
+    <Content Include="Content\bootstrap-theme.min.css.map" />
+    <Content Include="Content\bootstrap-theme.css.map" />
+    <None Include="bundleconfig.json" />
+    <None Include="Properties\PublishProfiles\Rapid2 deployment.pubxml" />
+    <Content Include="Scripts\directives\Resizer.js" />
+    <Content Include="Scripts\directives\timepickerPopup.js" />
+    <Content Include="Scripts\FileAPI.flash.swf" />
+    <Content Include="Scripts\FileAPI.js" />
+    <Content Include="Scripts\FileAPI.min.js" />
+    <Content Include="Scripts\errors.json" />
+    <Content Include="Scripts\angular.min.js.map" />
+    <Content Include="Scripts\angular-touch.min.js.map" />
+    <Content Include="Scripts\angular-sanitize.min.js.map" />
+    <Content Include="Scripts\angular-route.min.js.map" />
+    <Content Include="Scripts\angular-resource.min.js.map" />
+    <Content Include="Scripts\angular-parse-ext.min.js.map" />
+    <Content Include="Scripts\angular-messages.min.js.map" />
+    <Content Include="Scripts\angular-message-format.min.js.map" />
+    <Content Include="Scripts\angular-loader.min.js.map" />
+    <Content Include="Scripts\angular-cookies.min.js.map" />
+    <Content Include="Scripts\angular-aria.min.js.map" />
+    <Content Include="Scripts\angular-animate.min.js.map" />
+    <None Include="Scripts\jquery-3.6.0.intellisense.js" />
+    <Content Include="Scripts\jquery-3.6.0.js" />
+    <Content Include="Scripts\jquery-3.6.0.min.js" />
+    <Content Include="Scripts\jquery-3.6.0.slim.js" />
+    <Content Include="Scripts\jquery-3.6.0.slim.min.js" />
+    <Content Include="Scripts\jquery-resizable.js" />
+    <Content Include="Scripts\jquery.signalR-2.4.2.js" />
+    <Content Include="Scripts\jquery.signalR-2.4.2.min.js" />
+    <Content Include="Scripts\loadingoverlay.js" />
+    <Content Include="Scripts\loadingoverlay.min.js" />
+    <Content Include="Scripts\mg\packages\angular-ui\mask.js" />
+    <Content Include="Scripts\mg\packages\angular-ui\mask.min.js" />
+    <Content Include="Scripts\modernizr-2.8.3.js" />
+    <Content Include="Scripts\ng-currency.js" />
+    <Content Include="Scripts\ng-file-upload-all.js" />
+    <Content Include="Scripts\ng-file-upload-all.min.js" />
+    <Content Include="Scripts\ng-file-upload-shim.js" />
+    <Content Include="Scripts\ng-file-upload-shim.min.js" />
+    <Content Include="Scripts\ng-file-upload.js" />
+    <Content Include="Scripts\ng-file-upload.min.js" />
+    <Content Include="Scripts\pdfviewer\build\pdf.js" />
+    <Content Include="Scripts\pdfviewer\build\pdf.worker.js" />
+    <Content Include="Scripts\pdfviewer\debugger.js" />
+    <Content Include="Scripts\pdfviewer\viewer.js" />
+    <Content Include="Scripts\pdfviewer\viewer.min.js" />
+    <Content Include="Scripts\services\httpInterceptor.js" />
+    <Content Include="Scripts\services\rapidHelper_Service.js" />
+    <Content Include="Scripts\signalr_hub.js" />
+    <Content Include="Scripts\sitemap.xml" />
+    <Content Include="Scripts\ui-bootstrap-tpls-2.5.0.js" />
+    <Content Include="Scripts\vendor\wijmo.angular.js" />
+    <Content Include="Scripts\vendor\wijmo.angular.min.js" />
+    <Content Include="Scripts\vendor\wijmo.chart.js" />
+    <Content Include="Scripts\vendor\wijmo.chart.min.js" />
+    <Content Include="Scripts\vendor\wijmo.grid.js" />
+    <Content Include="Scripts\vendor\wijmo.grid.min.js" />
+    <Content Include="Scripts\vendor\wijmo.input.js" />
+    <Content Include="Scripts\vendor\wijmo.input.min.js" />
+    <Content Include="Scripts\vendor\wijmo.js" />
+    <Content Include="Scripts\vendor\wijmo.min.js" />
+    <Content Include="Scripts\vendor\wijmo.nav.js" />
+    <Content Include="Scripts\vendor\wijmo.nav.min.js" />
+    <Content Include="Scripts\_references.js" />
+    <Content Include="Web.config">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="Web.Debug.config">
+      <DependentUpon>Web.config</DependentUpon>
+    </Content>
+    <Content Include="Web.Release.config">
+      <DependentUpon>Web.config</DependentUpon>
+    </Content>
+    <Content Include="Views\Web.config" />
+    <Content Include="Views\Contact\Index.cshtml" />
+    <Content Include="Views\Home\popup1.cshtml" />
+    <Content Include="Views\Shared\__Layout.cshtml" />
+    <Content Include="Views\Home\confirmDialog.cshtml" />
+    <Content Include="Views\Contact\partial_policy.cshtml" />
+    <Content Include="Views\Contact\partial_address.cshtml" />
+    <Content Include="Views\Contact\partial_details.cshtml" />
+    <Content Include="Views\Contact\partial_maingrid.cshtml" />
+    <Content Include="Views\Contact\partial_claims.cshtml" />
+    <Content Include="Views\Contact\partial_transaction.cshtml" />
+    <Content Include="Views\Contact\partial_billing.cshtml" />
+    <Content Include="Views\Contact\partial_relatedcontact.cshtml" />
+    <Content Include="Views\Contact\partial_servicerequest.cshtml" />
+    <Content Include="Views\Contact\partial_activities.cshtml" />
+    <Content Include="Views\Contact\partial_attachment.cshtml" />
+    <Content Include="Views\Contact\partial_segmentationdata.cshtml" />
+    <Content Include="Views\Contact\partial_aml.cshtml" />
+    <Content Include="Views\Policy\index.cshtml" />
+    <Content Include="Views\Policy\partial_maingrid.cshtml" />
+    <Content Include="Views\Policy\partial_details.cshtml" />
+    <Content Include="Views\Shared\__Paging.cshtml" />
+    <Content Include="Views\SalesFileUpload\Index.cshtml" />
+    <Content Include="Views\Account\login.cshtml" />
+    <Content Include="Views\Contact\dobChngDialog.cshtml" />
+    <Content Include="Views\Contact\edit_servicerequest.cshtml" />
+    <Content Include="Views\Home\transEffDateDialog.cshtml" />
+    <Content Include="Views\Policy\partial_premiumdetails.cshtml" />
+    <Content Include="Views\Policy\partial_signaturestatus.cshtml" />
+    <Content Include="Views\Policy\partial_referencenumber.cshtml" />
+    <Content Include="Views\Policy\partial_indexationdetails.cshtml" />
+    <Content Include="Views\Contact\edit_attachment.cshtml" />
+    <Content Include="Views\Policy\partial_benefit.cshtml" />
+    <Content Include="Views\Contact\edit_address.cshtml" />
+    <Content Include="Views\Policy\partial_billing.cshtml" />
+    <Content Include="Views\Policy\partial_insuredandbeneficiary.cshtml" />
+    <Content Include="Views\Policy\partial_transaction.cshtml" />
+    <Content Include="Views\Policy\partial_epayment.cshtml" />
+    <Content Include="Views\Policy\partial_ddprocess.cshtml" />
+    <Content Include="Views\Policy\partial_servicerequest.cshtml" />
+    <Content Include="Views\Policy\partial_activity.cshtml" />
+    <Content Include="Views\Policy\partial_attachment.cshtml" />
+    <Content Include="Views\Policy\partial_claims.cshtml" />
+    <Content Include="Views\Policy\partial_printinvoice.cshtml" />
+    <Content Include="Views\Policy\edit_servicerequest.cshtml" />
+    <Content Include="Views\Policy\edit_attachment.cshtml" />
+    <Content Include="Views\Policy\edit_prorata_calc_slm.cshtml" />
+    <Content Include="Views\Policy\edit_insured.cshtml" />
+    <Content Include="Views\Policy\edit_beneficiary_grp.cshtml" />
+    <Content Include="Views\Product\Index.cshtml" />
+    <Content Include="Views\Product\partial_maingrid.cshtml" />
+    <Content Include="Views\Product\partial_details.cshtml" />
+    <Content Include="Views\Policy\partial_premwaived.cshtml" />
+    <Content Include="Views\Policy\edit_billing.cshtml" />
+    <Content Include="Views\Home\searchcontactDialog.cshtml" />
+    <Content Include="Views\Product\partial_claimsetup.cshtml" />
+    <Content Include="Views\Product\partial_benefit.cshtml" />
+    <Content Include="Views\Product\partial_ncbschedule.cshtml" />
+    <Content Include="Views\Product\partial_campaign.cshtml" />
+    <Content Include="Views\Product\partial_paymentmethod.cshtml" />
+    <Content Include="Views\Product\partial_reinsurance.cshtml" />
+    <Content Include="Views\Product\edit_benefitlevel.cshtml" />
+    <Content Include="Views\Claim\Index.cshtml" />
+    <Content Include="Views\Claim\partial_maingrid.cshtml" />
+    <Content Include="Views\Product\edit_coverage.cshtml" />
+    <Content Include="Views\Product\edit_individualrate.cshtml" />
+    <Content Include="Views\Product\edit_benefitcode.cshtml" />
+    <Content Include="Views\Product\edit_takaful.cshtml" />
+    <Content Include="Views\Claim\partial_details.cshtml" />
+    <Content Include="Views\Claim\partial_claimant.cshtml" />
+    <Content Include="Views\Claim\partial_assessment.cshtml" />
+    <Content Include="Views\Claim\partial_pendingitems.cshtml" />
+    <Content Include="Views\Claim\partial_servicerequest.cshtml" />
+    <Content Include="Views\Claim\partial_activity.cshtml" />
+    <Content Include="Views\Claim\partial_attachment.cshtml" />
+    <Content Include="Views\Policy\edit_beneficiary.cshtml" />
+    <Content Include="Views\Policy\edit_epayment.cshtml" />
+    <Content Include="Views\Policy\edit_ddprocess.cshtml" />
+    <Content Include="Views\Policy\edit_claim.cshtml" />
+    <Content Include="Views\Home\searchpolicyDialog.cshtml" />
+    <Content Include="Views\Claim\partial_details_loss_forms.cshtml" />
+    <Content Include="Views\Claim\partial_details_empty.cshtml" />
+    <Content Include="Views\Claim\partial_details_death_forms.cshtml" />
+    <Content Include="Views\Claim\partial_details_wib_forms.cshtml" />
+    <Content Include="Views\Claim\partial_details_medicineexpense_forms.cshtml" />
+    <Content Include="Views\Claim\partial_details_hip_forms.cshtml" />
+    <Content Include="Views\Claim\partial_claimcase.cshtml" />
+    <Content Include="Views\Claim\partial_details_dib_forms.cshtml" />
+    <Content Include="Views\Claim\partial_details_yib_forms.cshtml" />
+    <Content Include="Views\Claim\edit_servicerequest.cshtml" />
+    <Content Include="Views\Claim\edit_attachment.cshtml" />
+    <Content Include="Views\Claim\edit_pendingitems.cshtml" />
+    <Content Include="Views\Claim\partial_assessment_assessment.cshtml" />
+    <Content Include="Views\Claim\partial_assessment_payment.cshtml" />
+    <Content Include="Views\Claim\edit_payment.cshtml" />
+    <Content Include="Views\Claim\edit_create_epayment.cshtml" />
+    <Content Include="Views\Claim\partial_assessment_policyinformation.cshtml" />
+    <Content Include="Views\Product\edit_copyproduct.cshtml" />
+    <Content Include="Views\Product\edit_reinsurance.cshtml" />
+    <Content Include="Views\Product\edit_campaign.cshtml" />
+    <Content Include="Views\Shared\__CreatedByUpdatedBy.cshtml" />
+    <Content Include="Views\Product\edit_paymentmethod.cshtml" />
+    <Content Include="Views\Product\edit_transactioncharges.cshtml" />
+    <Content Include="Views\Product\edit_ncbschedule.cshtml" />
+    <Content Include="Views\SalesFileUpload\partial_maingrid.cshtml" />
+    <Content Include="Views\SalesFileUpload\partial_details.cshtml" />
+    <Content Include="Views\SalesFileUpload\partial_sales_record_details.cshtml" />
+    <Content Include="Views\SalesFileUpload\partial_product_and_payment.cshtml" />
+    <Content Include="Views\SalesFileUpload\partial_segmentation_data.cshtml" />
+    <Content Include="Views\SalesFileUpload\partial_update_details.cshtml" />
+    <Content Include="Views\SalesFileUpload\partial_error_details.cshtml" />
+    <Content Include="Views\SalesFileUpload\partial_precheck_upload.cshtml" />
+    <Content Include="Views\SalesFileUpload\partial_task_select.cshtml" />
+    <Content Include="Views\Shared\__partial_task_status.cshtml" />
+    <Content Include="Views\SalesFileUpload\partial_subform_personal.cshtml" />
+    <Content Include="Views\SalesFileUpload\partial_subform_contact.cshtml" />
+    <Content Include="Views\SalesFileUpload\partial_subform_payment.cshtml" />
+    <Content Include="Views\SalesFileUpload\partial_subform_product.cshtml" />
+    <Content Include="Views\SalesFileUpload\partial_subform_beneficiary.cshtml" />
+    <Content Include="Views\SalesFileUpload\partial_show_all_users.cshtml" />
+    <Content Include="Views\Shared\__partial_task_event.cshtml" />
+    <Content Include="Views\UserSetup\Index.cshtml" />
+    <Content Include="Views\UserSetup\partial_user_details.cshtml" />
+    <Content Include="Views\UserSetup\partial_user_maingrid.cshtml" />
+    <Content Include="Views\UserSetup\partial_user_paymentvoucher.cshtml" />
+    <Content Include="Views\UserSetup\partial_user_details_permission.cshtml" />
+    <Content Include="Views\UserSetup\partial_template_permission.cshtml" />
+    <Content Include="Views\UserSetup\partial_template.cshtml" />
+    <Content Include="Views\UserSetup\partial_template_maingrid.cshtml" />
+    <Content Include="Views\UserSetup\partial_user_paymentvoucher_conventional.cshtml" />
+    <Content Include="Views\UserSetup\partial_user_paymentvoucher_takaful.cshtml" />
+    <Content Include="Views\DDProcess\Index.cshtml" />
+    <Content Include="Views\DDProcess\partial_task_select.cshtml" />
+    <Content Include="Views\Home\exportDialog.cshtml" />
+    <Content Include="Views\ExportBillFile\Index.cshtml" />
+    <Content Include="Views\ExportBillFile\partial_task_select.cshtml" />
+    <Content Include="Views\ExportBillFile\partial_temp_storage.cshtml" />
+    <Content Include="Views\PostRecon\Index.cshtml" />
+    <Content Include="Views\PostRecon\partial_task_select.cshtml" />
+    <Content Include="Views\ImportReconFile\Index.cshtml" />
+    <Content Include="Views\ImportReconFile\partial_task_select.cshtml" />
+    <Content Include="Views\ExecBilling\Index.cshtml" />
+    <Content Include="Views\ExecBilling\partial_task_select.cshtml" />
+    <Content Include="Views\ExecBilling\partial_task_status.cshtml" />
+    <Content Include="Views\Report\Index.cshtml" />
+    <Content Include="Views\Correspondence\Index.cshtml" />
+    <Content Include="Views\Correspondence\partial_history.cshtml" />
+    <Content Include="Views\Correspondence\partial_maingrid.cshtml" />
+    <Content Include="Views\IndividualCorrespondence\Index.cshtml" />
+    <Content Include="Views\IndividualCorrespondence\partial_history.cshtml" />
+    <Content Include="Views\ScheduledTaskLog\Index.cshtml" />
+    <Content Include="Views\SystemSetting\Index.cshtml" />
+    <Content Include="Views\PasswordReset\index.cshtml" />
+    <Content Include="Views\AccessDenied\index.cshtml" />
+    <Content Include="Views\AllTransaction\Index.cshtml" />
+    <Content Include="Views\AllTransaction\partial_maingrid.cshtml" />
+    <Content Include="Views\AllTransaction\partial_details.cshtml" />
+    <Content Include="Views\LookupValue\Index.cshtml" />
+    <Content Include="Views\LookupValue\partial_maingrid.cshtml" />
+    <Content Include="Views\LookupValue\partial_details.cshtml" />
+    <Content Include="Views\UserSetup\partial_template_details.cshtml" />
+    <Content Include="Views\UserSetup\partial_user.cshtml" />
+    <Content Include="Views\SalesFileUpload\partial_upload_events.cshtml" />
+    <Content Include="Views\SalesFileUpload\partial_stagingtable.cshtml" />
+    <Content Include="Views\SalesFileUpload\partial_salesfilesprecheck.cshtml" />
+    <Content Include="Views\UserSetup\partial_user_permission.cshtml" />
+    <Content Include="Views\UserSetup\partial_user_corr_rpt.cshtml" />
+    <Content Include="Views\UserSetup\partial_user_corr_rpt_correspondence.cshtml" />
+    <Content Include="Views\UserSetup\partial_user_corr_rpt_report.cshtml" />
+    <Content Include="Views\UserSetup\partial_user_details_non_roled_based.cshtml" />
+    <Content Include="Views\UserSetup\partial_user_details_roled_based.cshtml" />
+    <Content Include="Views\UserSetup\partial_history.cshtml" />
+    <Content Include="Views\UserSetup\partial_role.cshtml" />
+    <Content Include="Views\UserSetup\partial_role_maingrid.cshtml" />
+    <Content Include="Views\UserSetup\partial_role_details.cshtml" />
+    <Content Include="Views\UserSetup\partial_role_details_permission.cshtml" />
+    <Content Include="Views\UserSetup\partial_role_corr_rpt.cshtml" />
+    <Content Include="Views\UserSetup\partial_role_corr_rpt_correspondence.cshtml" />
+    <Content Include="Views\UserSetup\partial_role_corr_rpt_report.cshtml" />
+    <Content Include="Views\UserSetup\partial_role_member.cshtml" />
+    <Content Include="Views\UserSetup\edit_role_member.cshtml" />
+    <Content Include="Views\Contact\partial_heightweight.cshtml" />
+    <Content Include="Views\SalesFileUpload\partial_heightweight.cshtml" />
+    <Content Include="Views\SalesFileUpload\partial_home_content_addr.cshtml" />
+    <Content Include="Views\SalesFileUpload\partial_underwriting.cshtml" />
+    <Content Include="Views\Policy\partial_details_stmb.cshtml" />
+    <Content Include="Views\Policy\partial_home_content_addr.cshtml" />
+    <Content Include="Views\Policy\edit_reinstate_calc.cshtml" />
+    <Content Include="Views\Claim\partial_details_fma_forms.cshtml" />
+    <Content Include="Views\Claim\partial_details_homecontent_forms.cshtml" />
+    <Content Include="Views\Claim\partial_home_content_addr.cshtml" />
+    <Content Include="Views\Claim\partial_details_ecb_forms.cshtml" />
+    <Content Include="Views\Claim\partial_details_ccb_forms.cshtml" />
+    <Content Include="Views\Product\partial_refundableschedule.cshtml" />
+    <Content Include="Views\Product\edit_rfndschedule.cshtml" />
+    <Content Include="Views\Product\partial_productcomponent.cshtml" />
+    <Content Include="Views\SalesFileUpload\partial_delete_records.cshtml" />
+    <Content Include="Views\PaymentExpress\index.cshtml" />
+    <Content Include="Views\PaymentExpress\processresponse.cshtml" />
+    <Content Include="Views\CheckBrowser\index.cshtml" />
+    <Content Include="Views\Product\edit_questions.cshtml" />
+    <Content Include="Views\Policy\edit_send_email.cshtml" />
+    <Content Include="Views\ChangeRequest\Index.cshtml" />
+    <Content Include="Views\ChangeRequest\partial_maingrid.cshtml" />
+    <Content Include="Views\ChangeRequest\partial_details.cshtml" />
+    <Content Include="Views\ChangeRequest\partial_details_pendingitems.cshtml" />
+    <Content Include="Views\ChangeRequest\partial_details_processeditems.cshtml" />
+    <Content Include="Views\Policy\partial_loan_info.cshtml" />
+    <Content Include="Views\AllTransaction\partial_details_atum.cshtml" />
+    <Content Include="Views\Policy\partial_sms.cshtml" />
+    <Content Include="Views\Contact\partial_details_contact_shared.cshtml" />
+    <Content Include="Views\Claim\edit_indemnity.cshtml" />
+    <Content Include="Scripts\pdfviewer\build\pdf.js.map" />
+    <Content Include="Scripts\pdfviewer\build\pdf.worker.js.map" />
+    <Content Include="Views\PdfViewer\index.cshtml" />
+    <Content Include="Views\Policy\edit_attachment_stmb.cshtml" />
+    <Content Include="Views\Policy\partial_attachment_stmb.cshtml" />
+    <Content Include="Views\Contact\partial_segmentationdata_bsompo.cshtml" />
+    <Content Include="Views\Claim\partial_details_loss_forms_bsompo.cshtml" />
+    <Content Include="Views\Claim\partial_details_death_forms_bsompo.cshtml" />
+    <Content Include="Views\Policy\partial_details_bsompo.cshtml" />
+    <Content Include="Views\Policy\partial_change_plan_details.cshtml" />
+    <Content Include="Views\Policy\edit_insured_grp.cshtml" />
+    <Content Include="Views\Policy\partial_benefit_bsompo.cshtml" />
+    <Content Include="Scripts\version.json" />
+    <Content Include="Scripts\jquery-3.6.0.min.map" />
+    <Content Include="Scripts\jquery-3.6.0.slim.min.map" />
+    <Content Include="Scripts\pdfviewer\locale\ach\viewer.properties" />
+    <Content Include="Scripts\pdfviewer\locale\af\viewer.properties" />
+    <Content Include="Scripts\pdfviewer\locale\an\viewer.properties" />
+    <Content Include="Scripts\pdfviewer\locale\ar\viewer.properties" />
+    <Content Include="Scripts\pdfviewer\locale\ast\viewer.properties" />
+    <Content Include="Scripts\pdfviewer\locale\az\viewer.properties" />
+    <Content Include="Scripts\pdfviewer\locale\be\viewer.properties" />
+    <Content Include="Scripts\pdfviewer\locale\bg\viewer.properties" />
+    <Content Include="Scripts\pdfviewer\locale\bn\viewer.properties" />
+    <Content Include="Scripts\pdfviewer\locale\bo\viewer.properties" />
+    <Content Include="Scripts\pdfviewer\locale\brx\viewer.properties" />
+    <Content Include="Scripts\pdfviewer\locale\br\viewer.properties" />
+    <Content Include="Scripts\pdfviewer\locale\bs\viewer.properties" />
+    <Content Include="Scripts\pdfviewer\locale\cak\viewer.properties" />
+    <Content Include="Scripts\pdfviewer\locale\ca\viewer.properties" />
+    <Content Include="Scripts\pdfviewer\locale\ckb\viewer.properties" />
+    <Content Include="Scripts\pdfviewer\locale\cs\viewer.properties" />
+    <Content Include="Scripts\pdfviewer\locale\cy\viewer.properties" />
+    <Content Include="Scripts\pdfviewer\locale\da\viewer.properties" />
+    <Content Include="Scripts\pdfviewer\locale\de\viewer.properties" />
+    <Content Include="Scripts\pdfviewer\locale\dsb\viewer.properties" />
+    <Content Include="Scripts\pdfviewer\locale\el\viewer.properties" />
+    <Content Include="Scripts\pdfviewer\locale\en-CA\viewer.properties" />
+    <Content Include="Scripts\pdfviewer\locale\en-GB\viewer.properties" />
+    <Content Include="Scripts\pdfviewer\locale\en-US\viewer.properties" />
+    <Content Include="Scripts\pdfviewer\locale\eo\viewer.properties" />
+    <Content Include="Scripts\pdfviewer\locale\es-AR\viewer.properties" />
+    <Content Include="Scripts\pdfviewer\locale\es-CL\viewer.properties" />
+    <Content Include="Scripts\pdfviewer\locale\es-ES\viewer.properties" />
+    <Content Include="Scripts\pdfviewer\locale\es-MX\viewer.properties" />
+    <Content Include="Scripts\pdfviewer\locale\et\viewer.properties" />
+    <Content Include="Scripts\pdfviewer\locale\eu\viewer.properties" />
+    <Content Include="Scripts\pdfviewer\locale\fa\viewer.properties" />
+    <Content Include="Scripts\pdfviewer\locale\ff\viewer.properties" />
+    <Content Include="Scripts\pdfviewer\locale\fi\viewer.properties" />
+    <Content Include="Scripts\pdfviewer\locale\fr\viewer.properties" />
+    <Content Include="Scripts\pdfviewer\locale\fy-NL\viewer.properties" />
+    <Content Include="Scripts\pdfviewer\locale\ga-IE\viewer.properties" />
+    <Content Include="Scripts\pdfviewer\locale\gd\viewer.properties" />
+    <Content Include="Scripts\pdfviewer\locale\gl\viewer.properties" />
+    <Content Include="Scripts\pdfviewer\locale\gn\viewer.properties" />
+    <Content Include="Scripts\pdfviewer\locale\gu-IN\viewer.properties" />
+    <Content Include="Scripts\pdfviewer\locale\he\viewer.properties" />
+    <Content Include="Scripts\pdfviewer\locale\hi-IN\viewer.properties" />
+    <Content Include="Scripts\pdfviewer\locale\hr\viewer.properties" />
+    <Content Include="Scripts\pdfviewer\locale\hsb\viewer.properties" />
+    <Content Include="Scripts\pdfviewer\locale\hu\viewer.properties" />
+    <Content Include="Scripts\pdfviewer\locale\hy-AM\viewer.properties" />
+    <Content Include="Scripts\pdfviewer\locale\hye\viewer.properties" />
+    <Content Include="Scripts\pdfviewer\locale\ia\viewer.properties" />
+    <Content Include="Scripts\pdfviewer\locale\id\viewer.properties" />
+    <Content Include="Scripts\pdfviewer\locale\is\viewer.properties" />
+    <Content Include="Scripts\pdfviewer\locale\it\viewer.properties" />
+    <Content Include="Scripts\pdfviewer\locale\ja\viewer.properties" />
+    <Content Include="Scripts\pdfviewer\locale\kab\viewer.properties" />
+    <Content Include="Scripts\pdfviewer\locale\ka\viewer.properties" />
+    <Content Include="Scripts\pdfviewer\locale\kk\viewer.properties" />
+    <Content Include="Scripts\pdfviewer\locale\km\viewer.properties" />
+    <Content Include="Scripts\pdfviewer\locale\kn\viewer.properties" />
+    <Content Include="Scripts\pdfviewer\locale\ko\viewer.properties" />
+    <Content Include="Scripts\pdfviewer\locale\lij\viewer.properties" />
+    <Content Include="Scripts\pdfviewer\locale\locale.properties" />
+    <Content Include="Scripts\pdfviewer\locale\lo\viewer.properties" />
+    <Content Include="Scripts\pdfviewer\locale\ltg\viewer.properties" />
+    <Content Include="Scripts\pdfviewer\locale\lt\viewer.properties" />
+    <Content Include="Scripts\pdfviewer\locale\lv\viewer.properties" />
+    <Content Include="Scripts\pdfviewer\locale\meh\viewer.properties" />
+    <Content Include="Scripts\pdfviewer\locale\mk\viewer.properties" />
+    <Content Include="Scripts\pdfviewer\locale\mr\viewer.properties" />
+    <Content Include="Scripts\pdfviewer\locale\ms\viewer.properties" />
+    <Content Include="Scripts\pdfviewer\locale\my\viewer.properties" />
+    <Content Include="Scripts\pdfviewer\locale\nb-NO\viewer.properties" />
+    <Content Include="Scripts\pdfviewer\locale\ne-NP\viewer.properties" />
+    <Content Include="Scripts\pdfviewer\locale\nl\viewer.properties" />
+    <Content Include="Scripts\pdfviewer\locale\nn-NO\viewer.properties" />
+    <Content Include="Scripts\pdfviewer\locale\oc\viewer.properties" />
+    <Content Include="Scripts\pdfviewer\locale\pa-IN\viewer.properties" />
+    <Content Include="Scripts\pdfviewer\locale\pl\viewer.properties" />
+    <Content Include="Scripts\pdfviewer\locale\pt-BR\viewer.properties" />
+    <Content Include="Scripts\pdfviewer\locale\pt-PT\viewer.properties" />
+    <Content Include="Scripts\pdfviewer\locale\rm\viewer.properties" />
+    <Content Include="Scripts\pdfviewer\locale\ro\viewer.properties" />
+    <Content Include="Scripts\pdfviewer\locale\ru\viewer.properties" />
+    <Content Include="Scripts\pdfviewer\locale\scn\viewer.properties" />
+    <Content Include="Scripts\pdfviewer\locale\si\viewer.properties" />
+    <Content Include="Scripts\pdfviewer\locale\sk\viewer.properties" />
+    <Content Include="Scripts\pdfviewer\locale\sl\viewer.properties" />
+    <Content Include="Scripts\pdfviewer\locale\son\viewer.properties" />
+    <Content Include="Scripts\pdfviewer\locale\sq\viewer.properties" />
+    <Content Include="Scripts\pdfviewer\locale\sr\viewer.properties" />
+    <Content Include="Scripts\pdfviewer\locale\sv-SE\viewer.properties" />
+    <Content Include="Scripts\pdfviewer\locale\szl\viewer.properties" />
+    <Content Include="Scripts\pdfviewer\locale\ta\viewer.properties" />
+    <Content Include="Scripts\pdfviewer\locale\te\viewer.properties" />
+    <Content Include="Scripts\pdfviewer\locale\th\viewer.properties" />
+    <Content Include="Scripts\pdfviewer\locale\tl\viewer.properties" />
+    <Content Include="Scripts\pdfviewer\locale\trs\viewer.properties" />
+    <Content Include="Scripts\pdfviewer\locale\tr\viewer.properties" />
+    <Content Include="Scripts\pdfviewer\locale\uk\viewer.properties" />
+    <Content Include="Scripts\pdfviewer\locale\ur\viewer.properties" />
+    <Content Include="Scripts\pdfviewer\locale\uz\viewer.properties" />
+    <Content Include="Scripts\pdfviewer\locale\vi\viewer.properties" />
+    <Content Include="Scripts\pdfviewer\locale\wo\viewer.properties" />
+    <Content Include="Scripts\pdfviewer\locale\xh\viewer.properties" />
+    <Content Include="Scripts\pdfviewer\locale\zh-CN\viewer.properties" />
+    <Content Include="Scripts\pdfviewer\locale\zh-TW\viewer.properties" />
+    <Content Include="Views\InternalAccess\index.cshtml" />
+    <Content Include="Views\ImageViewer\index.cshtml" />
+    <Content Include="Views\InvalidAccess\index.cshtml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="App_Data\" />
+    <Folder Include="Uploads\" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="packages.config" />
+    <None Include="Project_Readme.html" />
+  </ItemGroup>
+  <ItemGroup>
+    <WCFMetadata Include="Service References\" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Models\StoredProd.dbml.layout">
+      <DependentUpon>StoredProd.dbml</DependentUpon>
+    </None>
+    <EmbeddedResource Include="Resource\Resource.es-ES.resx">
+      <Generator>PublicResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resource.es-ES1.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Resource\Resource.id-ID.resx">
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Resource\Resource.resx">
+      <LastGenOutput>Resource1.Designer.cs</LastGenOutput>
+      <Generator>PublicResXFileCodeGenerator</Generator>
+      <CustomToolNamespace>RAPID_Angular.Resources</CustomToolNamespace>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Resource\Resource.th-TH.resx" />
+    <EmbeddedResource Include="Resource\Resource.zh-CN.resx">
+      <Generator>PublicResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resource.zh-CN.Designer.cs</LastGenOutput>
+      <CustomToolNamespace>RAPID_Angular.Resources</CustomToolNamespace>
+    </EmbeddedResource>
+  </ItemGroup>
+  <ItemGroup>
+    <Service Include="{3259AA49-8AA1-44D3-9025-A0B520596A8C}" />
+    <Service Include="{4A0DDDB5-7A95-4FBF-97CC-616D07737A77}" />
+    <Service Include="{508349B6-6B84-4DF5-91F0-309BEEBAD82D}" />
+  </ItemGroup>
+  <PropertyGroup>
+    <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>
+    <VSToolsPath Condition="'$(VSToolsPath)' == ''">$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)</VSToolsPath>
+  </PropertyGroup>
+  <Import Project="$(MSBuildBinPath)\Microsoft.CSharp.targets" />
+  <Import Project="$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)\TypeScript\Microsoft.TypeScript.targets" Condition="Exists('$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)\TypeScript\Microsoft.TypeScript.targets')" />
+  <Import Project="$(VSToolsPath)\WebApplications\Microsoft.WebApplication.targets" Condition="'$(VSToolsPath)' != ''" />
+  <Import Project="$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v10.0\WebApplications\Microsoft.WebApplication.targets" Condition="false" />
+  <Target Name="MvcBuildViews" AfterTargets="AfterBuild" Condition="'$(MvcBuildViews)'=='true'">
+    <AspNetCompiler VirtualPath="temp" PhysicalPath="$(WebProjectOutputDir)" />
+  </Target>
+  <ProjectExtensions>
+    <VisualStudio>
+      <FlavorProperties GUID="{349c5851-65df-11da-9384-00065b846f21}">
+        <WebProjectProperties>
+          <UseIIS>True</UseIIS>
+          <AutoAssignPort>True</AutoAssignPort>
+          <DevelopmentServerPort>58385</DevelopmentServerPort>
+          <DevelopmentServerVPath>/</DevelopmentServerVPath>
+          <IISUrl>http://localhost:58387/</IISUrl>
+          <NTLMAuthentication>False</NTLMAuthentication>
+          <UseCustomServer>False</UseCustomServer>
+          <CustomServerUrl>
+          </CustomServerUrl>
+          <SaveServerSettingsInUserFile>False</SaveServerSettingsInUserFile>
+        </WebProjectProperties>
+      </FlavorProperties>
+    </VisualStudio>
+  </ProjectExtensions>
+  <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">
+    <PropertyGroup>
+      <ErrorText>This project references NuGet package(s) that are missing on this computer. Use NuGet Package Restore to download them.  For more information, see http://go.microsoft.com/fwlink/?LinkID=322105. The missing file is {0}.</ErrorText>
+    </PropertyGroup>
+    <Error Condition="!Exists('..\packages\EntityFramework.6.4.4\build\EntityFramework.props')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\EntityFramework.6.4.4\build\EntityFramework.props'))" />
+    <Error Condition="!Exists('..\packages\EntityFramework.6.4.4\build\EntityFramework.targets')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\EntityFramework.6.4.4\build\EntityFramework.targets'))" />
+    <Error Condition="!Exists('..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.3.6.0\build\net46\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.targets')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.3.6.0\build\net46\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.targets'))" />
+    <Error Condition="!Exists('..\packages\Microsoft.Net.Compilers.3.11.0\build\Microsoft.Net.Compilers.props')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\Microsoft.Net.Compilers.3.11.0\build\Microsoft.Net.Compilers.props'))" />
+    <Error Condition="!Exists('..\packages\Microsoft.ApplicationInsights.DependencyCollector.2.18.0\build\Microsoft.ApplicationInsights.DependencyCollector.targets')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\Microsoft.ApplicationInsights.DependencyCollector.2.18.0\build\Microsoft.ApplicationInsights.DependencyCollector.targets'))" />
+    <Error Condition="!Exists('..\packages\Microsoft.ApplicationInsights.PerfCounterCollector.2.18.0\build\Microsoft.ApplicationInsights.PerfCounterCollector.targets')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\Microsoft.ApplicationInsights.PerfCounterCollector.2.18.0\build\Microsoft.ApplicationInsights.PerfCounterCollector.targets'))" />
+    <Error Condition="!Exists('..\packages\Microsoft.ApplicationInsights.WindowsServer.TelemetryChannel.2.18.0\build\Microsoft.ApplicationInsights.WindowsServer.TelemetryChannel.targets')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\Microsoft.ApplicationInsights.WindowsServer.TelemetryChannel.2.18.0\build\Microsoft.ApplicationInsights.WindowsServer.TelemetryChannel.targets'))" />
+    <Error Condition="!Exists('..\packages\Microsoft.ApplicationInsights.WindowsServer.2.18.0\build\Microsoft.ApplicationInsights.WindowsServer.targets')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\Microsoft.ApplicationInsights.WindowsServer.2.18.0\build\Microsoft.ApplicationInsights.WindowsServer.targets'))" />
+    <Error Condition="!Exists('..\packages\Microsoft.ApplicationInsights.Web.2.18.0\build\Microsoft.ApplicationInsights.Web.targets')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\Microsoft.ApplicationInsights.Web.2.18.0\build\Microsoft.ApplicationInsights.Web.targets'))" />
+  </Target>
+  <Import Project="..\packages\EntityFramework.6.4.4\build\EntityFramework.targets" Condition="Exists('..\packages\EntityFramework.6.4.4\build\EntityFramework.targets')" />
+  <Import Project="..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.3.6.0\build\net46\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.targets" Condition="Exists('..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.3.6.0\build\net46\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.targets')" />
+  <Import Project="..\packages\Microsoft.ApplicationInsights.DependencyCollector.2.18.0\build\Microsoft.ApplicationInsights.DependencyCollector.targets" Condition="Exists('..\packages\Microsoft.ApplicationInsights.DependencyCollector.2.18.0\build\Microsoft.ApplicationInsights.DependencyCollector.targets')" />
+  <Import Project="..\packages\Microsoft.ApplicationInsights.PerfCounterCollector.2.18.0\build\Microsoft.ApplicationInsights.PerfCounterCollector.targets" Condition="Exists('..\packages\Microsoft.ApplicationInsights.PerfCounterCollector.2.18.0\build\Microsoft.ApplicationInsights.PerfCounterCollector.targets')" />
+  <Import Project="..\packages\Microsoft.ApplicationInsights.WindowsServer.TelemetryChannel.2.18.0\build\Microsoft.ApplicationInsights.WindowsServer.TelemetryChannel.targets" Condition="Exists('..\packages\Microsoft.ApplicationInsights.WindowsServer.TelemetryChannel.2.18.0\build\Microsoft.ApplicationInsights.WindowsServer.TelemetryChannel.targets')" />
+  <Import Project="..\packages\Microsoft.ApplicationInsights.WindowsServer.2.18.0\build\Microsoft.ApplicationInsights.WindowsServer.targets" Condition="Exists('..\packages\Microsoft.ApplicationInsights.WindowsServer.2.18.0\build\Microsoft.ApplicationInsights.WindowsServer.targets')" />
+  <Import Project="..\packages\Microsoft.ApplicationInsights.Web.2.18.0\build\Microsoft.ApplicationInsights.Web.targets" Condition="Exists('..\packages\Microsoft.ApplicationInsights.Web.2.18.0\build\Microsoft.ApplicationInsights.Web.targets')" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it.
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target> -->
+</Project>

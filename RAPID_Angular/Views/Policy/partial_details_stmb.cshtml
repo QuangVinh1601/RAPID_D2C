@@ -1,0 +1,534 @@
+﻿
+@using RAPID_Angular.Resources
+@using RAPID_Angular.Helper
+<style>
+    
+    #policy_details .row {
+        padding-left: 9px;
+    }
+
+    #policy_details .col-sm-1, .col-sm-2, .col-sm-3, .col-sm-4, .col-sm-5, .col-sm-6,
+    .col-sm-7, .col-sm-8, .col-sm-9, .col-sm-10, .col-sm-11, .col-sm-12 {
+        padding-left: 7px;
+    }
+
+    #policy_details .col-sm-1 {
+        width: 11%
+    }
+    #policy_details .col-sm-2 {
+        width: 14%
+    }
+    #policy_details .col-sm-5 {
+        width: 39%
+    }
+
+     mark.change-plan-details-mark{
+        color: blue;
+        background-color: yellow;
+    }
+
+
+     /* ---------------------------------------------------------------------------------------------------------------------------------*/
+    /*  Change Plan Details with Span */
+    .nav-tabs li > a.change-plan-details-tab-with-span > span {
+       color: blue;
+       background-color: yellow;
+    }
+    .nav-tabs li.active > a.change-plan-details-tab-with-span > span {
+       color: #555;
+       background-color: #fff;
+    }
+
+</style>
+
+ @*This is STMB Version*@ 
+<div id="policy_details" ng-class="{ 'pointer-disabled':  isZeroRecord() }">
+
+    <div class="row" style="margin-bottom:0px;margin-top:0px;">
+        <div class="col-sm-12">
+            <div class="line-header" style="margin-left:0px;margin-right:2px;">
+                    <span>@Resource.lbl_PolicyholderDetails</span>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="row" style="margin-bottom:0px;margin-top:0px;">
+        <div class="col-sm-1" style="width:5%">
+            <span class="form-caption">@Resource.lbl_PolicyHolderName </span>
+        </div>
+        <div class="col-sm-2" style="width:20%">
+            <span class="form-control2" ng-bind="Selected.PolicyHolderName"> </span>
+        </div>
+        <div class="col-sm-1">
+            <span class="form-caption">@Resource.lbl_IntegrationId </span>
+        </div>
+        <div class="col-sm-2">
+             @*1.9.3.0 (2018-5-15) Bugfix*@ 
+            <span class="form-control2" ng-bind="Selected.IntegrationId"> </span>
+        </div>
+        <div class="col-sm-1">
+            <span class="form-caption">@Resource.lbl_BirthDate  </span>
+        </div>
+        <div class="col-sm-2">
+            <span class="form-control2" ng-bind="Selected.BirthDate | date: '@ValueFormat.AngularShortDate'  : '@ValueFormat.TimeZone'"></span>
+        </div>
+        <div class="col-sm-3">
+            <div id="responder-id-section" >
+                <span >{{shortFormResponderId('responder-id-section','responder-id', 195.0) ? '@Resource.lbl_ShortFormResponderId' : '@Resource.lbl_PolicyId'}} </span>
+                <span id="responder-id">&nbsp;{{Selected.PolicyId}}</span>
+                <div class="pull-right btn-group-width">
+                    <div class="btn-group-justified" role="group" id="cc_btn_grp">
+                        <div id="btn_confirm" class="btn-group" role="group">
+                            <button type="button" class="btn btn-xs" ng-click="onClickConfirm()" ng-disabled="!isEnabled.confirm || isEnabled.forceToCancel">
+                                @Resource.btn_Confirm
+                            </button>
+                        </div>
+                        <div id="btn_cancel" class="btn-group" role="group">
+                            <button type="button" class="btn btn-xs" ng-click="onClickCancel()" ng-disabled="!isEnabled.cancel && !isEnabled.forceToCancel">
+                                @Resource.btn_Cancel
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row" style="margin-bottom:0px;margin-top:0px;">
+
+        <div class="col-sm-9">
+            <div class="line-header" style="margin-left:0px;margin-right:2px;">
+                <span>@Resource.lbl_PolicyDetails</span>
+            </div>
+        </div>
+        <div class="col-sm-3">
+            <div class="line-header">
+                <span>@Resource.lbl_PaymentDetails</span>
+            </div>
+
+        </div>
+
+    </div>
+
+    @*row 1*@
+    <div class="row" style="margin-top:0px;">
+        <div class="col-sm-1">
+            <span class="form-caption">@Resource.lbl_SalesOrderDate </span>
+        </div>
+        <div class="col-sm-2"><span class="form-control2" ng-bind="Selected.SalesOrderDate | date: '@ValueFormat.AngularShortDate'  : '@ValueFormat.TimeZone'"></span> </div>
+        <div class="col-sm-1"><span class="form-caption">@Resource.lbl_RerateType</span></div>
+        <div class="col-sm-5"><span class="form-control2" ng-bind="Selected.RerateType"></span></div>
+        <div class="col-sm-1"><span class="form-caption">@Resource.lbl_AccountHolder</span></div>
+        <div class="col-sm-2"><input class="form-control2" ng-model="Selected.AccountHolder" ng-model-options="{debounce: 200}" ng-disabled="!perm.u" /></div>
+    </div>
+
+    @*row 2*@
+    <div class="row">
+        <div class="col-sm-1">
+            <span class="form-caption">@Resource.lbl_EffectiveDate </span>
+        </div>
+        <div class="col-sm-2"><span class="form-control2" ng-bind="Selected.EffectiveDate | date: '@ValueFormat.AngularShortDate'  : '@ValueFormat.TimeZone'"></span> </div>
+        <div class="col-sm-1"><span class="form-caption">@Resource.lbl_ProductCode</span></div>
+        <div class="col-sm-5">
+             @*2.0.2.0 (2018-8-29)*@ 
+            <select class="form-control2"
+                    ng-if="!syscfg.prodcode_readonly"
+                    ng-class="{ 'select-item-not-match': nm_productcode}"
+                    ng-model="Selected.ProductCode"
+                    ng-disabled="!perm.u"
+                    ng-options="x as x for x in lov_productcode_f"></select>
+            <span class="form-control2" ng-if="syscfg.prodcode_readonly" ng-bind="Selected.ProductCode"></span>
+        </div>
+        <div class="col-sm-1"><span class="form-caption">@Resource.lbl_AccountHolderId</span></div>
+        <div class="col-sm-2"><input class="form-control2" ng-model="Selected.AccountHolderId" ng-model-options="{debounce: 200}" ng-disabled="!perm.u" /></div>
+    </div>
+
+    @*row 3*@
+    <div class="row">
+        <div class="col-sm-1">
+            <span class="form-caption">@Resource.lbl_PolicyAge</span>
+        </div>
+        <div class="col-sm-2"><span class="form-control2" ng-bind="Selected.PolicyAge" /> </div>
+        <div class="col-sm-1"><span class="form-caption">@Resource.lbl_Coverage</span></div>
+        <div class="col-sm-5"><span class="form-control2" ng-bind="Selected.Coverage"></span></div>
+        <div class="col-sm-1">
+            <span class="form-caption">@Resource.lbl_AccountHolderRelationToPH</span>
+        </div>
+        <div class="col-sm-2">
+            <select class="form-control2"
+                    ng-model="Selected.AccountHolderRelationToPH"
+                    ng-disabled="!perm.u"
+                    ng-options="x.value as x.value for x in lov_accountholder_relationship"></select>
+        </div>
+    </div>
+
+    @*row 4*@
+    <div class="row">
+        <div class="col-sm-1">
+            <span class="form-caption">@Resource.lbl_IssueDate</span>
+        </div>
+        <div class="col-sm-2"><span class="form-control2" ng-bind="Selected.IssueDate | date: '@ValueFormat.AngularShortDate'  : '@ValueFormat.TimeZone'"></span> </div>
+        <div class="col-sm-1"><span class="form-caption">@Resource.lbl_BenefitLevel</span></div>
+        <div class="col-sm-5">
+             @*2.0.1.0 (2018-8-28) Remove Filter*@ 
+            @*<select class="form-control2"
+                    ng-if="!syscfg.benefitlevel_readonly"
+                    ng-class="{ 'select-item-not-match': nm_benefitlevel}"
+                    ng-model="Selected.BenefitLevel"
+                    ng-disabled="!perm.u"
+                    ng-options="x as x for x in lov_benefitlevel_f"></select>
+            <span class="form-control2" ng-if="syscfg.benefitlevel_readonly" ng-bind="Selected.BenefitLevel"></span>*@
+
+            <select class="form-control2"
+                    ng-if="!syscfg.benefitlevel_readonly && !Selected.PendingChangeBenefitLevel_"
+                    ng-class="{ 'select-item-not-match': nm_benefitlevel}"
+                    ng-model="Selected.BenefitLevel"
+                    ng-disabled="!perm.u"
+                    ng-options="x as x for x in lov_benefitlevel_f"></select>
+            <span class="form-control2" ng-if="syscfg.benefitlevel_readonly || Selected.PendingChangeBenefitLevel_">{{Selected.BenefitLevel}} &#160;&#160;<mark class="change-plan-details-mark">{{benlv.chgdetails1}}</mark></span>
+
+
+        </div>
+       
+        <div class="col-sm-1"><span class="form-caption">@Resource.lbl_AccountType</span></div>
+        <div class="col-sm-2">
+             @*2.0.1.0 (2018-8-28) Remove Filter*@ 
+            <select class="form-control2"
+                    ng-class="{ 'select-item-not-match': nm_accounttype}"
+                    ng-model="Selected.AccountType"
+                    ng-disabled="!perm.u"
+                    ng-options="x as x for x in lov_accounttype_f"></select>
+        </div>
+    </div>
+
+    @*row 5*@
+    <div class="row">
+        <div class="col-sm-1">
+            <span class="form-caption">@Resource.lbl_ExpirationDate</span>
+        </div>
+        <div class="col-sm-2"><span class="form-control2" ng-bind="Selected.ExpirationDate | date: '@ValueFormat.AngularShortDate'  : '@ValueFormat.TimeZone'"></span>  </div>
+        <div class="col-sm-1"><span class="form-caption">@Resource.lbl_PaymentFrequency</span></div>
+        <div class="col-sm-5">
+             @*2.0.1.0 (2018-8-28) Remove Filter*@ 
+            <select class="form-control2"
+                    ng-class="{ 'select-item-not-match': nm_paymentfreq}"
+                    ng-model="Selected.PaymentFrequency"
+                    ng-disabled="!perm.u"
+                    ng-if="!syscfg.paymentfreq_readonly"
+                    ng-options="x as x for x in lov_paymentfreq_f"></select>
+             <span class="form-control2" ng-if="syscfg.paymentfreq_readonly" ng-bind="Selected.PaymentFrequency"></span>
+         </div>
+        <div class="col-sm-1"><span class="form-caption">@Resource.lbl_CardExpDate</span></div>
+        <div class="col-sm-2">
+            <date-input-popup model="Selected.CardExpDate"
+                              date-format="@ValueFormat.CardExpiryDate"
+                              time-zone="@ValueFormat.TimeZone"
+                              enabled="perm.u"
+                              scroll-to-bottom="true"
+                              show-button-bar="true"
+                              allow-null="true"
+                              close-text="@Resource.btn_Close"
+                              clear-text="@Resource.btn_Clear"
+                              current-text="@Resource.btn_Today" />
+        </div>
+    </div>
+
+    @*row 6*@
+    <div class="row">
+        <div class="col-sm-1">
+            <span class="form-caption">@Resource.lbl_ApplicationDate</span>
+        </div>
+        <div class="col-sm-2"><span class="form-control2" ng-bind="Selected.ApplicationDate  | date: '@ValueFormat.AngularShortDate'  : '@ValueFormat.TimeZone'" /> </div>
+        <div class="col-sm-1"><span class="form-caption">@Resource.lbl_CampaignCode</span></div>
+        <div class="col-sm-5">
+             @*2.0.1.0 (2018-8-28) Remove Filter*@ 
+            <select class="form-control2"
+                    ng-class="{ 'select-item-not-match': nm_campaigncode}"
+                    ng-model="Selected.CampaignCode"
+                    ng-disabled="!perm.u"
+                    ng-options="x as x for x in lov_campaigncode_f"></select>
+        </div>
+        <div class="col-sm-1"><span class="form-caption">@Resource.lbl_BankCode</span></div>
+        <div class="col-sm-2">
+            <input id="txtBankCode"
+                   name="txtBankCode"
+                   class="form-control2"
+                   autocomplete="off"
+                   type="text"
+                   ng-model="Selected.BankCode"
+                   ng-model-options="{ debounce: 200}"
+                   ng-blur="onBankCodeBlur($event)"
+                   list="lst_bankcode"
+                   ng-disabled="!perm.u" />
+            <datalist id="lst_bankcode">
+                <option ng-repeat="x in lov_bankcode track by x.id" value="{{x.value}}">
+            </datalist>
+        </div>
+    </div>
+
+    @*row 7*@
+    <div class="row">
+        <div class="col-sm-1">
+            <span class="form-caption">@Resource.lbl_Status</span>
+        </div>
+        <div class="col-sm-2">
+            <!-- support Reinstatement Precalc -->
+            <div class="policy-status-div"   
+                 uib-tooltip="@Resource.tooltip_ReinstatementPreCalculation"
+                 tooltip-placement="top-right"
+                 tooltip-enable="hasReinstate()"
+                 tooltip-trigger="focus">
+                    <div ng-class="{'policy-status-select-div': hasReinstate(), 'policy-status-select-full-len-div': !hasReinstate()}">
+                        <select class="form-control2"
+                                ng-disabled="!perm.u"
+                                ng-model="Selected.Status"
+                                ng-options="x.cur_status_value as x.cur_status_value disable when x.disabled for x in lov_policy_status | filter: {prev_status_key : Selected._pv_status_lk} : true"></select>
+
+                    </div>
+                    <div class="policy-status-btn-div" ng-if="hasReinstate()">
+                        <button class="btn policy-status-btn"
+                                ng-disabled="!perm.u"
+                          
+                                ng-click="onClickCalcReinstate()"
+                                type="button">
+                            <i class="fa fa-calculator"></i>
+                        </button>
+                    </div>
+            </div>
+
+            <!--Edit Form-->
+            <wj-popup show-trigger="None"
+                      control="reinstate_dlg.edit_reinstate_calc"
+                      hide-trigger="None"
+                      fade-in="false"
+                      fade-out="false">
+
+                <ng-include src="'@Url.Content("~/Policy/LoadPartialView?form=edit_reinstate_calc")'"></ng-include>
+            </wj-popup>
+        </div>
+        <div class="col-sm-1">
+            <span class="form-caption">@Resource.lbl_GrossPremium</span>
+        </div>
+        <div class="col-sm-2">
+            <span class="form-control2"
+                  ng-class="{ 'value-changed': isRecalcPrem, 'value-not-changed': !isRecalcPrem}"
+                  ng-bind="Selected.GrossPremium || 0.00 | currency : @ValueFormat.AngularCurrency" />
+        </div>
+        <div class="col-sm-1">
+            <span class="form-caption">@Resource.lbl_SurrenderValue</span>
+        </div>
+        <div class="col-sm-2"><span class="form-control2" ng-bind="Selected.SurrenderValue || 0.00 | currency : @ValueFormat.AngularCurrency" /> </div>
+        <div class="col-sm-1"><span class="form-caption">@Resource.lbl_BranchCode</span></div>
+        <div class="col-sm-2">
+            <input class="form-control2" ng-model="Selected.BranchCode" ng-model-options="{debounce: 200}" ng-disabled="!perm.u" />
+        </div>
+    </div>
+
+    @*row 8*@
+    <div class="row">
+        <div class="col-sm-1">
+            <span class="form-caption">@Resource.lbl_CancelDate</span>
+        </div>
+        <div class="col-sm-2">
+            <date-input-popup model="Selected.CancelDate"
+                              date-format="@ValueFormat.ShortDate"
+                              time-zone="@ValueFormat.TimeZone"
+                              enabled="perm.u"
+                              scroll-to-bottom="true"
+                              show-button-bar="true"
+                              allow-null="true"
+                              close-text="@Resource.btn_Close"
+                              clear-text="@Resource.btn_Clear"
+                              current-text="@Resource.btn_Today" />
+        </div>
+        <div class="col-sm-3">
+            <span class="form-control2">
+                <button id="premiumDetailsBtn"
+                        type="button"
+                        class="btn btn-xs glyphicon glyphicon-chevron-down togglebtn roundbtn"
+                        tooltip-enable="isPopoverShow('premiumDetailsBtn')"
+                        uib-tooltip-template="'tooltip_premdetails.html'"
+                        tooltip-trigger="focus"></button>
+                @Resource.lbl_PremiumDetails
+            </span>
+            <wj-popup class="popover" owner="#premiumDetailsBtn" show-trigger="Click" hide-trigger="Click" fade-in="false" fade-out="false">
+                <ng-include src="'@Url.Content("~/Policy/LoadPartialView?form=partial_premiumdetails")'"></ng-include>
+            </wj-popup>
+        </div>
+        <div class="col-sm-1"><span class="form-caption">@Resource.lbl_PremiumExcessAccount_</span></div>
+        <div class="col-sm-2"><span class="form-control2" ng-bind="Selected.PremiumExcessAccount_ || 0.00 | currency : @ValueFormat.AngularCurrency" /> </div>
+        <div class="col-sm-1"><span class="form-caption">@Resource.lbl_AccountNumber</span></div>
+        <div class="col-sm-2">
+            <input class="form-control2"
+                   @*onkeydown="return false;"*@
+                   ng-model="Selected.AccountNum" ng-model-options="{debounce: 200}"
+                   ng-disabled="!perm.u"
+                   ng-readonly="isReadOnlyAccountNum(Selected.AccountType, Selected.ProductCode)"
+                   ui-mask="{{convertMasking(Selected.AccountType, Selected.ProductCode)}}" ui-mask-placeholder-char="" />
+        </div>
+    </div>
+
+    @*row 9*@
+    <div class="row">
+        <div class="col-sm-1">
+            <span class="form-caption">@Resource.lbl_CancelReason</span>
+        </div>
+        <div class="col-sm-2">
+            <select class="form-control2"
+                    ng-model="Selected.CancelReason"
+                    ng-disabled="!perm.u"
+                    ng-options="x.value as x.value for x in lov_cancelreason"></select>
+        </div>
+        <div class="col-sm-3">
+
+        </div>
+        <div class="col-sm-1"><span class="form-caption">@Resource.lbl_CurrencyCode</span></div>
+        <div class="col-sm-2">
+            <span class="form-control2" ng-bind="Selected.CurrencyCode" />
+        </div>
+        <div class="col-sm-1"><span class="form-caption">@Resource.lbl_TotalBillingAmount</span></div>
+        <div class="col-sm-2">
+            <span class="form-control2" ng-bind="Selected.TotalBillingAmount || 0.00 | currency : @ValueFormat.AngularCurrency" />
+        </div>
+    </div>
+
+    @*row 10*@
+    <div class="row">
+        <div class="col-sm-1">
+            <span class="form-caption">@Resource.lbl_CancelNotificationDate</span>
+        </div>
+        <div class="col-sm-2">
+            <date-input-popup model="Selected.CancelNotificationDate"
+                              date-format="@ValueFormat.ShortDate"
+                              time-zone="@ValueFormat.TimeZone"
+                              enabled="perm.u"
+                              scroll-to-bottom="true"
+                              show-button-bar="true"
+                              allow-null="true"
+                              close-text="@Resource.btn_Close"
+                              clear-text="@Resource.btn_Clear"
+                              current-text="@Resource.btn_Today" />
+        </div>
+        <div class="col-sm-3">
+        </div>
+        <div class="col-sm-3">
+            <span class="form-control2">
+                <button id="signatureStatusBtn"
+                        type="button"
+                        class="btn btn-xs glyphicon glyphicon-chevron-down togglebtn roundbtn"
+                        tooltip-enable="isPopoverShow('signatureStatusBtn')"
+                        uib-tooltip-template="'tooltip_signaturestatus.html'"
+                        tooltip-trigger="focus"></button>
+                @Resource.lbl_SignatureDetails
+            </span>
+            <wj-popup class="popover" owner="#signatureStatusBtn" show-trigger="Click" hide-trigger="Click" fade-in="false" fade-out="false">
+                <ng-include src="'@Url.Content("~/Policy/LoadPartialView?form=partial_signaturestatus")'"></ng-include>
+            </wj-popup>
+        </div>
+        <div class="col-sm-1"><span class="form-caption">@Resource.lbl_TotalPaidAmount</span></div>
+        <div class="col-sm-2">
+            <span class="form-control2" ng-bind="Selected.TotalPaidAmount || 0.00 | currency : @ValueFormat.AngularCurrency" />
+        </div>
+    </div>
+
+    <!--  Track: add more margin-bottom for this row  -->
+    @*row 11*@
+    <div class="row" style="margin-bottom:7px;">
+        <div class="col-sm-9">
+        </div>
+        <div class="col-sm-1"><span class="form-caption">@Resource.lbl_TotalCreditAmount</span></div>
+        <div class="col-sm-2">
+            <span class="form-control2" ng-bind="Selected.TotalCreditAmount || 0.00 | currency : @ValueFormat.AngularCurrency" />
+        </div>
+    </div>
+
+    @*row 12*@
+    <div class="row">
+        <div class="col-sm-1" style="width:13.666%">
+            <span class="form-caption">@Resource.lbl_XReferencePolicyNumber</span>
+        </div>
+        <div class="col-sm-2" style="width:19.666%">
+            <input class="form-control2" ng-model="Selected.XRefPolicyNumber" ng-model-options="{debounce: 200}" ng-disabled="!perm.u" />
+        </div>
+        <div class="col-sm-3" style="width:16.666%">
+            <span class="form-control2">
+                <button id="referenceNumberBtn"
+                        type="button"
+                        class="btn btn-xs glyphicon glyphicon-chevron-down togglebtn roundbtn"
+                        tooltip-enable="isPopoverShow('referenceNumberBtn')"
+                        tooltip-class="refer-code-tooltip"
+                        uib-tooltip-template="'tooltip_refnumber.html'"
+                        tooltip-trigger="focus"></button>
+                @Resource.lbl_ReferenceNumber
+            </span>
+            <wj-popup class="popover" owner="#referenceNumberBtn" show-trigger="Click" hide-trigger="Click" fade-in="false" fade-out="false">
+                <ng-include src="'@Url.Content("~/Policy/LoadPartialView?form=partial_referencenumber")'"></ng-include>
+            </wj-popup>
+        </div>
+
+        <div class="col-sm-3">
+        </div>
+        <div class="col-sm-1"><span class="form-caption">@Resource.lbl_TotalRefundAmount</span></div>
+        <div class="col-sm-2">
+            <span class="form-control2" ng-bind="Selected.TotalRefundAmount || 0.00 | currency : @ValueFormat.AngularCurrency" />
+        </div>
+    </div>
+
+    @*row 13*@
+    <div class="row">
+        <div class="col-sm-1" style="width:13.666%">
+            <span class="form-caption">@Resource.lbl_CorrespondenceType</span>
+        </div>
+        <div class="col-sm-2" style="width:19.666%">
+            <select class="form-control2"
+                    ng-model="Selected.CorrespondenceType"
+                    ng-disabled="!perm.u"
+                    ng-options="x.value as x.value for x in lov_correspondencetype"></select>
+        </div>
+        <div class="col-sm-3" style="width:16.666%">
+            <span><a style="text-decoration: underline;" ng-if="showPrint(Selected.CorrespondenceType)" ng-click="onIndvCorrespondence()">@Resource.btn_Print</a></span>
+        </div>
+
+        <div class="col-sm-3">
+        </div>
+        <div class="col-sm-1"><span class="form-caption">@Resource.lbl_BillToDate</span></div>
+        <div class="col-sm-2">
+            <span class="form-control2" ng-bind="Selected.BillToDate  | date: '@ValueFormat.AngularShortDate' : '@ValueFormat.TimeZone'" />
+        </div>
+    </div>
+
+    @*row 14*@
+    <div class="row">
+        <div class="col-sm-1" style="width:13.666%">
+           
+        </div>
+        <div class="col-sm-2" style="width:19.666%">
+        </div>
+        <div class="col-sm-3" style="width:16.666%">
+        </div>
+
+        <div class="col-sm-3">
+        </div>
+        <div class="col-sm-1"><span class="form-caption">@Resource.lbl_PaidToDate</span></div>
+        <div class="col-sm-2">
+            <span class="form-control2" ng-bind="Selected.PaidToDate  | date: '@ValueFormat.AngularShortDate'  : '@ValueFormat.TimeZone'" />
+        </div>
+
+    </div>
+
+    <div class="row">
+        <div class="col-sm-12">
+            <hr class="hr-rapid" />
+        </div>
+    </div>
+   @Html.Partial("../Shared/__CreatedByUpdatedBy")
+</div>
+
+<!-- tooltip template for uib-tooltip -->
+<script type="text/ng-template" id="tooltip_reinstate_precalc.html">
+    @Resource.tooltip_ReinstatementPreCalculation
+</script>
+
+
+

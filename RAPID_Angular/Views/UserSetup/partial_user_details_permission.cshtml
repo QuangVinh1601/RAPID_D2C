@@ -1,0 +1,26 @@
+﻿@using RAPID_Angular.Resources
+@using RAPID_Angular.Helper
+
+
+<div class="row">
+    <div class="col-sm-9">
+        <grid-wrapper time-zone="@ValueFormat.TimeZone"
+                      items="cvPermission"
+                      ctrl-name="dgPermission"
+                      enabled="!Selected.AuthBuiltInAcc_"
+                      dg-setup="dgSetupPermission"
+                      column-definitions="partial_permission.dgc"
+                      form-name="partial_permission.perm.form"
+                      app-path="url.appPath"
+                      token-header="tokenHeader"
+                      cell-edit-ending="cellEditEnding(s, e)">
+        </grid-wrapper>
+        @*<div>
+            <p class="loading-status pull-left" style="margin-left:5px;" ng-if="loadingStatus">
+                <span class="glyphicon glyphicon-refresh glyphicon-refresh-animate"></span>
+                <span style="margin-left:5px;" ng-bind="loadingStatus"></span>
+            </p>
+        </div>*@
+    </div>
+</div>
+

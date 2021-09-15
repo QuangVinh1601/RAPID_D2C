@@ -1,0 +1,172 @@
+﻿@using RAPID_Angular.Resources
+@using RAPID_Angular.Helper
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <style>
+
+       
+
+    </style>
+</head>
+<body>
+    <form class="modal-content" style="width:800px;  font-size:12px;">
+        <div class="modal-header" >
+            <span>
+                {{ isCreateMode() ? "@Resource.msg_title_Insert_PolicyAttachment" : "@Resource.msg_title_Update_PolicyAttachment" }}
+            </span>
+            <button type="button" tabindex="-1" class="close" ng-click="onClickCancel(s,e)" ng-disabled="isUploadFile">&times;</button>
+        </div>
+        <div class="modal-body">
+            <div class="container" style="padding-right:0px">
+                <div class="row">
+                    {{ isCreateMode() ? "@Resource.lbl_AddNewRecord" : "@Resource.lbl_EditRecord" }}
+                </div>
+
+                @*Row 1 (Multi File Mode) Create*@
+                @*2.1.5.0 (2021-8-19)  Add Accept File Type*@
+                <div class="row" ng-if="isCreateMode() && syscfg.att_multi_file">
+                    <div class="col-sm-2">
+                        @Resource.lbl_FileName
+                    </div>
+                    <div class="col-sm-9" style="padding-right:3px;">
+                        <wj-list-box id="itemListBox"
+                                     items-source="files"
+                                     class="form-control2"
+                                     style="min-height:90px;max-height:150px;"
+                                     ng-disabled="isUploadFile || !partial_att.perm.u"
+                                     allow-add-new="false"
+                                     allow-delete="false">
+                            <wj-item-template>
+                                <div style="padding-bottom:3px; padding-top:3px;">
+                                    <table id="tbl-sel-item">
+                                        <tr>
+                                            <td style="padding-right:10px;" class="del-file-cross">
+                                                <span ng-click="onRemoveFile($item)">
+                                                    <i class="fa fa-times" aria-hidden="true"></i>
+                                                </span>
+                                            </td>
+                                            <td><span>{{$item.name}}</span></td>
+                                        </tr>
+                                    </table>
+                                </div>
+                            </wj-item-template>
+                        </wj-list-box>
+                    </div>
+                    <div class="col-sm-1" style="padding: 0px">
+                        <span type="button"
+                              class="btn btn-xs btn-file"
+                              ng-disabled="isUploadFile || !partial_att.perm.u">
+                            @Resource.btn_BrowseFile
+                            <input type="file"
+                                   id="file-input-multiple"
+                                   multiple
+                                   ng-disabled="!partial_att.perm.u"
+                                   accept="@ViewBag.AcceptFileType"
+                                   onclick="this.value=null;"
+                                   onchange="angular.element(this).scope().onSelectFiles(this)">
+                        </span>
+                    </div>
+                </div>
+
+                @*row 1 (Single File  Mode) Create*@
+                @*2.1.5.0 (2021-8-19)  Add Accept File Type*@
+                <div class="row" ng-if="isCreateMode() && !syscfg.att_multi_file">
+                    <div class="col-sm-2">
+                        @Resource.lbl_FileName
+                    </div>
+                    <div class="col-sm-10" style="padding-right: 0px">
+                        <div class="input-group" ng-if="isCreateMode()">
+                            <input type="text"
+                                   class="file-browser-txt"
+                                   ng-model="files.items[0].name"
+                                   readonly
+                                   ng-disabled="!partial_att.perm.u || isUploadFile">
+                            <label class="input-group-btn">
+                                <span class="btn btn-xs file-browser-btn"
+                                      ng-disabled="!partial_att.perm.u">
+                                    @Resource.btn_BrowseFile
+                                    <input type="file"
+                                           id="file-input"
+                                           style="display:none;"
+                                           accept="@ViewBag.AcceptFileType"
+                                           ng-disabled="!partial_att.perm.u  || isUploadFile"
+                                           onchange="angular.element(this).scope().onSelectFile(this)">
+                                </span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                @*Row 1 Edit Mode*@
+                <div class="row" ng-if="!isCreateMode()">
+                    <div class="col-sm-2">
+                        @Resource.lbl_FileName
+                    </div>
+                    <div class="col-sm-10" style="padding-right: 0px">
+                        <span class="form-control2"
+                              ng-bind="SubSelected.FileName">
+                        </span>
+                    </div>
+                </div>
+
+
+                @*row 2*@
+                <div class="row">
+                    <div class="col-sm-2">
+                        @Resource.lbl_Comments
+                    </div>
+                    <div class="col-sm-10" style="padding-right: 0px">
+                        <textarea rows="3" class="form-control2" ng-model="SubSelected.Comments" ng-model-options="{debounce: 200}" ng-disabled="!partial_att.perm.u || isUploadFile"></textarea>
+                    </div>
+                </div>
+
+                @*row 3*@
+                <div class="row">
+                    <div class="col-sm-2">
+                        @Resource.lbl_Location
+                    </div>
+                    <div class="col-sm-10" style="padding-right: 0px">
+                        <input class="form-control2"
+                               autocomplete="off"
+                               ng-model="SubSelected.Location"
+                               ng-model-options="{debounce: 200}"
+                               ng-disabled="!partial_att.perm.u || isUploadFile" />
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+        @*Footer*@ 
+        <div class="modal-footer">
+            <div class="row">
+                <div class="col-sm-10">
+                    <p class="loading-status pull-left" style="padding-left:15px;" ng-if="uploadFileStatus">
+                        <span class="glyphicon glyphicon-refresh glyphicon-refresh-animate"></span>
+                        <span style="margin-left:5px;" ng-bind="uploadFileStatus"></span>
+                    </p>
+                </div>
+                <div class="col-sm-2">
+                    <div class="btn-group-justified" role="group" id="cc_btn_grp">
+                        <div id="btn_confirm" class="btn-group" role="group">
+                            <button type="button" class="btn btn-xs" ng-click="onClickConfirm(s,e)" ng-disabled="!partial_att.perm.u || isUploadFile">
+                                @Resource.btn_Confirm
+                            </button>
+                        </div>
+                        <div id="btn_cancel" class="btn-group" role="group">
+                            <button type="button" class="btn btn-xs" ng-click="onClickCancel(s,e)" ng-disabled="isUploadFile">
+                                @Resource.btn_Cancel
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </form>
+</body>
+</html>
+
+
+

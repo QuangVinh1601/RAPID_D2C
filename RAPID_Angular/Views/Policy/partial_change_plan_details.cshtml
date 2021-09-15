@@ -1,0 +1,127 @@
+﻿
+@using RAPID_Angular.Resources
+@using RAPID_Angular.Helper
+
+<style>
+    #policy_change_plan_details .col-sm-1, .col-sm-2, .col-sm-3, .col-sm-4, .col-sm-5, .col-sm-6,
+    .col-sm-7, .col-sm-8, .col-sm-9, .col-sm-10, .col-sm-11, .col-sm-12 {
+        padding-left: 7px;
+    }
+
+     #policy_change_plan_details .row {
+        padding-left: 9px;
+    }
+   
+
+</style>
+
+
+<div id="policy_change_plan_details"  ng-class="{ 'pointer-disabled':  isZeroRecord() }">
+
+
+        <div class="row">
+            <div class="col-sm-12">
+                <div class="line-header">
+                    <span>@Resource.lbl_ChangePlanDetails</span>
+                </div>
+            </div>
+        </div>
+
+        <br />
+
+        @*row 1*@
+        <div class="row">
+            <div class="col-sm-2">
+                <span class="form-caption">@Resource.lbl_BenefitLevel </span>
+            </div>
+            <div class="col-sm-3">
+                <span class="form-control2" ng-bind="benlv.chgdetails3.benefit_level"> </span>
+            </div>
+            <div class="col-sm-2">
+                <button type="button"
+                        class="btn btn-padding btn-success"
+                        ng-click="onCancelChangePlan()"
+                        ng-disabled="!perm.u">
+                    <i class="fa fa-undo" aria-hidden="true" style="padding-right: 3px; font-size: 1em;"></i>
+                    @Resource.btn_CancelChangePlan
+                </button>
+            </div>
+        </div>
+
+        @*row 2*@
+        <div class="row">
+            <div class="col-sm-2">
+                <span class="form-caption">@Resource.lbl_Coverage </span>
+            </div>
+            <div class="col-sm-3">
+                <span class="form-control2" ng-bind="benlv.chgdetails3.coverage"> </span>
+            </div>
+            <div class="col-sm-2">
+                
+            </div>
+        </div>
+
+        @*row 3*@
+        <div class="row">
+            <div class="col-sm-2">
+                <span class="form-caption">@Resource.lbl_BenefitAmount </span>
+            </div>
+            <div class="col-sm-6">
+                <span class="form-control2" ng-bind="benlv.chgdetails3.sum_assured"> </span>
+            </div>
+            <div class="col-sm-2">
+               
+            </div>
+        </div>    
+
+
+        @*row 4*@
+        <div class="row">
+            <div class="col-sm-2">
+                <span class="form-caption">@Resource.lbl_EffectiveDate </span>
+            </div>
+            <div class="col-sm-3">
+                <span class="form-control2" ng-bind="benlv.chgdetails3.eff_date  | date: '@ValueFormat.AngularShortDate'  : '@ValueFormat.TimeZone'"> </span>
+            </div>
+        </div>
+
+
+
+        <br />
+        
+        <div class="row">
+            <div class="col-sm-12">
+                <div class="line-header">
+                    <span>@Resource.lbl_ChangeInsuredDetails</span>
+                </div>
+            </div>
+        </div>
+
+
+        <grid-wrapper id="insured_pending"
+                      time-zone="@ValueFormat.TimeZone"
+                      items="cv_insured_pending"
+                      ctrl-name="dgInsuredPending"
+                      dg-setup="dgSetupInsuredPending"
+                      @*context-menu="mnu_insured"
+                      menu-itm-fmt="menuItemFormatter(row)"*@
+                      column-definitions="insured_pending.dgc"
+                      form-name="insured_pending.perm.form"
+                      app-path="url.appPath"
+                      token-header="tokenHeader"
+                      itm-fmt="dgItemFormatter_InsuredPending(panel, r, c, cell)"
+                      @*sel-changing="dgSelectionChanging(s,e)"*@>
+        </grid-wrapper>
+      
+        
+       
+        <br />
+        <br />
+</div>
+
+
+
+
+
+
+  

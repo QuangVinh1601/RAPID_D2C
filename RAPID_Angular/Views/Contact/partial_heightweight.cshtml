@@ -1,0 +1,87 @@
+﻿@using RAPID_Angular.Helper
+@using RAPID_Angular.Resources
+
+<!DOCTYPE html>
+<!-- tooltip template for uib-tooltip -->
+<script type="text/ng-template" id="tooltip_heightweight.html">
+    <div style="text-align:left">
+        <span>
+            @Resource.lbl_Height {{Selected.Height || 0.00 | currency : @ValueFormat.AngularCurrency}} {{Selected.HeightUnit}}
+        </span>
+        <br />
+        <span>
+            @Resource.lbl_Weight {{Selected.Weight || 0.00 | currency : @ValueFormat.AngularCurrency}} {{Selected.WeightUnit}}
+        </span>
+    </div>
+</script>
+
+<style>
+    /*.mycontainer {
+        width: 400px;
+    }*/
+    .hrtoggle {
+        margin-top: 3px;
+        margin-bottom: 3px;
+    }
+  
+
+ 
+
+
+</style>
+
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+</head>
+<body >
+
+
+    <table id="referencenumber" class="expander" >
+        <tr>
+            <td><span class="form-control2 expander-control">@Resource.lbl_Height</span></td>
+            <td><input class="form-control2 expander-control"
+                       style="width:50px;" 
+                       autocomplete="off"
+                       ng-model="Selected.Height" 
+                       ng-model-options="{debounce: 200}" 
+                       ng-disabled="!perm.u" 
+                       currency-symbol=""
+                       ng-currency 
+                       fraction="2"/>
+            </td>
+            <td><select class="form-control2"
+                    ng-disabled="!perm.u"
+                    ng-model="Selected.HeightUnit"
+                    ng-options="x.value as x.value for x in lov_heightunit"></select>
+            </td>
+        </tr>
+        <tr>
+            <td><span class="form-control2 expander-control">@Resource.lbl_Weight</span></td>
+            <td><input class="form-control2 expander-control"
+                       style="width:50px;"
+                       autocomplete="off"
+                       ng-model="Selected.Weight"
+                       ng-model-options="{debounce: 200}"
+                       ng-disabled="!perm.u"
+                       currency-symbol=""
+                       ng-currency
+                       fraction="2" />
+            </td>
+            <td>
+                <select class="form-control2"
+                        ng-disabled="!perm.u"
+                        ng-model="Selected.WeightUnit"
+                        ng-options="x.value as x.value for x in lov_weightunit"></select>
+            </td>
+        </tr>
+    </table>
+
+  
+
+
+
+</body>
+</html>
+
+

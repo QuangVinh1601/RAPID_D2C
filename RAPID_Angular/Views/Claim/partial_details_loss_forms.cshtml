@@ -1,0 +1,330 @@
+﻿
+@using RAPID_Angular.Resources
+@using RAPID_Angular.Helper
+@*This is D2C Version*@
+<style>
+    
+    .generate-btn  {
+        /*font-size:14px;*/
+        display: inline;
+        width: 100%;
+        margin:auto;
+    }
+
+    .bottom {
+        position:absolute;
+        bottom:5px;
+        right:0px;
+    }
+
+    #loss_forms .col-sm-1 {
+        width: 12.5%
+    }
+
+    #loss_forms .col-sm-10 {
+        width: 75.0%
+    }
+
+    
+
+    #loss_forms .col-sm-3 {
+        width: 20.8333%
+    }
+
+    #loss_forms .col-sm-11 {
+        width: 87.5%
+    }
+
+   
+    .rba-amount-div {
+        display:inline-block;
+        width:12.5%
+    }
+
+    .rba-anniv-dt-div {
+        display:inline-block;
+        margin-left:15px;
+        width:82.5%
+    }
+
+    ul.indemnity-item {
+        list-style-type: none;
+        padding-inline-start: 5px;
+        padding-left: 5px;
+    }
+    
+     ul.indemnity-subitem {
+        list-style-type: disc;
+    }
+
+
+     .claim-amount-pecentage-1-div {
+        display:inline-block;
+        width:50.0%
+    }
+
+     .claim-amount-pecentage-2-div {
+        display:inline-block;
+        margin-left:15px;
+        width:40.0%
+    }	
+
+</style>
+<div id="loss_forms">
+
+    <div class="row">
+        <div class="col-sm-1" >
+            <span class="form-caption">@Resource.lbl_InsuredName</span>
+        </div>
+        <div class="col-sm-11">
+            <span class="form-control2" ng-bind="SelectedDetails.InsuredName"> </span>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-sm-1">
+            <span class="form-caption">@Resource.lbl_ClaimReceiveDate</span>
+        </div>
+        <div class="col-sm-3">
+            <date-input-popup model="SelectedDetails.ClaimReceiveDate"
+                              date-format="@ValueFormat.ShortDate"
+                              time-zone="@ValueFormat.TimeZone"
+                              enabled="perm.u"
+                              show-button-bar="true"
+                              allow-null="false"
+                              close-text="@Resource.btn_Close"
+                              clear-text="@Resource.btn_Clear"
+                              current-text="@Resource.btn_Today">
+        </div>
+        <div class="col-sm-1">
+            <span class="form-caption">@Resource.lbl_ClaimSubmitDate</span>
+        </div>
+        <div class="col-sm-3">
+            <date-input-popup model="SelectedDetails.ClaimSubmitDate"
+                              date-format="@ValueFormat.ShortDate"
+                              time-zone="@ValueFormat.TimeZone"
+                              enabled="perm.u"
+                              show-button-bar="true"
+                              allow-null="false"
+                              close-text="@Resource.btn_Close"
+                              clear-text="@Resource.btn_Clear"
+                              current-text="@Resource.btn_Today">
+        </div>
+        <div class="col-sm-1">
+            <span class="form-caption">@Resource.lbl_AccidentDate</span>
+        </div>
+        <div class="col-sm-3">
+            <div class="date-div">
+                <date-input-popup model="SelectedDetails.IncidentDate"
+                                  date-format="@ValueFormat.ShortDate"
+                                  time-zone="@ValueFormat.TimeZone"
+                                  enabled="perm.u"
+                                  show-button-bar="true"
+                                  allow-null="false"
+                                  close-text="@Resource.btn_Close"
+                                  clear-text="@Resource.btn_Clear"
+                                  current-text="@Resource.btn_Today">
+
+
+            </div>
+            <div class="time-div">
+                <!-- button value should store control name of wj-pop-up -->
+                <div class="input-group" style="width:100px">
+                    <input id="details_loss_IncidentDate"
+                           class="tm-popup-txt"
+                           readonly
+                           time-only-format
+                           placeholder="@ValueFormat.AngularTimePickerFormat"
+                           show-meridian="@ValueFormat.AngularMeridian"
+                           uib-timepicker-timezone="@ValueFormat.TimeZone"
+                           ng-model="SelectedDetails.IncidentDate"
+                           ng-disabled="!perm.u" />
+                    <span class="input-group-btn">
+                        <button class="btn btn-xs tm-popup-btn"
+                                type="button"
+                                value="loss_timepicker"
+                                ng-disabled="!perm.u"
+                                ng-click="clickTimePicker($event, SelectedDetails.IncidentDate)">
+                            <i class="glyphicon glyphicon-time"></i>
+                        </button>
+                    </span>
+                </div>
+                <wj-popup show-trigger="None"
+                          owner="#details_loss_IncidentDate"
+                          control="dialogs.loss_timepicker"
+                          hide-trigger="None"
+                          fade-in="false"
+                          fade-out="false">
+                    <div class="popover-content">
+                        <div uib-timepicker
+                             class="time-picker"
+                             uib-timepicker-timezone="@ValueFormat.TimeZone"
+                             ng-model="SelectedDetails.IncidentDate"
+                             hour-step="@ValueFormat.AngularTimePickerHourStep"
+                             minute-step="@ValueFormat.AngularTimePickerMinStep"
+                             show-meridian="@ValueFormat.AngularMeridian">
+                        </div>
+                        <div><hr style="margin:5px 0px" /></div>
+                        <div>
+                            <button type="button"
+                                    value="loss_timepicker"
+                                    class="btn btn-sm btn-success pull-right uib-close"
+                                    ng-click="clickTimePicker($event, SelectedDetails.IncidentDate)"
+                                    style="padding:3px 6px;margin-bottom:5px;">
+                                @Resource.btn_Close
+                            </button>
+                        </div>
+                    </div>
+                </wj-popup>
+               
+            </div>
+        </div>
+
+    
+
+    </div>
+
+    <div class="row">
+        <div class="col-sm-1">
+            @Resource.lbl_Description
+        </div>
+        <div class="col-sm-11" style="padding-right: 0px">
+            <textarea rows="4"
+                      class="form-control2"
+                      ng-model="SelectedDetails.Comments"
+                      ng-model-options="{debounce: 200}"
+                      ng-disabled="!perm.u"></textarea>
+        </div>
+    </div>
+
+
+    <!-- Scale of Indemnity -->
+    <div class="row" ng-if="is_indemnity" style="position:relative">
+        <div class="col-sm-1">
+            @Resource.lbl_ScaleOfIndemnity
+        </div>
+        <div class="col-sm-10" style="padding-right: 0px">
+            <div class="task-panel" style="height:75px;overflow-y:auto;" ng-disabled="!perm.u || !enableIndemnity()">
+                <ul class="indemnity-item">
+                    <li ng-repeat="y in indemnity_grp_filter">
+                        <span>{{y.Order}}.&nbsp;&nbsp;{{y.Group}}</span>
+                        <ul class="indemnity-subitem" ng-repeat="x in y.Items | filter:{ IsSelected: 'true' }">
+                            <li>{{x.SubItemDesc}} ({{x.Amount}}% @Resource.str_OfSumCovered)</li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <div class="col-sm-1 bottom">
+            <button class="btn btn-xs generate-btn"
+                    ng-if="is_indemnity"
+                    ng-disabled="!perm.u || !enableIndemnity()"
+                    ng-click="onOpenEditIndemnity()"
+                    type="button"> 
+                @Resource.btn_Select_Indemnity
+            </button>
+        </div>
+    </div>
+
+    <div class="row" ng-if="is_indemnity && (totalSum_Indemnity() > 0)">
+        <div class="col-sm-1">
+
+        </div>
+        <div class="col-sm-10">
+            <div class="pull-right">
+                <span style="font-weight:bold;padding-bottom:3px;padding-top:3px">
+                    @Resource.lbl_TotalSumCoveredPercentage&nbsp;{{totalSum_Indemnity() || 0.00 | currency : "" : syscfg.clm_amt_pct_dp}}%
+                </span>
+                <span ng-if="showDiffPerct()" class="blue-text" style="margin-left:7px">**</span>
+                <span ng-if="showDiffPerct()" class="gray-text">(@Resource.lbl_ActualPect&nbsp;{{SelectedDetails.ClaimAmountPercent || 0.00 | currency : "" : syscfg.clm_amt_pct_dp }}%)</span>
+            </div>
+        </div>
+        <div class="col-sm-1">
+
+        </div>
+    </div>
+
+
+    <div class="row" ng-if="is_indemnity">
+        <div class="col-sm-1">
+
+        </div>
+        <div class="col-sm-10">
+            <p ng-bind-html="tpd_Note()" style="margin-bottom: 3px"></p>
+        </div>
+        <div class="col-sm-1">
+
+        </div>
+    </div>
+
+  
+
+    <hr class="hr-rapid" ng-if="is_indemnity" />
+
+    <div class="row">
+        <div class="col-sm-1">
+            <span class="form-caption">@Resource.lbl_BenefitAmount</span>
+        </div>
+        <div class="col-sm-3">
+            <span class="form-control2" ng-bind="SelectedDetails.AmountPayable || 0.00 | currency : @ValueFormat.AngularCurrency" />
+        </div>
+        <div class="col-sm-1">
+            <span class="form-caption">
+               @Resource.lbl_ClaimAmountPercent
+            </span>
+        </div>
+        <div class="col-sm-3">
+            <div class="input-group" style="width:75%">
+                 @*2.1.3.0 (2021-5-18) Configurable Decimal Places*@ 
+                <input style="width:75px; text-align:right;"
+                       ng-model="SelectedDetails.ClaimAmountPercent"
+                       ng-model-options="{debounce: 200}"
+                       ng-change="onAmountPercentChanged()"
+                       currency-symbol=""
+                       ng-currency
+                       fraction="{{syscfg.clm_amt_pct_dp}}"
+                       @*ng-readonly="is_indemnity"*@
+                       ng-disabled="!perm.u" />
+                <span style="margin-left:3px">%</span>
+                <span ng-if="showDiffPerct()" class="blue-text" style="margin-left:7px" >**</span>
+                <span ng-if="showDiffPerct()" class="gray-text">({{totalSum_Indemnity() || 0.00 | currency : "" : syscfg.clm_amt_pct_dp }}%)</span>
+            </div>
+        </div>
+        <div class="col-sm-1">
+            <span class="form-caption">@Resource.lbl_TotalClaimAmount</span>
+        </div>
+        <div class="col-sm-3">
+            <span class="form-control2"
+                  ng-class="{'red-text': isExcessAmount()}"
+                  ng-bind="SelectedDetails.TotalClaimsAmount || 0.00 | currency : @ValueFormat.AngularCurrency" />
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-sm-1">
+            <span class="form-caption">@Resource.lbl_ClaimReminderAmount</span>
+        </div>
+        <div class="col-sm-7">
+            <div class="rba-amount-div">
+                <span ng-bind="indemnity.reminder_amount || 0.00 | currency : @ValueFormat.AngularCurrency" />
+            </div>
+            <div class="rba-anniv-dt-div">
+                <span class="gray-text" ng-if="indemnity.pol_anniversary_date">
+                    ( @Resource.lbl_PolicyAnniversary {{indemnity.pol_anniversary_date}} )
+                </span>
+            </div>
+        </div>
+        <div class="col-sm-1">
+        </div>
+        <div class="col-sm-3">
+        </div>
+    </div>
+
+    <!-- Dummy-->
+    <div ng-style="{height : ( lossFormDummyHeight() + 'px' ) }">
+
+    </div>
+
+
+</div>
+

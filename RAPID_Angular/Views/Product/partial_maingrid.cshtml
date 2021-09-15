@@ -1,0 +1,49 @@
+﻿@using RAPID_Angular.Resources
+@using RAPID_Angular.Helper
+
+
+<!--Information -->
+<div style="float:left;font-size:14px;">
+    <span>@Resource.info_Product - </span>
+    <span ng-bind="Selected.ProductCode"> </span>
+</div>
+
+<!-- Paging -->
+@Html.Partial("../Shared/__Paging")
+<hr />
+
+
+<!-- MainGrid -->
+<grid-wrapper id="product"
+              time-zone="@ValueFormat.TimeZone"
+              context-menu="mnu_cnt"
+              menu-itm-fmt="menuItemFormatter(row)"
+              items="cvPaging"
+              ctrl-name="mainGrid"
+              column-definitions="dgColumns"
+              app-path="url.appPath"
+              token-header="tokenHeader"
+              form-name="perm.form"
+              dg-setup="dgSetup"
+              lock-screen="lockScreen"
+              itm-fmt="dgItemFormatter(panel, r, c, cell)"
+              sel-changed="dgSelectionChanged(s,e)"
+              sel-changing="dgSelectionChanging(s,e)">
+</grid-wrapper>
+
+
+<!-- Context Menu -->
+<wj-menu id="mnu_cnt"
+         ng-show="false"
+         display-member-path="header"
+         item-clicked="onClickContextMenu(s, e)">
+</wj-menu>
+
+ <!--Copy Product -->
+<wj-popup show-trigger="None"
+          control="copy.control"
+          hide-trigger="None"
+          fade-in="false"
+          fade-out="false">
+    <ng-include src="'@Url.Content("~/Product/LoadPartialView?form=edit_copyproduct")'"></ng-include>
+</wj-popup>

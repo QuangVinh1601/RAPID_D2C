@@ -1,0 +1,221 @@
+﻿@using RAPID_Angular.Resources
+@using RAPID_Angular.Helper
+@using RAPID_Angular.Models
+
+@Html.AntiForgeryToken()
+@Html.Hidden("__Rapid_Par1", (object)ViewBag.Parameter1)
+@Html.Hidden("__Rapid_Par2", (object)ViewBag.Parameter2)
+
+<!DOCTYPE html>
+
+<html>
+<head>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width" />
+    @*<link rel="shortcut icon" href="~/images/rapid1.ico" type="image/x-icon" />*@
+    @*<link rel="SHORTCUT ICON" href=@Url.Content("~/images/rapid1.ico") type="image/x-icon" />*@
+    <link rel="icon" type="image/png" href="@( (ViewBag.BaseUrl != null) ? Html.Raw(ViewBag.BaseUrl + @Url.Content("~/images/Rapid-icon-2020.png")) : Html.Raw("../images/Rapid-icon-2020.png"))" sizes="96x96" />
+
+    @*<link rel="icon"  type="image/png" href=@Url.Content("~/images/rapid_icon.png")/>*@
+    <title>@ViewBag.Title</title>
+
+    <link href="~/Content/rapid_bundle.css" rel="stylesheet" />
+
+    @Scripts.Render("~/Scripts/jquery")
+    @Scripts.Render("~/Scripts/bootstrap")
+
+
+    @*angulajs script should be loaded after jquery*@
+    @if (@RapidHelper.IsDebug()) {
+        <script src="~/scripts/angular.js"></script>
+        <script src="~/Scripts/angular-animate.js"></script>
+        <script src="~/Scripts/angular-sanitize.js"></script>
+    }
+    else {
+        <script src="~/scripts/angular.min.js"></script>
+        <script src="~/Scripts/angular-animate.min.js"></script>
+        <script src="~/Scripts/angular-sanitize.min.js"></script>
+    }
+
+    @Scripts.Render("~/Scripts/wijmo")
+    @Scripts.Render("~/Scripts/angularjs_home")
+    @Scripts.Render("~/Scripts/angularjs_services")
+
+    @Scripts.Render("~/Scripts/aes")
+
+    <style>
+
+        .form-control3 {
+            display: inline-block;
+            font-size: 12px;
+            vertical-align: middle;
+        }
+
+        .form-control2 {
+            display: inline-block;
+            width: 100%;
+            vertical-align: middle;
+        }
+
+        .row {
+            margin-top: 4px;
+            margin-bottom: 4px;
+            margin-right: 0px;
+        }
+
+        .col-sm-1, .col-sm-2, .col-sm-3, .col-sm-4, .col-sm-5, .col-sm-6,
+        .col-sm-7, .col-sm-8, .col-sm-9, .col-sm-10, .com-sm-11, .col-sm-12 {
+            padding-right: 0px;
+        }
+
+
+        .container {
+            width: 97%;
+        }
+
+        .modal-header {
+            padding: 5px;
+        }
+
+        .modal-footer {
+            padding: 5px;
+        }
+
+
+        #btn-login.btn {
+            vertical-align: middle;
+            color: white;
+            background-color: #057eb2;
+            border-color: #057eb2;
+        }
+
+
+            #btn-login.btn:hover:not([disabled]) {
+                color: white;
+                background-color: #118cc1;
+                border-color: #118cc1;
+            }
+
+
+            #btn-login.btn:disabled {
+            }
+
+
+        body {
+            padding-top: 40px;
+            padding-bottom: 40px;
+            background-color: white;
+        }
+
+        .form-signin {
+            max-width: 330px;
+            padding: 15px;
+            margin: 0 auto;
+        }
+
+            .form-signin .form-signin-heading,
+            .form-signin .checkbox {
+                margin-bottom: 10px;
+            }
+
+            .form-signin .form-control {
+                position: relative !important;
+                height: auto !important;
+                -webkit-box-sizing: border-box !important;
+                box-sizing: border-box !important;
+                padding: 10px !important;
+                font-size: 16px !important;
+                border-color: #ccc !important;
+            }
+
+                .form-signin .form-control:focus {
+                    z-index: 2;
+                }
+
+            .form-signin input {
+                margin-bottom: -1px;
+                border-bottom-right-radius: 0;
+                border-bottom-left-radius: 0;
+            }
+
+        footer {
+            padding-top: 3rem;
+            padding-bottom: 3rem;
+        }
+
+            footer p {
+                margin-bottom: .25rem;
+            }
+
+            footer .versionline {
+                background-color: #2997c8;
+                color: white;
+                font-size: 15px;
+                padding: 5px 5px;
+            }
+
+
+        .svg {
+            height: 97.5px;
+            width: 450px;
+            padding: 0px;
+        }
+
+            .svg path {
+            }
+    </style>
+
+
+</head>
+<body ng-app="app" ng-controller="appCtrlHome" ng-cloak ng-keydown="keyPress($event)">
+
+    <div class="container">
+        <div ng-style="{padding : ( formPadding + 'px 0px' ) }">
+            <div class="form-signin">
+                @*<h2 class="form-signin-heading">Please sign in</h2>*@
+                <label for="Selected.LoginName" class="sr-only">@Resource.lbl_LoginName</label>
+                <input ng-disabled="loginInProgress" ng-model="Selected.LoginName" class="form-control" autocomplete="off" placeholder="@SearchField.StringRemoveColon(@Resource.lbl_LoginName)">
+                <label for="Selected.Password" class="sr-only">@Resource.lbl_Password</label>
+                <input type="password" ng-disabled="loginInProgress" ng-model="Selected.Password" class="form-control" autocomplete="off" placeholder="@SearchField.StringRemoveColon(@Resource.lbl_Password)">
+                <br style="line-height:0.715;" />
+                @*<span class="text-danger" ng-hide="!InValid">@Resource.msg_msg_LoginFail</span>*@
+                <span class="text-danger form-signin-invalid-msg"> {{ InValid ? "@Resource.msg_msg_LoginFail" : "&nbsp;" }}</span>
+                <br style="line-height:0.715;" />
+                <button id="btn-login" class="btn btn-lg btn-block" ng-click="submitLogin()" ng-disabled="loginInProgress">
+                    <span style="margin: 0px 3px;" ng-show="loginInProgress">
+                        <i class="fa fa-circle-o-notch fa-spin fa-fw"></i>
+                    </span>
+                    @Resource.btn_Login
+                </button>
+            </div>
+        </div>
+
+        <footer class="text-muted">
+            <div class="container">
+                <br />
+                <br />
+                <p class="float-left">
+                    <a href="@Resource.link_RemarkGrpWebAddress">
+                        @*<img class="svg" src="~/images/ReMark_Logo_New.svg" />*@
+                        <img class="svg" src="~/images/Rapid-Logo-Family-2020.svg" />
+                    </a>
+                </p>
+                <p class="versionline">
+                    &nbsp;@LogFile.RapidVersionLine()
+                </p>
+            </div>
+        </footer>
+    </div>
+</body>
+
+
+@*Confirm Dialog Box*@
+<wj-popup show-trigger="None"
+          control="dialogs.confirm"
+          hide-trigger="Click"
+          fade-in="false"
+          fade-out="false">
+    <ng-include src="'@Url.Content("~/Home/confirmDialog")'"></ng-include>
+</wj-popup>
+
+</html>

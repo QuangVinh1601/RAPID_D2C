@@ -1,0 +1,46 @@
+﻿@using RAPID_Angular.Resources
+@using RAPID_Angular.Helper
+@{
+    Layout = "~/Views/Shared/__Layout.cshtml";
+}
+<style>
+    .jumbotron {
+      font-size: 21px;
+      font-weight: 200;
+      line-height: 2.1428571435;
+      color: inherit;
+      padding: 10px 0px;
+    }
+    .masthead, .body-content {
+      padding-left: 15px;
+      padding-right: 15px;
+    }
+    .jumbotron {
+      text-align: center;
+      background-color: transparent;
+    }
+    .jumbotron .btn {
+      font-size: 21px;
+      padding: 14px 24px;
+    }
+    .green {color:#5cb85c;}
+    .orange {color:#f0ad4e;}
+    .red {color:#d9534f;}
+
+    h1 {
+        font-weight: bold;
+    }
+
+</style>
+<div style="font-size:16px;">
+    <br />
+    <br />
+    <br />
+    <br />
+    <div class="container">
+        <div class="jumbotron">
+            <h1><i class="fa fa-exclamation-triangle orange"></i>&nbsp;@Resource.str_InternalAccess</h1>
+            <p class="lead"><em><span>@ViewBag.ModuleName @Resource.str_Module</span></em>&nbsp;@Resource.str_InternalAccessDetails</p>
+        </div>
+    </div>
+</div>

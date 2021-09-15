@@ -1,0 +1,49 @@
+﻿@using RAPID_Angular.Resources
+@using RAPID_Angular.Helper
+<div id="sfu-delete-records" ng-if="deleteMode">
+    <div class="row">
+        <div class="col-sm-3">
+            <span>
+                <a style="text-decoration: underline;"
+                   a-disabled="!perm.d || isRunning"
+                   ng-click="onSelectAll()">@Resource.btn_SelectAll</a>
+            </span>
+            &nbsp;&nbsp;&nbsp;&nbsp;
+            <span>
+                <a style="text-decoration: underline;"
+                   a-disabled="!perm.d || isRunning"
+                   ng-click="onUnselectAll()">@Resource.btn_UnselectAll</a>
+            </span>
+        </div>
+        <div class="col-sm-3">
+            <span>
+                <a style="text-decoration: underline;"
+                   class="green-link"
+                   a-disabled="!perm.d || isRunning"
+                   ng-click="onDeleteSelected()">
+                    @Resource.btn_DeleteSelectedRecords ({{getCountSelected()| number}})
+                </a>
+            </span>
+        </div>
+        <div class="col-sm-3">
+            <span>
+                <a style="text-decoration: underline;"
+                   class="blue-link"
+                   a-disabled="!perm.d || isRunning"
+                   ng-click="onDeleteAll()">
+                    @Resource.btn_DeleteAllRecords ({{getCount() | number}})
+                </a>
+            </span>
+        </div>
+        <div class="col-sm-3">
+            <div style="float:right;">
+                <span>
+                    <a style="text-decoration: underline;"
+                       class="pink-link"
+                       a-disabled="!perm.d || isRunning"
+                       ng-click="onReturnDetailsScreen()">@Resource.btn_ReturnToDetailsScreen</a>
+                </span>
+            </div>
+        </div>
+    </div>
+</div>

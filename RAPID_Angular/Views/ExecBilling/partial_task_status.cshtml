@@ -1,0 +1,94 @@
+﻿@using RAPID_Angular.Resources
+@using RAPID_Angular.Helper
+
+<style>
+     table.billing_status td {
+        padding: 0px 25px 0px 0px;
+        color: dimgrey;
+        overflow: hidden;
+        /*display: inline-block;*/
+        text-overflow:ellipsis;
+        white-space:nowrap;
+        /*width:100%;*/
+        vertical-align: middle;
+    }
+    #billing_progress.progress {
+        margin-bottom: 10px;
+    }
+
+</style>
+<div class="task-panel">
+    <div class="line-header">
+        <span>{{lineHeaderStatus}}</span>
+    </div>
+    <div class="row task-row">
+        <div class="col-sm-1" style="width:4.1667%;"></div>
+        <div class="col-sm-4" style="width:29.1667%;">
+            <span class="form-caption">@Resource.lbl_Status </span>
+        </div>
+        <div class="col-sm-7" style="width:62.5%">
+            <span class="form-control2">{{tps.processStatus}}</span>
+        </div>
+        <div class="col-sm-1" style="width:4.1667%;"></div>
+    </div>
+    <div class="row task-row" >
+        <div class="col-sm-1" style="width:4.1667%;"></div>
+        <div class="col-sm-4" style="width:29.1667%;">
+            <span class="form-caption">@Resource.lbl_StartProcessTime </span>
+        </div>
+        <div class="col-sm-7" style="width:62.5%">
+            <span class="form-control2">{{tps.startTime | date: '@ValueFormat.AngularLongDate' : '@ValueFormat.TimeZone' }}</span>
+        </div>
+        <div class="col-sm-1" style="width:4.1667%;"></div>
+    </div>
+    <br ng-if="!tps.progressDescription" />
+    <div class="row">
+        <div class="col-sm-1"></div>
+        <div class="col-sm-10">
+            <p class="loading-status pull-left" style="padding:0px;margin:0px;" ng-if="tps.progressDescription">
+                <span class="glyphicon glyphicon-refresh glyphicon-refresh-animate" ng-if="tps.percentage  < 100"></span>
+                <span style="margin-left:5px;" ng-bind="tps.progressDescription"></span>
+            </p>
+        </div>
+        <div class="col-sm-1"></div>
+    </div>
+    <div class="row">
+        <div class="col-sm-1"></div>
+        <div class="col-sm-10">
+            <div id="billing_progress" class="progress">
+                <div class="progress-bar progress-bar-info progress-bar-striped" 
+                     role="progressbar" 
+                     aria-valuenow="{{getPercentage()}}" 
+                     aria-valuemin="0" 
+                     aria-valuemax="100" 
+                     ng-style="{width : ( getPercentage() + '%' ) }">
+                    <span class="progress-percentage" ng-if="tps.percentage  > 0">{{getPercentage()}}%</span>
+                </div>
+            </div>
+        </div>
+        <div class="col-sm-1"></div>
+    </div>
+    <div class="row">
+        <div class="col-sm-1"></div>
+        <div class="col-sm-10">
+            <table class="billing_status">
+                <tr>
+                    <td><span ng-if="tps.billingStatus>=1">@Resource.status_NewPolicyBillingCompleted</span></td>
+                    <td></td>
+                    <td><span ng-if="tps.billingStatus>=2">@Resource.status_NewPolicyBillingRebillCompleted</span></td>
+                </tr>
+                <tr>
+                    <td><span ng-if="tps.billingStatus>=3">@Resource.status_SubsequentBillingCompleted</span></td>
+                    <td></td>
+                    <td><span ng-if="tps.billingStatus>=4">@Resource.status_SubsequentBillingRebillCompleted</span></td>
+                </tr>
+                <tr>
+                    <td><span ng-if="tps.billingStatus>=5">@Resource.status_DebitAdjustmentCompleted</span></td>
+                    <td></td>
+                    <td><span ng-if="tps.billingStatus>=6">@Resource.status_CreditAdjustmentCompleted</span></td>
+                </tr>
+            </table>
+        </div>
+        <div class="col-sm-1"></div>
+    </div>
+</div>

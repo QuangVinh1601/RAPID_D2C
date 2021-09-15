@@ -1,0 +1,178 @@
+﻿@using RAPID_Angular.Resources
+@using RAPID_Angular.Helper
+@{
+    Layout = "~/Views/Shared/__Layout.cshtml";
+}
+<style>
+     .generate-btn  {
+            /*font-size:14px;*/
+            display: inline;
+            width: 50%;
+            margin:auto;
+        }
+      .bottom {
+          position:absolute;
+          bottom:0;
+          right:0;
+      }
+
+      #CorrespondenceContainer.panel-container-vertical {
+      display: flex;
+      flex-direction: column;
+      /*height: 700px;*/
+      height: 75%;
+      /*border: 1px solid silver;*/
+      overflow: hidden;
+    }
+
+    #CorrespondencePanelTop.panel-top {
+      flex: 0 0 auto;
+      /* only manually resize */
+      /*padding: 10px;*/
+      height: 250px;
+      width: 100%;
+      /*white-space: nowrap;
+      background: #838383;
+      color: white;*/
+    }
+
+    #CorrespondencePanelBottom.panel-bottom {
+      flex: 1 1 auto;
+      /* resizable */
+      /*padding: 10px;*/
+      min-height: 200px;
+      /*background: #eee;*/
+    }
+
+    .col-sm-3, .col-sm-6, .col-sm-9, .col-sm-12 {
+        padding-left: 15px;
+    }
+
+
+</style>
+<div ng-app="app" ng-controller="appCtrlCorrespondence">
+    <br />
+    <br />
+
+    <div id="CorrespondenceContainer" class="panel-container-vertical">
+
+        <!-- Correpondence Generate -->
+        <div id="CorrespondencePanelTop" class="panel-top">
+            <div class="row" id="correspondence_select" >
+                <div class="col-sm-3" style="width:30.0%">
+                    <span>@Resource.lbl_CorrespondenceType</span>
+                    &nbsp;&nbsp;
+                    <span>(@Resource.lbl_ShowAllTypes</span>
+                    <input type="checkbox"
+                           style="margin-top:2px;"
+                           ng-disabled="!perm.u || isRunning"
+                           ng-change="onClickShowAllTypes()"
+                           ng-model="event.showAllTypes" />
+                    <span>)</span>
+                </div>
+                <div class="col-sm-6" style="width:45.0%">
+                    <select class="form-control2"
+                            select-place-holder="@Resource.str_Correspondence_PlaceHolder|lov_correspondence"
+                            ng-change="onChangeCorrespondenceType()"
+                            ng-model="event.correspondenceType"
+                            ng-disabled="!perm.u ||  isRunning || event.showAllTypes"
+                            ng-options="x as x for x in lov_correspondence"></select>
+                </div>
+                <div class="col-sm-3" style="width:25.0%">
+                    <!-- Bug fix for Chrome -->
+                    <input type="checkbox"
+                           style="margin-top:2px;"
+                           ng-disabled="!perm.u || isRunning"
+                           ng-change="onClickShowZeroRecords()"
+                           ng-model="event.showZeroRecords" />
+                    <span>@Resource.lbl_ShowZeroRecords</span>
+                </div>
+            </div>
+
+            <div class="row" id="correspondence_list" style="position:relative">
+                <div class="col-sm-9">
+                    @Html.Partial("partial_maingrid")
+                </div>
+                <div class="col-sm-3 bottom">
+                     @*2.0.2 (2018-10-10)  Fix Bug*@  
+                    <button type="button"
+                            style="font-size: 14px"
+                            class="btn btn-xs generate-btn"
+                            ng-click="onClickRun(s,e)"
+                            ng-disabled="!perm.u || isRunning || !getCountSelectedPrint() ">
+                        @Resource.btn_Generate
+                    </button>
+                </div>
+            </div>
+
+            <div ng-if="loadingStatus">
+                <div class="row" style="margin-top:15px;">
+                    <div class="col-sm-12">
+                        <p class="loading-status pull-left" style="padding:0px;margin:0px;">
+                            <span class="glyphicon glyphicon-refresh glyphicon-refresh-animate" ng-if="loadingStatus"></span>
+                            <span style="margin-left:5px;" ng-bind="loadingStatus"></span>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- splitter -->
+        <div class="splitter-horizontal">
+        </div>
+
+
+        <!-- Correspondence History -->
+        <div id="CorrespondencePanelBottom" class="panel-bottom">
+            <div class="row">
+                <div class="col-sm-3">
+                    <span>
+                        <a style="text-decoration: underline;"
+                           a-disabled="!perm.u || isRunning"
+                           ng-click="onSelectAll()">@Resource.btn_SelectAll</a>
+                    </span>
+                    &nbsp;&nbsp;&nbsp;&nbsp;
+                    <span>
+                        <a style="text-decoration: underline;"
+                           a-disabled="!perm.u || isRunning"
+                           ng-click="onUnselectAll()">@Resource.btn_UnselectAll</a>
+                    </span>
+                </div>
+                <div class="col-sm-3">
+                    <span>
+                        <a style="text-decoration: underline;"
+                           class="green-link"
+                           a-disabled="!perm.u || isRunning"
+                           ng-click="onClearSelected()">
+                            @Resource.btn_ClearCorrespondence ({{getCountSelected()| number}})
+                        </a>
+                    </span>
+                </div>
+                <div class="col-sm-3">
+                    <span>
+                        <a style="text-decoration: underline;"
+                           class="blue-link"
+                           a-disabled="!perm.u || isRunning"
+                           ng-click="onClearAll()">
+                            @Resource.btn_ClearAllSearchCorrespondence_ ({{getCount() | number}})
+                        </a>
+                    </span>
+                </div>
+                <div class="col-sm-3">
+
+                </div>
+            </div>
+
+            <!-- History -->
+            <div class="row">
+                <div class="col-sm-12">
+                    @Html.Partial("partial_history")
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- app scripts and styles -->
+    @Scripts.Render("~/Scripts/angularjs_correspondence")
+</div>

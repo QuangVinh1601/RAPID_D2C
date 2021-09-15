@@ -1,0 +1,3906 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="info_Policy" xml:space="preserve">
+    <value>Policy</value>
+    <comment>保单</comment>
+  </data>
+  <data name="lbl_AccountHolder" xml:space="preserve">
+    <value>Acc Holder:</value>
+  </data>
+  <data name="lbl_AccountHolderId" xml:space="preserve">
+    <value>Acc Holder ID:</value>
+  </data>
+  <data name="lbl_AccountNum" xml:space="preserve">
+    <value>Acc Number:</value>
+    <comment>账户号码</comment>
+  </data>
+  <data name="lbl_AccountType" xml:space="preserve">
+    <value>Acc Type:</value>
+    <comment>账户类别</comment>
+  </data>
+  <data name="lbl_ApplicationDate" xml:space="preserve">
+    <value>App Rcvd Date:</value>
+  </data>
+  <data name="lbl_ApplicationReceived" xml:space="preserve">
+    <value>Application Received:</value>
+  </data>
+  <data name="lbl_ApplicationTitle" xml:space="preserve">
+    <value>R a P I D</value>
+    <comment>Responder 2</comment>
+  </data>
+  <data name="lbl_BankCode" xml:space="preserve">
+    <value>Bank Code:</value>
+  </data>
+  <data name="lbl_BenefitLevel" xml:space="preserve">
+    <value>Benefit Level:</value>
+  </data>
+  <data name="lbl_BillToDate" xml:space="preserve">
+    <value>Bill To Date:</value>
+  </data>
+  <data name="lbl_BirthDate" xml:space="preserve">
+    <value>Birth Date:</value>
+  </data>
+  <data name="lbl_BranchCode" xml:space="preserve">
+    <value>Branch Code:</value>
+  </data>
+  <data name="lbl_CampaignCode" xml:space="preserve">
+    <value>Campaign:</value>
+  </data>
+  <data name="lbl_CancelDate" xml:space="preserve">
+    <value>Cancel Date:</value>
+  </data>
+  <data name="lbl_CancelNotificationDate" xml:space="preserve">
+    <value>Cancel Notif. Date:</value>
+  </data>
+  <data name="lbl_CancelReason" xml:space="preserve">
+    <value>Cancel Reason:</value>
+  </data>
+  <data name="lbl_CardExpDate" xml:space="preserve">
+    <value>Card Exp Date:</value>
+  </data>
+  <data name="lbl_CorrespondenceType" xml:space="preserve">
+    <value>Correspondence Type:</value>
+  </data>
+  <data name="lbl_Coverage" xml:space="preserve">
+    <value>Coverage:</value>
+  </data>
+  <data name="lbl_Created" xml:space="preserve">
+    <value>Created:</value>
+  </data>
+  <data name="lbl_CreatedBy" xml:space="preserve">
+    <value>Created By:</value>
+  </data>
+  <data name="lbl_EffectiveDate" xml:space="preserve">
+    <value>Effective Date:</value>
+    <comment>生效日期</comment>
+  </data>
+  <data name="lbl_ExpirationDate" xml:space="preserve">
+    <value>Expiry Date:</value>
+  </data>
+  <data name="lbl_GrossPremium" xml:space="preserve">
+    <value>Gross Premium:</value>
+  </data>
+  <data name="lbl_infobar_count" xml:space="preserve">
+    <value>Count: </value>
+    <comment>数量：</comment>
+  </data>
+  <data name="lbl_IntegrationId" xml:space="preserve">
+    <value>ID No.:</value>
+    <comment>身份证号码</comment>
+  </data>
+  <data name="lbl_IssueDate" xml:space="preserve">
+    <value>Issue Date:</value>
+  </data>
+  <data name="lbl_PaidToDate" xml:space="preserve">
+    <value>Paid To Date:</value>
+  </data>
+  <data name="lbl_PaymentFrequency" xml:space="preserve">
+    <value>Payment Freq.:</value>
+  </data>
+  <data name="lbl_PolicyAge" xml:space="preserve">
+    <value>Policy Age (Mths):</value>
+  </data>
+  <data name="lbl_PolicyHolderName" xml:space="preserve">
+    <value>Name:</value>
+    <comment>投保人</comment>
+  </data>
+  <data name="lbl_PolicyId" xml:space="preserve">
+    <value>Responder ID:</value>
+  </data>
+  <data name="lbl_PolicyNumber" xml:space="preserve">
+    <value>Policy Number:</value>
+    <comment>保单编号</comment>
+  </data>
+  <data name="lbl_ProductCode" xml:space="preserve">
+    <value>Product Code:</value>
+    <comment>产品</comment>
+  </data>
+  <data name="lbl_RerateType" xml:space="preserve">
+    <value>Rerate Type:</value>
+  </data>
+  <data name="lbl_SalesOrderDate" xml:space="preserve">
+    <value>Sales Date:</value>
+  </data>
+  <data name="lbl_Status" xml:space="preserve">
+    <value>Status:</value>
+    <comment>状态</comment>
+  </data>
+  <data name="lbl_ToBeRefund" xml:space="preserve">
+    <value>Refund:</value>
+  </data>
+  <data name="lbl_TotalBillingAmount" xml:space="preserve">
+    <value>Total Billing Amt.:</value>
+  </data>
+  <data name="lbl_TotalBills" xml:space="preserve">
+    <value>Total Bills:</value>
+  </data>
+  <data name="lbl_TotalCreditAmount" xml:space="preserve">
+    <value>Total Credit Amt.:</value>
+  </data>
+  <data name="lbl_TotalPaidAmount" xml:space="preserve">
+    <value>Total Paid Amt.:</value>
+  </data>
+  <data name="lbl_Updated" xml:space="preserve">
+    <value>Updated:</value>
+    <comment>最后更新日期</comment>
+  </data>
+  <data name="lbl_UpdatedBy" xml:space="preserve">
+    <value>Updated By:</value>
+    <comment>跟进人 </comment>
+  </data>
+  <data name="lbl_XRefPolicyNumber" xml:space="preserve">
+    <value>X Reference Policy No.:</value>
+  </data>
+  <data name="msg_msg_Search_NullSelectField" xml:space="preserve">
+    <value>You should choose selection Field Name.</value>
+    <comment>请选择字段名称。</comment>
+  </data>
+  <data name="msg_msg_Search_NullSelectParameter" xml:space="preserve">
+    <value>You should input selection Parameter.</value>
+  </data>
+  <data name="msg_title_QuickSearch" xml:space="preserve">
+    <value>Quick Search</value>
+    <comment>快速检索</comment>
+  </data>
+  <data name="tab_Activity" xml:space="preserve">
+    <value>Activity</value>
+    <comment>日志</comment>
+  </data>
+  <data name="tab_Attachment" xml:space="preserve">
+    <value>Attachment</value>
+    <comment>附件</comment>
+  </data>
+  <data name="tab_Billing" xml:space="preserve">
+    <value>Billing (过账)</value>
+    <comment>过账</comment>
+  </data>
+  <data name="tab_CustomerService" xml:space="preserve">
+    <value>Customer Service</value>
+    <comment>客户服务</comment>
+  </data>
+  <data name="tab_InsuredAndBeneficiary" xml:space="preserve">
+    <value>Insured and Beneficiary</value>
+    <comment>受益人及受保人</comment>
+  </data>
+  <data name="tab_Transaction" xml:space="preserve">
+    <value>Transaction</value>
+    <comment>交易项目</comment>
+  </data>
+  <data name="tab_Details" xml:space="preserve">
+    <value>Details</value>
+    <comment>详情</comment>
+  </data>
+  <data name="dgc_Created" xml:space="preserve">
+    <value>Created</value>
+  </data>
+  <data name="dgc_ActivityType" xml:space="preserve">
+    <value>Activity Type</value>
+  </data>
+  <data name="dgc_AdjustmentReason" xml:space="preserve">
+    <value>Adjustment Reason</value>
+  </data>
+  <data name="dgc_Amount" xml:space="preserve">
+    <value>Amount</value>
+  </data>
+  <data name="dgc_BillDateFrom" xml:space="preserve">
+    <value>Bill Date From</value>
+  </data>
+  <data name="dgc_BillDateTo" xml:space="preserve">
+    <value>Bill Date To</value>
+  </data>
+  <data name="dgc_BillingType" xml:space="preserve">
+    <value>Billing Type</value>
+  </data>
+  <data name="dgc_BillMethod" xml:space="preserve">
+    <value>Bill Method</value>
+  </data>
+  <data name="dgc_CampaignName" xml:space="preserve">
+    <value>Campaign Name</value>
+  </data>
+  <data name="dgc_CreatedBy" xml:space="preserve">
+    <value>Created By</value>
+  </data>
+  <data name="dgc_Description" xml:space="preserve">
+    <value>Description</value>
+  </data>
+  <data name="dgc_ExchangeDate" xml:space="preserve">
+    <value>Exchange Date</value>
+  </data>
+  <data name="dgc_FieldName" xml:space="preserve">
+    <value>Field Name</value>
+  </data>
+  <data name="dgc_NewValue" xml:space="preserve">
+    <value>New Value</value>
+  </data>
+  <data name="dgc_Notes" xml:space="preserve">
+    <value>Notes</value>
+  </data>
+  <data name="dgc_OldValue" xml:space="preserve">
+    <value>Old Value</value>
+  </data>
+  <data name="dgc_PaymentFrequency" xml:space="preserve">
+    <value>Payment Freq</value>
+  </data>
+  <data name="dgc_RebillFlag" xml:space="preserve">
+    <value>Rebill Flag</value>
+  </data>
+  <data name="dgc_TMCode" xml:space="preserve">
+    <value>TM Code</value>
+  </data>
+  <data name="dgc_Updated" xml:space="preserve">
+    <value>Updated</value>
+  </data>
+  <data name="dgc_UpdatedBy" xml:space="preserve">
+    <value>Updated By</value>
+  </data>
+  <data name="dgc_AccountNumber" xml:space="preserve">
+    <value>Acc Number</value>
+  </data>
+  <data name="dgc_BankRejectReason" xml:space="preserve">
+    <value>Bank Rejected Reason</value>
+  </data>
+  <data name="dgc_BankTransactionAmount" xml:space="preserve">
+    <value>Bank Transaction Amount</value>
+  </data>
+  <data name="dgc_BillPeriod" xml:space="preserve">
+    <value>Bill Period</value>
+  </data>
+  <data name="dgc_CardExpiryDate" xml:space="preserve">
+    <value>Card Exp. Date</value>
+  </data>
+  <data name="dgc_CommissionFee" xml:space="preserve">
+    <value>Commission Fee</value>
+  </data>
+  <data name="dgc_CommissionRate" xml:space="preserve">
+    <value>Commission Rate (%)</value>
+  </data>
+  <data name="dgc_PaymentStatus" xml:space="preserve">
+    <value>Payment Status</value>
+  </data>
+  <data name="dgc_PolicyAge" xml:space="preserve">
+    <value>Policy Age (Mths)</value>
+  </data>
+  <data name="dgc_PremiumDeductedDate" xml:space="preserve">
+    <value>Premium Deducted Date</value>
+  </data>
+  <data name="dgc_ProcessingMethod" xml:space="preserve">
+    <value>Processing Method</value>
+  </data>
+  <data name="dgc_ReconciliationDate" xml:space="preserve">
+    <value>Reconciliation Date</value>
+  </data>
+  <data name="dgc_Sponsor" xml:space="preserve">
+    <value>Sponsor</value>
+  </data>
+  <data name="dgc_TransactionCycle" xml:space="preserve">
+    <value>Transaction Cycle</value>
+  </data>
+  <data name="dgc_TransactionFee" xml:space="preserve">
+    <value>Transaction Fee</value>
+  </data>
+  <data name="dgc_TransactionRate" xml:space="preserve">
+    <value>Transaction Rate (%)</value>
+  </data>
+  <data name="btn_AddNew" xml:space="preserve">
+    <value>Add New</value>
+  </data>
+  <data name="dgc_BirthDate" xml:space="preserve">
+    <value>Birth Date</value>
+  </data>
+  <data name="dgc_CurrentAge" xml:space="preserve">
+    <value>Current Age</value>
+  </data>
+  <data name="dgc_GrossPremium" xml:space="preserve">
+    <value>Gross Premium</value>
+  </data>
+  <data name="dgc_InceptionDate" xml:space="preserve">
+    <value>Inception Date</value>
+  </data>
+  <data name="dgc_InsuredType" xml:space="preserve">
+    <value>Insured Type</value>
+  </data>
+  <data name="dgc_IntegrationID" xml:space="preserve">
+    <value>ID Number</value>
+  </data>
+  <data name="dgc_Name" xml:space="preserve">
+    <value>Name</value>
+  </data>
+  <data name="dgc_TerminationDate" xml:space="preserve">
+    <value>Termination Date</value>
+  </data>
+  <data name="status_LoadingData" xml:space="preserve">
+    <value>Loading Data.......</value>
+  </data>
+  <data name="dgc_BeneficiaryRelationship" xml:space="preserve">
+    <value>Beneficiary Relationship</value>
+  </data>
+  <data name="dgc_BeneficiaryType" xml:space="preserve">
+    <value>Beneficiary Type</value>
+  </data>
+  <data name="dgc_Percentage" xml:space="preserve">
+    <value>Percentage (%)</value>
+  </data>
+  <data name="dgc_Comments" xml:space="preserve">
+    <value>Comments</value>
+  </data>
+  <data name="dgc_FileName" xml:space="preserve">
+    <value>File Name</value>
+  </data>
+  <data name="dgc_ContactChannel" xml:space="preserve">
+    <value>Contact Channel</value>
+  </data>
+  <data name="dgc_Priority" xml:space="preserve">
+    <value>Priority</value>
+  </data>
+  <data name="dgc_ServiceStatus" xml:space="preserve">
+    <value>Service Status</value>
+  </data>
+  <data name="dgc_ServiceSubType" xml:space="preserve">
+    <value>Service Sub Type</value>
+  </data>
+  <data name="dgc_ServiceType" xml:space="preserve">
+    <value>Service Type</value>
+  </data>
+  <data name="dgc_SRNumber" xml:space="preserve">
+    <value>Service Number</value>
+  </data>
+  <data name="lbl_BillingDateFrom" xml:space="preserve">
+    <value>Bill Date From:</value>
+  </data>
+  <data name="lbl_BillingDateTo" xml:space="preserve">
+    <value>Bill Date To:</value>
+  </data>
+  <data name="lbl_EditRecord" xml:space="preserve">
+    <value>Edit Record:</value>
+  </data>
+  <data name="lbl_Amount" xml:space="preserve">
+    <value>Amount:</value>
+  </data>
+  <data name="lbl_BillingType" xml:space="preserve">
+    <value>Billing Type:</value>
+  </data>
+  <data name="lbl_RebillFlag" xml:space="preserve">
+    <value>Rebill Flag:</value>
+  </data>
+  <data name="btn_Cancel" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="btn_Confirm" xml:space="preserve">
+    <value>Confirm</value>
+  </data>
+  <data name="lbl_AdjustmentReason" xml:space="preserve">
+    <value>Adjustment Reason:</value>
+  </data>
+  <data name="lbl_BillMethod" xml:space="preserve">
+    <value>Bill Method:</value>
+  </data>
+  <data name="lbl_Notes" xml:space="preserve">
+    <value>Notes:</value>
+  </data>
+  <data name="lbl_ActivityDetails" xml:space="preserve">
+    <value>Activity Details</value>
+  </data>
+  <data name="lbl_AttachmentDetails" xml:space="preserve">
+    <value>Attachment Details</value>
+  </data>
+  <data name="lbl_BeneficiaryDetails" xml:space="preserve">
+    <value>Beneficiary Details</value>
+  </data>
+  <data name="lbl_BillingDetails" xml:space="preserve">
+    <value>Billing Details</value>
+  </data>
+  <data name="lbl_InsuredDetails" xml:space="preserve">
+    <value>Insured Details</value>
+  </data>
+  <data name="lbl_ServiceRequestDetails" xml:space="preserve">
+    <value>Service Request Details</value>
+  </data>
+  <data name="lbl_TransactionDetails" xml:space="preserve">
+    <value>Transaction Details</value>
+  </data>
+  <data name="btn_FileBrowser" xml:space="preserve">
+    <value>...</value>
+  </data>
+  <data name="btn_FileOpen" xml:space="preserve">
+    <value>Open</value>
+  </data>
+  <data name="file_AllFiles_Filter" xml:space="preserve">
+    <value>All Files (*.*)|*.*</value>
+  </data>
+  <data name="lbl_BeneficiaryName" xml:space="preserve">
+    <value>Beneficiary Name:</value>
+  </data>
+  <data name="lbl_BeneficiaryType" xml:space="preserve">
+    <value>Beneficiary Type:</value>
+  </data>
+  <data name="lbl_ClosedDate" xml:space="preserve">
+    <value>Closed Date:</value>
+  </data>
+  <data name="lbl_Comments" xml:space="preserve">
+    <value>Comments:</value>
+  </data>
+  <data name="lbl_ComplaintResolution" xml:space="preserve">
+    <value>Complaint Resolution:</value>
+  </data>
+  <data name="lbl_ContactChannel" xml:space="preserve">
+    <value>Contact Channel:</value>
+  </data>
+  <data name="lbl_ContactName" xml:space="preserve">
+    <value>Contact Name:</value>
+  </data>
+  <data name="lbl_Description" xml:space="preserve">
+    <value>Description:</value>
+  </data>
+  <data name="lbl_FileName" xml:space="preserve">
+    <value>File Name:</value>
+  </data>
+  <data name="lbl_InceptionDate" xml:space="preserve">
+    <value>Inception Date:</value>
+  </data>
+  <data name="lbl_InsuredName" xml:space="preserve">
+    <value>Insured Name:</value>
+  </data>
+  <data name="lbl_InsuredType" xml:space="preserve">
+    <value>Insured Type:</value>
+  </data>
+  <data name="lbl_Owner" xml:space="preserve">
+    <value>Owner:</value>
+  </data>
+  <data name="lbl_Percentage" xml:space="preserve">
+    <value>Percentage (%):</value>
+  </data>
+  <data name="lbl_Priority" xml:space="preserve">
+    <value>Priority:</value>
+  </data>
+  <data name="lbl_ServiceStatus" xml:space="preserve">
+    <value>Service Status:</value>
+  </data>
+  <data name="lbl_ServiceSubType" xml:space="preserve">
+    <value>Service Sub Type:</value>
+  </data>
+  <data name="lbl_ServiceType" xml:space="preserve">
+    <value>Service Type:</value>
+  </data>
+  <data name="lbl_SRNumber" xml:space="preserve">
+    <value>SR Number:</value>
+  </data>
+  <data name="lbl_TerminationDate" xml:space="preserve">
+    <value>Termination Date:</value>
+  </data>
+  <data name="btn_ContactSearch" xml:space="preserve">
+    <value>...</value>
+  </data>
+  <data name="lbl_BeneficiaryRelationship" xml:space="preserve">
+    <value>Beneficiary Relationship:</value>
+  </data>
+  <data name="lbl_ComplaintType" xml:space="preserve">
+    <value>Complaint Type:</value>
+  </data>
+  <data name="btn_ContactNameSearch" xml:space="preserve">
+    <value>Search</value>
+  </data>
+  <data name="lbl_ContactNameListBox" xml:space="preserve">
+    <value>Contact Name / ID No./ Other ID No. / Birth Date/ Gender/ Race </value>
+  </data>
+  <data name="dgc_ProductCode" xml:space="preserve">
+    <value>Product Code</value>
+  </data>
+  <data name="dgc_AccountType" xml:space="preserve">
+    <value>Acc Type</value>
+  </data>
+  <data name="dgc_EffectiveDate" xml:space="preserve">
+    <value>Effective Date</value>
+  </data>
+  <data name="dgc_PolicyHolderName" xml:space="preserve">
+    <value>Policyholder</value>
+  </data>
+  <data name="dgc_PolicyNumber" xml:space="preserve">
+    <value>Policy Number</value>
+  </data>
+  <data name="dgc_PolicyStatus" xml:space="preserve">
+    <value>Status</value>
+  </data>
+  <data name="btn_Reset" xml:space="preserve">
+    <value>Reset</value>
+  </data>
+  <data name="btn_Resize" xml:space="preserve">
+    <value>Resize</value>
+  </data>
+  <data name="btn_Search" xml:space="preserve">
+    <value>Search</value>
+  </data>
+  <data name="link_AdvancedSearch" xml:space="preserve">
+    <value>Advanced Search ...</value>
+  </data>
+  <data name="lbl_RefundOption" xml:space="preserve">
+    <value>Refund Option:</value>
+  </data>
+  <data name="lbl_TaxDetails" xml:space="preserve">
+    <value>Tax Details</value>
+  </data>
+  <data name="dgc_LookupType" xml:space="preserve">
+    <value>Type</value>
+  </data>
+  <data name="info_LookupType" xml:space="preserve">
+    <value>Lookup Type</value>
+  </data>
+  <data name="lbl_LookupListDescription" xml:space="preserve">
+    <value>Description:</value>
+  </data>
+  <data name="lbl_LookupListTypeID" xml:space="preserve">
+    <value>Type ID:</value>
+  </data>
+  <data name="lbl_LookupListTypeName" xml:space="preserve">
+    <value>Type:</value>
+  </data>
+  <data name="msg_msg_NullAccountHolderId" xml:space="preserve">
+    <value>Account Holder ID cannot be empty.</value>
+  </data>
+  <data name="msg_msg_NullAccountHolder" xml:space="preserve">
+    <value>Account Holder Name cannot be empty.</value>
+  </data>
+  <data name="msg_msg_NullAccountNum" xml:space="preserve">
+    <value>Account Number cannot be empty.</value>
+  </data>
+  <data name="msg_msg_NullBankCode" xml:space="preserve">
+    <value>Bank Code cannot be empty.</value>
+  </data>
+  <data name="msg_msg_NullBranchCode" xml:space="preserve">
+    <value>Branch Code cannot be empty.</value>
+  </data>
+  <data name="msg_title_Invalid_AccountHolder" xml:space="preserve">
+    <value>Invalid Account Holder</value>
+  </data>
+  <data name="msg_title_Invalid_AccountHolderId" xml:space="preserve">
+    <value>Invalid Account Holder ID</value>
+  </data>
+  <data name="msg_title_Invalid_AccountNum" xml:space="preserve">
+    <value>Invalid Account Number</value>
+  </data>
+  <data name="msg_title_Invalid_BankCode" xml:space="preserve">
+    <value>Invalid Bank Code</value>
+  </data>
+  <data name="msg_title_Invalid_BranchCode" xml:space="preserve">
+    <value>Invalid Branch Code</value>
+  </data>
+  <data name="msg_msg_ExceedMaxLengthAccountNum" xml:space="preserve">
+    <value>Account Number can't have over {0} digits.</value>
+  </data>
+  <data name="msg_msg_AcceptOnlyDigitAccountNum" xml:space="preserve">
+    <value>Account Number accepts 0-9 digit only.</value>
+  </data>
+  <data name="msg_title_Delete_ServiceRequest" xml:space="preserve">
+    <value>Delete Service Request Record</value>
+  </data>
+  <data name="msg_title_Insert_ServiceRequest" xml:space="preserve">
+    <value>Insert Service Request Record</value>
+  </data>
+  <data name="popup_menuAddNew" xml:space="preserve">
+    <value>Add New Record</value>
+  </data>
+  <data name="popup_menuDelete" xml:space="preserve">
+    <value>Delete Record</value>
+  </data>
+  <data name="popup_menuEdit" xml:space="preserve">
+    <value>Edit Record</value>
+  </data>
+  <data name="msg_title_Update_ServiceRequest" xml:space="preserve">
+    <value>Update Service Request Record</value>
+  </data>
+  <data name="btn_OK" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="lbl_TransactionEffDate" xml:space="preserve">
+    <value>Trans Effective Date:</value>
+  </data>
+  <data name="msg_title_TransactionEffDate" xml:space="preserve">
+    <value>Transaction Effective Date</value>
+  </data>
+  <data name="msg_msg_Request_DeleteRecord" xml:space="preserve">
+    <value>Are you sure to delete record?</value>
+  </data>
+  <data name="msg_msg_Request_InsertRecord" xml:space="preserve">
+    <value>Are you sure to insert record?</value>
+  </data>
+  <data name="msg_title_Update_Policy" xml:space="preserve">
+    <value>Update Policy Record</value>
+  </data>
+  <data name="msg_msg_Cancel_LostChanges" xml:space="preserve">
+    <value>Cancel Operation and Lose Changes?</value>
+  </data>
+  <data name="msg_title_Cancel_Changes" xml:space="preserve">
+    <value>Cancel Changes</value>
+  </data>
+  <data name="msg_msg_ApplicationDate_Later_SalesDate" xml:space="preserve">
+    <value>Application Date should be later than Sales Date.</value>
+  </data>
+  <data name="msg_title_Invalid_ApplicationDate" xml:space="preserve">
+    <value>Invalid Application Date</value>
+  </data>
+  <data name="msg_msg_CancelDate_Earlier_PaidToDate" xml:space="preserve">
+    <value>Policy Cancel Date should be NOT later than Paid-To-Date.</value>
+  </data>
+  <data name="msg_msg_CancelDate_Later_EffectiveDate" xml:space="preserve">
+    <value>Policy Cancel Date should be later than Policy Effective Date.</value>
+  </data>
+  <data name="msg_title_Invalid_CancelDate" xml:space="preserve">
+    <value>Invalid Policy Cancel Date</value>
+  </data>
+  <data name="msg_msg_Confirm_Cancel_Policy" xml:space="preserve">
+    <value>Are you sure to cancel this policy?</value>
+  </data>
+  <data name="msg_title_Cancel_Policy" xml:space="preserve">
+    <value>Cancel Policy</value>
+  </data>
+  <data name="msg_msg_Select_Cancel_Reason" xml:space="preserve">
+    <value>Please select Cancel Reason before Click "Confirm" Button.</value>
+  </data>
+  <data name="msg_title_Insert_Billing" xml:space="preserve">
+    <value>Insert Billing Record</value>
+  </data>
+  <data name="msg_msg_Amount_Greater_Zero" xml:space="preserve">
+    <value>Bill Amount should be greater than zero.</value>
+  </data>
+  <data name="msg_msg_PremiumDateFrom_Earlier_PremiumDateTo" xml:space="preserve">
+    <value>Premium Date From should be earlier than Premium Date To.</value>
+  </data>
+  <data name="msg_msg_PremiumDateTo_Later_PremiumDateFrom" xml:space="preserve">
+    <value>Premium Date To should be later than Premium Date From.</value>
+  </data>
+  <data name="msg_title_Invalid_BillAmount" xml:space="preserve">
+    <value>Bill Amount</value>
+  </data>
+  <data name="msg_title_Invalid_PremiumDateFrom" xml:space="preserve">
+    <value>Invalid Premium Date From</value>
+  </data>
+  <data name="msg_title_Invalid_PremiumDateTo" xml:space="preserve">
+    <value>Invalid Premium Date To</value>
+  </data>
+  <data name="msg_msg_Invaild_CreditCardNumber" xml:space="preserve">
+    <value>"{0}" is an invaild Credit Card Number.</value>
+  </data>
+  <data name="dgc_LookupKey" xml:space="preserve">
+    <value>Key</value>
+  </data>
+  <data name="dgc_LookupValue" xml:space="preserve">
+    <value>Value</value>
+  </data>
+  <data name="dgc_LookupVisible" xml:space="preserve">
+    <value>Visible</value>
+  </data>
+  <data name="lbl_LookupValueDetails" xml:space="preserve">
+    <value>Lookup Value Details</value>
+  </data>
+  <data name="msg_msg_LookupValue_InsertRecord" xml:space="preserve">
+    <value>Are you sure to insert record?</value>
+  </data>
+  <data name="msg_title_Insert_LookupValue" xml:space="preserve">
+    <value>Insert LookupValue Record</value>
+  </data>
+  <data name="msg_title_Save_LookupValue" xml:space="preserve">
+    <value>Save Lookup Value Record</value>
+  </data>
+  <data name="dgc_Error" xml:space="preserve">
+    <value>Error</value>
+  </data>
+  <data name="dgc_Gender" xml:space="preserve">
+    <value>Gender</value>
+  </data>
+  <data name="dgc_RecordType" xml:space="preserve">
+    <value>Record Type</value>
+  </data>
+  <data name="dgc_SequenceNumber" xml:space="preserve">
+    <value>Sequence No. *</value>
+  </data>
+  <data name="dgc_UploadedBy" xml:space="preserve">
+    <value>Uploaded By</value>
+  </data>
+  <data name="info_SequenceNumber" xml:space="preserve">
+    <value>Seq. No.</value>
+  </data>
+  <data name="dgc_Address1" xml:space="preserve">
+    <value>Address 1</value>
+  </data>
+  <data name="dgc_Address2" xml:space="preserve">
+    <value>Address 2</value>
+  </data>
+  <data name="dgc_Address3" xml:space="preserve">
+    <value>Address 3</value>
+  </data>
+  <data name="dgc_Address4" xml:space="preserve">
+    <value>Address 4</value>
+  </data>
+  <data name="dgc_EmailAddress" xml:space="preserve">
+    <value>Email Address</value>
+  </data>
+  <data name="dgc_FaxNum" xml:space="preserve">
+    <value>Fax No.</value>
+  </data>
+  <data name="dgc_HomeNum" xml:space="preserve">
+    <value>Home No.</value>
+  </data>
+  <data name="dgc_MobileNum" xml:space="preserve">
+    <value>Mobile No.</value>
+  </data>
+  <data name="dgc_OfficeNum" xml:space="preserve">
+    <value>Office No.</value>
+  </data>
+  <data name="dgc_PostalCode" xml:space="preserve">
+    <value>Postal Code</value>
+  </data>
+  <data name="dgc_BenefitLevel" xml:space="preserve">
+    <value>Benefit Level</value>
+  </data>
+  <data name="dgc_Coverage" xml:space="preserve">
+    <value>Coverage</value>
+  </data>
+  <data name="dgc_SalesOrderDate" xml:space="preserve">
+    <value>Sales Order Date</value>
+  </data>
+  <data name="dgc_XRefCode" xml:space="preserve">
+    <value>X Reference Number</value>
+  </data>
+  <data name="lbl_ErrorReason" xml:space="preserve">
+    <value>Error:</value>
+  </data>
+  <data name="lbl_SalesRecordDetails" xml:space="preserve">
+    <value>Sales Record Details</value>
+  </data>
+  <data name="msg_msg_SalesRecordNotVaidatedYet" xml:space="preserve">
+    <value>This Record Has Not Been Validated Yet</value>
+  </data>
+  <data name="lbl_TMCode" xml:space="preserve">
+    <value>TM Code:</value>
+  </data>
+  <data name="lbl_RecordType" xml:space="preserve">
+    <value>Record Type:</value>
+  </data>
+  <data name="lbl_SequenceNo" xml:space="preserve">
+    <value>Sequence No.:</value>
+  </data>
+  <data name="lbl_PersonalDetails" xml:space="preserve">
+    <value>Personal Details</value>
+  </data>
+  <data name="lbl_Name" xml:space="preserve">
+    <value>Name:</value>
+  </data>
+  <data name="lbl_PolicyholderDetails" xml:space="preserve">
+    <value>Policyholder Details</value>
+  </data>
+  <data name="lbl_ResponderID" xml:space="preserve">
+    <value>Responder ID:</value>
+  </data>
+  <data name="lbl_Address1" xml:space="preserve">
+    <value>Address 1:</value>
+  </data>
+  <data name="lbl_Address2" xml:space="preserve">
+    <value>Address 2:</value>
+  </data>
+  <data name="lbl_Address3" xml:space="preserve">
+    <value>Address 3:</value>
+  </data>
+  <data name="lbl_Address4" xml:space="preserve">
+    <value>Address 4:</value>
+  </data>
+  <data name="lbl_Gender" xml:space="preserve">
+    <value>Gender:</value>
+  </data>
+  <data name="lbl_PostCode" xml:space="preserve">
+    <value>Postal Code:</value>
+  </data>
+  <data name="lbl_EmailAddress" xml:space="preserve">
+    <value>Email Address:</value>
+  </data>
+  <data name="lbl_FaxNo" xml:space="preserve">
+    <value>Fax No.:</value>
+  </data>
+  <data name="lbl_HomePhoneNo" xml:space="preserve">
+    <value>Home No.:</value>
+  </data>
+  <data name="lbl_MaritalStatus" xml:space="preserve">
+    <value>Marital Status:</value>
+  </data>
+  <data name="lbl_CellPhoneNo" xml:space="preserve">
+    <value>Mobile No.:</value>
+  </data>
+  <data name="lbl_WorkPhoneNo" xml:space="preserve">
+    <value>Office No.:</value>
+  </data>
+  <data name="lbl_OptOut" xml:space="preserve">
+    <value>Opt Out:</value>
+  </data>
+  <data name="lbl_PreferredCommMed" xml:space="preserve">
+    <value>Pref Comm Ch:</value>
+  </data>
+  <data name="lbl_ReferenceCode1" xml:space="preserve">
+    <value>Reference #1:</value>
+  </data>
+  <data name="lbl_ReferenceCode2" xml:space="preserve">
+    <value>Reference #2:</value>
+  </data>
+  <data name="lbl_SpouseIndicator" xml:space="preserve">
+    <value>Spouse Indicator:</value>
+  </data>
+  <data name="tab_ContactDetails" xml:space="preserve">
+    <value>Contact Details</value>
+  </data>
+  <data name="tab_ProductPaymentDetails" xml:space="preserve">
+    <value>Product &amp; Payment Details</value>
+  </data>
+  <data name="tab_SegmentationData" xml:space="preserve">
+    <value>Segmentation Data</value>
+  </data>
+  <data name="tab_UpgradeDetails" xml:space="preserve">
+    <value>Update Details</value>
+  </data>
+  <data name="lbl_PaymentDetails" xml:space="preserve">
+    <value>Payment Details</value>
+  </data>
+  <data name="lbl_ProductDetails" xml:space="preserve">
+    <value>Product Details</value>
+  </data>
+  <data name="lbl_SegmentationData" xml:space="preserve">
+    <value>Segmentation Data</value>
+  </data>
+  <data name="lbl_UpgradeDetails" xml:space="preserve">
+    <value>Upgrade Details</value>
+  </data>
+  <data name="lbl_AnnualIncome" xml:space="preserve">
+    <value>Annual Income:</value>
+  </data>
+  <data name="lbl_CustomerValueIndicator" xml:space="preserve">
+    <value>Customer Value Indicator:</value>
+  </data>
+  <data name="lbl_DependantsNumberChildren" xml:space="preserve">
+    <value>No. of Children:</value>
+  </data>
+  <data name="lbl_DependantsNumberOtherDependants" xml:space="preserve">
+    <value>Other Dependants:</value>
+  </data>
+  <data name="lbl_DependantsSpousePartner" xml:space="preserve">
+    <value>Spouse Partner:</value>
+  </data>
+  <data name="lbl_EducationalLevel" xml:space="preserve">
+    <value>Educational Level:</value>
+  </data>
+  <data name="lbl_EmploymentStatus" xml:space="preserve">
+    <value>Employment Status:</value>
+  </data>
+  <data name="lbl_OccupationalCategory" xml:space="preserve">
+    <value>Occupational Category:</value>
+  </data>
+  <data name="lbl_Paging_Of" xml:space="preserve">
+    <value> Of </value>
+  </data>
+  <data name="lbl_Paging_Page" xml:space="preserve">
+    <value>Page </value>
+  </data>
+  <data name="lbl_BeneficiaryAge" xml:space="preserve">
+    <value>Beneficiary Age:</value>
+  </data>
+  <data name="lbl_BeneficiaryPercentage" xml:space="preserve">
+    <value>Beneficiary Percentage:</value>
+  </data>
+  <data name="msg_msg_PageSelection_AcceptOnlyDigit" xml:space="preserve">
+    <value>Please Enter only 0-9 digit for Page Number.</value>
+  </data>
+  <data name="msg_msg_PageSelection_OutOfRange" xml:space="preserve">
+    <value>Entered Page Number is out of range.</value>
+  </data>
+  <data name="msg_title_PageSelection" xml:space="preserve">
+    <value>Page Selection</value>
+  </data>
+  <data name="lbl_ContactDetails" xml:space="preserve">
+    <value>Contact Details</value>
+  </data>
+  <data name="dgc_ProductName" xml:space="preserve">
+    <value>Product Name</value>
+  </data>
+  <data name="dgc_ProductRateType" xml:space="preserve">
+    <value>Product Rate Type</value>
+  </data>
+  <data name="dgc_ProductType" xml:space="preserve">
+    <value>Product Type</value>
+  </data>
+  <data name="info_Product" xml:space="preserve">
+    <value>Product</value>
+  </data>
+  <data name="dgc_BenefitCode" xml:space="preserve">
+    <value>Benefit Code</value>
+  </data>
+  <data name="dgc_Indexation" xml:space="preserve">
+    <value>Indexation</value>
+  </data>
+  <data name="dgc_MainBenefitAmount" xml:space="preserve">
+    <value>Main Benefit Amount</value>
+  </data>
+  <data name="dgc_RateType" xml:space="preserve">
+    <value>Rate Type</value>
+  </data>
+  <data name="lbl_BenefitCodeDescDetails" xml:space="preserve">
+    <value>Benefit Code Details</value>
+  </data>
+  <data name="tab_BenefitLevel" xml:space="preserve">
+    <value>Benefit Level</value>
+  </data>
+  <data name="tab_Campaign" xml:space="preserve">
+    <value>Campaign</value>
+  </data>
+  <data name="tab_PaymentMethod" xml:space="preserve">
+    <value>Payment Method</value>
+  </data>
+  <data name="dgc_AgeFrom" xml:space="preserve">
+    <value>Age From</value>
+  </data>
+  <data name="dgc_AgeTo" xml:space="preserve">
+    <value>Age To</value>
+  </data>
+  <data name="dgc_CoverageOption" xml:space="preserve">
+    <value>Coverage Option</value>
+  </data>
+  <data name="dgc_IndividualRateType" xml:space="preserve">
+    <value>Individual Rate Type</value>
+  </data>
+  <data name="dgc_Premium" xml:space="preserve">
+    <value>Premium</value>
+  </data>
+  <data name="dgc_PremiumCoverDuration" xml:space="preserve">
+    <value>Cover Duration</value>
+  </data>
+  <data name="lbl_BenefitLevelDetails" xml:space="preserve">
+    <value>Benefit Level</value>
+  </data>
+  <data name="lbl_CoverageOptionDetails" xml:space="preserve">
+    <value>Coverage Option</value>
+  </data>
+  <data name="lbl_IndividualRatesDetails" xml:space="preserve">
+    <value>Individual Rate</value>
+  </data>
+  <data name="dgc_CampaignCode" xml:space="preserve">
+    <value>Code</value>
+  </data>
+  <data name="dgc_CampaignEndDate" xml:space="preserve">
+    <value>End Date</value>
+  </data>
+  <data name="dgc_CampaignStartDate" xml:space="preserve">
+    <value>Start Date</value>
+  </data>
+  <data name="dgc_CampaignStatus" xml:space="preserve">
+    <value>Status</value>
+  </data>
+  <data name="lbl_CampaignDetails" xml:space="preserve">
+    <value>Campaign Details</value>
+  </data>
+  <data name="dgc_AllowMultiBill" xml:space="preserve">
+    <value>Allow Multi Bill</value>
+  </data>
+  <data name="dgc_CardType" xml:space="preserve">
+    <value>Card Type</value>
+  </data>
+  <data name="lbl_PaymentMethodDetails" xml:space="preserve">
+    <value>Payment Method Details</value>
+  </data>
+  <data name="dgc_ChargeType" xml:space="preserve">
+    <value>Trans Fee Type</value>
+  </data>
+  <data name="lbl_TransactionChargesDetails" xml:space="preserve">
+    <value>Transaction Charges Details</value>
+  </data>
+  <data name="dgc_FixedAmount" xml:space="preserve">
+    <value>Fixed Amount</value>
+  </data>
+  <data name="lbl_ProductName" xml:space="preserve">
+    <value>Product Name:</value>
+  </data>
+  <data name="lbl_ProductType" xml:space="preserve">
+    <value>Prod. Type:</value>
+  </data>
+  <data name="lbl_Sponsor" xml:space="preserve">
+    <value>Sponsor:</value>
+  </data>
+  <data name="lbl_FreeRatePlan" xml:space="preserve">
+    <value>Free Rate Plan:</value>
+  </data>
+  <data name="lbl_ProductRateType" xml:space="preserve">
+    <value>Prod. Rate Type:</value>
+  </data>
+  <data name="lbl_Adult" xml:space="preserve">
+    <value>Adult</value>
+  </data>
+  <data name="lbl_Child" xml:space="preserve">
+    <value>Child</value>
+  </data>
+  <data name="lbl_MinEntranceAge" xml:space="preserve">
+    <value>Min. Entrance Age:</value>
+  </data>
+  <data name="lbl_ChildCoverage" xml:space="preserve">
+    <value>Children Coverage:</value>
+  </data>
+  <data name="lbl_MaxRenewalAge" xml:space="preserve">
+    <value>Max. Renewal Age:</value>
+  </data>
+  <data name="lbl_NumberFreeMonths" xml:space="preserve">
+    <value>No. of Free Mth:</value>
+  </data>
+  <data name="lbl_MaxEntranceAge" xml:space="preserve">
+    <value>Max. Entrance Age:</value>
+  </data>
+  <data name="lbl_PremiumTaxSpec" xml:space="preserve">
+    <value>Prem. Tax. Spec.:</value>
+  </data>
+  <data name="lbl_BatchNo" xml:space="preserve">
+    <value>Batch Number:</value>
+  </data>
+  <data name="lbl_Month" xml:space="preserve">
+    <value>Month(s)</value>
+  </data>
+  <data name="lbl_PolicyDuration" xml:space="preserve">
+    <value>Policy Duration:</value>
+  </data>
+  <data name="lbl_PolicyOption" xml:space="preserve">
+    <value>Policy Option:</value>
+  </data>
+  <data name="lbl_Refundable" xml:space="preserve">
+    <value>Refundable:</value>
+  </data>
+  <data name="lbl_StatementDesc" xml:space="preserve">
+    <value>Statement Desc:</value>
+  </data>
+  <data name="lbl_Indexation" xml:space="preserve">
+    <value>Indexation:</value>
+  </data>
+  <data name="lbl_IndexationOption" xml:space="preserve">
+    <value>Index Calc. Option:</value>
+  </data>
+  <data name="lbl_IndexBenefitPct" xml:space="preserve">
+    <value>Index Benefit (%):</value>
+  </data>
+  <data name="lbl_IndexPremiumPct" xml:space="preserve">
+    <value>Index Premium (%):</value>
+  </data>
+  <data name="lbl_MaxEntranceAge_Child" xml:space="preserve">
+    <value>Max. Entrance Age (Child)</value>
+  </data>
+  <data name="lbl_MaxIndexYears" xml:space="preserve">
+    <value>Max. Index Yrs:</value>
+  </data>
+  <data name="lbl_MaxRenewalAge_Child" xml:space="preserve">
+    <value>Max. Renewal Age (Child)</value>
+  </data>
+  <data name="lbl_MinEntranceAge_Child" xml:space="preserve">
+    <value>Min. Entrance Age (Child)</value>
+  </data>
+  <data name="lbl_PolicyNumberDigits" xml:space="preserve">
+    <value>Policy # Digits:</value>
+  </data>
+  <data name="lbl_PolicyNumberPrefix" xml:space="preserve">
+    <value>Policy # Prefix:</value>
+  </data>
+  <data name="lbl_PolicyNumberSecondaryPrefix" xml:space="preserve">
+    <value>Policy # 2nd Prefix:</value>
+  </data>
+  <data name="lbl_PolicyNumberSuffix" xml:space="preserve">
+    <value>Policy # Suffix:</value>
+  </data>
+  <data name="dgc_Status" xml:space="preserve">
+    <value>Status</value>
+  </data>
+  <data name="info_Contact" xml:space="preserve">
+    <value>Contact</value>
+  </data>
+  <data name="tab_Addresses" xml:space="preserve">
+    <value>Addresses</value>
+  </data>
+  <data name="tab_Policies" xml:space="preserve">
+    <value>Policies</value>
+  </data>
+  <data name="tab_RelatedContacts" xml:space="preserve">
+    <value>Related Contacts</value>
+  </data>
+  <data name="lbl_Age" xml:space="preserve">
+    <value>Age:</value>
+  </data>
+  <data name="lbl_SelectBillToDate" xml:space="preserve">
+    <value>Select Bill To Date</value>
+  </data>
+  <data name="btn_Run" xml:space="preserve">
+    <value>Run</value>
+  </data>
+  <data name="lbl_ExecuteBilling" xml:space="preserve">
+    <value>Execute Billing</value>
+  </data>
+  <data name="lbl_AllProcessingMethod" xml:space="preserve">
+    <value>All Processing Method:</value>
+  </data>
+  <data name="lbl_ProcessingMethod" xml:space="preserve">
+    <value>Processing Method:</value>
+  </data>
+  <data name="lbl_BillToDateUpTo" xml:space="preserve">
+    <value>Bill To Date Up To:</value>
+  </data>
+  <data name="dgc_ProcessEnd" xml:space="preserve">
+    <value>End Time</value>
+  </data>
+  <data name="dgc_ProcessPath" xml:space="preserve">
+    <value>Path</value>
+  </data>
+  <data name="dgc_ProcessStart" xml:space="preserve">
+    <value>Start Time</value>
+  </data>
+  <data name="dgc_ProcessStatus" xml:space="preserve">
+    <value>Process Status</value>
+  </data>
+  <data name="dgc_ProcessType" xml:space="preserve">
+    <value>Process Type</value>
+  </data>
+  <data name="dgc_TotalRecords" xml:space="preserve">
+    <value>Total Record(s)</value>
+  </data>
+  <data name="lbl_EndProcessTime" xml:space="preserve">
+    <value>End Proecess Time:</value>
+  </data>
+  <data name="lbl_ExecuteBillingStatus" xml:space="preserve">
+    <value>Execute Billing Status</value>
+  </data>
+  <data name="lbl_StartProcessTime" xml:space="preserve">
+    <value>Start Process Time:</value>
+  </data>
+  <data name="dgc_RelationType" xml:space="preserve">
+    <value>Relation Type</value>
+  </data>
+  <data name="lbl_PolicyDetails" xml:space="preserve">
+    <value>Policy Details</value>
+  </data>
+  <data name="btn_Login" xml:space="preserve">
+    <value>Login</value>
+  </data>
+  <data name="lbl_ConfirmPassword" xml:space="preserve">
+    <value>Confirm Password:</value>
+  </data>
+  <data name="lbl_Password" xml:space="preserve">
+    <value>Password:</value>
+  </data>
+  <data name="lbl_UserName" xml:space="preserve">
+    <value>Account Name:</value>
+  </data>
+  <data name="msg_msg_LoginFail" xml:space="preserve">
+    <value>The User Name or Password that you entered is incorrect.</value>
+  </data>
+  <data name="dgc_AddressType" xml:space="preserve">
+    <value>Address Type</value>
+  </data>
+  <data name="dgc_Country" xml:space="preserve">
+    <value>Country</value>
+  </data>
+  <data name="dgc_EndDate" xml:space="preserve">
+    <value>End Date</value>
+  </data>
+  <data name="dgc_PrimaryAddress" xml:space="preserve">
+    <value>Primary Address</value>
+  </data>
+  <data name="dgc_StartDate" xml:space="preserve">
+    <value>Start Date</value>
+  </data>
+  <data name="lbl_AddressesDetails" xml:space="preserve">
+    <value>Address Details</value>
+  </data>
+  <data name="dgc_RelationshipType" xml:space="preserve">
+    <value>Relationship Type</value>
+  </data>
+  <data name="lbl_RelatedContactsDetails" xml:space="preserve">
+    <value>Related Contact Details</value>
+  </data>
+  <data name="menu_Admin" xml:space="preserve">
+    <value>Admin</value>
+  </data>
+  <data name="menu_AllTransactions" xml:space="preserve">
+    <value>All Transactions</value>
+  </data>
+  <data name="menu_Billing" xml:space="preserve">
+    <value>Billing</value>
+  </data>
+  <data name="menu_Contacts" xml:space="preserve">
+    <value>Contacts</value>
+  </data>
+  <data name="menu_ExecuteBilling" xml:space="preserve">
+    <value>Execute Billing</value>
+  </data>
+  <data name="menu_ExportBillFiles" xml:space="preserve">
+    <value>Export Bill Files</value>
+  </data>
+  <data name="menu_ImportReconFiles" xml:space="preserve">
+    <value>Import Recon Files</value>
+  </data>
+  <data name="menu_Logout" xml:space="preserve">
+    <value>Logout</value>
+  </data>
+  <data name="menu_LookupValueSetup" xml:space="preserve">
+    <value>Lookup Value Setup</value>
+  </data>
+  <data name="menu_Main" xml:space="preserve">
+    <value>Main</value>
+  </data>
+  <data name="menu_PasswordReset" xml:space="preserve">
+    <value>Change Password</value>
+  </data>
+  <data name="menu_Policies" xml:space="preserve">
+    <value>Policies</value>
+  </data>
+  <data name="menu_PostRecon" xml:space="preserve">
+    <value>Post Reconciliation</value>
+  </data>
+  <data name="menu_Products" xml:space="preserve">
+    <value>Products</value>
+  </data>
+  <data name="menu_SalesFileUpload" xml:space="preserve">
+    <value>Sales File Upload</value>
+  </data>
+  <data name="menu_UserSetup" xml:space="preserve">
+    <value>User Setup</value>
+  </data>
+  <data name="btn_PopupMenu" xml:space="preserve">
+    <value>▼</value>
+  </data>
+  <data name="menu_SystemSetting" xml:space="preserve">
+    <value>System Setting</value>
+  </data>
+  <data name="msg_msg_Confirm_Logout" xml:space="preserve">
+    <value>Are you sure to logout?</value>
+  </data>
+  <data name="msg_title_Exit_System" xml:space="preserve">
+    <value>Exit R a P I D</value>
+  </data>
+  <data name="tab_SalesUploadEvents" xml:space="preserve">
+    <value>Upload Events</value>
+  </data>
+  <data name="tab_SalesUploadStaging" xml:space="preserve">
+    <value>Staging Table</value>
+  </data>
+  <data name="cb_SalesDeleteData" xml:space="preserve">
+    <value>Delete Data</value>
+  </data>
+  <data name="cb_SalesUploadData" xml:space="preserve">
+    <value>Upload Data</value>
+  </data>
+  <data name="cb_SalesUploadFile" xml:space="preserve">
+    <value>Upload File</value>
+  </data>
+  <data name="lbl_ProcessType" xml:space="preserve">
+    <value>Process Type:</value>
+  </data>
+  <data name="lbl_SalesFileUpload" xml:space="preserve">
+    <value>Sales File Upload</value>
+  </data>
+  <data name="lbl_SelectProcessType" xml:space="preserve">
+    <value>Select Process Type</value>
+  </data>
+  <data name="lbl_NA" xml:space="preserve">
+    <value>N/A</value>
+  </data>
+  <data name="lbl_SalesFileUploadStatus" xml:space="preserve">
+    <value>Sales File Upload Status</value>
+  </data>
+  <data name="msg_msg_UploadFileMaxSize" xml:space="preserve">
+    <value>Upload file cannot be over {0} MB in size.</value>
+  </data>
+  <data name="msg_title_SalesFileUpload" xml:space="preserve">
+    <value>Sales File Upload</value>
+  </data>
+  <data name="status_Completed" xml:space="preserve">
+    <value>Completed</value>
+  </data>
+  <data name="status_InProgress" xml:space="preserve">
+    <value>In Progress</value>
+  </data>
+  <data name="status_UploadFile" xml:space="preserve">
+    <value>Upload File: </value>
+  </data>
+  <data name="status_UploadFile_withCurrentUploadSize" xml:space="preserve">
+    <value>Upload File: {0:0.00}{1} of {2:0.00}{3}...</value>
+  </data>
+  <data name="unit_byte" xml:space="preserve">
+    <value>bytes</value>
+  </data>
+  <data name="unit_KB" xml:space="preserve">
+    <value>KB</value>
+  </data>
+  <data name="unit_MB" xml:space="preserve">
+    <value>MB</value>
+  </data>
+  <data name="msg_msg_Confirm_SalesDeleteData" xml:space="preserve">
+    <value>Are you sure to Delete Sales Record Data from The Staging Table?</value>
+  </data>
+  <data name="msg_msg_Confirm_SalesUploadData" xml:space="preserve">
+    <value>Are You Sure You Want To Validate And Upload The Sales Data?</value>
+  </data>
+  <data name="msg_msg_Confirm_UploadOtherSalesFile" xml:space="preserve">
+    <value>Successfully Uploaded Sales File. Would You Like To Upload Another Sales File?</value>
+  </data>
+  <data name="msg_msg_Confirm_SelectedProcessingMethod" xml:space="preserve">
+    <value>Please select Processing Method.</value>
+  </data>
+  <data name="msg_title_BillingExecute" xml:space="preserve">
+    <value>Billing Execute</value>
+  </data>
+  <data name="msg_msg_UpdatedRecordConfirmOrCancel" xml:space="preserve">
+    <value>The Current Record has not been updated.
+Please make sure to click 'Confirm' or 'Cancel' button for saving record before going to next record.</value>
+  </data>
+  <data name="lbl_ErrorDetails" xml:space="preserve">
+    <value>Error Details</value>
+  </data>
+  <data name="tab_ErrorDetails" xml:space="preserve">
+    <value>Error Details</value>
+  </data>
+  <data name="lbl_ImportReconFiles" xml:space="preserve">
+    <value>Import Reconciliation File</value>
+  </data>
+  <data name="lbl_ImportReconFilesStatus" xml:space="preserve">
+    <value>Import Reconciliation File Status</value>
+  </data>
+  <data name="lbl_SelectProcessingMethod" xml:space="preserve">
+    <value>Select Processing Method</value>
+  </data>
+  <data name="msg_title_ImportReconFile" xml:space="preserve">
+    <value>Import Reconciliation File</value>
+  </data>
+  <data name="msg_title_SalesFileUploadError" xml:space="preserve">
+    <value>Sales File Upload Error</value>
+  </data>
+  <data name="status_CompletedWithError" xml:space="preserve">
+    <value>Completed (With Error)</value>
+  </data>
+  <data name="msg_title_InitStoreProc_SV" xml:space="preserve">
+    <value>Initialize Stored Procedure</value>
+  </data>
+  <data name="msg_title_ImportReconFileError" xml:space="preserve">
+    <value>Import Reconciliation File Error</value>
+  </data>
+  <data name="dgc_Argument" xml:space="preserve">
+    <value>Argument</value>
+  </data>
+  <data name="dgc_Value" xml:space="preserve">
+    <value>*Value</value>
+  </data>
+  <data name="info_SystemSetting" xml:space="preserve">
+    <value>System Setting</value>
+  </data>
+  <data name="lbl_ExportBillFiles" xml:space="preserve">
+    <value>Export Bill Files</value>
+  </data>
+  <data name="msg_title_Export_Bill_Files" xml:space="preserve">
+    <value>Export Bill Files</value>
+  </data>
+  <data name="lbl_ExportBillFilesStatus" xml:space="preserve">
+    <value>Export Bill File Status</value>
+  </data>
+  <data name="lbl_PasswordReset" xml:space="preserve">
+    <value>Change Password</value>
+  </data>
+  <data name="lbl_PostRecon" xml:space="preserve">
+    <value>Post Reconciliation</value>
+  </data>
+  <data name="lbl_PostReconStatus" xml:space="preserve">
+    <value>Post Reconciliation Status</value>
+  </data>
+  <data name="msg_title_PostRecon" xml:space="preserve">
+    <value>Post Reconciliation</value>
+  </data>
+  <data name="sys_ApplicationName" xml:space="preserve">
+    <value>Responder2</value>
+    <comment>This is Application Name using for ASP.NET login session</comment>
+  </data>
+  <data name="lbl_NewPassword" xml:space="preserve">
+    <value>New Password:</value>
+  </data>
+  <data name="msg_msg_ResetPassword_EmptyPassword" xml:space="preserve">
+    <value>No Password is detected, please enter 'New Password' and 'Confirm Password'.</value>
+  </data>
+  <data name="msg_msg_ResetPassword_Failed" xml:space="preserve">
+    <value>Change Password has failed.</value>
+  </data>
+  <data name="msg_msg_ResetPassword_NotMatch" xml:space="preserve">
+    <value>'New Password' does not match with 'Confirm Password', please enter again.</value>
+  </data>
+  <data name="msg_msg_ResetPassword_Succeeded" xml:space="preserve">
+    <value>Change Password has succeeded.</value>
+  </data>
+  <data name="lbl_AccountLockOut" xml:space="preserve">
+    <value>Account Lockout</value>
+  </data>
+  <data name="msg_msg_AccountUnlockout_Fail" xml:space="preserve">
+    <value>Account can't be unlocked, please contact the Administrator.</value>
+  </data>
+  <data name="msg_msg_AccountUnlockout_Succeed" xml:space="preserve">
+    <value>Account Unlocked Successfully.</value>
+  </data>
+  <data name="msg_msg_ConfirmAccountUnlockout" xml:space="preserve">
+    <value>Are you sure to unlock out this account ?</value>
+  </data>
+  <data name="msg_title_ResetPassword" xml:space="preserve">
+    <value>Change Password</value>
+  </data>
+  <data name="dgc_AccountCreated" xml:space="preserve">
+    <value>Account Created</value>
+  </data>
+  <data name="dgc_AccountLockedOut" xml:space="preserve">
+    <value>Account Locked Out</value>
+  </data>
+  <data name="dgc_Administrator" xml:space="preserve">
+    <value>Administrator</value>
+  </data>
+  <data name="dgc_FailedLoginAttempt" xml:space="preserve">
+    <value>Failed Login Attempt</value>
+  </data>
+  <data name="dgc_FullName" xml:space="preserve">
+    <value>Full Name</value>
+  </data>
+  <data name="dgc_LastLoginDate" xml:space="preserve">
+    <value>Last Login</value>
+  </data>
+  <data name="dgc_LastPasswordChangedDate" xml:space="preserve">
+    <value>Last Pasword Changed</value>
+  </data>
+  <data name="dgc_UserName" xml:space="preserve">
+    <value>Account Name</value>
+  </data>
+  <data name="info_Users" xml:space="preserve">
+    <value>User</value>
+  </data>
+  <data name="dgc_AddNew" xml:space="preserve">
+    <value>Add</value>
+  </data>
+  <data name="dgc_Delete" xml:space="preserve">
+    <value>Delete</value>
+  </data>
+  <data name="dgc_Edit" xml:space="preserve">
+    <value>Edit</value>
+  </data>
+  <data name="dgc_EditForm" xml:space="preserve">
+    <value>Edit Form</value>
+  </data>
+  <data name="dgc_View" xml:space="preserve">
+    <value>View</value>
+  </data>
+  <data name="lbl_UserPermission" xml:space="preserve">
+    <value>Permission Details</value>
+  </data>
+  <data name="lbl_AccountDetails" xml:space="preserve">
+    <value>Account Details</value>
+  </data>
+  <data name="lbl_AccountName" xml:space="preserve">
+    <value>Account Name:</value>
+  </data>
+  <data name="lbl_Administrator" xml:space="preserve">
+    <value>Administrator:</value>
+  </data>
+  <data name="lbl_FullName" xml:space="preserve">
+    <value>Full Name:</value>
+  </data>
+  <data name="lbl_AccountCreated" xml:space="preserve">
+    <value>Account Activation:</value>
+  </data>
+  <data name="lbl_PermissionTemplate" xml:space="preserve">
+    <value>Copy Template From:</value>
+  </data>
+  <data name="status_ProcessingTime_hr_min_sec" xml:space="preserve">
+    <value>         (Processing Time: {0} hr {1} min {2} sec)</value>
+  </data>
+  <data name="status_UploadData_Completed" xml:space="preserve">
+    <value>Upload Sales File Record: Completed.</value>
+  </data>
+  <data name="status_UploadData_withCurrentUploadSize" xml:space="preserve">
+    <value>Upload Sales File Record: {0} of {1}.....</value>
+  </data>
+  <data name="status_VerifyingSalesRecord" xml:space="preserve">
+    <value>Verifying Sales Records, please wait.....</value>
+  </data>
+  <data name="status_UploadSalesRecord_Desc" xml:space="preserve">
+    <value>Upload Sales Records: {0} Policies Succeed, {1} Policies Failed.</value>
+  </data>
+  <data name="msg_msg_ConfirmAccountCreated" xml:space="preserve">
+    <value>Are you sure to activate account for  '{0}' ?</value>
+  </data>
+  <data name="msg_title_UserSetup" xml:space="preserve">
+    <value>User Setup</value>
+  </data>
+  <data name="msg_title_UserSetupError" xml:space="preserve">
+    <value>User Setup Error</value>
+  </data>
+  <data name="msg_msg_ConfirmAccountRemove" xml:space="preserve">
+    <value>Are you sure to deactivate account for  '{0}' ?</value>
+  </data>
+  <data name="info_Transaction" xml:space="preserve">
+    <value>Transaction</value>
+  </data>
+  <data name="info_BillPeriod" xml:space="preserve">
+    <value>Bill Period</value>
+  </data>
+  <data name="lbl_BankRejectReason" xml:space="preserve">
+    <value>Bank Reject Reason:</value>
+  </data>
+  <data name="lbl_BankTransactionAmount" xml:space="preserve">
+    <value>Bank Transaction Amount:</value>
+  </data>
+  <data name="lbl_BillPeriod" xml:space="preserve">
+    <value>Bill Period:</value>
+  </data>
+  <data name="lbl_CommissionAmount" xml:space="preserve">
+    <value>Commission Amount:</value>
+  </data>
+  <data name="lbl_PaymentDeductionDate" xml:space="preserve">
+    <value>Payment Deduction Date:</value>
+  </data>
+  <data name="lbl_PaymentStatus" xml:space="preserve">
+    <value>Payment Status:</value>
+  </data>
+  <data name="lbl_ReconciliationDate" xml:space="preserve">
+    <value>Reconciliation Date:</value>
+  </data>
+  <data name="lbl_TransactionCycle" xml:space="preserve">
+    <value>Transaction Cycle:</value>
+  </data>
+  <data name="lbl_TransactionFee" xml:space="preserve">
+    <value>Transaction Fee:</value>
+  </data>
+  <data name="lbl_PremiumDeductionDate" xml:space="preserve">
+    <value>Premium Deduction Date:</value>
+  </data>
+  <data name="tooltip_EAD_PopupMenu" xml:space="preserve">
+    <value>Click here for Edit/Add/Delete Record Popup Menu</value>
+  </data>
+  <data name="lbl_ContactId" xml:space="preserve">
+    <value>Responder ID:</value>
+  </data>
+  <data name="lbl_WholeName" xml:space="preserve">
+    <value>Name:</value>
+  </data>
+  <data name="lbl_ProductId" xml:space="preserve">
+    <value>Responder ID:</value>
+  </data>
+  <data name="msg_msg_NullIntegrationId" xml:space="preserve">
+    <value>ID No. cannot be empty.</value>
+  </data>
+  <data name="msg_msg_WholeName_NullValue" xml:space="preserve">
+    <value>You must enter Name.</value>
+  </data>
+  <data name="msg_title_Invalid_WholeName" xml:space="preserve">
+    <value>Invalid Whole Name</value>
+  </data>
+  <data name="msg_title_Update_Contact" xml:space="preserve">
+    <value>Update Contact Record</value>
+  </data>
+  <data name="msg_title_Update_ContactSegmentation" xml:space="preserve">
+    <value>Update Contact Segmentation Data</value>
+  </data>
+  <data name="btn_MoveDown" xml:space="preserve">
+    <value>▼</value>
+  </data>
+  <data name="btn_MoveUp" xml:space="preserve">
+    <value>▲</value>
+  </data>
+  <data name="msg_title_Update_Reconciliation" xml:space="preserve">
+    <value>Update Reconciliation Record</value>
+  </data>
+  <data name="lbl_AddressType" xml:space="preserve">
+    <value>Address Type:</value>
+  </data>
+  <data name="lbl_PrimaryAddress" xml:space="preserve">
+    <value>Primary Address:</value>
+  </data>
+  <data name="lbl_EndDate" xml:space="preserve">
+    <value>End Date:</value>
+  </data>
+  <data name="lbl_StartDate" xml:space="preserve">
+    <value>Start Date:</value>
+  </data>
+  <data name="lbl_AddressDescription" xml:space="preserve">
+    <value>Description/Direction:</value>
+  </data>
+  <data name="msg_title_ContactAddress_DeleteRecord" xml:space="preserve">
+    <value>Delete Address Record</value>
+  </data>
+  <data name="msg_title_ContactAddress_InsertRecord" xml:space="preserve">
+    <value>Insert Address Record</value>
+  </data>
+  <data name="msg_title_ContactAddress_UpdateRecord" xml:space="preserve">
+    <value>Update Address Record</value>
+  </data>
+  <data name="msg_msg_NotAllowDeleteAddress" xml:space="preserve">
+    <value>You can't delete the only ONE address for this contact.</value>
+  </data>
+  <data name="msg_title_Invalid_Address" xml:space="preserve">
+    <value>Invalid Address Record</value>
+  </data>
+  <data name="msg_msg_NotAllowWithoutPrimaryAddress" xml:space="preserve">
+    <value>It should have an Address Record set as 'Primary Address' among all records. </value>
+  </data>
+  <data name="lbl_CampaignName" xml:space="preserve">
+    <value>Campaign Name:</value>
+  </data>
+  <data name="msg_title_Delete_CampaignCode" xml:space="preserve">
+    <value>Delete Campaign Code Record</value>
+  </data>
+  <data name="msg_title_Insert_CampaignCode" xml:space="preserve">
+    <value>Insert Campaign Code Record</value>
+  </data>
+  <data name="msg_msg_NullCampaignCode" xml:space="preserve">
+    <value>Campaign Code cannot be empty.</value>
+  </data>
+  <data name="msg_msg_NullCampaignName" xml:space="preserve">
+    <value>Campaign Name cannot be empty.</value>
+  </data>
+  <data name="msg_msg_StartDateNotGreaterThanEndDate" xml:space="preserve">
+    <value>Start Date cannot be later than End Date.</value>
+  </data>
+  <data name="msg_title_Invalid_CampaignCode" xml:space="preserve">
+    <value>Invalid Campaign Code</value>
+  </data>
+  <data name="msg_msg_RepeatedCampaignCode" xml:space="preserve">
+    <value>Campaign Code "{0}" exists already. </value>
+  </data>
+  <data name="msg_title_Delete_PaymentMethod" xml:space="preserve">
+    <value>Delete Payment Method Record</value>
+  </data>
+  <data name="msg_title_Insert_PaymentMethod" xml:space="preserve">
+    <value>Insert Payment Method Record</value>
+  </data>
+  <data name="msg_title_Update_PaymentMethod" xml:space="preserve">
+    <value>Update Payment Method Record</value>
+  </data>
+  <data name="lbl_AllowMultiBill" xml:space="preserve">
+    <value>Allow Multi Bill:</value>
+  </data>
+  <data name="msg_title_Invalid_PaymentMethod" xml:space="preserve">
+    <value>Invalid Payment Method</value>
+  </data>
+  <data name="lbl_CardType" xml:space="preserve">
+    <value>Card Type:</value>
+  </data>
+  <data name="msg_msg_NullAccountDesc" xml:space="preserve">
+    <value>Description cannot be empty.</value>
+  </data>
+  <data name="msg_msg_NullAccountType" xml:space="preserve">
+    <value>Account Type cannot be empty.</value>
+  </data>
+  <data name="msg_msg_NullCardType" xml:space="preserve">
+    <value>Card Type cannot be empty.</value>
+  </data>
+  <data name="msg_msg_NullProcessingMethod" xml:space="preserve">
+    <value>Processing Method cannot be empty.</value>
+  </data>
+  <data name="msg_msg_RemindToAddTransactionCharges" xml:space="preserve">
+    <value>Processing Method Record is created successfully.
+Remind that you should do next to insert at least of Transaction Fee.</value>
+  </data>
+  <data name="msg_msg_RepeatedAccountType" xml:space="preserve">
+    <value>Account Type "{0}" was already setup as one of Payment Method  for this product .</value>
+  </data>
+  <data name="lbl_ChargeType" xml:space="preserve">
+    <value>Trans Fee Type:</value>
+  </data>
+  <data name="lbl_AgeFrom" xml:space="preserve">
+    <value>Age From:</value>
+  </data>
+  <data name="lbl_AgeTo" xml:space="preserve">
+    <value>Age To:</value>
+  </data>
+  <data name="lbl_FixAmount" xml:space="preserve">
+    <value>Fix Amount:</value>
+  </data>
+  <data name="msg_msg_NullChargeType" xml:space="preserve">
+    <value>Transaction Charge Type cannot be empty.</value>
+  </data>
+  <data name="msg_title_Delete_TransactionCharge" xml:space="preserve">
+    <value>Delete Transaction Charge Record</value>
+  </data>
+  <data name="msg_title_Insert_TransactionCharge" xml:space="preserve">
+    <value>Insert Transaction Charge Record</value>
+  </data>
+  <data name="msg_title_Invalid_TransactionCharge" xml:space="preserve">
+    <value>Invalid Transaction Charge Record</value>
+  </data>
+  <data name="msg_title_Update_TransactionCharge" xml:space="preserve">
+    <value>Update Transaction Charge Record</value>
+  </data>
+  <data name="msg_msg_AgeFromNotGreaterThanAgeTo" xml:space="preserve">
+    <value>Age From should not be older than Age To.</value>
+  </data>
+  <data name="msg_msg_NullAgeFrom" xml:space="preserve">
+    <value>Age From cannot be empty.</value>
+  </data>
+  <data name="msg_msg_NullAgeTo" xml:space="preserve">
+    <value>Age To cannot be empty.</value>
+  </data>
+  <data name="dgc_AmountPercentage" xml:space="preserve">
+    <value>Amount/Percentage(%)</value>
+  </data>
+  <data name="popup_menuCopy" xml:space="preserve">
+    <value>Copy Record</value>
+  </data>
+  <data name="msg_title_Copy_BenefitLevel" xml:space="preserve">
+    <value>Copy Benefit Level Record and Child Information</value>
+  </data>
+  <data name="msg_title_Delete_BenefitLevel" xml:space="preserve">
+    <value>Delete Benefit Level Record</value>
+  </data>
+  <data name="msg_title_Insert_BenefitLevel" xml:space="preserve">
+    <value>Insert Benefit Level Record</value>
+  </data>
+  <data name="msg_title_Invalid_BenefitLevel" xml:space="preserve">
+    <value>Invaild Benefit Level Record</value>
+  </data>
+  <data name="msg_title_Update_BenefitLevel" xml:space="preserve">
+    <value>Update Benefit Level Record</value>
+  </data>
+  <data name="msg_msg_NullBenefitLevel" xml:space="preserve">
+    <value>Benefit Level Code cannot be empty.</value>
+  </data>
+  <data name="msg_msg_NullBenefitLevelDesc" xml:space="preserve">
+    <value>Benefit Level Description cannot be empty.</value>
+  </data>
+  <data name="msg_msg_RepeatedBenefitLevel" xml:space="preserve">
+    <value>Benefit Level Code "{0}" already exists.</value>
+  </data>
+  <data name="lbl_RateType" xml:space="preserve">
+    <value>Rate Type:</value>
+  </data>
+  <data name="lbl_BenefitCode" xml:space="preserve">
+    <value>Benefit Code:</value>
+  </data>
+  <data name="msg_msg_NullBenefitCode" xml:space="preserve">
+    <value>Benefit Code cannot be empty.</value>
+  </data>
+  <data name="msg_msg_NullBenefitDesc" xml:space="preserve">
+    <value>Description cannot be empty.</value>
+  </data>
+  <data name="msg_msg_NullBenefitType" xml:space="preserve">
+    <value>Rate Type cannot be empty.</value>
+  </data>
+  <data name="msg_msg_RepeatedBenefitCode" xml:space="preserve">
+    <value>Benefit Code "{0}"  for "{1}" already exists.</value>
+  </data>
+  <data name="msg_title_Delete_BenefitCodeDesc" xml:space="preserve">
+    <value>Delete Benefit Code Description</value>
+  </data>
+  <data name="msg_title_Insert_BenefitCodeDesc" xml:space="preserve">
+    <value>Insert Benefit Code Description</value>
+  </data>
+  <data name="msg_title_Invalid_BenefitCodeDesc" xml:space="preserve">
+    <value>Invalid Benefit Code Description</value>
+  </data>
+  <data name="msg_title_Update_BenefitCodeDesc" xml:space="preserve">
+    <value>Update Benefit Code Description</value>
+  </data>
+  <data name="lbl_CoverDuration" xml:space="preserve">
+    <value>Cover Duration:</value>
+  </data>
+  <data name="lbl_CoverageOption" xml:space="preserve">
+    <value>Coverage Option:</value>
+  </data>
+  <data name="lbl_Premium" xml:space="preserve">
+    <value>Premium:</value>
+  </data>
+  <data name="lbl_IndividualRateType" xml:space="preserve">
+    <value>Individual Rate Type:</value>
+  </data>
+  <data name="dgc_CurrentPremium" xml:space="preserve">
+    <value>Current Premium</value>
+  </data>
+  <data name="msg_title_RefreshContext" xml:space="preserve">
+    <value>Refresh Database Context</value>
+  </data>
+  <data name="msg_title_Update_CampaignCode" xml:space="preserve">
+    <value>Update Campaign Code Record</value>
+  </data>
+  <data name="msg_title_Delete_CoverageOption" xml:space="preserve">
+    <value>Delete Coverage Option Record</value>
+  </data>
+  <data name="msg_title_Insert_CoverageOption" xml:space="preserve">
+    <value>Insert Coverage Option Record</value>
+  </data>
+  <data name="msg_title_Invalid_CoverageOption" xml:space="preserve">
+    <value>Invalid Coverage Option Record</value>
+  </data>
+  <data name="msg_title_Update_CoverageOption" xml:space="preserve">
+    <value>Update Coverage Option Record</value>
+  </data>
+  <data name="msg_msg_NullCoverageOption" xml:space="preserve">
+    <value>Coverage Option cannot be empty.</value>
+  </data>
+  <data name="msg_msg_NullPremiumCoverDuration" xml:space="preserve">
+    <value>Premium Coverage Duration cannot be empty.</value>
+  </data>
+  <data name="msg_msg_RepeatedCoverageOption" xml:space="preserve">
+    <value>Coverage Option "{0} -- {1}" already exist.</value>
+  </data>
+  <data name="msg_title_Delete_IndividualRate" xml:space="preserve">
+    <value>Delete Individual Rate Record</value>
+  </data>
+  <data name="msg_title_Insert_IndividualRate" xml:space="preserve">
+    <value>Insert Individual Rate Record</value>
+  </data>
+  <data name="msg_title_Invalid_IndividualRate" xml:space="preserve">
+    <value>Invalid Individual Rate Record</value>
+  </data>
+  <data name="msg_title_Update_IndividualRate" xml:space="preserve">
+    <value>Update Individual Rate Record</value>
+  </data>
+  <data name="msg_msg_RepeatedIndividualRate" xml:space="preserve">
+    <value>Individual Rate for Cover Duration : {0}, Age: From {1} To {2} overlaps existing Age Group.</value>
+  </data>
+  <data name="msg_msg_Request_CopyRecord" xml:space="preserve">
+    <value>Are you sure to copy this record?</value>
+  </data>
+  <data name="msg_msg_CopyBenefitLevelSucceed" xml:space="preserve">
+    <value>Benefit Level Record is copied successfully.
+It should be remineded that you should filled up Benefit Level Code, Benefit Description and other Premium/Benefit Amount fields as they are set as ZERO.</value>
+  </data>
+  <data name="msg_title_Update_Product" xml:space="preserve">
+    <value>Update Product Record</value>
+  </data>
+  <data name="dgc_RerateType" xml:space="preserve">
+    <value>Rerate Type</value>
+  </data>
+  <data name="msg_msg_MinEntAgeNotGreaterThanMaxEntAge" xml:space="preserve">
+    <value>Max. Entrance Age should be greater than Min. Entrance Age.</value>
+  </data>
+  <data name="msg_title_Invalid_Product" xml:space="preserve">
+    <value>Invalid Product Record</value>
+  </data>
+  <data name="msg_msg_NullProductCode" xml:space="preserve">
+    <value>Product Code cannot be empty.</value>
+  </data>
+  <data name="msg_msg_NullProductName" xml:space="preserve">
+    <value>Product Name cannot be empty.</value>
+  </data>
+  <data name="msg_msg_RepeatedProductCode" xml:space="preserve">
+    <value>Product Code "{0}" already exists.</value>
+  </data>
+  <data name="msg_msg_NullProductRateType" xml:space="preserve">
+    <value>Product Rate Type cannot be empty.</value>
+  </data>
+  <data name="msg_msg_NullFreeRatePlan" xml:space="preserve">
+    <value>Free Rate Plan cannot be empty.</value>
+  </data>
+  <data name="msg_msg_NullProductType" xml:space="preserve">
+    <value>Product Type cannot be empty.</value>
+  </data>
+  <data name="msg_msg_NullSponsor" xml:space="preserve">
+    <value>Sponsor cannot be empty.</value>
+  </data>
+  <data name="msg_msg_MaxEntAgeNotGreaterThanMaxRenewalAge" xml:space="preserve">
+    <value>Max. Renewal Age should be greater than Max. Entrance Age.</value>
+  </data>
+  <data name="msg_msg_MinEntAgeNotGreaterThanMaxRenewalAge" xml:space="preserve">
+    <value>Max. Renewal Age should be greater than Min. Entrance Age.</value>
+  </data>
+  <data name="msg_msg_NullNumberFreeMonths" xml:space="preserve">
+    <value>Number of Free Months cannot be less than zero month.</value>
+  </data>
+  <data name="msg_msg_MaxEntAgeNotGreaterThanMaxRenewalAge_Child" xml:space="preserve">
+    <value>Max. Child Renewal Age should be greater than Max. Child Entrance Age.</value>
+  </data>
+  <data name="msg_msg_MinEntAgeNotGreaterThanMaxEntAge_Child" xml:space="preserve">
+    <value>Max. Child Entrance Age should be greater than Min. Child Entrance Age.</value>
+  </data>
+  <data name="msg_msg_MinEntAgeNotGreaterThanMaxRenewalAge_Child" xml:space="preserve">
+    <value>Max. Child Renewal Age should be greater than Min. Child Entrance Age.</value>
+  </data>
+  <data name="msg_msg_NullIndexationOption" xml:space="preserve">
+    <value>Indexation Calculation Option cannot be empty.</value>
+  </data>
+  <data name="msg_msg_NullRerateType" xml:space="preserve">
+    <value>Rerate Type cannot be empty.</value>
+  </data>
+  <data name="msg_msg_RepeatedTransactionChange_Commission" xml:space="preserve">
+    <value>Charge Type: Commission - : Age From {0} To {1} overlaps existing Age Group.</value>
+  </data>
+  <data name="lbl_PostDate" xml:space="preserve">
+    <value>Post Date:</value>
+  </data>
+  <data name="lbl_IndexationStatus" xml:space="preserve">
+    <value>Indexation Status:</value>
+  </data>
+  <data name="lbl_IndexationYear" xml:space="preserve">
+    <value>Indexation Year:</value>
+  </data>
+  <data name="lbl_IndexationFreezeDate" xml:space="preserve">
+    <value>Index Freeze Date:</value>
+  </data>
+  <data name="lbl_LastReindexationDate" xml:space="preserve">
+    <value>Last Index Date:</value>
+  </data>
+  <data name="lbl_NetPremium" xml:space="preserve">
+    <value>Net Premium:</value>
+  </data>
+  <data name="lbl_TaxAmount" xml:space="preserve">
+    <value>Tax Amount:</value>
+  </data>
+  <data name="status_Billing_Completed" xml:space="preserve">
+    <value>Execute Billing: Completed.</value>
+  </data>
+  <data name="status_Billing_InProgress" xml:space="preserve">
+    <value>Execute Billing in progress, please wait.....</value>
+  </data>
+  <data name="dgc_PostDate" xml:space="preserve">
+    <value>Post Date</value>
+  </data>
+  <data name="status_Billing_FirstTime_withCurrentUploadSize" xml:space="preserve">
+    <value>Processing Billing of New Policies: {0} of {1}.....</value>
+  </data>
+  <data name="lbl_PremiumDetails" xml:space="preserve">
+    <value>Premium Details</value>
+  </data>
+  <data name="msg_msg_ChangeCoverageOption" xml:space="preserve">
+    <value>You have terminated Insured Person "{0}" ("{1}").
+This policy will be changed with Coverage from "{2}" to "{3}".
+Click "Yes" : Confirm Change Coverage. 
+Click "No" : Cancel Change Coverage.</value>
+  </data>
+  <data name="msg_title_ChangeCoverage" xml:space="preserve">
+    <value>Change Coverage from "{0}" to "{1}"</value>
+  </data>
+  <data name="msg_title_Delete_PolicyInsured" xml:space="preserve">
+    <value>Delete Insured Person Record</value>
+  </data>
+  <data name="msg_title_Insert_PolicyInsured" xml:space="preserve">
+    <value>Insert Insured Person Record</value>
+  </data>
+  <data name="msg_title_Update_PolicyInsured" xml:space="preserve">
+    <value>Update Insured Person Record</value>
+  </data>
+  <data name="msg_title_Delete_PolicyBeneficiary" xml:space="preserve">
+    <value>Delete Beneficiary Record</value>
+  </data>
+  <data name="msg_title_Insert_PolicyBeneficiary" xml:space="preserve">
+    <value>Insert Beneficiary Record</value>
+  </data>
+  <data name="msg_title_Update_PolicyBeneficiary" xml:space="preserve">
+    <value>Update Beneficiary Record</value>
+  </data>
+  <data name="msg_msg_InceptionDateNotGreaterThanTerminationDate" xml:space="preserve">
+    <value>Inception Date cannot be later than Termination Date.</value>
+  </data>
+  <data name="msg_msg_NullBeneficiaryName" xml:space="preserve">
+    <value>Beneficiary Name cannot be empty.</value>
+  </data>
+  <data name="msg_msg_NullBeneficiaryRelationship" xml:space="preserve">
+    <value>Beneficiary Relationship cannot be empty.</value>
+  </data>
+  <data name="msg_msg_NullBeneficiaryType" xml:space="preserve">
+    <value>Beneficiary Type cannot be empty.</value>
+  </data>
+  <data name="msg_title_Invalid_PolicyBeneficiary" xml:space="preserve">
+    <value>Invalid Beneficiary Record</value>
+  </data>
+  <data name="msg_msg_NullInsuredName" xml:space="preserve">
+    <value>Insured Name cannot be empty.</value>
+  </data>
+  <data name="msg_msg_NullInsuredType" xml:space="preserve">
+    <value>Insured Type cannot be empty.</value>
+  </data>
+  <data name="msg_title_Invalid_PolicyInsured" xml:space="preserve">
+    <value>Invalid Insured Person Record</value>
+  </data>
+  <data name="msg_msg_CannotDeleteMainInsured" xml:space="preserve">
+    <value>You cannot delete Main Insured Record.</value>
+  </data>
+  <data name="msg_msg_MoreThanOneSpouse" xml:space="preserve">
+    <value>Not Allow to have more than one Spouses (i.e. Spouse that his/her Termination Date is NULL). (To terminate spouse, you can set value on Termination Date.)</value>
+  </data>
+  <data name="dgc_NetPremium" xml:space="preserve">
+    <value>Net Premium</value>
+  </data>
+  <data name="dgc_TaxAmount" xml:space="preserve">
+    <value>Tax Amount</value>
+  </data>
+  <data name="msg_title_Invalid_Policy" xml:space="preserve">
+    <value>Invalid Policy Record</value>
+  </data>
+  <data name="msg_msg_NullAddress1" xml:space="preserve">
+    <value>Address 1 cannot be empty.</value>
+  </data>
+  <data name="msg_msg_NullBirthDate" xml:space="preserve">
+    <value>Birth Date cannot be empty.</value>
+  </data>
+  <data name="msg_msg_NullWholeName" xml:space="preserve">
+    <value>Name cannot be empty.</value>
+  </data>
+  <data name="msg_title_Insert_Contact" xml:space="preserve">
+    <value>Insert Contact Record</value>
+  </data>
+  <data name="msg_title_Invalid_Contact" xml:space="preserve">
+    <value>Invalid Contact Record</value>
+  </data>
+  <data name="msg_msg_ContactInsertedSuccess" xml:space="preserve">
+    <value>New Contact Record has been inserted successfully.</value>
+  </data>
+  <data name="msg_msg_ExistingContact" xml:space="preserve">
+    <value>Contact  "{0}"  (ID No.: {1}, Birth Date: {2} ) already exists. </value>
+  </data>
+  <data name="msg_title_Delete_Contact" xml:space="preserve">
+    <value>Delete Contact Record</value>
+  </data>
+  <data name="tooltip_AD_PopupMenu" xml:space="preserve">
+    <value>Click here for Add Record Popup Menu</value>
+  </data>
+  <data name="msg_msg_NullPremiumTaxSpec" xml:space="preserve">
+    <value>Premium Tax Spec. cannot be empty</value>
+  </data>
+  <data name="msg_msg_ProductInsertedSuccess" xml:space="preserve">
+    <value>New Product Record has been inserted successfully.
+You should continue to insert the related Benefit Level, Coverage, Campaign and Payment Method for this product.</value>
+  </data>
+  <data name="msg_title_Delete_Product" xml:space="preserve">
+    <value>Delete Product Record</value>
+  </data>
+  <data name="msg_title_Insert_Product" xml:space="preserve">
+    <value>Insert Product Record</value>
+  </data>
+  <data name="msg_msg_ExistingProduct" xml:space="preserve">
+    <value>Product Code "{0}" ({1}) already exists.</value>
+  </data>
+  <data name="lbl_CoolingOffPeriod" xml:space="preserve">
+    <value>Cooling Off Period:</value>
+  </data>
+  <data name="lbl_CostPerPolicyIssue" xml:space="preserve">
+    <value>Cost per Issue Policy:</value>
+  </data>
+  <data name="lbl_Day" xml:space="preserve">
+    <value>Day(s)</value>
+  </data>
+  <data name="lbl_GracePeriod" xml:space="preserve">
+    <value>Grace Period:</value>
+  </data>
+  <data name="lbl_LapsedPeriod" xml:space="preserve">
+    <value>Lapsed Period:</value>
+  </data>
+  <data name="lbl_MinMonthInitialPremium" xml:space="preserve">
+    <value>Min. Init. Premium:</value>
+  </data>
+  <data name="lbl_PolicyTax" xml:space="preserve">
+    <value>Policy Tax:</value>
+  </data>
+  <data name="lbl_PolicyTaxPercent" xml:space="preserve">
+    <value>Policy Tax (%):</value>
+  </data>
+  <data name="lbl_ReinsuranceCommissionRate" xml:space="preserve">
+    <value>Reins Comm Rate (%):</value>
+  </data>
+  <data name="lbl_ReinsurancePercent" xml:space="preserve">
+    <value>Reinsurance (%):</value>
+  </data>
+  <data name="lbl_Reinsurer" xml:space="preserve">
+    <value>Reinsurer:</value>
+  </data>
+  <data name="msg_title_Delete_Policy" xml:space="preserve">
+    <value>Delete Policy Record</value>
+  </data>
+  <data name="msg_title_Insert_Policy" xml:space="preserve">
+    <value>Insert Policy Record</value>
+  </data>
+  <data name="msg_msg_NullPaymentFrequency" xml:space="preserve">
+    <value>Payment Frequecy cannot be empty.</value>
+  </data>
+  <data name="msg_msg_NullPolicyHolder" xml:space="preserve">
+    <value>Policyholder Information (Name, ID and Birth Date) cannot be empty.</value>
+  </data>
+  <data name="msg_msg_SalesOrderDateGreaterThanEffectiveDate" xml:space="preserve">
+    <value>Sales Order Date cannot be later than Effective Date.</value>
+  </data>
+  <data name="msg_msg_ExistingPolicy" xml:space="preserve">
+    <value>"{0}" has already enrolled with a policy in Product Group "{1}" and he/she cannot enrolled with Product  "{2}".</value>
+  </data>
+  <data name="msg_msg_PolicyInsertedSuccess" xml:space="preserve">
+    <value>New Policy Record has been inserted successfully.
+You can continue to insert Insured Person or Beneficiary if exist.</value>
+  </data>
+  <data name="tooltip_SearchContactName" xml:space="preserve">
+    <value>Click here for Search and Select Contact Information for the policy</value>
+  </data>
+  <data name="msg_msg_PolicyDedup_OverAge" xml:space="preserve">
+    <value>"{0}" is over age for enrolling Product "{1}".</value>
+  </data>
+  <data name="msg_msg_PolicyDedup_UnderAge" xml:space="preserve">
+    <value>"{0}" is under age for enrolling Product "{1}".</value>
+  </data>
+  <data name="msg_msg_ChangeNewCoverage" xml:space="preserve">
+    <value>You have inserted new Insured Person "{0}" ("{1}").
+This policy will be changed with Coverage from "{2}" to "{3}".
+Click "Yes" : Confirm Change Coverage. 
+Click "No" : Cancel Change Coverage.</value>
+  </data>
+  <data name="msg_msg_MoreThanOneSameInsuredPerson" xml:space="preserve">
+    <value>"{0}" is already an insured person (Insured Type = "{1}") for this policy. </value>
+  </data>
+  <data name="msg_msg_PolicyDedup_OverAgeWithInsuredType" xml:space="preserve">
+    <value>"{0}" (Insured Type: {1}) is over age for enrolling Product "{2}".</value>
+  </data>
+  <data name="msg_msg_PolicyDedup_UnderAgeWithInsuredType" xml:space="preserve">
+    <value>"{0}" (Insured Type: {1}) is under age for enrolling Product "{2}".</value>
+  </data>
+  <data name="msg_msg_BeneficiaryNotEqualTo100" xml:space="preserve">
+    <value>You are reminded that Sum of Beneficiary Percentage for following Beneficiary Type is (are) not equal to 100%.
+{0}</value>
+  </data>
+  <data name="msg_title_BeneficiaryPercentage" xml:space="preserve">
+    <value>Beneficiary Percentage Reminder</value>
+  </data>
+  <data name="msg_msg_BeneficiaryType" xml:space="preserve">
+    <value>Beneficiary Type: </value>
+  </data>
+  <data name="msg_msg_NullContactName" xml:space="preserve">
+    <value>Contact Name cannot be empty.</value>
+  </data>
+  <data name="msg_msg_NullServiceSubType" xml:space="preserve">
+    <value>Service Sub Type cannot be empty.</value>
+  </data>
+  <data name="msg_msg_NullServiceType" xml:space="preserve">
+    <value>Service Type cannot be empty.</value>
+  </data>
+  <data name="msg_title_Invalid_ServiceRequest" xml:space="preserve">
+    <value>Invalid Service Request Record</value>
+  </data>
+  <data name="msg_msg_NullBillingType" xml:space="preserve">
+    <value>Billing Type cannot be empty.</value>
+  </data>
+  <data name="msg_title_Invalid_Billing" xml:space="preserve">
+    <value>Invalid Billing Record</value>
+  </data>
+  <data name="status_Billing_FirstTimeRebill_withCurrentUploadSize" xml:space="preserve">
+    <value>Processing Billing of New Policies Rebill: {0} of {1}.....</value>
+  </data>
+  <data name="dgc_PolicyAgeFrom" xml:space="preserve">
+    <value>Policy Age From</value>
+  </data>
+  <data name="dgc_PolicyAgeTo" xml:space="preserve">
+    <value>Policy Age To</value>
+  </data>
+  <data name="info_LastLoginLastPasswordChanged" xml:space="preserve">
+    <value>Last Login Date: {0}, Last Password Changed Date: {1}</value>
+  </data>
+  <data name="lbl_PolicyAgeFrom" xml:space="preserve">
+    <value>Policy Age From:</value>
+  </data>
+  <data name="lbl_PolicyAgeTo" xml:space="preserve">
+    <value>Policy Age To:</value>
+  </data>
+  <data name="status_Billing_FirstTime" xml:space="preserve">
+    <value>Processing Billing of New Policies, please wait....</value>
+  </data>
+  <data name="status_Billing_FirstTimeRebill" xml:space="preserve">
+    <value>Processing Billing of New Policies Rebill, please wait....</value>
+  </data>
+  <data name="status_Billing_Subsequent" xml:space="preserve">
+    <value>Processing Subsequent Billing, please wait....</value>
+  </data>
+  <data name="status_Billing_SubsequentRebill" xml:space="preserve">
+    <value>Processing Subsequent Billing (Rebill), please wait....</value>
+  </data>
+  <data name="status_Billing_SubsequentRebill_withCurrentUploadSize" xml:space="preserve">
+    <value>Processing Subsequent Billing (Rebill): {0} of {1}.....</value>
+  </data>
+  <data name="status_Billing_Subsequent_withCurrentUploadSize" xml:space="preserve">
+    <value>Processing Subsequent Billing: {0} of {1}.....</value>
+  </data>
+  <data name="status_CreditAdjustmentCompleted" xml:space="preserve">
+    <value>Credit Adjustment Completed ......</value>
+  </data>
+  <data name="status_DebitAdjustmentCompleted" xml:space="preserve">
+    <value>Debit Adjustment Completed ......</value>
+  </data>
+  <data name="status_NewPolicyBillingCompleted" xml:space="preserve">
+    <value>New Policy Billing Completed ......</value>
+  </data>
+  <data name="status_NewPolicyBillingRebillCompleted" xml:space="preserve">
+    <value>Rebill Completed ......</value>
+  </data>
+  <data name="status_SubsequentBillingCompleted" xml:space="preserve">
+    <value>Subsequent Billing Completed ......</value>
+  </data>
+  <data name="status_SubsequentBillingRebillCompleted" xml:space="preserve">
+    <value>Rebill Completed ......</value>
+  </data>
+  <data name="dgc_FirstBilling" xml:space="preserve">
+    <value>1st Billing</value>
+  </data>
+  <data name="dgc_FirstBilling_Rebill" xml:space="preserve">
+    <value>1st Billing (Rebill)</value>
+  </data>
+  <data name="dgc_SubSequent" xml:space="preserve">
+    <value>SubSequent</value>
+  </data>
+  <data name="dgc_SubSequent_Rebill" xml:space="preserve">
+    <value>SubSequent (Rebill)</value>
+  </data>
+  <data name="status_BillingProcessCompleted" xml:space="preserve">
+    <value>Billing Process: Completed.</value>
+  </data>
+  <data name="status_ProcessingBillingResult" xml:space="preserve">
+    <value>Processing Record -: 1st Bill: {0}, 1st Bill (Rebill): {1}, SubSeq: {2}, SubSeq (Rebill): {3}</value>
+  </data>
+  <data name="status_Billing_CreditAdjustment" xml:space="preserve">
+    <value>Processing Credit Adjustment, please wait....</value>
+  </data>
+  <data name="status_Billing_CreditAdjustment_withCurrentUploadSize" xml:space="preserve">
+    <value>Processing Credit Adjustment: {0} of {1}.....</value>
+  </data>
+  <data name="status_Billing_DebitAdjustment" xml:space="preserve">
+    <value>Processing Debit Adjustment, please wait....</value>
+  </data>
+  <data name="status_Billing_DebitAdjustment_withCurrentUploadSize" xml:space="preserve">
+    <value>Processing Debit Adjustment: {0} of {1}.....</value>
+  </data>
+  <data name="dgc_CreditAdj" xml:space="preserve">
+    <value>Credit Adj.</value>
+  </data>
+  <data name="dgc_DebitAdj" xml:space="preserve">
+    <value>Debit Adj.</value>
+  </data>
+  <data name="msg_title_Delete_SalesFilesUpload" xml:space="preserve">
+    <value>Delete Sales File Upload Record</value>
+  </data>
+  <data name="msg_msg_Request_DeleteRecord_SalesFileUpload" xml:space="preserve">
+    <value>Are you sure to delete record(s) of Sequence No.: {0}?</value>
+  </data>
+  <data name="msg_msg_ExactLengthAccountNum" xml:space="preserve">
+    <value>Account Number must have exact {0} digits.</value>
+  </data>
+  <data name="msg_title_AdvancedSearch" xml:space="preserve">
+    <value>Advanced Search</value>
+  </data>
+  <data name="lbl_CriteriaList" xml:space="preserve">
+    <value>Criteria List:</value>
+  </data>
+  <data name="lbl_Field" xml:space="preserve">
+    <value>Field:</value>
+  </data>
+  <data name="lbl_Operator" xml:space="preserve">
+    <value>Operator:</value>
+  </data>
+  <data name="lbl_Parameter" xml:space="preserve">
+    <value>Parameter:</value>
+  </data>
+  <data name="btn_AddToList" xml:space="preserve">
+    <value>Add To List</value>
+  </data>
+  <data name="btn_Close" xml:space="preserve">
+    <value>Close</value>
+  </data>
+  <data name="btn_NewSearch" xml:space="preserve">
+    <value>New Search</value>
+  </data>
+  <data name="btn_Remove" xml:space="preserve">
+    <value>Remove</value>
+  </data>
+  <data name="op_Boolean_EqualTo" xml:space="preserve">
+    <value>=</value>
+  </data>
+  <data name="op_Boolean_NotEqualTo" xml:space="preserve">
+    <value>&lt;&gt;</value>
+  </data>
+  <data name="op_Date_After" xml:space="preserve">
+    <value>After</value>
+  </data>
+  <data name="op_Date_Before" xml:space="preserve">
+    <value>Before</value>
+  </data>
+  <data name="op_Date_Between" xml:space="preserve">
+    <value>Between</value>
+  </data>
+  <data name="op_Date_On" xml:space="preserve">
+    <value>On</value>
+  </data>
+  <data name="op_DoubleOrInt32_EqualTo" xml:space="preserve">
+    <value>=</value>
+  </data>
+  <data name="op_DoubleOrInt32_EqualToGreaterThan" xml:space="preserve">
+    <value>&gt;=</value>
+  </data>
+  <data name="op_DoubleOrInt32_EqualToLessThan" xml:space="preserve">
+    <value>&lt;=</value>
+  </data>
+  <data name="op_DoubleOrInt32_GreaterThan" xml:space="preserve">
+    <value>&gt;</value>
+  </data>
+  <data name="op_DoubleOrInt32_LessThan" xml:space="preserve">
+    <value>&lt;</value>
+  </data>
+  <data name="op_DoubleOrInt32_NotEqualTo" xml:space="preserve">
+    <value>&lt;&gt;</value>
+  </data>
+  <data name="op_String_BeginWith" xml:space="preserve">
+    <value>Begins With</value>
+  </data>
+  <data name="op_String_Contain" xml:space="preserve">
+    <value>Contains</value>
+  </data>
+  <data name="op_String_EndWith" xml:space="preserve">
+    <value>Ends With</value>
+  </data>
+  <data name="op_String_EqualTo" xml:space="preserve">
+    <value>Equal To</value>
+  </data>
+  <data name="op_String_NotEqualTo" xml:space="preserve">
+    <value>Not Equal To</value>
+  </data>
+  <data name="op_DoubleOrInt32_And" xml:space="preserve">
+    <value> And </value>
+  </data>
+  <data name="btn_ShowData" xml:space="preserve">
+    <value>Show Data</value>
+  </data>
+  <data name="msg_msg_Search_NullSelectOperator" xml:space="preserve">
+    <value>You should input selection Operator.</value>
+  </data>
+  <data name="lbl_AccountNo" xml:space="preserve">
+    <value>Acc Number:</value>
+  </data>
+  <data name="lbl_CoverCode" xml:space="preserve">
+    <value>Coverage:</value>
+  </data>
+  <data name="lbl_ExpiryDate" xml:space="preserve">
+    <value>Card Exp. Date:</value>
+  </data>
+  <data name="lbl_FaxNumber" xml:space="preserve">
+    <value>Fax No.:</value>
+  </data>
+  <data name="lbl_HomeTel" xml:space="preserve">
+    <value>Home No.:</value>
+  </data>
+  <data name="lbl_MobileNumber" xml:space="preserve">
+    <value>Mobile No.:</value>
+  </data>
+  <data name="lbl_OfficeTel" xml:space="preserve">
+    <value>Office No.:</value>
+  </data>
+  <data name="lbl_PersonalId" xml:space="preserve">
+    <value>ID No.:</value>
+  </data>
+  <data name="lbl_PreferredCommunicationsChannel" xml:space="preserve">
+    <value>Pref Comm. Channel:</value>
+  </data>
+  <data name="lbl_SalesFileUploadId" xml:space="preserve">
+    <value>Responder ID:</value>
+  </data>
+  <data name="lbl_TransactionEffectiveDate" xml:space="preserve">
+    <value>Trans. Eff. Date:</value>
+  </data>
+  <data name="lbl_XReferencePolicyNumber" xml:space="preserve">
+    <value>X Reference Policy No.</value>
+  </data>
+  <data name="lbl_PolicyEffectiveDate" xml:space="preserve">
+    <value>Policy Eff. Date:</value>
+  </data>
+  <data name="lbl_AccountNumber" xml:space="preserve">
+    <value>Acc. Number:</value>
+  </data>
+  <data name="lbl_BillAmount" xml:space="preserve">
+    <value>Bill Amount:</value>
+  </data>
+  <data name="lbl_CardExpiryDate" xml:space="preserve">
+    <value>Card Exp. Date:</value>
+  </data>
+  <data name="lbl_CommissionRate" xml:space="preserve">
+    <value>Commission Rate (%):</value>
+  </data>
+  <data name="lbl_CommissionRateFixed" xml:space="preserve">
+    <value>Fixed Comm. Rate</value>
+  </data>
+  <data name="lbl_MainInsured" xml:space="preserve">
+    <value>Main Insured</value>
+  </data>
+  <data name="lbl_PremiumDateFrom" xml:space="preserve">
+    <value>Bill Date From:</value>
+  </data>
+  <data name="lbl_PremiumDateTo" xml:space="preserve">
+    <value>Bill Date To:</value>
+  </data>
+  <data name="lbl_PremiumDeductedDate" xml:space="preserve">
+    <value>Premium Deducted Date:</value>
+  </data>
+  <data name="lbl_TransactionId" xml:space="preserve">
+    <value>Transaction ID</value>
+  </data>
+  <data name="lbl_TransactionRate" xml:space="preserve">
+    <value>Transaction Rate (%)</value>
+  </data>
+  <data name="lbl_TransactionRateFixed" xml:space="preserve">
+    <value>Fixed Trans. Rate</value>
+  </data>
+  <data name="lbl_DOB" xml:space="preserve">
+    <value>Birth Date:</value>
+  </data>
+  <data name="dgc_DDProcessTxID" xml:space="preserve">
+    <value>DDTxID</value>
+  </data>
+  <data name="dgc_AccountHolder" xml:space="preserve">
+    <value>Account Holder</value>
+  </data>
+  <data name="dgc_AccountHolderId" xml:space="preserve">
+    <value>Account Holder ID</value>
+  </data>
+  <data name="dgc_ApplicationReceivedDate" xml:space="preserve">
+    <value>Appl Received Date</value>
+  </data>
+  <data name="dgc_ApplicationReceivedUpdated" xml:space="preserve">
+    <value>Appl Received Updated</value>
+  </data>
+  <data name="dgc_BankCode" xml:space="preserve">
+    <value>Bank Code</value>
+  </data>
+  <data name="dgc_BranchCode" xml:space="preserve">
+    <value>Branch Code</value>
+  </data>
+  <data name="dgc_IssueToBankDate" xml:space="preserve">
+    <value>Issue To Bank Date</value>
+  </data>
+  <data name="dgc_SignatureReceivedDate" xml:space="preserve">
+    <value>Signature Received Date</value>
+  </data>
+  <data name="menu_DDProcess" xml:space="preserve">
+    <value>DD Process Handle</value>
+  </data>
+  <data name="btn_IssueToBank" xml:space="preserve">
+    <value>Issue To Bank</value>
+  </data>
+  <data name="btn_Reject" xml:space="preserve">
+    <value>Reject</value>
+  </data>
+  <data name="btn_Success" xml:space="preserve">
+    <value>Success</value>
+  </data>
+  <data name="dgc_SignatureStatus" xml:space="preserve">
+    <value>Signature Status</value>
+  </data>
+  <data name="info_DDProcess" xml:space="preserve">
+    <value>DD Process (Policy)</value>
+  </data>
+  <data name="lbl_SignatureStatus" xml:space="preserve">
+    <value>Signature Status:</value>
+  </data>
+  <data name="btn_SelectAll" xml:space="preserve">
+    <value>Select All</value>
+  </data>
+  <data name="btn_UnselectAll" xml:space="preserve">
+    <value>Unselect All</value>
+  </data>
+  <data name="btn_ReturnToHandleCase" xml:space="preserve">
+    <value>Return to Handle Case</value>
+  </data>
+  <data name="lbl_HandleCase" xml:space="preserve">
+    <value>Handle Case</value>
+  </data>
+  <data name="lbl_NewRecord" xml:space="preserve">
+    <value>New Record</value>
+  </data>
+  <data name="btn_AddNewRecord" xml:space="preserve">
+    <value>New Record</value>
+  </data>
+  <data name="popup_menuIssueToBank" xml:space="preserve">
+    <value>Issue To Bank</value>
+  </data>
+  <data name="popup_menuReject" xml:space="preserve">
+    <value>Reject</value>
+  </data>
+  <data name="popup_menuSuccess" xml:space="preserve">
+    <value>Success</value>
+  </data>
+  <data name="btn_Add" xml:space="preserve">
+    <value>Add</value>
+  </data>
+  <data name="btn_SameAsPH" xml:space="preserve">
+    <value>Same As Policy Holder</value>
+  </data>
+  <data name="msg_title_DDProcess_AddNew" xml:space="preserve">
+    <value>DD Process Handling -- New Record</value>
+  </data>
+  <data name="msg_msg_NullApplicationDate" xml:space="preserve">
+    <value>Application Received Date cannot be empty.</value>
+  </data>
+  <data name="msg_msg_DDProcessStagingTable_InvalidSignatureStatus" xml:space="preserve">
+    <value>- "{0}" is invalid on the status.</value>
+  </data>
+  <data name="msg_title_DDProcess_Staging" xml:space="preserve">
+    <value>DD Process Handling -- Edit Record</value>
+  </data>
+  <data name="msg_title_DDProcess_Staging_Operation" xml:space="preserve">
+    <value>DD Process Handling --  {0}</value>
+  </data>
+  <data name="msg_msg_DDProcessStagingTable_HandleOperationAndStatus" xml:space="preserve">
+    <value>For {0}, selected policies should be "{1}" in Signature Status:</value>
+  </data>
+  <data name="msg_msg_IssueToBank" xml:space="preserve">
+    <value>Issue To Bank</value>
+  </data>
+  <data name="msg_msg_SetReject" xml:space="preserve">
+    <value>Receiving Rejected Form</value>
+  </data>
+  <data name="msg_msg_SetSuccess" xml:space="preserve">
+    <value>Receiving Success Form</value>
+  </data>
+  <data name="lbl_DDProcessUpdateDate_Title" xml:space="preserve">
+    <value>{0} Date on:</value>
+  </data>
+  <data name="btn_Update" xml:space="preserve">
+    <value>Update</value>
+  </data>
+  <data name="aci_DDProcess_RecordCount" xml:space="preserve">
+    <value>Current Selected Records: {0:#,###;(#,###);0}, Account Holder(s): {1:#,###;(#,###);0}</value>
+  </data>
+  <data name="str_ResponderID" xml:space="preserve">
+    <value>Responder ID</value>
+  </data>
+  <data name="lbl_ApplicationReceivedDate" xml:space="preserve">
+    <value>Appl Received Date:</value>
+  </data>
+  <data name="lbl_ApplicationReceivedUpdated" xml:space="preserve">
+    <value>Appl Received Updated:</value>
+  </data>
+  <data name="lbl_DDProcessTxID" xml:space="preserve">
+    <value>DDTxID:</value>
+  </data>
+  <data name="lbl_IssueToBankDate" xml:space="preserve">
+    <value>Issue To Bank Date:</value>
+  </data>
+  <data name="lbl_SignatureReceivedDate" xml:space="preserve">
+    <value>Signature Received Date:</value>
+  </data>
+  <data name="str_Created" xml:space="preserve">
+    <value>Created</value>
+  </data>
+  <data name="str_CreatedBy" xml:space="preserve">
+    <value>Created By</value>
+  </data>
+  <data name="str_Updated" xml:space="preserve">
+    <value>Updated</value>
+  </data>
+  <data name="str_UpdatedBy" xml:space="preserve">
+    <value>Updated By</value>
+  </data>
+  <data name="lbl_ErrorSearch" xml:space="preserve">
+    <value>ERR</value>
+  </data>
+  <data name="msg_msg_NotAllowInsertRecord" xml:space="preserve">
+    <value>You have already added a new record and not allow to insert another record again!</value>
+  </data>
+  <data name="msg_msg_NotAllowDeleteRecord" xml:space="preserve">
+    <value>You have already added a new record and not allow to delete another record again!</value>
+  </data>
+  <data name="msg_msg_UpdatedRecordConfirmOrCancel_TabChanged" xml:space="preserve">
+    <value>The Current Record has not been updated.
+Please make sure to click 'Confirm' or 'Cancel' button for saving record before going to next Tab.</value>
+  </data>
+  <data name="msg_title_Update_LookupValue" xml:space="preserve">
+    <value>Update LookupValue Record</value>
+  </data>
+  <data name="msg_title_Update_SystemSettings" xml:space="preserve">
+    <value>Update System Settings Record</value>
+  </data>
+  <data name="msg_msg_AcceptOnlyDigitPostCode" xml:space="preserve">
+    <value>Post Code accepts 0-9 digit only.</value>
+  </data>
+  <data name="status_PostReconProcessCompleted" xml:space="preserve">
+    <value>Post Recon Process: Completed.</value>
+  </data>
+  <data name="status_PostRecon_InProgress" xml:space="preserve">
+    <value>Execute Post Reconciliation in progress, please wait.....</value>
+  </data>
+  <data name="msg_msg_DDProcessStagingTable_InvalidApplRecDate" xml:space="preserve">
+    <value>- "{0}" ({1:d}) invalid on Application Receive Date.</value>
+  </data>
+  <data name="msg_msg_DDTransactionPartialProceed" xml:space="preserve">
+    <value>Partial selected DD transaction proceed. The following policies cannot be proceed with a reason:</value>
+  </data>
+  <data name="msg_msg_DDHandleOperationCompleted" xml:space="preserve">
+    <value>Update {0} Date Completed!</value>
+  </data>
+  <data name="dgc_RejectReasonCode" xml:space="preserve">
+    <value>Reject Reason</value>
+  </data>
+  <data name="lbl_RejectReason" xml:space="preserve">
+    <value>Reject Reason:</value>
+  </data>
+  <data name="msg_msg_DDProcessRemindToSelectRejectCode" xml:space="preserve">
+    <value>There is no selection on Reject Reason Code and please input again.</value>
+  </data>
+  <data name="lbl_RejectReasonCode" xml:space="preserve">
+    <value>Reject Reason:</value>
+  </data>
+  <data name="msg_msg_DDHandling_InputDateGreaterthanMaxIssueDate" xml:space="preserve">
+    <value>The input date should be later than the Last Issue to Bank Date "{0:d}".  Please input again.</value>
+  </data>
+  <data name="msg_msg_DDProcessStagingTable_AlreadyUpdatedSignatureRecvDate" xml:space="preserve">
+    <value>- "{0}" already updated Signature Recv Date.</value>
+  </data>
+  <data name="msg_msg_DDProcessStagingTable_InvaildIssueToBankDateOrApplRecvDate" xml:space="preserve">
+    <value>- "{0}" invalid either Application Recv Date or Issue to Bank Date.</value>
+  </data>
+  <data name="lbl_TotalRefundAmount" xml:space="preserve">
+    <value>Total Refund Amt.:</value>
+  </data>
+  <data name="lbl_SignatureDetails" xml:space="preserve">
+    <value>Signature Status</value>
+  </data>
+  <data name="lbl_SignatureReceivedDateLabel" xml:space="preserve">
+    <value>Sign. Rcvd Date:</value>
+  </data>
+  <data name="lbl_SignatureReceivedLabel" xml:space="preserve">
+    <value>Signature  Rcvd:</value>
+  </data>
+  <data name="lbl_SignatureStatusLabel" xml:space="preserve">
+    <value>Signature Status:</value>
+  </data>
+  <data name="lbl_SignatureReceived" xml:space="preserve">
+    <value>Signature Received:</value>
+  </data>
+  <data name="op_String_IsNotNull" xml:space="preserve">
+    <value>Is Not Empty</value>
+  </data>
+  <data name="op_String_IsNull" xml:space="preserve">
+    <value>Is Empty</value>
+  </data>
+  <data name="msg_msg_DDProcessStagingTable_SetRejected_AccountTypeCannotChange" xml:space="preserve">
+    <value>- "{0}" ("{1}") unable to change Account Type to DD or CCD. </value>
+  </data>
+  <data name="lbl_AddNewRecord" xml:space="preserve">
+    <value>Add New Record:</value>
+  </data>
+  <data name="tooltip_AdvancedSearch" xml:space="preserve">
+    <value>Advanced Search: {0}</value>
+  </data>
+  <data name="tooltip_AllRecords" xml:space="preserve">
+    <value>Show All Records</value>
+  </data>
+  <data name="tooltip_SimpleSearch" xml:space="preserve">
+    <value>Simple Search: &lt;Field&gt; = {0}, &lt;Parameter&gt; = {1}</value>
+  </data>
+  <data name="msg_msg_Confirm_Reinstate_Policy" xml:space="preserve">
+    <value>Are you sure to reinstate this policy?</value>
+  </data>
+  <data name="msg_title_Reinstate_Policy" xml:space="preserve">
+    <value>Reinstate Policy</value>
+  </data>
+  <data name="msg_msg_Confirm_WaitForAuthority" xml:space="preserve">
+    <value>Are you sure to change Status as 'Wait For Authority'?</value>
+  </data>
+  <data name="msg_title_WaitForAuthority" xml:space="preserve">
+    <value>Change to Wait For Authority</value>
+  </data>
+  <data name="msg_msg_DDHandleOperationFailed" xml:space="preserve">
+    <value>"{0}" Operation Failed!</value>
+  </data>
+  <data name="msg_msg_SelectNonDD_AccountType" xml:space="preserve">
+    <value>Account Type cannot be either 'DD' or 'CCD'.</value>
+  </data>
+  <data name="cb_CreditCardMapping" xml:space="preserve">
+    <value>Credit Card Mapping</value>
+  </data>
+  <data name="msg_msg_ImportSalesFile_FailedWithReason" xml:space="preserve">
+    <value>Import Sales File failed with the following reason(s):
+{0}</value>
+  </data>
+  <data name="status_UploadCCMFile" xml:space="preserve">
+    <value>Upload Credit Card Mapping File: </value>
+  </data>
+  <data name="status_UploadCCMFile_withCurrentUploadSize" xml:space="preserve">
+    <value>Upload Credit Card Mappling  File: {0:0.00}{1} of {2:0.00}{3}...</value>
+  </data>
+  <data name="status_UploadSalesFile" xml:space="preserve">
+    <value>Upload Sales File: </value>
+  </data>
+  <data name="status_UploadSalesFile_withCurrentUploadSize" xml:space="preserve">
+    <value>Upload Sales  File: {0:0.00}{1} of {2:0.00}{3}...</value>
+  </data>
+  <data name="status_ExportBillFile_withCurrentUploadSize" xml:space="preserve">
+    <value>Preparing {0};  {1:#,###;(#,###);0} of {2:#,###;(#,###);0} records ......</value>
+  </data>
+  <data name="status_ExportBillFiles_Completed" xml:space="preserve">
+    <value>Export Bill Files: Completed.</value>
+  </data>
+  <data name="status_ExportBillFiles_InProgress" xml:space="preserve">
+    <value>Export Bill Files in progress, please wait.....</value>
+  </data>
+  <data name="msg_msg_DownloadBillFiles" xml:space="preserve">
+    <value>Exporting Bill File is completed successfully. Please click the following links for downloading bill files.</value>
+  </data>
+  <data name="msg_msg_DownloadBillFiles_Info" xml:space="preserve">
+    <value>* {0} File ({1:#,###;(#,###);0}):</value>
+  </data>
+  <data name="msg_msg_DownloadBillFiles_Reminder" xml:space="preserve">
+    <value>Please make sure that you have to download bill file before closing this message box.</value>
+  </data>
+  <data name="msg_title_DownloadBillFiles" xml:space="preserve">
+    <value>Download Bill Files</value>
+  </data>
+  <data name="msg_msg_BillFileNone" xml:space="preserve">
+    <value>Export Bill File Process is completed. However, there is no transaction record (0) to be exported.</value>
+  </data>
+  <data name="status_ExportBillFiles_Completed_Desc" xml:space="preserve">
+    <value>Export Bill Files: {0}</value>
+  </data>
+  <data name="status_ExportBillFiles_FileInfo" xml:space="preserve">
+    <value>{0} ({1:#,###;(#,###);0}), </value>
+  </data>
+  <data name="status_ExportBillFiles_ZeroRecord" xml:space="preserve">
+    <value>None</value>
+  </data>
+  <data name="msg_msg_Confirm_ExportBillFile" xml:space="preserve">
+    <value>Are you sure to export {0} Processing Method bill files ?</value>
+  </data>
+  <data name="msg_title_ExportBillFile" xml:space="preserve">
+    <value>Export Bill Files</value>
+  </data>
+  <data name="msg_msg_ImportReconFile_Fail" xml:space="preserve">
+    <value>Reconciliation File cannot be imported and the following reason(s):-</value>
+  </data>
+  <data name="status_UploadReconFile" xml:space="preserve">
+    <value>Upload Recon File: </value>
+  </data>
+  <data name="status_ProcessingReconRecord" xml:space="preserve">
+    <value>Processing Reconciliation Records, please wait.......</value>
+  </data>
+  <data name="msg_msg_ExportBillFile_Fail" xml:space="preserve">
+    <value>Export Bill File process fails with the following reason(s):-</value>
+  </data>
+  <data name="msg_title_ExportBillFileError" xml:space="preserve">
+    <value>Export Bill File Error</value>
+  </data>
+  <data name="msg_msg_InvalidPostCode" xml:space="preserve">
+    <value>Post Code is not valid.</value>
+  </data>
+  <data name="tvi_PolicyInfo" xml:space="preserve">
+    <value>{0} ({1}),  Status: {2},  Insured Type: {3}</value>
+  </data>
+  <data name="tvi_NewPremium" xml:space="preserve">
+    <value>New Gross Premium : {0:#,##0.00;-#,##0.00;0.00} (Net Premium: {1:#,##0.00;-#,##0.00;0.00}, Tax Amount: {2:#,##0.00;-#,##0.00;0.00}), New Rerate Age: {3}</value>
+  </data>
+  <data name="tvi_OrginalPremium" xml:space="preserve">
+    <value>Original Gross Premium : {0:#,##0.00;-#,##0.00;0.00} (Net Premium: {1:#,##0.00;-#,##0.00;0.00}, Tax Amount: {2:#,##0.00;-#,##0.00;0.00}), Original Rerate Age: {3}</value>
+  </data>
+  <data name="tvi_RerateDate" xml:space="preserve">
+    <value>Rerate Date: {0:d}  (Indexation Year: {1})</value>
+  </data>
+  <data name="msg_msg_DOBChange_PolicyChange" xml:space="preserve">
+    <value>As Birth Date is changed from '{0:d}' to '{1:d}', the system has detected that following policies have to change its premium. Do you confirm to change?</value>
+  </data>
+  <data name="msg_title_DOBChange" xml:space="preserve">
+    <value>Contact - Birth Date Change</value>
+  </data>
+  <data name="msg_msg_SalesFileValidation_FailedWithReason" xml:space="preserve">
+    <value>Sales File Validation failed with the following reason(s):
+{0}</value>
+  </data>
+  <data name="msg_msg_SalesFileUpload_FailedWithReason" xml:space="preserve">
+    <value>Sales File Upload Data failed with the following reason(s):
+{0}</value>
+  </data>
+  <data name="status_ImportSalesFile" xml:space="preserve">
+    <value>Importing Sales File, please wait.....</value>
+  </data>
+  <data name="msg_msg_DeleteSalesRecord_FailedWithReason" xml:space="preserve">
+    <value>Deleting Sales Record in Staging Table failed with the following reason(s):
+{0}</value>
+  </data>
+  <data name="msg_msg_ImportCreditMapping_FailedWithReason" xml:space="preserve">
+    <value>Import Credit Card Mapping File failed with the following reason(s):
+{0}</value>
+  </data>
+  <data name="status_DeleteSalesRecord" xml:space="preserve">
+    <value>Delete Sales Records</value>
+  </data>
+  <data name="status_DeleteSalesRecordInProgress" xml:space="preserve">
+    <value>Deleting Sales Records in Staging Table, please wait.....</value>
+  </data>
+  <data name="msg_msg_EMailContainsAt" xml:space="preserve">
+    <value>'@' is missing at Email Address.</value>
+  </data>
+  <data name="msg_msg_Confirm_ForceLogout_NoRightAccess" xml:space="preserve">
+    <value>The System detects that you have no sufficient privilege to access R a P I D and you are forced to exit the system.
+(Please contact System Administrator for account setup.)</value>
+  </data>
+  <data name="menu_Claims" xml:space="preserve">
+    <value>Claims</value>
+  </data>
+  <data name="dgc_AssessmentDeclineReason" xml:space="preserve">
+    <value>Decline Reason</value>
+  </data>
+  <data name="dgc_AssessmentStartDate" xml:space="preserve">
+    <value>Assessment Date</value>
+  </data>
+  <data name="dgc_AssessmentStatus" xml:space="preserve">
+    <value>Assessment Status</value>
+  </data>
+  <data name="dgc_AssessorBy" xml:space="preserve">
+    <value>Assessor</value>
+  </data>
+  <data name="dgc_ClaimBenefit" xml:space="preserve">
+    <value>Claim Benefit</value>
+  </data>
+  <data name="dgc_ClaimNature" xml:space="preserve">
+    <value>Claim Nature</value>
+  </data>
+  <data name="dgc_ClaimNumber" xml:space="preserve">
+    <value>Claim Number</value>
+  </data>
+  <data name="dgc_ClaimReceiveDate" xml:space="preserve">
+    <value>Claim Recv Date</value>
+  </data>
+  <data name="info_Claim" xml:space="preserve">
+    <value>Claim</value>
+  </data>
+  <data name="tab_Assessment" xml:space="preserve">
+    <value>Assessment</value>
+  </data>
+  <data name="tab_Claimant" xml:space="preserve">
+    <value>Claimant</value>
+  </data>
+  <data name="tab_ClaimDetails" xml:space="preserve">
+    <value>Claim Details</value>
+  </data>
+  <data name="tab_PolicyInfo" xml:space="preserve">
+    <value>Policy Information</value>
+  </data>
+  <data name="lbl_ClaimBenefit" xml:space="preserve">
+    <value>Claim Benefit:</value>
+  </data>
+  <data name="lbl_ClaimCase" xml:space="preserve">
+    <value>Claim Case</value>
+  </data>
+  <data name="lbl_ClaimNature" xml:space="preserve">
+    <value>Claim Nature:</value>
+  </data>
+  <data name="lbl_ClaimNumber" xml:space="preserve">
+    <value>Claim Number:</value>
+  </data>
+  <data name="lbl_AssessmentStatus" xml:space="preserve">
+    <value>Assessment Status:</value>
+  </data>
+  <data name="lbl_AssessmentDeclineReason" xml:space="preserve">
+    <value>Decline Reason:</value>
+  </data>
+  <data name="lbl_PolicyInformation" xml:space="preserve">
+    <value>Policy Information</value>
+  </data>
+  <data name="dgc_Applied" xml:space="preserve">
+    <value>Claim Applied?</value>
+  </data>
+  <data name="lbl_ClaimDetails" xml:space="preserve">
+    <value>Claim Details</value>
+  </data>
+  <data name="lbl_DeathInsured" xml:space="preserve">
+    <value>Death Insured:</value>
+  </data>
+  <data name="lbl_ClaimReceiveDate" xml:space="preserve">
+    <value>Claim Recv Date:</value>
+  </data>
+  <data name="lbl_DeathDate" xml:space="preserve">
+    <value>Death Date:</value>
+  </data>
+  <data name="lbl_BenefitAmount" xml:space="preserve">
+    <value>Benefit Amount:</value>
+  </data>
+  <data name="lbl_TotalClaimAmount" xml:space="preserve">
+    <value>Total Claim Amount:</value>
+  </data>
+  <data name="lbl_AssessmentStartDate" xml:space="preserve">
+    <value>Assessment Start Date:</value>
+  </data>
+  <data name="lbl_AssessorBy" xml:space="preserve">
+    <value>Assessor:</value>
+  </data>
+  <data name="lbl_ExpectedAmountPayable" xml:space="preserve">
+    <value>Expected Paid Amount:</value>
+  </data>
+  <data name="lbl_NumPremiumDeductedMonth" xml:space="preserve">
+    <value>No. of Month Prem Deducted:</value>
+  </data>
+  <data name="lbl_TotalDeductedPremium" xml:space="preserve">
+    <value>Deducted Premium:</value>
+  </data>
+  <data name="lbl_IsDeductedPremium" xml:space="preserve">
+    <value>Deducted Premium?</value>
+  </data>
+  <data name="lbl_FinalAmountPayable" xml:space="preserve">
+    <value>Final Paid Amount:</value>
+  </data>
+  <data name="lbl_AssessmentCompleteDate" xml:space="preserve">
+    <value>Assessment Complete Date:</value>
+  </data>
+  <data name="lbl_ClaimAdviseOnRenew" xml:space="preserve">
+    <value>Claim Advise On Renew:</value>
+  </data>
+  <data name="lbl_CancelNotRenew" xml:space="preserve">
+    <value>Cancel Not Renew:</value>
+  </data>
+  <data name="dgc_FinalPaidAmount" xml:space="preserve">
+    <value>Final Paid Amount</value>
+  </data>
+  <data name="dgc_FinalSharePercentage" xml:space="preserve">
+    <value>Final Share (%)</value>
+  </data>
+  <data name="dgc_PaymentDate" xml:space="preserve">
+    <value>Payment Date</value>
+  </data>
+  <data name="lbl_ClaimantComboDatarmation" xml:space="preserve">
+    <value>Claimant Information</value>
+  </data>
+  <data name="lbl_ClaimantName" xml:space="preserve">
+    <value>Claimant Name:</value>
+  </data>
+  <data name="lbl_ContactPhone" xml:space="preserve">
+    <value>Contact Phone:</value>
+  </data>
+  <data name="lbl_AccidentDate" xml:space="preserve">
+    <value>Accident Date:</value>
+  </data>
+  <data name="lbl_PaymentDate" xml:space="preserve">
+    <value>Payment Date:</value>
+  </data>
+  <data name="lbl_ClaimReason" xml:space="preserve">
+    <value>Claim Reason:</value>
+  </data>
+  <data name="lbl_ExpenseAmount" xml:space="preserve">
+    <value>Expense Amount:</value>
+  </data>
+  <data name="lbl_RemainedBenefitAmount" xml:space="preserve">
+    <value>Remained Benefit Amount:</value>
+  </data>
+  <data name="lbl_HospitalizedDate" xml:space="preserve">
+    <value>Hospitalized Date:</value>
+  </data>
+  <data name="lbl_From" xml:space="preserve">
+    <value>From</value>
+  </data>
+  <data name="lbl_To" xml:space="preserve">
+    <value>To</value>
+  </data>
+  <data name="lbl_RelatedCase" xml:space="preserve">
+    <value>Related Case</value>
+  </data>
+  <data name="lbl_ApprovedAmountPayable" xml:space="preserve">
+    <value>Approved Amount:</value>
+  </data>
+  <data name="tab_Claims" xml:space="preserve">
+    <value>Claims</value>
+  </data>
+  <data name="lbl_Correspondence" xml:space="preserve">
+    <value>Correspondence:</value>
+  </data>
+  <data name="lbl_FinalShare" xml:space="preserve">
+    <value>Final Share (%):</value>
+  </data>
+  <data name="tvi_ClaimRelatedCase_Amount" xml:space="preserve">
+    <value>Remained Benefit Amount: {0:#,##0.00;-#,##0.00;0.00}; Claim Amount {1:#,##0.00;-#,##0.00;0.00}; Final Paid Amount {2:#,##0.00;-#,##0.00;0.00}; Appoved Paid Date: {3:d}</value>
+  </data>
+  <data name="tvi_ClaimRelatedCase_Status" xml:space="preserve">
+    <value>Claim Rcvd Date: {0:d}; Assessment Status: {1}; Declined Reason: {2}</value>
+  </data>
+  <data name="msg_msg_Confirm_Insert_Claim" xml:space="preserve">
+    <value>Are you sure to create a new claim case?</value>
+  </data>
+  <data name="msg_title_Insert_Claim" xml:space="preserve">
+    <value>Insert New Claim Record</value>
+  </data>
+  <data name="lbl_SameClaimant" xml:space="preserve">
+    <value>Is a Claimant same as Insured Person?</value>
+  </data>
+  <data name="lbl_FurtherCase" xml:space="preserve">
+    <value>Further Claim</value>
+  </data>
+  <data name="lbl_RelatedTo" xml:space="preserve">
+    <value>Related To</value>
+  </data>
+  <data name="str_OtherPerson" xml:space="preserve">
+    <value>&lt;Other Person&gt;</value>
+  </data>
+  <data name="msg_title_NewClaimValidate" xml:space="preserve">
+    <value>Validate New Claim Record</value>
+  </data>
+  <data name="msg_msg_ClaimBenefitCodeSelectNone" xml:space="preserve">
+    <value>None of Benefit Code has been seleted.</value>
+  </data>
+  <data name="msg_msg_ClaimBenefitCodeSelectMoreThanOne" xml:space="preserve">
+    <value>Only One Benefit Code should be selected.</value>
+  </data>
+  <data name="msg_msg_ClaimNewRecordCreated" xml:space="preserve">
+    <value>A new claim record is created successfully.
+Please continue to fill in other claim information.</value>
+  </data>
+  <data name="msg_msg_ClaimRelatedCaseSeletedNone" xml:space="preserve">
+    <value>None of Related Claim Case is selected.</value>
+  </data>
+  <data name="msg_title_Update_Claim" xml:space="preserve">
+    <value>Update Claim Record</value>
+  </data>
+  <data name="lbl_IncidentDate" xml:space="preserve">
+    <value>Incident Date:</value>
+  </data>
+  <data name="dgc_BillType" xml:space="preserve">
+    <value>Bill Type</value>
+  </data>
+  <data name="lbl_ExpenseDetails" xml:space="preserve">
+    <value>Expense Details</value>
+  </data>
+  <data name="aci_Benefits" xml:space="preserve">
+    <value>Benefits</value>
+  </data>
+  <data name="aci_ClaimExpense" xml:space="preserve">
+    <value>Expense</value>
+  </data>
+  <data name="aci_Details" xml:space="preserve">
+    <value>Details</value>
+  </data>
+  <data name="aci_Rate" xml:space="preserve">
+    <value>Rate</value>
+  </data>
+  <data name="btn_ExpenseDetails" xml:space="preserve">
+    <value>Expense Details...</value>
+  </data>
+  <data name="tooltip_AddExpenseItem" xml:space="preserve">
+    <value>Click here to input or edit Expense Item</value>
+  </data>
+  <data name="lbl_BillType" xml:space="preserve">
+    <value>Bill Type:</value>
+  </data>
+  <data name="lbl_AssessmentDetails" xml:space="preserve">
+    <value>Assessment Details</value>
+  </data>
+  <data name="tvi_ClaimNumber" xml:space="preserve">
+    <value>Claim Number : {0}</value>
+  </data>
+  <data name="msg_msg_ClaimRelatedCaseSelectMoreThanOne" xml:space="preserve">
+    <value>Only One Related Claim Case should be selected.</value>
+  </data>
+  <data name="btn_CorrectClaim" xml:space="preserve">
+    <value>Correct Claim Case...</value>
+  </data>
+  <data name="cb_FurtherClaim" xml:space="preserve">
+    <value>Futher Claim</value>
+  </data>
+  <data name="cb_FirstClaim" xml:space="preserve">
+    <value>First Claim</value>
+  </data>
+  <data name="lbl_ChangeAs" xml:space="preserve">
+    <value>Change Claim Case As:</value>
+  </data>
+  <data name="msg_msg_Confirm_CorrectClaim" xml:space="preserve">
+    <value>Are you sure to change the current claim record as either "First Claim" or "Further Claim" ?</value>
+  </data>
+  <data name="msg_title_CorrectClaim" xml:space="preserve">
+    <value>Change Claim Case</value>
+  </data>
+  <data name="btn_ChangePaymentBeneficiary" xml:space="preserve">
+    <value>Change Payment Go To Beneficiary...</value>
+  </data>
+  <data name="tooltip_ChangeClaim" xml:space="preserve">
+    <value>Change the current claim record to be as either "First Claim" or "Futher Claim" of other specified case.  </value>
+  </data>
+  <data name="tooltip_PaymentToBeneficiary" xml:space="preserve">
+    <value>Change the payment to go to Beneficiaries if Insured Person cannot receive the payment (e.g. Deceased)</value>
+  </data>
+  <data name="lbl_PolicyStatus" xml:space="preserve">
+    <value>Policy Status:</value>
+  </data>
+  <data name="lbl_Claim_PolicySearchFields" xml:space="preserve">
+    <value>Product Code / Policy Number / Policyholder / ID No. / Effective Date:</value>
+  </data>
+  <data name="msg_title_Claim_PolicySearch" xml:space="preserve">
+    <value>Search Policy for Applying Claims</value>
+  </data>
+  <data name="msg_title_Invalid_Claim" xml:space="preserve">
+    <value>Invalid Claim Record</value>
+  </data>
+  <data name="btn_PolicySearch" xml:space="preserve">
+    <value>...</value>
+  </data>
+  <data name="msg_msg_Confirm_Claim_PolicySearch" xml:space="preserve">
+    <value>Are you sure to select  Policy "{0}" for applying claim ?</value>
+  </data>
+  <data name="tooltip_ClaimPolicySearch" xml:space="preserve">
+    <value>Searching for a policy that applies for a claim.</value>
+  </data>
+  <data name="dgc_AmountPayable" xml:space="preserve">
+    <value>Benefit Amount</value>
+  </data>
+  <data name="dgc_TotalClaimsAmount" xml:space="preserve">
+    <value>Claim Amount</value>
+  </data>
+  <data name="lbl_ClaimNatureBenefit" xml:space="preserve">
+    <value>Claim Nature / Claim Benefit:</value>
+  </data>
+  <data name="lbl_ClaimPolicySearch" xml:space="preserve">
+    <value>Search Policy Here &gt;&gt;&gt;&gt;&gt;</value>
+  </data>
+  <data name="aci_Assessment" xml:space="preserve">
+    <value>Assessment</value>
+  </data>
+  <data name="aci_PolicyInfo" xml:space="preserve">
+    <value>Policy Information</value>
+  </data>
+  <data name="tab_Payment" xml:space="preserve">
+    <value>Payment</value>
+  </data>
+  <data name="aci_Payment" xml:space="preserve">
+    <value>Payment</value>
+  </data>
+  <data name="msg_title_Insert_ClaimExpenseItem" xml:space="preserve">
+    <value>Insert New Claim Expense Item</value>
+  </data>
+  <data name="msg_title_Delete_ClaimExpenseItem" xml:space="preserve">
+    <value>Delete Claim Expense Item</value>
+  </data>
+  <data name="msg_title_Update_ClaimExpenseItem" xml:space="preserve">
+    <value>Update Claim Expense Item</value>
+  </data>
+  <data name="aci_CorrectClaim" xml:space="preserve">
+    <value>Correct Claim Case</value>
+  </data>
+  <data name="dgc_IncidentDate" xml:space="preserve">
+    <value>Incident Date</value>
+  </data>
+  <data name="dgc_ClaimReason" xml:space="preserve">
+    <value>Claim Reason</value>
+  </data>
+  <data name="msg_title_Delete_PolicyAttachment" xml:space="preserve">
+    <value>Delete Policy Attachment Record</value>
+  </data>
+  <data name="msg_title_Insert_PolicyAttachment" xml:space="preserve">
+    <value>Insert Policy Attachment Record</value>
+  </data>
+  <data name="msg_msg_NullFileName" xml:space="preserve">
+    <value>File Name cannot be empty.</value>
+  </data>
+  <data name="msg_title_Invalid_PolicyAttachment" xml:space="preserve">
+    <value>Invalid Policy Attachment</value>
+  </data>
+  <data name="msg_title_Delete_ClaimAttachment" xml:space="preserve">
+    <value>Delete Claim Attachment</value>
+  </data>
+  <data name="msg_title_Insert_ClaimAttachment" xml:space="preserve">
+    <value>Insert Claim Attachment</value>
+  </data>
+  <data name="msg_title_Invalid_ClaimAttachment" xml:space="preserve">
+    <value>Invalid Claim Attachment Record</value>
+  </data>
+  <data name="msg_title_Delete_ContactAttachment" xml:space="preserve">
+    <value>Delete Contact Attachment</value>
+  </data>
+  <data name="msg_title_Insert_ContactAttachment" xml:space="preserve">
+    <value>Insert Contact Attachment</value>
+  </data>
+  <data name="msg_title_Invalid_ContactAttachment" xml:space="preserve">
+    <value>Invalid Contact Attachment Record</value>
+  </data>
+  <data name="str_AttachmentFileFormat" xml:space="preserve">
+    <value>{0}{1:0000000}.att</value>
+  </data>
+  <data name="status_AttachmentFileCannotSend" xml:space="preserve">
+    <value>Attachment File can't send to Server.</value>
+  </data>
+  <data name="status_EncryptingAttachmentFile" xml:space="preserve">
+    <value>  Encrypting Attachment File ...............</value>
+  </data>
+  <data name="status_SendingAttachmentFileProg" xml:space="preserve">
+    <value>  Sending File ({0:0.00}%) .........</value>
+  </data>
+  <data name="msg_msg_DownloadFileNotExist" xml:space="preserve">
+    <value>File "{0}" does not exist.</value>
+  </data>
+  <data name="msg_title_DownloadFile" xml:space="preserve">
+    <value>Download File</value>
+  </data>
+  <data name="msg_title_Delete_LookupValue" xml:space="preserve">
+    <value>Delete Lookup Value Record</value>
+  </data>
+  <data name="lbl_OriginalProductCode" xml:space="preserve">
+    <value>Original Product Code:</value>
+  </data>
+  <data name="lbl_ChildProduct" xml:space="preserve">
+    <value>Children Product:</value>
+  </data>
+  <data name="lbl_CoverStartBasis" xml:space="preserve">
+    <value>Cover Start Basis:</value>
+  </data>
+  <data name="lbl_RegistrationCode" xml:space="preserve">
+    <value>Registration Code:</value>
+  </data>
+  <data name="lbl_TabarruPercent" xml:space="preserve">
+    <value>Tabarru Percent (%):</value>
+  </data>
+  <data name="lbl_Takaful" xml:space="preserve">
+    <value>Takaful:</value>
+  </data>
+  <data name="lbl_WakalahPercent" xml:space="preserve">
+    <value>Wakalah Percent (%):</value>
+  </data>
+  <data name="lbl_ReferenceCode3" xml:space="preserve">
+    <value>Reference #3:</value>
+  </data>
+  <data name="lbl_AlternativeId" xml:space="preserve">
+    <value>Other ID No:</value>
+  </data>
+  <data name="lbl_Race" xml:space="preserve">
+    <value>Race:</value>
+  </data>
+  <data name="lbl_ClaimId" xml:space="preserve">
+    <value>Responder ID:</value>
+  </data>
+  <data name="lbl_ReferenceNumber" xml:space="preserve">
+    <value>Reference Number #</value>
+  </data>
+  <data name="lbl_SurrenderValue" xml:space="preserve">
+    <value>Surrender Value:</value>
+  </data>
+  <data name="dgc_RegistrationCode" xml:space="preserve">
+    <value>Registration Code</value>
+  </data>
+  <data name="lbl_CurrencyCode" xml:space="preserve">
+    <value>Currency:</value>
+  </data>
+  <data name="tab_Takaful" xml:space="preserve">
+    <value>Takaful</value>
+  </data>
+  <data name="lbl_TakafulDetails" xml:space="preserve">
+    <value>Takaful Details</value>
+  </data>
+  <data name="msg_title_Insert_Takaful" xml:space="preserve">
+    <value>Insert Takaful Record</value>
+  </data>
+  <data name="msg_title_Delete_Takaful" xml:space="preserve">
+    <value>Delete Takaful Record</value>
+  </data>
+  <data name="msg_msg_RepeatedAgeRange_Takaful" xml:space="preserve">
+    <value>Gender: {4}; Age From {0} To {1}; Policy Age From {2} To {3} overlaps existing Age Group/Policy Age.</value>
+  </data>
+  <data name="msg_title_Invalid_Takaful" xml:space="preserve">
+    <value>Invalid Takaful Record</value>
+  </data>
+  <data name="dgc_PaidToDate" xml:space="preserve">
+    <value>Paid To Date</value>
+  </data>
+  <data name="dgc_TotalPaidPremium" xml:space="preserve">
+    <value>Total Paid Premium</value>
+  </data>
+  <data name="tab_DDProcess" xml:space="preserve">
+    <value>Direct Debit Process</value>
+  </data>
+  <data name="lbl_DDProcess_ImportExport" xml:space="preserve">
+    <value>DD Process Import/Export File  </value>
+  </data>
+  <data name="cb_ExportDDProcessFile" xml:space="preserve">
+    <value>Export DD Process File</value>
+  </data>
+  <data name="cb_ImportDDProcessFile" xml:space="preserve">
+    <value>Import DD Process File</value>
+  </data>
+  <data name="lbl_DDProcess_ImportExportStatus" xml:space="preserve">
+    <value>DD Process Import/Export File Status</value>
+  </data>
+  <data name="msg_msg_DDProcess_InsertNewRecord" xml:space="preserve">
+    <value>Are you sure to create new DD Process record?</value>
+  </data>
+  <data name="msg_msg_NoProceedDDProcess" xml:space="preserve">
+    <value>Policy "{0}" has no need to proceed Direct Debit Process at this moment. </value>
+  </data>
+  <data name="dgc_AlternativeID" xml:space="preserve">
+    <value>Other ID Number</value>
+  </data>
+  <data name="lbl_SameAsMainInsured" xml:space="preserve">
+    <value>Same Person As Main Insured:</value>
+  </data>
+  <data name="lbl_DDProcessDetails" xml:space="preserve">
+    <value>Direct Debit Process Details</value>
+  </data>
+  <data name="lbl_MainInsuredDetails" xml:space="preserve">
+    <value>Main Insured Details</value>
+  </data>
+  <data name="msg_msg_NullMainInsured" xml:space="preserve">
+    <value>Main Insured Information (Name, ID and Birth Date) cannot be empty.</value>
+  </data>
+  <data name="msg_title_Update_UserSetup" xml:space="preserve">
+    <value>Update User Setup Record</value>
+  </data>
+  <data name="lbl_IsLockedOut" xml:space="preserve">
+    <value>Account Locked Out:</value>
+  </data>
+  <data name="lbl_ResetAsDefaultPassword" xml:space="preserve">
+    <value>Reset Default Password:</value>
+  </data>
+  <data name="msg_msg_ConfirmResetAsDefaultPassword" xml:space="preserve">
+    <value>Are you sure to reset password as Default Password?</value>
+  </data>
+  <data name="msg_title_Invalid_Users" xml:space="preserve">
+    <value>Invalid User Record</value>
+  </data>
+  <data name="msg_msg_ChangePermissionTemplate_Succeed" xml:space="preserve">
+    <value>Permission Profile Change succeeds.</value>
+  </data>
+  <data name="msg_msg_ChangePermissionTemplate__Fail" xml:space="preserve">
+    <value>Permission Profile Change fails</value>
+  </data>
+  <data name="msg_msg_ConfirmChangePermissionTemplate" xml:space="preserve">
+    <value>Are you sure to change Permssion Profile as "{0}" ?</value>
+  </data>
+  <data name="msg_title_ChangePermissionTemplate" xml:space="preserve">
+    <value>Change Permission Profile</value>
+  </data>
+  <data name="msg_msg_NullPermissionTemplate" xml:space="preserve">
+    <value>Permission Template should be selected.</value>
+  </data>
+  <data name="msg_msg_NullUserName" xml:space="preserve">
+    <value>Account Name cannot be empty.</value>
+  </data>
+  <data name="msg_title_Delete_Users" xml:space="preserve">
+    <value>Delete User Record</value>
+  </data>
+  <data name="msg_title_Insert_Users" xml:space="preserve">
+    <value>Insert User Record</value>
+  </data>
+  <data name="msg_msg_ExistFullName" xml:space="preserve">
+    <value>Name "{0}" already exists.</value>
+  </data>
+  <data name="msg_msg_ExistUserName" xml:space="preserve">
+    <value>Account Name "{0}" already exists.</value>
+  </data>
+  <data name="tab_Template" xml:space="preserve">
+    <value>Template</value>
+  </data>
+  <data name="tab_User" xml:space="preserve">
+    <value>User</value>
+  </data>
+  <data name="info_Templates" xml:space="preserve">
+    <value>Template</value>
+  </data>
+  <data name="msg_title_Delete_Templates" xml:space="preserve">
+    <value>Delete Permission Template Record</value>
+  </data>
+  <data name="msg_title_Insert_Templates" xml:space="preserve">
+    <value>Insert Permission Template Record</value>
+  </data>
+  <data name="msg_title_Invalid_Templates" xml:space="preserve">
+    <value>Invalid Permission Template Record</value>
+  </data>
+  <data name="dgc_ProfileName" xml:space="preserve">
+    <value>Profile Name</value>
+  </data>
+  <data name="lbl_ProfileName" xml:space="preserve">
+    <value>Profile Name:</value>
+  </data>
+  <data name="msg_msg_ExistProfileName" xml:space="preserve">
+    <value>Profile Name "{0}" already exists.</value>
+  </data>
+  <data name="msg_msg_NullProfileName" xml:space="preserve">
+    <value>Profile Name cannot be empty.</value>
+  </data>
+  <data name="lbl_ProfileDetails" xml:space="preserve">
+    <value>Profile Details</value>
+  </data>
+  <data name="info_WFC_Correspondences" xml:space="preserve">
+    <value>Correspondences</value>
+  </data>
+  <data name="info_WFC_Management" xml:space="preserve">
+    <value>Management</value>
+  </data>
+  <data name="info_WFC_Reports" xml:space="preserve">
+    <value>Reports</value>
+  </data>
+  <data name="menu_WFC_Correspondences" xml:space="preserve">
+    <value>Correspondences</value>
+  </data>
+  <data name="menu_WFC_Management" xml:space="preserve">
+    <value>Management</value>
+  </data>
+  <data name="menu_WFC_Reports" xml:space="preserve">
+    <value>Reports</value>
+  </data>
+  <data name="menu_WorkflowCenter" xml:space="preserve">
+    <value>Workflow Center</value>
+  </data>
+  <data name="menu_BackToPreviousScreen" xml:space="preserve">
+    <value>Back To Previous Screen</value>
+  </data>
+  <data name="dgc_ParticipantsContributions" xml:space="preserve">
+    <value>Participants Contribution (%)</value>
+  </data>
+  <data name="lbl_ParticipantsContributions" xml:space="preserve">
+    <value>Participants Contributions (%):</value>
+  </data>
+  <data name="msg_msg_NullPolicyAgeFrom" xml:space="preserve">
+    <value>Policy Age From cannot be empty.</value>
+  </data>
+  <data name="msg_msg_NullPolicyAgeTo" xml:space="preserve">
+    <value>Policy Age To cannot be empty.</value>
+  </data>
+  <data name="msg_msg_PolicyAgeFromNotGreaterThanPolicyAgeTo" xml:space="preserve">
+    <value>Policy Age To should be greater than Policy Age From.</value>
+  </data>
+  <data name="lbl_LastPasswordChangedDate" xml:space="preserve">
+    <value>Last Password Changed</value>
+  </data>
+  <data name="lbl_LastLoginDate" xml:space="preserve">
+    <value>Last Login</value>
+  </data>
+  <data name="msg_title_Invalid_FileAttachment" xml:space="preserve">
+    <value>Invalid File Attachment</value>
+  </data>
+  <data name="op_String_Like" xml:space="preserve">
+    <value>Like</value>
+  </data>
+  <data name="msg_msg_ClaimNatureClaimBenefitSelectNone" xml:space="preserve">
+    <value> None of Claim Nature/Claim Benefit has been seleted.</value>
+  </data>
+  <data name="lbl_Senior" xml:space="preserve">
+    <value>Senior</value>
+  </data>
+  <data name="lbl_MaxEntranceAge_Senior" xml:space="preserve">
+    <value>Max. Entrance Age (Senior)</value>
+  </data>
+  <data name="lbl_MaxRenewalAge_Senior" xml:space="preserve">
+    <value>Max. Renewal Age (Senior)</value>
+  </data>
+  <data name="lbl_MinEntranceAge_Senior" xml:space="preserve">
+    <value>Min. Entrance Age (Senior)</value>
+  </data>
+  <data name="msg_msg_MaxEntAgeNotGreaterThanMaxRenewalAge_Senior" xml:space="preserve">
+    <value>Max. Senior Renewal Age should be greater than Max. Senior Entrance Age.</value>
+  </data>
+  <data name="msg_msg_MinEntAgeNotGreaterThanMaxEntAge_Senior" xml:space="preserve">
+    <value>Max. Senior Entrance Age should be greater than Min. Senior Entrance Age.</value>
+  </data>
+  <data name="msg_msg_MinEntAgeNotGreaterThanMaxRenewalAge_Senior" xml:space="preserve">
+    <value>Max. Senior Renewal Age should be greater than Min. Senior Entrance Age.</value>
+  </data>
+  <data name="lbl_ClaimSeqNo" xml:space="preserve">
+    <value>Claim Seq Num</value>
+  </data>
+  <data name="lbl_LoginName" xml:space="preserve">
+    <value>User Name:</value>
+  </data>
+  <data name="dgc_MaximumAmount" xml:space="preserve">
+    <value>Max. Amount</value>
+  </data>
+  <data name="lbl_MaximumAmount" xml:space="preserve">
+    <value>Max. Amount:</value>
+  </data>
+  <data name="msg_msg_AmountGreaterThanMaxAmount" xml:space="preserve">
+    <value>Benefit Amount cannot be greater than Maximum Benefit Amount.</value>
+  </data>
+  <data name="btn_Print" xml:space="preserve">
+    <value>Print ...</value>
+  </data>
+  <data name="tooltip_PrintCorrespondence" xml:space="preserve">
+    <value>Click here for printing selected correspondence.</value>
+  </data>
+  <data name="msg_msg_ConfirmPrintCorresponence" xml:space="preserve">
+    <value>Are you sure to print out selected correspondence?</value>
+  </data>
+  <data name="msg_title_PrintCorrespondence" xml:space="preserve">
+    <value>Print Policy Correspondence</value>
+  </data>
+  <data name="lbl_Contact_AltID" xml:space="preserve">
+    <value>Other ID No.:</value>
+  </data>
+  <data name="lbl_PolicyPremium" xml:space="preserve">
+    <value>Premium:</value>
+  </data>
+  <data name="lbl_Policy_RefCode1" xml:space="preserve">
+    <value>Reference #1 (Policy):</value>
+  </data>
+  <data name="lbl_Policy_RefCode2" xml:space="preserve">
+    <value>Reference #2 (Policy):</value>
+  </data>
+  <data name="lbl_Policy_RefCode3" xml:space="preserve">
+    <value>Reference #3 (Policy):</value>
+  </data>
+  <data name="dgc_MaxMainBenefitAmount" xml:space="preserve">
+    <value>Max Main Beneift Amount</value>
+  </data>
+  <data name="lbl_MaxAmount" xml:space="preserve">
+    <value>Max Amount:</value>
+  </data>
+  <data name="tab_Benefit" xml:space="preserve">
+    <value>Benefit</value>
+  </data>
+  <data name="dgc_Race" xml:space="preserve">
+    <value>Race</value>
+  </data>
+  <data name="btn_No" xml:space="preserve">
+    <value>No</value>
+  </data>
+  <data name="btn_Yes" xml:space="preserve">
+    <value>Yes</value>
+  </data>
+  <data name="lbl_Error" xml:space="preserve">
+    <value>Error</value>
+  </data>
+  <data name="lbl_IndexationDetails" xml:space="preserve">
+    <value>Indexation Details</value>
+  </data>
+  <data name="link_RemarkGrpWebAddress" xml:space="preserve">
+    <value>http://www.remarkgroup.com</value>
+  </data>
+  <data name="txt_FooterBar_Left" xml:space="preserve">
+    <value>{0} | Version:{1} | {2} | {3}</value>
+  </data>
+  <data name="dgc_FileSize" xml:space="preserve">
+    <value>Size</value>
+  </data>
+  <data name="dgc_LastModified" xml:space="preserve">
+    <value>Last Modified</value>
+  </data>
+  <data name="btn_DeleteFile" xml:space="preserve">
+    <value>Delete File</value>
+  </data>
+  <data name="tab_Export" xml:space="preserve">
+    <value>Export</value>
+  </data>
+  <data name="status_ArchiveExportBillFiles_FileInfo" xml:space="preserve">
+    <value>{0} ({1:#,###;(#,###);0}), Temp. Stored as: {2};</value>
+  </data>
+  <data name="msg_title_BillFileArchiveNotPerformed" xml:space="preserve">
+    <value>Bill Export Bill File OK (but Archive Bill File failed).</value>
+  </data>
+  <data name="msg_msg_ConfirmDeleteArchiveFile" xml:space="preserve">
+    <value>Are you sure to delete seleted File(s)?</value>
+  </data>
+  <data name="msg_title_DeleteArchiveFile" xml:space="preserve">
+    <value>Delete Archive File</value>
+  </data>
+  <data name="msg_title_DeleteArchiveFile_Fail" xml:space="preserve">
+    <value>Fail to delete Archive file(s)</value>
+  </data>
+  <data name="dgc_DDSetupMethod" xml:space="preserve">
+    <value>DD Setup Method</value>
+  </data>
+  <data name="lbl_DDSetupMethod" xml:space="preserve">
+    <value>DD Setup Method:</value>
+  </data>
+  <data name="msg_msg_NullGender" xml:space="preserve">
+    <value>Gender cannot be empty.</value>
+  </data>
+  <data name="lbl_TempStorage" xml:space="preserve">
+    <value>Temp Storage</value>
+  </data>
+  <data name="tab_TempStorage" xml:space="preserve">
+    <value>Temp Storage</value>
+  </data>
+  <data name="aci_Takaful" xml:space="preserve">
+    <value>Takaful</value>
+  </data>
+  <data name="dgc_AdminFee" xml:space="preserve">
+    <value>Admin Fee</value>
+  </data>
+  <data name="dgc_Tabarru" xml:space="preserve">
+    <value>Tabarru (Amount/%)</value>
+  </data>
+  <data name="dgc_Tabarru_FixedAmount" xml:space="preserve">
+    <value>Tabarru Fixed Amt ?</value>
+  </data>
+  <data name="dgc_Wakalah" xml:space="preserve">
+    <value>Wakalah (Amount/%)</value>
+  </data>
+  <data name="dgc_Wakalah_FixedAmount" xml:space="preserve">
+    <value>Wakalah Fixed Amt ?</value>
+  </data>
+  <data name="lbl_FixedAmount_Q" xml:space="preserve">
+    <value>Fixed Amt. ?</value>
+  </data>
+  <data name="lbl_TabarruAmount" xml:space="preserve">
+    <value>Tabarru Amount:</value>
+  </data>
+  <data name="lbl_WakalahAmount" xml:space="preserve">
+    <value>Wakalah Amount:</value>
+  </data>
+  <data name="lbl_AdminFee" xml:space="preserve">
+    <value>Admin Fee:</value>
+  </data>
+  <data name="lbl_UserId" xml:space="preserve">
+    <value>Responder ID:</value>
+  </data>
+  <data name="dgc_PaidOn" xml:space="preserve">
+    <value>Charge Paid On</value>
+  </data>
+  <data name="lbl_BenefitUnit" xml:space="preserve">
+    <value>Benefit Unit:</value>
+  </data>
+  <data name="lbl_PaidOn" xml:space="preserve">
+    <value>Charge Paid On:</value>
+  </data>
+  <data name="msg_msg_NullPaidOn" xml:space="preserve">
+    <value>Charge Paid On cannot be empty.</value>
+  </data>
+  <data name="msg_msg_HospitalizedDateNot_StartDate_GreaterThan_End_Date" xml:space="preserve">
+    <value>Hospitalized Start Date cannot be greater than Hospitalized End Date.</value>
+  </data>
+  <data name="msg_msg_ClaimAmountCannotLessThenZero" xml:space="preserve">
+    <value>Claim Amount/Expense Amount cannot be less than zero.</value>
+  </data>
+  <data name="msg_msg_TotalClaimsAmountCannotExcessPayableAmount" xml:space="preserve">
+    <value>Claim Amount/Expense Amount cannot exceed Remained Benefit Amount.</value>
+  </data>
+  <data name="msg_msg_NullCardExpiryDate" xml:space="preserve">
+    <value>Card Expiry Date cannot be empty.</value>
+  </data>
+  <data name="msg_title_Update_ClaimClaimant" xml:space="preserve">
+    <value>Update Claimant Record</value>
+  </data>
+  <data name="lbl_SeniorProduct" xml:space="preserve">
+    <value>Senior Product:</value>
+  </data>
+  <data name="msg_msg_InvaildPolicyStatus" xml:space="preserve">
+    <value>This policy cannot be allowed to change Policy Status from "{0}" to "{1}".</value>
+  </data>
+  <data name="msg_title_InvalidPolicyStatusChange" xml:space="preserve">
+    <value>Invaild Policy Status Change</value>
+  </data>
+  <data name="msg_msg_Confirm_Active_Benefit" xml:space="preserve">
+    <value>Are you sure to set this policy "Premium Waived"?</value>
+  </data>
+  <data name="msg_title_Active_Benefit" xml:space="preserve">
+    <value>Premium Waived</value>
+  </data>
+  <data name="lbl_SelectProcess_Type_Method" xml:space="preserve">
+    <value>Select Process Type / Processing Method</value>
+  </data>
+  <data name="dgc_InceptionAge" xml:space="preserve">
+    <value>Inception Age</value>
+  </data>
+  <data name="msg_msg_Confirm_ExportDDAFile" xml:space="preserve">
+    <value>Are you sure to export {0} Processing Method DDA files ?</value>
+  </data>
+  <data name="msg_title_ExportDDAFile" xml:space="preserve">
+    <value>Export DDA File</value>
+  </data>
+  <data name="status_ExportDDAFile_InProgress" xml:space="preserve">
+    <value>Export DDA File in progress, please wait.....</value>
+  </data>
+  <data name="msg_title_ExportDDAFileError" xml:space="preserve">
+    <value>Export DDA File Error</value>
+  </data>
+  <data name="status_ExportDDAFile_Completed" xml:space="preserve">
+    <value>Export DDA File: Completed.</value>
+  </data>
+  <data name="status_ExportDDAFile_Completed_Desc" xml:space="preserve">
+    <value>Export DDA File: {0}</value>
+  </data>
+  <data name="status_ExportDDAFile_FileInfo" xml:space="preserve">
+    <value>{0} ({1:#,###;(#,###);0}), </value>
+  </data>
+  <data name="status_ExportDDAFile_withCurrentUploadSize" xml:space="preserve">
+    <value>Preparing {0}; {1} of {2} files; {3:#,###;(#,###);0} of {4:#,###;(#,###);0} records ......</value>
+  </data>
+  <data name="status_ExportDDAFile_ZeroRecord" xml:space="preserve">
+    <value>None</value>
+  </data>
+  <data name="msg_msg_ExportDDAFile" xml:space="preserve">
+    <value>Exporting DDA File is completed successfully. Please click the following links for downloading DDA file.</value>
+  </data>
+  <data name="msg_msg_ExportDDAFile_Fail" xml:space="preserve">
+    <value>DDA File cannot be exported and the following reason(s):-</value>
+  </data>
+  <data name="msg_msg_ExportDDAFile_Reminder" xml:space="preserve">
+    <value>Please make sure that you have to download DDA file before closing this message box.</value>
+  </data>
+  <data name="str_DDA" xml:space="preserve">
+    <value>DDA</value>
+  </data>
+  <data name="msg_msg_Confirm_ImportDDAFile" xml:space="preserve">
+    <value>Are you sure to import {0} Processing Method DDA files ?</value>
+  </data>
+  <data name="msg_title_ImportDDAFile" xml:space="preserve">
+    <value>Import DDA File</value>
+  </data>
+  <data name="msg_title_ImportDDAFileError" xml:space="preserve">
+    <value>Import DDA File Error</value>
+  </data>
+  <data name="status_UploadDDAFile" xml:space="preserve">
+    <value>Upload DDA File </value>
+  </data>
+  <data name="msg_msg_ImportDDFile_Fail" xml:space="preserve">
+    <value>DDA File cannot be imported and the following reason(s):-</value>
+  </data>
+  <data name="status_ExportDDAFiles_Completed_Desc" xml:space="preserve">
+    <value>Export DDA File: {0}</value>
+  </data>
+  <data name="str_ImportDDAFiles_Result" xml:space="preserve">
+    <value> ({0}: Succeed, {1}: Fail)</value>
+  </data>
+  <data name="lbl_TakafulAllocationDetails" xml:space="preserve">
+    <value>Takaful Allocation Details</value>
+  </data>
+  <data name="dgc_CoverDateFrom" xml:space="preserve">
+    <value>Cover Date From</value>
+  </data>
+  <data name="dgc_CoverDateTo" xml:space="preserve">
+    <value>Cover Date To</value>
+  </data>
+  <data name="dgc_InsuredAge" xml:space="preserve">
+    <value>Insured Age</value>
+  </data>
+  <data name="dgc_LastPolicyAnniversaryDate" xml:space="preserve">
+    <value>Anniversary Date</value>
+  </data>
+  <data name="dgc_PremiumInstallmentNumber" xml:space="preserve">
+    <value>Installment No.</value>
+  </data>
+  <data name="dgc_ParticipantAmount" xml:space="preserve">
+    <value>Participant Amount</value>
+  </data>
+  <data name="dgc_TabarruAmount" xml:space="preserve">
+    <value>Tabarru Amount</value>
+  </data>
+  <data name="dgc_WakalahAmount" xml:space="preserve">
+    <value>Wakalah Amount</value>
+  </data>
+  <data name="aci_Billing" xml:space="preserve">
+    <value>Billing</value>
+  </data>
+  <data name="aci_TakafulAllocation" xml:space="preserve">
+    <value>Takaful Allocation</value>
+  </data>
+  <data name="lbl_NoClaimBonus" xml:space="preserve">
+    <value>No Claim Bonus:</value>
+  </data>
+  <data name="lbl_Surrender" xml:space="preserve">
+    <value>Surrender:</value>
+  </data>
+  <data name="lbl_days" xml:space="preserve">
+    <value>days</value>
+  </data>
+  <data name="msg_msg_ConfirmPolicyRefund_CoolingOffPeriod" xml:space="preserve">
+    <value>As Policy {0} (Effective Date: {1:d}) is still within Cooling Off Period, are you sure to refund amount "{2:#,##0.00;-#,##0.00;0.00}" for this policy?
+Click "Yes" : Confirm Refund. 
+Click "No" : Cancel for performing Refund by manual.</value>
+  </data>
+  <data name="msg_title_PolicyRefund" xml:space="preserve">
+    <value>Policy Refund</value>
+  </data>
+  <data name="dgc_State" xml:space="preserve">
+    <value>State</value>
+  </data>
+  <data name="lbl_Country" xml:space="preserve">
+    <value>Country:</value>
+  </data>
+  <data name="lbl_State" xml:space="preserve">
+    <value>State:</value>
+  </data>
+</root>

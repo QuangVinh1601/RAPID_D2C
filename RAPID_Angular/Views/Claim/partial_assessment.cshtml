@@ -1,0 +1,628 @@
+﻿@using RAPID_Angular.Resources
+@using RAPID_Angular.Helper
+
+<style>
+    #claim_assessment .row {
+        padding-left: 9px;
+    }
+
+    #claim_assessment .col-sm-1, .col-sm-2, .col-sm-3, .col-sm-4, .col-sm-5, .col-sm-6,
+    .col-sm-7, .col-sm-8, .col-sm-9, .col-sm-10, .col-sm-11, .col-sm-12 {
+        padding-left: 7px;
+        padding-right: 0px;
+    }
+
+    .claim_amount {
+        display: inline-block;
+        vertical-align: middle;
+        text-align: right;
+        width: 65%;
+    }
+</style>
+
+@*This is D2C Version that only implement Assessment and Policy Information*@
+@*Seem ng-include not work on panel-group and hence put all forms into accordion*@
+<div id="claim_assessment" ng-class="{ 'pointer-disabled':  isZeroRecord() }">
+    @*Claim Case*@
+    <div class="line-header">
+        <span>@Resource.lbl_ClaimCase</span>
+    </div>
+
+
+    @*row 1*@
+    <div class="row">
+        <div class="col-sm-2" style="width:20.833%">
+            <span class="form-caption">@Resource.lbl_ClaimNumber </span>
+        </div>
+        <div class="col-sm-2">
+            <span class="form-control2" ng-bind="Selected.ClaimNumber"> </span>
+        </div>
+        <div class="col-sm-2" style="width:20.833%">
+            <span class="form-caption">@Resource.lbl_ClaimNatureBenefit </span>
+        </div>
+        <div class="col-sm-5">
+            <span class="form-control2">
+                {{Selected.ClaimNature}}  | {{Selected.ClaimBenefit}}&nbsp;&nbsp;({{Selected.ClaimDesc_}})
+            </span>
+        </div>
+    </div>
+
+
+
+
+    <div class="panel-group" id="accordion_assessment">
+
+        @*Assessment*@
+        <div class="panel panel-default" ng-app="app" ng-controller="appCtrlClaimAssessment_D2C">
+            <div class="panel-heading">
+                <a id="assessment_anchor"
+                   class="glyphicon glyphicon-menu-up togglepanel not-active"
+                   ng-class="{ 'pointer-disabled': lockScreen, 'pointer-enabled': !lockScreen }"
+                   data-toggle="collapse"
+                   data-parent="#accordion_assessment"
+                   href="#assessment_collapse_panel">
+                    <span class="accordion-panel-caption">@Resource.aci_Assessment</span>
+                </a>
+            </div>
+
+            <div id="assessment_collapse_panel" class="panel-collapse collapse in panel-padding" shown-bs-collapse="onShownCollapse()">
+                @*Assessment Panel*@
+                <div>
+                    <div class="line-header">
+                        <span>@Resource.lbl_AssessmentDetails</span>
+                    </div>
+
+                    @*row 1*@
+                    <div class="row">
+                        <div class="col-sm-2">
+                            <span class="form-caption">@Resource.lbl_ClaimReason </span>
+                        </div>
+                        <div class="col-sm-8">
+                            <select class="form-control2"
+                                    ng-model="ClaimAssessment.ClaimReason"
+                                    ng-disabled="!perm.u || isReadOnly()"
+                                    ng-options="x.value as x.value for x in lov_claimreason"></select>
+                        </div>
+
+                        <div class="col-sm-2">
+                            <div class="pull-right" style="width:125px;">
+                                <div class="btn-group-justified" role="group" id="cc_btn_grp">
+                                    <div id="btn_confirm" class="btn-group" role="group">
+                                        <button type="button" class="btn btn-xs" ng-disabled="!isEnabled.confirm" ng-click="onClickConfirm()">
+                                            @Resource.btn_Confirm
+                                        </button>
+                                    </div>
+                                    <div id="btn_cancel" class="btn-group" role="group">
+                                        <button type="button" class="btn btn-xs" ng-disabled="!isEnabled.cancel" ng-click="onClickCancel()">
+                                            @Resource.btn_Cancel
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    @*row 2*@
+                    <div class="row">
+                        <div class="col-sm-2">
+                            <span class="form-caption">@Resource.lbl_Remark </span>
+                        </div>
+                        <div class="col-sm-8">
+                            <textarea rows="3"
+                                      class="form-control2"
+                                      ng-model="ClaimAssessment.Remark"
+                                      ng-disabled="!perm.u || isReadOnly()"></textarea>
+                        </div>
+
+                    </div>
+
+                    @*row 3*@
+                    <div class="row">
+                        <div class="col-sm-2">
+                            <span class="form-caption">@Resource.lbl_AssessmentStatus </span>
+                        </div>
+                        <div class="col-sm-3">
+                            <select class="form-control2"
+                                    ng-model="ClaimAssessment.AssessmentStatus"
+                                    ng-disabled="!perm.u || isReadOnly()"
+                                    ng-change="onAssessmentStatusChanged()"
+                                    ng-options="x.value as x.value for x in lov_assessmentstatus"></select>
+                        </div>
+                        <div class="col-sm-2">
+                            <span class="form-caption">@Resource.lbl_AssessmentDeclineReason </span>
+                        </div>
+                        <div class="col-sm-3">
+                            <select class="form-control2"
+                                    ng-model="ClaimAssessment.AssessmentDeclineReason"
+                                    ng-disabled="!perm.u || isReadOnly()"
+                                    ng-options="x.value as x.value for x in lov_declinereason"></select>
+                        </div>
+                    </div>
+
+                    @*row 4*@
+                    <div class="row">
+                        <div class="col-sm-2">
+                            <span class="form-caption">@Resource.lbl_AssessmentStartDate </span>
+                        </div>
+                        <div class="col-sm-3">
+                            <date-input-popup model="ClaimAssessment.StartDate"
+                                              date-format="@ValueFormat.ShortDate"
+                                              time-zone="@ValueFormat.TimeZone"
+                                              enabled="perm.u && !isReadOnly()"
+                                              scroll-to-bottom="true"
+                                              show-button-bar="true"
+                                              allow-null="false"
+                                              close-text="@Resource.btn_Close"
+                                              clear-text="@Resource.btn_Clear"
+                                              current-text="@Resource.btn_Today" />
+                        </div>
+                        <div class="col-sm-2">
+                            <span class="form-caption">@Resource.lbl_AssessorBy </span>
+                        </div>
+                        <div class="col-sm-5">
+                            <span class="form-control2" ng-bind="ClaimAssessment.Assessor"> </span>
+                        </div>
+                    </div>
+
+                    @*row 5*@
+                    <div class="row">
+                        <div class="col-sm-2">
+                            <span class="form-caption">@Resource.lbl_ExpectedAmountPayable </span>
+                        </div>
+                        <div class="col-sm-3">
+                            <span class="form-control2" ng-bind="ClaimAssessment.ExpectedAmountPayable || 0.00 | currency : @ValueFormat.AngularCurrency"> </span>
+                        </div>
+                        <div class="col-sm-2">
+                            <span class="form-caption">@Resource.lbl_ApprovedAmountPayable </span>
+                        </div>
+                        <div class="col-sm-3">
+                            <input class="claim_amount"
+                                   currency-symbol=""
+                                   ng-currency
+                                   fraction="2"
+                                   ng-change="onAmountPayableChanged()"
+                                   ng-model="ClaimAssessment.ApprovedAmountPayable"
+                                   ng-disabled="!perm.u || isReadOnly()" />
+                        </div>
+                        <div class="col-sm-2">
+
+                        </div>
+                    </div>
+
+                    @*row 6*@
+                    <div class="row">
+
+                        <div class="col-sm-4">
+                            <span class="radio-inline">
+                                <input type="radio"
+                                       ng-model="rbValue"
+                                       value="rbNone"
+                                       ng-checked="ClaimAssessment.rbNone"
+                                       name="rbGroup"
+                                       ng-change="onCheckedRbGroup(rbValue)"
+                                       ng-disabled="!perm.u || isReadOnly()" />
+                                @Resource.str_None
+                            </span>
+                            <span class="radio-inline">
+                                <input type="radio"
+                                       ng-model="rbValue"
+                                       value="rbDeductPrem"
+                                       ng-checked="ClaimAssessment.rbDeductPrem"
+                                       name="rbGroup"
+                                       ng-change="onCheckedRbGroup(rbValue)"
+                                       ng-disabled="!perm.u || isReadOnly()" />
+                                @Resource.str_DeductPremium
+                            </span>
+                            <span class="radio-inline">
+                                <input type="radio"
+                                       ng-model="rbValue"
+                                       value="rbRefundPrem"
+                                       ng-checked="ClaimAssessment.rbRefundPrem"
+                                       name="rbGroup"
+                                       ng-change="onCheckedRbGroup(rbValue)"
+                                       ng-disabled="!perm.u || isReadOnly()" />
+                                @Resource.str_RefundPremium
+                            </span>
+                        </div>
+                        <div class="col-sm-1">
+                        </div>
+                        <div class="col-sm-2">
+                            <span class="form-control2">{{ ClaimAssessment.rbRefundPrem ? "@Resource.lbl_TotalRefundPremium" : "@Resource.lbl_TotalDeductedPremium" }}</span>
+                        </div>
+                        <div class="col-sm-3">
+                            <input class="claim_amount"
+                                   ng-if="!ClaimAssessment.rbRefundPrem"
+                                   currency-symbol=""
+                                   ng-currency
+                                   fraction="2"
+                                   ng-change="onAmountPayableChanged()"
+                                   ng-model="ClaimAssessment.TotalDeductedPremium"
+                                   ng-disabled="!perm.u || isReadOnly() || ClaimAssessment.rbNone" />
+                            <input class="claim_amount"
+                                   ng-if="ClaimAssessment.rbRefundPrem"
+                                   currency-symbol=""
+                                   ng-currency
+                                   fraction="2"
+                                   ng-change="onAmountPayableChanged()"
+                                   ng-model="ClaimAssessment.TotalRefundPremium"
+                                   ng-disabled="!perm.u || isReadOnly() || ClaimAssessment.rbNone" />
+                        </div>
+
+                        <div class="col-sm-2">
+
+                        </div>
+                    </div>
+
+                    @*row 7*@
+                    <div class="row">
+                        <div class="col-sm-2">
+                            <span class="form-caption">@Resource.lbl_NumPremiumDeductedMonth </span>
+                        </div>
+                        <div class="col-sm-1">
+                            <number-spin data-ng-model="ClaimAssessment.NumPremiumDeductedMonth"
+                                         ng-change="onNumPremMonthChanged()"
+                                         ng-disabled="!perm.u || isReadOnly() || ClaimAssessment.rbNone"
+                                         data-step="1">
+                            </number-spin>
+                        </div>
+                        <div class="col-sm-2">
+
+                        </div>
+                        <div class="col-sm-2">
+                            <span class="form-caption">@Resource.lbl_FinalAmountPayable </span>
+                        </div>
+                        <div class="col-sm-3">
+                            <span class="claim_amount"
+                                  ng-bind="ClaimAssessment.FinalAmountPayable || 0.00 | currency : @ValueFormat.AngularCurrency"></span>
+                        </div>
+                        <div class="col-sm-2">
+                        </div>
+                    </div>
+
+                    @*row 8*@
+                    <div class="row">
+                        <div class="col-sm-2">
+                            <span class="form-caption">@Resource.lbl_AssessmentCompleteDate </span>
+                        </div>
+                        <div class="col-sm-3">
+                            <date-input-popup model="ClaimAssessment.EndDate"
+                                              date-format="@ValueFormat.ShortDate"
+                                              time-zone="@ValueFormat.TimeZone"
+                                              enabled="perm.u && !isReadOnly()"
+                                              scroll-to-bottom="true"
+                                              show-button-bar="true"
+                                              allow-null="false"
+                                              close-text="@Resource.btn_Close"
+                                              clear-text="@Resource.btn_Clear"
+                                              current-text="@Resource.btn_Today" />
+                        </div>
+                        <div class="col-sm-2">
+                            <span class="form-caption">@Resource.lbl_ClaimAdviseOnRenew </span>
+                        </div>
+                        <div class="col-sm-3">
+                            <select class="form-control2"
+                                    ng-model="ClaimAssessment.ClaimAdviseOnRenew"
+                                    ng-disabled="!perm.u || isReadOnly()"
+                                    ng-options="x.value as x.value for x in lov_claimadviseonrenew"></select>
+                        </div>
+                        <div class="col-sm-2">
+                        </div>
+                    </div>
+
+
+                </div>
+            </div>
+        </div>
+
+        @*Payment*@
+        <div class="panel panel-default" ng-app="app" ng-controller="appCtrlClaimPayment_D2C">
+            <div class="panel-heading">
+                <a id="payment_anchor"
+                   class="glyphicon glyphicon-menu-right togglepanel"
+                   data-toggle="collapse"
+                   ng-class="{ 'pointer-disabled': lockScreen, 'pointer-enabled': !lockScreen }"
+                   data-parent="#accordion_assessment"
+                   href="#payment_collapse_panel">
+                    <span class="accordion-panel-caption">@Resource.aci_Payment</span>
+                </a>
+            </div>
+            <div id="payment_collapse_panel" class="panel-collapse collapse panel-padding" shown-bs-collapse="onShownCollapse()">
+                @*Payment Panel*@
+                <div>
+
+                    <div class="line-header">
+                        <span>@Resource.lbl_PaymentDetails</span>
+                    </div>
+
+                    @*row 1*@
+                    <div class="row">
+                        <div class="col-sm-2">
+                        </div>
+                        <div class="col-sm-8">
+
+                        </div>
+
+                        <div class="col-sm-2">
+                            <div class="pull-right" style="width:125px;">
+                                <div class="btn-group-justified" role="group" id="cc_btn_grp">
+                                    <div id="btn_confirm" class="btn-group" role="group">
+                                        <button type="button" class="btn btn-xs" ng-disabled="!isEnabled.confirm" ng-click="onClickConfirm()">
+                                            @Resource.btn_Confirm
+                                        </button>
+                                    </div>
+                                    <div id="btn_cancel" class="btn-group" role="group">
+                                        <button type="button" class="btn btn-xs" ng-disabled="!isEnabled.cancel" ng-click="onClickCancel()">
+                                            @Resource.btn_Cancel
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    @*row 2*@
+                    <div class="row">
+                        <div class="col-sm-2">
+                            <span class="form-caption">@Resource.lbl_ClaimPaymentType </span>
+                        </div>
+                        <div class="col-sm-3">
+                            <select class="form-control2"
+                                    ng-model="ClaimPayment.ClaimPaymentType"
+                                    ng-disabled="!perm.u || isReadOnly()"
+                                    ng-options="x.value as x.value for x in lov_claimpaymenttype"></select>
+                        </div>
+                        <div class="col-sm-2">
+                            <span class="form-caption">@Resource.lbl_PaymentMedia </span>
+                        </div>
+                        <div class="col-sm-3">
+                            <select class="form-control2"
+                                    ng-model="ClaimPayment.PaymentMedia"
+                                    ng-disabled="!perm.u || isReadOnly()"
+                                    ng-options="x.value as x.value for x in lov_claimpaymentmedia"></select>
+                        </div>
+                    </div>
+
+
+                    @*row 3*@
+                    <div class="row">
+                        <div class="col-sm-2">
+                            <span class="form-caption">@Resource.lbl_PaymentDate </span>
+                        </div>
+                        <div class="col-sm-3">
+                            <date-input-popup model="ClaimPayment.PaymentDate"
+                                              date-format="@ValueFormat.ShortDate"
+                                              time-zone="@ValueFormat.TimeZone"
+                                              enabled="perm.u && !isReadOnly()"
+                                              scroll-to-bottom="true"
+                                              show-button-bar="true"
+                                              allow-null="false"
+                                              close-text="@Resource.btn_Close"
+                                              clear-text="@Resource.btn_Clear"
+                                              current-text="@Resource.btn_Today" />
+                        </div>
+                        <div class="col-sm-2">
+                            <span class="form-caption">@Resource.lbl_PaymentStatus </span>
+                        </div>
+                        <div class="col-sm-3">
+                            <select class="form-control2"
+                                    ng-model="ClaimPayment.AssessmentStatus"
+                                    ng-disabled="!perm.u || isReadOnly()"
+                                    ng-options="x.value as x.value for x in lov_claimpaymentstatus"></select>
+                        </div>
+                    </div>
+
+                    @*row 4*@
+                    <div class="row">
+                        <div class="col-sm-2">
+                            <span class="form-caption">@Resource.lbl_Amount </span>
+                        </div>
+                        <div class="col-sm-3">
+                            <span class="form-control2" ng-bind="ClaimPayment.FinalAmountPayable || 0.00 | currency : @ValueFormat.AngularCurrency"> </span>
+                        </div>
+
+                    </div>
+
+                    @*row 5*@
+                    <div class="row">
+                        <div class="col-sm-2">
+                            <span class="form-caption">@Resource.lbl_Comments </span>
+                        </div>
+                        <div class="col-sm-8">
+                            <textarea rows="4"
+                                      class="form-control2"
+                                      ng-model="ClaimPayment.Remarks"
+                                      ng-disabled="!perm.u || isReadOnly()"></textarea>
+                        </div>
+
+                    </div>
+
+                    <br />
+                    <br />
+                    <br />
+                </div>
+            </div>
+        </div>
+
+
+        @*Policy Information*@
+        <div class="panel panel-default" ng-app="app" ng-controller="appCtrlClaimPolicyInformation">
+            <div class="panel-heading">
+                <a id="policy_anchor"
+                   class="glyphicon glyphicon-menu-right togglepanel"
+                   ng-class="{ 'pointer-disabled': lockScreen, 'pointer-enabled': !lockScreen }"
+                   data-toggle="collapse"
+                   data-parent="#accordion_assessment"
+                   href="#policy_collapse_panel">
+                    <span class="accordion-panel-caption">@Resource.aci_PolicyInfo</span>
+                </a>
+            </div>
+            <div id="policy_collapse_panel" class="panel-collapse collapse panel-padding" shown-bs-collapse="onShownCollapse()">
+                @*Policy Information*@
+                <div>
+                    <div class="line-header">
+                        <span>@Resource.aci_PolicyInfo</span>
+                    </div>
+
+                    @*row 1*@
+                    <div class="row">
+                        @*2.0.5.0 (2019-3-11)  BSOMPO: Change Caption - Policy No. => Cover Note No.*@
+                        <div class="col-sm-2">
+                            <span class="form-caption">{{ client === "BSOMPO" ? "@Resource.lbl_CoverNoteNumber" : "@Resource.lbl_PolicyNumber" }} </span>
+                        </div>
+
+                        <div class="col-sm-2">
+                            <span class="form-control2" ng-bind="pol.PolicyNumber"> </span>
+                        </div>
+
+                        <div class="col-sm-2">
+                            <span class="form-caption">@Resource.lbl_InsuredName </span>
+                        </div>
+                        <div class="col-sm-2">
+                            <span class="form-control2" ng-bind="pol.InsuredName"> </span>
+                        </div>
+
+                        <div class="col-sm-2">
+                            <span class="form-caption">@Resource.lbl_InsuredType </span>
+                        </div>
+                        <div class="col-sm-2">
+                            <span class="form-control2" ng-bind="pol.InsuredType"> </span>
+                        </div>
+
+                    </div>
+
+                    @*row 2*@
+                    <div class="row">
+                        <div class="col-sm-2">
+                            <span class="form-caption">@Resource.lbl_IntegrationId </span>
+                        </div>
+                        <div class="col-sm-2">
+                            <span class="form-control2" ng-bind="pol.IntegrationId"> </span>
+                        </div>
+
+                        <div class="col-sm-2">
+                            <span class="form-caption">@Resource.lbl_BirthDate </span>
+                        </div>
+                        <div class="col-sm-2">
+                            <span class="form-control2" ng-bind="pol.BirthDate  | date: '@ValueFormat.AngularShortDate'  : '@ValueFormat.TimeZone'"> </span>
+                        </div>
+
+                        <div class="col-sm-2">
+                            <span class="form-caption">@Resource.lbl_Gender </span>
+                        </div>
+                        <div class="col-sm-2">
+                            <span class="form-control2" ng-bind="pol.Sex"> </span>
+                        </div>
+                    </div>
+
+                    @*row 3*@
+                    <div class="row">
+                        <div class="col-sm-2">
+                            <span class="form-caption">@Resource.lbl_ProductCode </span>
+                        </div>
+                        <div class="col-sm-2">
+                            <span class="form-control2" ng-bind="pol.ProductCode"> </span>
+                        </div>
+                        <div class="col-sm-2">
+                            <span class="form-caption">@Resource.lbl_BenefitLevel </span>
+                        </div>
+                        <div class="col-sm-2">
+                            <span class="form-control2" ng-bind="pol.BenefitLevel"> </span>
+                        </div>
+                        <div class="col-sm-2">
+                            <span class="form-caption">@Resource.lbl_Coverage </span>
+                        </div>
+                        <div class="col-sm-2">
+                            <span class="form-control2" ng-bind="pol.Coverage"> </span>
+                        </div>
+
+                    </div>
+
+                    @*row 4*@
+                    <div class="row">
+                        <div class="col-sm-2">
+                            <span class="form-caption">@Resource.lbl_EffectiveDate </span>
+                        </div>
+
+
+                        <div class="col-sm-2">
+                            <span class="form-control2" ng-bind="pol.EffectiveDate  | date: '@ValueFormat.AngularShortDate'  : '@ValueFormat.TimeZone'"> </span>
+                        </div>
+
+                        <div class="col-sm-2">
+                            <span class="form-caption">@Resource.lbl_CancelDate </span>
+                        </div>
+
+
+                        <div class="col-sm-2">
+                            <span class="form-control2" ng-bind="pol.CancelDate  | date: '@ValueFormat.AngularShortDate'  : '@ValueFormat.TimeZone'"> </span>
+                        </div>
+
+                        <div class="col-sm-2">
+                            <span class="form-caption">@Resource.lbl_Status </span>
+                        </div>
+
+
+                        <div class="col-sm-2">
+                            <span class="form-control2" ng-bind="pol.PolicyStatus"> </span>
+                        </div>
+
+                    </div>
+
+                    @*row 5*@
+                    <div class="row">
+                        <div class="col-sm-2">
+                            <span class="form-caption">@Resource.lbl_PaidToDate </span>
+                        </div>
+                        <div class="col-sm-2">
+                            <span class="form-control2" ng-bind="pol.PaidToDate  | date: '@ValueFormat.AngularShortDate'  : '@ValueFormat.TimeZone'"> </span>
+                        </div>
+                        <div class="col-sm-2">
+                            <span class="form-caption">@Resource.lbl_GrossPremium </span>
+                        </div>
+                        <div class="col-sm-2">
+                            <span class="form-control2" ng-bind="pol.GrossPremium  || 0.00 | currency : @ValueFormat.AngularCurrency"> </span>
+                        </div>
+
+                        <div class="col-sm-2">
+                            <span class="form-caption">@Resource.lbl_TotalPaidAmount </span>
+                        </div>
+                        <div class="col-sm-2">
+                            <span class="form-control2" ng-bind="pol.TotalPaidAmount  || 0.00 | currency : @ValueFormat.AngularCurrency"> </span>
+                        </div>
+
+                    </div>
+
+                    <div class="line-header">
+                        <span>@Resource.lbl_BenefitCodeDescDetails</span>
+                    </div>
+
+                    <grid-wrapper time-zone="@ValueFormat.TimeZone"
+                                  items="cvBenefitCode"
+                                  ctrl-name="dgBenefitCode"
+                                  dg-setup="dgSetup"
+                                  column-definitions="partial_pol.dgc"
+                                  form-name="partial_pol.perm.form"
+                                  app-path="url.appPath"
+                                  token-header="tokenHeader"
+                                  itm-fmt="dgItemFormatter(panel, r, c, cell)"
+                                  @*sel-changing="dgSelectionChanging(s,e)"*@>
+                    </grid-wrapper>
+                    <div>
+                        <p class="loading-status pull-left" style="margin-left:5px;" ng-if="loadingStatus">
+                            <span class="glyphicon glyphicon-refresh glyphicon-refresh-animate"></span>
+                            <span style="margin-left:5px;" ng-bind="loadingStatus"></span>
+                        </p>
+                    </div>
+                    <br />
+
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+
+</div>
+
+
+

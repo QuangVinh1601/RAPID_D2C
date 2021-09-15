@@ -1,0 +1,31 @@
+﻿@using RAPID_Angular.Resources
+@using RAPID_Angular.Helper
+
+
+
+
+
+@*MainGrid*@ 
+<grid-wrapper id="usersetup_user"
+              time-zone="@ValueFormat.TimeZone"
+              context-menu="mnu_usr"
+              menu-itm-fmt="menuItemFormatter(row)"
+              items="cvPaging"
+              ctrl-name="mainGrid"
+              column-definitions="dgColumns"
+              app-path="url.appPath"
+              token-header="tokenHeader"
+              form-name="perm.form"
+              dg-setup="dgSetup"
+              lock-screen="lockScreen"
+              itm-fmt="dgItemFormatter(panel, r, c, cell)"
+              sel-changed="dgSelectionChanged(s,e)"
+              sel-changing="dgSelectionChanging(s,e)">
+</grid-wrapper>
+
+@*Context Menu*@ 
+<wj-menu id="mnu_usr"
+         ng-show="false"
+         display-member-path="header"
+         item-clicked="onClickContextMenu(s, e)">
+</wj-menu>

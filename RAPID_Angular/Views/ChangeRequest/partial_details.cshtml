@@ -1,0 +1,343 @@
+﻿
+@using RAPID_Angular.Resources
+@using RAPID_Angular.Helper
+<style>
+    .span-bold_underline {
+        font-weight:bold; 
+        text-decoration:underline;
+    }
+
+    .span-bold {
+        font-weight:bold; 
+    }
+      .span-block {
+        display: block;
+    }
+
+    .span-bold-caption {
+        font-weight:bold; 
+        padding-left:20px;
+    }
+
+    .row-cr {
+        padding-top: 3px;
+        padding-bottom: 3px;
+    }
+
+    .row-cr-top {
+        padding-top: 3px;
+    }
+
+    .row-cr-bottom {
+        padding-bottom: 3px;
+    }
+
+   
+
+
+    .pretty .state label:before {
+          /*border-color: rgb(51,51,51);*/
+          border-color: rgb(160,160,160);
+    }
+
+     .pretty:hover .state label:before {
+          border-color: rgb(38,160,218);
+    }
+
+    .pretty:hover input:disabled ~ .state label:before {
+          border-color: rgb(160,160,160);
+    }
+
+    .pretty input:checked ~ .state.p-success-o label:before,
+    .pretty.p-toggle .state.p-success-o label:before {
+      border-color: #3c763d;
+    }
+
+    .pretty input:checked ~ .state.p-success-o label:after,
+    .pretty.p-toggle .state.p-success-o label:after {
+      background-color: transparent;
+    }
+
+    .pretty input:checked ~ .state.p-success-o .icon,
+    .pretty input:checked ~ .state.p-success-o .svg,
+    .pretty input:checked ~ .state.p-success-o svg,
+    .pretty.p-toggle .state.p-success-o .icon,
+    .pretty.p-toggle .state.p-success-o .svg,
+    .pretty.p-toggle .state.p-success-o svg {
+      color: #3c763d;
+      stroke: #3c763d;
+    }
+
+    .pretty.p-default:not(.p-fill) input:checked ~ .state.p-success-o label:after {
+      background-color: #3c763d !important;
+    }
+
+
+    .pretty input:checked ~ .state.p-danger-o label:before,
+    .pretty.p-toggle .state.p-danger-o label:before {
+      border-color: #a94442;
+    }
+
+    .pretty input:checked ~ .state.p-danger-o label:after,
+    .pretty.p-toggle .state.p-danger-o label:after {
+      background-color: transparent;
+    }
+
+    .pretty input:checked ~ .state.p-danger-o .icon,
+    .pretty input:checked ~ .state.p-danger-o .svg,
+    .pretty input:checked ~ .state.p-danger-o svg,
+    .pretty.p-toggle .state.p-danger-o .icon,
+    .pretty.p-toggle .state.p-danger-o .svg,
+    .pretty.p-toggle .state.p-danger-o svg {
+      color: #a94442;
+      stroke: #a94442;
+    }
+
+    .pretty.p-default:not(.p-fill) input:checked ~ .state.p-danger-o label:after {
+      background-color: #a94442 !important;
+    }
+
+    p {
+       margin: 0 0 3px;
+    }
+
+    .hr-cr {
+        margin:5px -7px 5px 0px;
+        height: 0px;
+        border: none;
+        border-top: 1px solid rgba(0,0,0,0.2);
+    }
+
+    table.table-sel-item {
+         /*table-layout: fixed;
+         width: 100%;*/   
+    }
+
+    .td-c1-span {
+        padding-right: 10px;
+    }
+
+    .td-c2-span{
+    }
+
+    #tbl-sel-item td {
+        vertical-align: top;
+        padding-bottom: 2px;
+    }
+    
+      #change_request_details .row {
+        padding-left: 9px;
+    }
+
+      #change_request_details .col-sm-1, .col-sm-2, .col-sm-3, .col-sm-4, .col-sm-5, .col-sm-6,
+    .col-sm-7, .col-sm-8, .col-sm-9, .col-sm-10, .col-sm-11, .col-sm-12 {
+        padding-left: 7px;
+    }
+
+      .grid-col-approved-text{
+          color: #3c763d;
+      }
+  
+       .grid-col-rejected-text{
+          color: #a94442;
+      }
+
+
+       .spinner-center  {
+          margin: 0;
+          position: absolute;
+          top: 50%;
+          left: 50%;
+          -ms-transform: translate(-50%, -50%);
+          transform: translate(-50%, -50%);
+        }
+
+
+         a.black-link{
+            color: black;
+            font-weight:bold; 
+         }
+         a:hover.black-link{
+             color: rgb(96,96,96);
+         }
+          a.disabled.black-link{
+           color: black;
+           pointer-events: none;
+           cursor: not-allowed;
+        }
+</style>
+
+<div id="change_request_details" ng-class="{ 'pointer-disabled':  isZeroRecord() }">
+
+ 
+    <div class="row" style="margin-bottom:0px;margin-top:0px;">
+        <div class="col-sm-12">
+            <div class="line-header" style="margin-left:0px;margin-right:2px;">
+                <span>@Resource.lbl_ChangeRequestDetails</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-sm-1" style="width:10.5%">
+            <span class="form-caption span-bold">@Resource.lbl_AppcoRecID </span>
+        </div>
+        <div class="col-sm-2" style="width:14.5%">
+            <span class="form-control2 span-bold" ng-bind="Selected.RecID"> </span>
+        </div>
+        <div class="col-sm-1" style="width:10.5%">
+            <span class="form-caption span-bold">@Resource.lbl_PolicyNumber </span>
+        </div>
+        <div class="col-sm-2" style="width:14.5%">
+            <span class="form-control2 span-bold" ng-bind="Selected.PolicyNumber"> </span>
+        </div>
+        <div class="col-sm-1" style="width:10.5%">
+            <span class="form-caption span-bold">@Resource.lbl_SubmitDate </span>
+        </div>
+        <div class="col-sm-2" style="width:14.5%">
+            <span class="form-control2 span-bold" ng-bind="Selected.SubmitDate | date: '@ValueFormat.AngularLongDate'  : '@ValueFormat.TimeZone'"></span>
+        </div>
+        <div class="col-sm-3">
+            <div class="pull-right" style="width:125px;" >
+                <div class="btn-group-justified" role="group" id="cc_btn_grp">
+                    <div id="btn_confirm" class="btn-group" role="group">
+                        <button type="button" class="btn btn-xs" ng-disabled="!isEnabled.confirm" ng-click="onClickConfirm()">
+                            @Resource.btn_Confirm
+                        </button>
+                    </div>
+                    <div id="btn_cancel" class="btn-group" role="group">
+                        <button type="button" class="btn btn-xs" ng-disabled="!isEnabled.cancel" ng-click="onClickCancel()">
+                            @Resource.btn_Cancel
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+     @*Record Created*@ 
+    <div class="row" ng-if="isPending()">
+        <div class="col-sm-9">
+            <p>
+                <span class="span-bold" style="padding-right:20px;">@Resource.lbl_Total_Request_Item {{totalItem()}}</span>
+                <span class="span-bold">(</span>
+                <span class="text-primary span-bold" style="padding-right:7px;">@Resource.lbl_Total_Reviewed {{totalReviewedItem()}}</span>
+                <span class="text-success span-bold" style="padding-right:7px;">@Resource.lbl_Total_Approved {{totalApproved()}}</span>
+                <span class="text-danger span-bold" style="padding-right:4px;">@Resource.lbl_Total_Rejected {{totalRejected()}}</span>
+                <span class="span-bold">)</span>
+            </p>
+        </div>
+        <div class="col-sm-3">
+            <p >
+                <span class="span-bold" style="padding-right:20px;">@Resource.lbl_Overall_Result</span>
+                <span ng-class="overallResultCls()" class="span-bold">{{overallResult()}}</span>
+            </p>
+        </div>
+    </div>
+
+     @*Approved, Partial Approved, Rejected, Cancelled*@ 
+    <div class="row" ng-if="isProcessed() || isCancelled()">
+        <div class="col-sm-6" >
+            <p ng-if="!isCancelled()">
+                <span class="span-bold" style="padding-right:20px;">@Resource.lbl_Total_Request_Item {{totalItem()}}</span>
+                <span class="span-bold">(</span>
+                <span class="text-success span-bold" style="padding-right:7px;">@Resource.lbl_Total_Approved {{totalApproved()}}</span>
+                <span class="text-danger span-bold" style="padding-right:4px;">@Resource.lbl_Total_Rejected {{totalRejected()}}</span>
+                <span class="span-bold">)</span>
+            </p>
+        </div>
+        <div class="col-sm-1" style="width:10.5%">
+            <span class="form-caption span-bold">@Resource.lbl_Status </span>
+        </div>
+        <div class="col-sm-2" style="width:14.5%">
+            <span class="form-control2 span-bold" ng-class="statusCls(Selected.SubmissionStatus_lk)" ng-bind="Selected.SubmissionStatus"></span>
+        </div>
+        <div class="col-sm-3">
+
+        </div>
+    </div>
+
+     @*Overwritten*@ 
+    <div class="row" ng-if="isOverWritten()">
+        <div class="col-sm-1" style="width:10.5%">
+            <span class="form-caption span-bold">@Resource.lbl_OverWrittenByRecID </span>
+        </div>
+        <div class="col-sm-2" style="width:14.5%">
+            <a  uib-tooltip-template="'tooltip_goto_appco_rec_id.html'"
+                tooltip-trigger="focus"
+                style="text-decoration: underline;"
+                class="black-link"
+                ng-click="onGoToRecord(Selected.OverWrittenByRecID)">
+                {{Selected.OverWrittenByRecID}}
+            </a>
+
+            @*<span class="form-control2 span-bold" ng-bind="Selected.OverWrittenByRecID"> </span>*@
+        </div>
+        <div class="col-sm-1" style="width:10.5%">
+        </div>
+        <div class="col-sm-2" style="width:14.5%">
+        </div>
+        <div class="col-sm-1" style="width:10.5%">
+            <span class="form-caption span-bold">@Resource.lbl_Status </span>
+        </div>
+        <div class="col-sm-2" style="width:14.5%">
+            <span class="form-control2 span-bold" ng-class="statusCls(Selected.SubmissionStatus_lk)" ng-bind="Selected.SubmissionStatus"></span>
+        </div>
+        <div class="col-sm-3">
+           
+        </div>
+    </div>
+
+
+    <div class="row">
+        <div class="col-sm-3">
+            <wj-list-box id="itemListBox"
+                         control="chgrqst.lstbox"
+                         class="form-control2"
+                         ng-model="selItem"
+                         ng-change="onChangeItemListBox()"
+                         style="height:275px"
+                         @*items-source="items"*@
+                         allow-add-new="false"
+                         allow-delete="false">
+           
+                <wj-item-template>
+                    <div style="padding-bottom:5px; padding-top:5px;">
+                        <table class="table-sel-item" id="tbl-sel-item">
+                            <tr>
+                                <td><span class="span-bold td-c1-span">#{{$item.request_item_id}}:</span></td>
+                                <td><span class="span-bold td-c2-span">{{$item.type}} - {{$item.sub_type}}</span></td>
+                            </tr>
+                            <tr>
+                                <td><span class="span-bold td-c1-span"></span></td>
+                                <td>
+                                    <span ng-if="$item.approve == true" class="td-c2-span text-success">
+                                        ( <i class="fa fa-lg fa-check-circle"></i> @Resource.str_Approved )
+                                    </span>
+
+                                    <span ng-if="$item.approve == false" class="td-c2-span text-danger">
+                                        ( <i class="fa fa-lg fa-times-circle"></i> @Resource.str_Rejected )
+                                    </span>
+                                </td>
+                            </tr>
+                        </table>
+                    </div>
+                   
+                </wj-item-template>
+            </wj-list-box>
+        </div>
+        <div class="col-sm-9">
+            <div class="task-panel" id="change_request_item_details" style="height:275px;overflow-y:auto;" ng-include="getItemsForm()">
+              
+            </div>
+            
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-sm-12">
+            <hr class="hr-rapid" />
+        </div>
+    </div>
+    @Html.Partial("../Shared/__CreatedByUpdatedBy")
+</div>

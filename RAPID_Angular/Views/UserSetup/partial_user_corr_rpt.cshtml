@@ -1,0 +1,39 @@
+﻿
+@using RAPID_Angular.Resources
+@using RAPID_Angular.Helper
+
+<style>
+
+</style>
+
+<div style="padding-left: 7px;">
+    <div class="row">
+        <div class="col-sm-6" style="padding-right:7px;">
+            <div class="line-header">
+                <span>@Resource.lbl_CorrespondenceDetails</span>
+            </div>
+          
+
+            @Html.Partial("partial_user_corr_rpt_correspondence")
+
+        </div>
+
+        <div class="col-sm-6" style="padding-left:14px;">
+            <div class="line-header">
+                <span>@Resource.lbl_ReportDetails</span>
+            </div>
+           
+
+            @Html.Partial("partial_user_corr_rpt_report")
+
+
+        </div>
+    </div>
+
+
+    <div class="row">
+        <div class="col-sm-12">
+            &nbsp; &nbsp;
+        </div>
+    </div>
+</div>

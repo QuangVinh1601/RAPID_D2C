@@ -1,0 +1,48 @@
+﻿@using RAPID_Angular.Resources
+@using RAPID_Angular.Helper
+
+
+
+<div class="row">
+    <div class="col-sm-12">
+        <div class="line-header">
+            <span>@Resource.lbl_RoleDetails</span>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-sm-9">
+        <grid-wrapper time-zone="@ValueFormat.TimeZone"
+                      items="cvRole"
+                      ctrl-name="user.dgRole"
+                      context-menu="mnu_dtl_role"
+                      menu-itm-fmt="menuItemFormatter_Role(row)"
+                      enabled="!Selected.AuthBuiltInAcc_"
+                      dg-setup="dgSetupRole"
+                      column-definitions="partial_role.dgc"
+                      form-name="partial_role.perm.form"
+                      app-path="url.appPath"
+                      token-header="tokenHeader"
+                      cell-edit-ending="cellEditEnding(s, e)">
+        </grid-wrapper>
+        <div>
+            <p class="loading-status pull-left" style="margin-left:10px;" ng-if="loadingStatus_Role">
+                <span class="glyphicon glyphicon-refresh glyphicon-refresh-animate"></span>
+                <span style="margin-left:5px;" ng-bind="loadingStatus_Role"></span>
+            </p>
+            <div class="pull-right add-btn-width">
+                <button class="btn btn-xs btn-block" ng-click="onClickAddNew_Role()" ng-disabled="!partial_role.perm.c || Selected.AuthBuiltInAcc_">
+                    @Resource.btn_AddNew
+                </button>
+            </div>
+        </div>
+
+         @*Context Menu*@ 
+        <wj-menu id="mnu_dtl_role"
+                 ng-show="false"
+                 display-member-path="header"
+                 item-clicked="onClickContextMenu_Role(s, e)">
+        </wj-menu>
+    </div>
+</div>

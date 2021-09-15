@@ -1,0 +1,161 @@
+﻿@using RAPID_Angular.Helper
+@using RAPID_Angular.Resources
+
+<!DOCTYPE html>
+
+
+<style>
+   
+
+</style>
+
+<!-- tooltip template for uib-tooltip -->
+<script type="text/ng-template" id="tooltip_policystatus.html">
+    <div style="text-align:left;">
+        <span>
+            {{Selected.Status}}
+        </span>
+        <div ng-if="Selected.Status_LookupKey == 'IDX_POLICYSTATUS_ACTIVEBENEFIT'" >
+            <table >
+                <tr>
+                    <td>
+                        <span class="form-control2 expander-control">@Resource.lbl_DateFrom </span>
+                    </td>
+                    <td></td>
+                    <td>
+                        <span class="form-control2 expander-control" ng-bind="Selected.PremiumWaivedDateFrom  | date: '@ValueFormat.AngularShortDate' : '@ValueFormat.TimeZone'"></span>
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <span class="form-control2 expander-control">@Resource.lbl_DateTo </span>
+                    </td>
+                    <td></td>
+                    <td>
+                        <span class="form-control2 expander-control" ng-bind="Selected.PremiumWaivedDateTo  | date: '@ValueFormat.AngularShortDate' : '@ValueFormat.TimeZone'"></span>
+                    </td>
+                </tr>
+                <tr>
+                    <td><span class="form-control2 expander-control">@Resource.lbl_PremiumWaivedTabarruCredit</span></td>
+                    <td></td>
+                    <td>
+                        <span class="form-control2 expander-control"
+                              ng-bind="Selected.PremiumWaivedTabarruCredit  || 0.00 | currency : @ValueFormat.AngularCurrency"></span>
+                    </td>
+                </tr>
+                <tr>
+                    <td><span class="form-control2 expander-control">@Resource.lbl_PremiumWaivedTabarruDebit</span></td>
+                    <td></td>
+                    <td>
+                        <span class="form-control2 expander-control"
+                              ng-bind="Selected.PremiumWaivedTabarruDebit  || 0.00 | currency : @ValueFormat.AngularCurrency"></span>
+                    </td>
+                </tr>
+                <tr>
+                    <td><span class="form-control2 expander-control">@Resource.lbl_PremiumWaivedTabarruBillToDate</span></td>
+                    <td></td>
+                    <td>
+                        <span class="form-control2 expander-control" ng-bind="Selected.PremiumWaivedTabarruBillToDate  | date: '@ValueFormat.AngularShortDate' : '@ValueFormat.TimeZone'"></span>
+                    </td>
+                </tr>
+                <tr>
+                    <td><span class="form-control2 expander-control">@Resource.lbl_PremiumWaivedTabarruPaidToDate</span></td>
+                    <td></td>
+                    <td>
+                        <span class="form-control2 expander-control" ng-bind="Selected.PremiumWaivedTabarruPaidToDate  | date: '@ValueFormat.AngularShortDate' : '@ValueFormat.TimeZone'"></span>
+                    </td>
+                </tr>
+            </table>
+        </div>
+    </div>
+
+</script>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+</head>
+<body>
+    <form class="modal-content" style="width:500px;">
+
+
+        <div>
+
+            <table class="expander">
+                <tr>
+                    <td>
+                        <span class="form-control2 expander-control">@Resource.lbl_DateFrom </span>
+                    </td>
+                    <td></td>
+                    <td style="padding-right:6px">
+                        <div class="form-control2 expander-control">
+                            <date-input-popup model="Selected.PremiumWaivedDateFrom"
+                                              date-format="@ValueFormat.ShortDate"
+                                              time-zone="@ValueFormat.TimeZone"
+                                              enabled="perm.u"
+                                              scroll-to-bottom="true"
+                                              show-button-bar="true"
+                                              allow-null="true"
+                                              close-text="@Resource.btn_Close"
+                                              clear-text="@Resource.btn_Clear"
+                                              current-text="@Resource.btn_Today" />
+                        </div>
+                    </td>
+                    <td></td>
+                    <td>
+                        <span class="form-control2 expander-control">@Resource.lbl_DateTo </span>
+                    </td>
+                    <td></td>
+                    <td style="padding-right:6px">
+                        <div class="form-control2 expander-control">
+                            <date-input-popup model="Selected.PremiumWaivedDateTo"
+                                              date-format="@ValueFormat.ShortDate"
+                                              time-zone="@ValueFormat.TimeZone"
+                                              enabled="perm.u"
+                                              scroll-to-bottom="true"
+                                              show-button-bar="true"
+                                              allow-null="true"
+                                              close-text="@Resource.btn_Close"
+                                              clear-text="@Resource.btn_Clear"
+                                              current-text="@Resource.btn_Today" />
+                        </div>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td><span class="form-control2 expander-control">@Resource.lbl_PremiumWaivedTabarruCredit</span></td>
+                    <td></td>
+                    <td>
+                        <span class="form-control2 expander-control"
+                              ng-bind="Selected.PremiumWaivedTabarruCredit  || 0.00 | currency : @ValueFormat.AngularCurrency"></span>
+                    </td>
+                    <td></td>
+                    <td><span class="form-control2 expander-control">@Resource.lbl_PremiumWaivedTabarruDebit</span></td>
+                    <td></td>
+                    <td>
+                        <span class="form-control2 expander-control"
+                              ng-bind="Selected.PremiumWaivedTabarruDebit  || 0.00 | currency : @ValueFormat.AngularCurrency"></span>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td><span class="form-control2 expander-control">@Resource.lbl_PremiumWaivedTabarruBillToDate</span></td>
+                    <td></td>
+                    <td>
+                        <span class="form-control2 expander-control" ng-bind="Selected.PremiumWaivedTabarruBillToDate  | date: '@ValueFormat.AngularShortDate' : '@ValueFormat.TimeZone'"></span>
+                    </td>
+                    <td></td>
+                    <td><span class="form-control2 expander-control">@Resource.lbl_PremiumWaivedTabarruPaidToDate</span></td>
+                    <td></td>
+                    <td>
+                        <span class="form-control2 expander-control" ng-bind="Selected.PremiumWaivedTabarruPaidToDate  | date: '@ValueFormat.AngularShortDate' : '@ValueFormat.TimeZone'"></span>
+                    </td>
+                </tr>
+            </table>
+        </div>
+    </form>
+
+
+   
+
+</body>
+</html>

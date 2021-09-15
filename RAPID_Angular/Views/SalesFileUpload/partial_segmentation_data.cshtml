@@ -1,0 +1,202 @@
+﻿
+@using RAPID_Angular.Resources
+@using RAPID_Angular.Helper
+
+<style>
+    #salesupload_segmentation_data .col-sm-1, .col-sm-2, .col-sm-3, .col-sm-4, .col-sm-5, .col-sm-6,
+    .col-sm-7, .col-sm-8, .col-sm-9, .col-sm-10, .col-sm-11, .col-sm-12 {
+        padding-left: 7px;
+    }
+
+  
+</style>
+
+
+<div id="salesupload_segmentation_data" ng-class="{ 'pointer-disabled':  isZeroRecord() }">
+
+    @Html.Partial("partial_sales_record_details")
+
+    <div class="col-sm-12">
+
+        <div class="row">
+            <div class="col-sm-12">
+                <div class="line-header">
+                    <span>@Resource.lbl_SegmentationData</span>
+                </div>
+            </div>
+        </div>
+
+        @*row 1*@
+        <div class="row">
+            <div class="col-sm-2">
+                <span class="form-caption">@Resource.lbl_AnnualIncome </span>
+            </div>
+            <div class="col-sm-3">
+                <select class="form-control2"
+                        ng-model="Selected.AnnualIncome"
+                        sfu-select-handler="lov_annualincome"
+                        ng-options="x.value as x.value for x in lov_annualincome" 
+                        ng-disabled="!perm.u || $root.isConfirmShowAllUsers"></select>
+            </div>
+        </div>
+
+        @*row 2*@
+        <div class="row">
+            <div class="col-sm-2">
+                <span class="form-caption">@Resource.lbl_DependantsSpousePartner </span>
+            </div>
+            <div class="col-sm-2">
+                <input type="checkbox" 
+                       ng-model="Selected.DependantsSpousePartner" 
+                       ng-true-value="'Y'" 
+                       ng-false-value="'N'"
+                       ng-disabled="!perm.u || $root.isConfirmShowAllUsers" />
+            </div>
+        </div>
+
+        @*row 3*@
+        <div class="row">
+            <div class="col-sm-2">
+                <span class="form-caption">@Resource.lbl_DependantsNumberChildren </span>
+            </div>
+            <div class="col-sm-1">
+                <input class="form-control2" ng-model="Selected.DependantsNumberChildren" ng-disabled="!perm.u || $root.isConfirmShowAllUsers" />
+            </div>
+        </div>
+
+        @*row 4*@
+        <div class="row">
+            <div class="col-sm-2">
+                <span class="form-caption">@Resource.lbl_DependantsNumberOtherDependants </span>
+            </div>
+            <div class="col-sm-1">
+                <number-spin ng-model="Selected.DependantsNumberOtherDependants" 
+                             ng-disabled="!perm.u || $root.isConfirmShowAllUsers"
+                             data-step="1"></number-spin>
+            </div>
+        </div>
+
+        @*row 5*@
+        <div class="row">
+            <div class="col-sm-2">
+                <span class="form-caption">@Resource.lbl_EmploymentStatus </span>
+            </div>
+            <div class="col-sm-3">
+                <select class="form-control2"
+                        ng-model="Selected.EmploymentStatus"
+                        sfu-select-handler="lov_employmentstatus"
+                        ng-options="x.value as x.value for x in lov_employmentstatus" 
+                        ng-disabled="!perm.u || $root.isConfirmShowAllUsers"></select>
+            </div>
+        </div>
+
+        @*row 6*@
+        <div class="row">
+            <div class="col-sm-2">
+                <span class="form-caption">@Resource.lbl_EducationalLevel </span>
+            </div>
+            <div class="col-sm-3">
+                <select class="form-control2"
+                        ng-model="Selected.EducationalLevel"
+                        sfu-select-handler="lov_educationallevel"
+                        ng-options="x.value as x.value for x in lov_educationallevel" 
+                        ng-disabled="!perm.u || $root.isConfirmShowAllUsers"></select>
+            </div>
+        </div>
+
+
+        @*row 7*@
+        <div class="row">
+            <div class="col-sm-2">
+                <span class="form-caption">@Resource.lbl_OccupationClass </span>
+            </div>
+            <div class="col-sm-3">
+                <select class="form-control2"
+                        ng-model="Selected.OccupationClass"
+                        sfu-select-handler="lov_occupationclass"
+                        ng-options="x.value as x.value for x in lov_occupationclass"
+                        ng-disabled="!perm.u || $root.isConfirmShowAllUsers"></select>
+            </div>
+        </div>
+
+        @*row 8*@
+        <div class="row">
+            <div class="col-sm-2">
+                <span class="form-caption">@Resource.lbl_OccupationalCategory </span>
+            </div>
+            <div class="col-sm-3">
+                @*<select class="form-control2"
+                        ng-model="Selected.OccupationalCategory"
+                        sfu-select-handler="lov_occupationalcategory"
+                        ng-options="x.value as x.value for x in lov_occupationalcategory" 
+                        ng-disabled="!perm.u || $root.isConfirmShowAllUsers"></select>*@
+                <select class="form-control2"
+                        ng-disabled="!perm.u || $root.isConfirmShowAllUsers"
+                        ng-model="Selected.OccupationalCategory"
+                        sfu-select-handler="lov_occupationalcategory"
+                        ng-options="x.value as x.value disable when !x.enable  for x in lov_occupationalcategory"></select>
+            </div>
+        </div>
+
+        @*row 9*@
+        <div class="row">
+            <div class="col-sm-2">
+                <span class="form-caption">@Resource.lbl_CustomerValueIndicator </span>
+            </div>
+            <div class="col-sm-1">
+                <number-spin ng-model="Selected.CustomerValueIndicator"
+                             ng-disabled="!perm.u || $root.isConfirmShowAllUsers"
+                             data-step="1"></number-spin>
+            </div>
+        </div>
+
+        @*row 10*@
+        <div class="row">
+            <div class="col-sm-2">
+                <span class="form-caption">@Resource.lbl_SmokingStatus </span>
+            </div>
+            <div class="col-sm-3">
+                <select class="form-control2"
+                        ng-model="Selected.SmokingStatus"
+                        sfu-select-handler="lov_smokingstatus"
+                        ng-options="x.value as x.value for x in lov_smokingstatus"
+                        ng-disabled="!perm.u || $root.isConfirmShowAllUsers"></select>
+            </div>
+        </div>
+
+
+        @*row 11*@
+        <div class="row">
+            <div class="col-sm-2">
+                <span class="form-caption">@Resource.lbl_ReligionStatus </span>
+            </div>
+            <div class="col-sm-3">
+                <select class="form-control2"
+                        ng-model="Selected.Religion"
+                        sfu-select-handler="lov_religionstatus"
+                        ng-options="x.value as x.value for x in lov_religionstatus"
+                        ng-disabled="!perm.u || $root.isConfirmShowAllUsers"></select>
+            </div>
+        </div>
+
+
+
+    </div>
+
+
+
+</div>
+
+
+<div class="row">
+    <div class="col-sm-12">
+        <hr class="hr-rapid" />
+    </div>
+</div>
+
+@Html.Partial("../Shared/__CreatedByUpdatedBy")
+
+
+
+
+  

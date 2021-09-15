@@ -1,0 +1,225 @@
+﻿@using RAPID_Angular.Resources
+@using RAPID_Angular.Helper
+@{
+    Layout = "~/Views/Shared/__Layout.cshtml";
+}
+<style>
+    #report div.row {
+        margin-bottom: 25px;
+    }
+
+     #parameter div.row {
+        margin-bottom: 10px;
+    }
+
+    .col-sm-3, .col-sm-6, .col-sm-9, .col-sm-12 {
+        padding-left: 15px;
+    }
+
+      .generate-btn  {
+            font-size:14px;
+            display: inline;
+            width: 50%;
+            margin:auto;
+        }
+
+      input[type="text"].wj-form-control {
+          border-style: none !important;
+          padding: 0 8px !important;
+          background-color: transparent !important;
+          height: 100% !important;
+
+      }
+
+      
+      .input-group-btn .btn-xs{
+          height: 1.94em !important;     
+      }
+
+</style>
+<div style="font-size:14px" ng-app="app" ng-controller="appCtrlReport">
+    <br />
+    <br />
+    <br />
+    
+    <div id="report">
+        <!-- Report -->
+        <div class="row">
+            <div class="col-sm-3">
+                <span class="form-caption">@Resource.lbl_Report </span>
+            </div>
+            <div class="col-sm-6">
+                <select class="form-control2"
+                        select-place-holder="@Resource.str_Report_PlaceHolder|lov_report"
+                        ng-change="onChangeReport()"
+                        ng-model="event.report"
+                        ng-disabled="!perm.u ||  isRunning || isInitLoading"
+                        ng-options="x as x.file_name_full for x in lov_report"></select>
+            </div>
+            <div class="col-sm-3">
+                @*<i class="fa fa-file-excel-o" style="font-size:20px;color:green;" aria-hidden="true"></i>*@
+            </div>
+        </div>
+
+        <!-- Parameter -->
+        <div class="row">
+            <div class="col-sm-3">
+                <span class="form-caption">@Resource.lbl_Parameter </span>
+            </div>
+            <div class="col-sm-6" id="parameter">
+                <div class="row" ng-if="getParameterCount() == 0">
+                    <div class="col-sm-12">
+                        <span>@Resource.str_NoParameterRequired</span>
+                    </div>
+                </div>
+                <div class="row" ng-if="getParameterCount() > 0" ng-repeat="x in lov_parameter track by x.parameter_name">
+                    <div class="col-sm-6">
+                        <span class="form-caption">{{x.parameter_name}}</span>
+                    </div>
+                    <div class="col-sm-6" ng-switch on="x.parameter_kind">
+                        <div ng-switch-when="BooleanParameter">
+                            <input type="checkbox" 
+                                   ng-model="x.value" 
+                                   ng-disabled="!perm.u ||  isRunning" />
+                        </div>
+                        <div ng-switch-when="StringParameter|NumberParameter" ng-switch-when-separator="|" >
+                            <div ng-if="!x.is_combobox">
+                                <input class="form-control2"
+                                       ng-model="x.value"
+                                       ng-disabled="!perm.u ||  isRunning " />
+                            </div>
+                            <div ng-if="x.is_combobox">
+                                @*<select class="form-control2"
+                                        ng-model="x.value"
+                                        ng-disabled="!perm.u ||  isRunning "
+                                        ng-options="y as y for y in x.lst_values"></select>*@
+                                <wj-combo-box class="form-control2"
+                                              text="x.value"
+                                              items-source="x.lst_values"
+                                              is-editable="true" 
+                                              placeholder=""
+                                              ng-disabled="!perm.u ||  isRunning "
+                                              >
+                                </wj-combo-box>
+                            </div>
+                        </div>
+                        <div ng-switch-when="DateTimeParameter|DateParameter" ng-switch-when-separator="|">
+                            <date-input-popup model="x.value"
+                                              font-size="'14px'"
+                                              date-format="@ValueFormat.ShortDate"
+                                              time-zone="@ValueFormat.TimeZone"
+                                              enabled="perm.u && !isRunning"
+                                              show-button-bar="true"
+                                              allow-null="false"
+                                              close-text="@Resource.btn_Close"
+                                              clear-text="@Resource.btn_Clear"
+                                              current-text="@Resource.btn_Today">
+                            </date-input-popup>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-sm-3">
+
+            </div>
+        </div>
+
+        <!--Output Format-->
+        <div class="row">
+            <div class="col-sm-3">
+                <span class="form-caption">@Resource.lbl_OutputFormat </span>
+            </div>
+            <div class="col-sm-6">
+                <select class="form-control2"
+                        ng-change="onChangeOutputFormat()"
+                        ng-model="event.outputFormat"
+                        ng-disabled="!perm.u ||  isRunning "
+                        ng-options="x as x.file_format for x in lov_outputformat"></select>
+            </div>
+            <div class="col-sm-3">
+             
+            </div>
+        </div>
+
+        <!-- File Name -->
+        <div class="row">
+            <div class="col-sm-3">
+                <span class="form-caption">@Resource.lbl_FileName </span>
+            </div>
+            <div class="col-sm-6">
+                <input class="form-control2" 
+                       ng-model="event.fileName" 
+                       ng-disabled="!perm.u ||  isRunning "
+                      />
+            </div>
+            <div class="col-sm-3">
+                <button type="button" 
+                        class="btn btn-xs generate-btn"  
+                        ng-click="onClickRun(s,e)" 
+                        ng-disabled="!perm.u || isRunning || !event.outputFormat || !event.report || !event.fileName  ">
+                    @Resource.btn_Generate
+                </button>
+            </div>
+        </div>
+
+         @*1.9.3.0 (2018-5-29)*@
+         @*Init Loading Data*@ 
+        <div ng-if="isInitLoading">
+            <div class="row">
+                <div class="col-sm-3">
+                </div>
+                <div class="col-sm-9">
+                    <p class="loading-init-status pull-left" style="padding:0px;margin:0px;">
+                        <span class="glyphicon glyphicon-refresh glyphicon-refresh-animate"></span>
+                        <span style="margin-left:5px;">@Resource.status_LoadingReportListing</span>
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Progress Description -->
+        <div ng-if="tps.progressDescription">
+            <br />
+            <div class="row">
+                <div class="col-sm-3">
+                </div>
+                <div class="col-sm-9">
+                    <p class="loading-status pull-left" style="padding:0px;margin:0px;">
+                        <span class="glyphicon glyphicon-refresh glyphicon-refresh-animate" ng-if="tps.percentage  < 100"></span>
+                        <span style="margin-left:5px;" ng-bind="tps.progressDescription"></span>
+                    </p>
+                </div>
+            </div>
+        </div>
+
+       
+
+        <!-- Download result link -->
+        <div  ng-if="resultFile">
+            <div class="row" style="margin-bottom:0px;margin-top:15px;">
+                <div class="col-sm-12">
+                    <hr style="margin:8px 0px" />
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-sm-3">
+                    <span class="form-caption">@Resource.lbl_Result </span>
+                </div>
+                <div class="col-sm-9">
+                    <a style="text-decoration: underline;" ng-click="downloadReport()">{{resultFile.file_name}}</a>
+                </div>
+            </div>
+        </div>
+       
+
+
+      
+
+
+    </div>
+
+   
+
+    <!-- app scripts and styles -->
+    @Scripts.Render("~/Scripts/angularjs_report")
+</div>

@@ -1,0 +1,47 @@
+﻿@using RAPID_Angular.Helper
+@using RAPID_Angular.Resources
+
+<!DOCTYPE html>
+<!-- tooltip template for uib-tooltip -->
+<script type="text/ng-template" id="tooltip_signaturestatus.html">
+    <div style="text-align:left">
+        <span>
+            @Resource.lbl_SignatureStatus {{Selected.SignatureStatus}}
+        </span>
+    </div>
+</script>
+
+<style>
+    /*.mycontainer {
+        width: 500px;
+    }*/
+
+    .hrtoggle {
+        margin-top: 3px;
+        margin-bottom: 3px;
+    }
+</style>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+</head>
+<body>
+    <table class="expander">
+        <tr>
+            <td><span class="form-control2 expander-control">@Resource.lbl_SignatureReceivedLabel</span></td>
+            <td>
+                <span class="form-control2 expander-control"><input type="checkbox" ng-model="Selected.SignatureReceived" ng-disabled="true" /></span>
+            </td>
+        </tr>
+        <tr>
+            <td><span class="form-control2 expander-control">@Resource.lbl_SignatureReceivedDateLabel</span></td>
+            <td><span class="form-control2 expander-control" ng-bind="Selected.SignatureReceivedDate  | date: '@ValueFormat.AngularShortDate' : '@ValueFormat.TimeZone'"></span></td>
+        </tr>
+        <tr>
+            <td><span class="form-control2 expander-control">@Resource.lbl_SignatureStatus</span></td>
+            <td><span class="form-control2 expander-control" ng-bind="Selected.SignatureStatus"></span></td>
+        </tr>
+    </table>
+</body>
+</html>
+

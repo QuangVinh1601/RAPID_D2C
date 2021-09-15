@@ -1,0 +1,168 @@
+﻿@using RAPID_Angular.Resources
+@using RAPID_Angular.Helper
+
+<div>
+
+    <div class="row">
+        <div class="col-sm-12">
+            <div class="line-header">
+                <span>@Resource.lbl_ContactDetails</span>
+            </div>
+        </div>
+    </div>
+
+    @*row 1*@
+    <div class="row">
+        <div class="col-sm-3">
+            <span class="form-caption">@Resource.lbl_Address1 </span>
+        </div>
+        <div class="col-sm-9">
+            <input class="form-control2" ng-model="Selected.Address1" ng-disabled="!perm.u || $root.isConfirmShowAllUsers" />
+        </div>
+    </div>
+
+    @*row 2*@
+    <div class="row">
+        <div class="col-sm-3">
+            <span class="form-caption">@Resource.lbl_Address2 </span>
+        </div>
+        <div class="col-sm-9">
+            <input class="form-control2" ng-model="Selected.Address2" ng-disabled="!perm.u || $root.isConfirmShowAllUsers" />
+        </div>
+    </div>
+
+    @*row 3*@
+    <div class="row">
+        <div class="col-sm-3">
+            <span class="form-caption">@Resource.lbl_Address3 </span>
+        </div>
+        <div class="col-sm-9">
+            <input class="form-control2" ng-model="Selected.Address3" ng-disabled="!perm.u || $root.isConfirmShowAllUsers" />
+        </div>
+    </div>
+
+    <!-- D2C: DecQ10Comments => Address4 -->
+    @*row 4*@
+    <div class="row">
+        <div class="col-sm-3">
+            <span class="form-caption">@Resource.lbl_Address4 </span>
+        </div>
+        <div class="col-sm-9">
+            <input class="form-control2" ng-model="Selected.DecQ10Comments" ng-disabled="!perm.u || $root.isConfirmShowAllUsers" />
+        </div>
+    </div>
+
+    <!-- D2C: Address4 => City -->
+    @*row 5*@
+    <div class="row">
+        <div class="col-sm-3">
+            <span class="form-caption">@Resource.lbl_City </span>
+        </div>
+        <div class="col-sm-3">
+            <input class="form-control2" ng-model="Selected.Address4" ng-disabled="!perm.u || $root.isConfirmShowAllUsers" " />
+        </div>
+        <div class="col-sm-3">
+            <span class="form-caption">@Resource.lbl_PostCode </span>
+        </div>
+
+        <div class="col-sm-3">
+            <input class="form-control2" ng-model="Selected.PostCode" ng-disabled="!perm.u || $root.isConfirmShowAllUsers" " />
+        </div>
+    </div>
+
+
+    @*row 6*@
+    <div class="row">
+        <div class="col-sm-3"><span class="form-caption">@Resource.lbl_State</span></div>
+        <div class="col-sm-3">
+            <select class="form-control2"
+                    ng-model="Selected.State"
+                    sfu-select-handler="lov_state"
+                    ng-disabled="!perm.u || $root.isConfirmShowAllUsers"
+                    ng-options="x.value as x.value for x in lov_state"></select>
+        </div>
+        <div class="col-sm-3"><span class="form-caption">@Resource.lbl_Country</span></div>
+        <div class="col-sm-3">
+            <select class="form-control2"
+                    ng-model="Selected.Country"
+                    sfu-select-handler="lov_country"
+                    ng-disabled="!perm.u || $root.isConfirmShowAllUsers"
+                    ng-options="x.value as x.value for x in lov_country"></select>
+        </div>
+    </div>
+
+   
+
+
+
+    @*row 7*@
+    <div class="row">
+        <div class="col-sm-3">
+            <span class="form-caption">@Resource.lbl_EmailAddress </span>
+        </div>
+        <div class="col-sm-3">
+            <input class="form-control2" ng-model="Selected.EmailAddress" ng-disabled="!perm.u || $root.isConfirmShowAllUsers" />
+        </div>
+        <div class="col-sm-3"><span class="form-caption">@Resource.lbl_AddressType</span></div>
+        <div class="col-sm-3">
+            <select class="form-control2"
+                    ng-model="Selected.AddressType"
+                    sfu-select-handler="lov_addresstype"
+                    ng-disabled="!perm.u || $root.isConfirmShowAllUsers"
+                    ng-options="x.value as x.value for x in lov_addresstype"></select>
+        </div>
+    </div>
+
+
+    @*row 8*@
+    <div class="row">
+        <div class="col-sm-3">
+            <span class="form-caption">@Resource.lbl_HomePhoneNo </span>
+        </div>
+        <div class="col-sm-3">
+            <input class="form-control2" ng-model="Selected.HomeTel" ng-disabled="!perm.u || $root.isConfirmShowAllUsers" />
+        </div>
+        <div class="col-sm-3">
+            <span class="form-caption">@Resource.lbl_WorkPhoneNo </span>
+        </div>
+        <div class="col-sm-3">
+            <input class="form-control2" ng-model="Selected.OfficeTel" ng-disabled="!perm.u || $root.isConfirmShowAllUsers" />
+        </div>
+    </div>
+
+
+    @*row 9*@
+    <div class="row">
+        <div class="col-sm-3">
+            <span class="form-caption">@Resource.lbl_MobileNumber  </span>
+        </div>
+        <div class="col-sm-3">
+            <input class="form-control2" ng-model="Selected.MobileNumber" ng-disabled="!perm.u || $root.isConfirmShowAllUsers" />
+        </div>
+        <div class="col-sm-3">
+            <span class="form-caption">@Resource.lbl_FaxNumber </span>
+        </div>
+        <div class="col-sm-3">
+            <input class="form-control2" ng-model="Selected.FaxNumber" ng-disabled="!perm.u || $root.isConfirmShowAllUsers" />
+        </div>
+    </div>
+
+
+    @*row 10*@
+    <div class="row">
+        <div class="col-sm-3">
+            <span class="form-caption">@Resource.lbl_Phone01  </span>
+        </div>
+        <div class="col-sm-3">
+            <input class="form-control2" ng-model="Selected.Phone01" ng-disabled="!perm.u || $root.isConfirmShowAllUsers" />
+        </div>
+        <div class="col-sm-3">
+            <span class="form-caption">@Resource.lbl_Phone02 </span>
+        </div>
+        <div class="col-sm-3">
+            <input class="form-control2" ng-model="Selected.Phone02" ng-disabled="!perm.u || $root.isConfirmShowAllUsers" />
+        </div>
+
+    </div>
+
+</div>

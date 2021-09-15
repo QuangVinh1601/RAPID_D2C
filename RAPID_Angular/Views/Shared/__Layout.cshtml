@@ -1,0 +1,647 @@
+﻿<!DOCTYPE html>
+@using RAPID_Angular.Resources
+@using RAPID_Angular.Helper
+@using RAPID_Angular.Models
+
+
+@try {
+    @Html.AntiForgeryToken()
+}
+catch (Exception ex) {
+
+}
+
+
+
+@{
+    ViewBag.Title = string.Format(Resource.str_UserInfo, Resource.lbl_ApplicationTitle, SessionManager.UserName());
+    ViewBag.AppPath = @Url.Content("~");
+}
+
+<html>
+<head>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width" />
+    <meta name="format-detection" content="telephone=no" />
+    <link rel="icon" type="image/png" href="@( (ViewBag.BaseUrl != null) ? Html.Raw(ViewBag.BaseUrl + @Url.Content("~/images/Rapid-icon-2020.png")) : Html.Raw("../images/Rapid-icon-2020.png"))" sizes="96x96" />
+
+    @*<link rel="short icon" type="image/png" href="@( (ViewBag.BaseUrl != null) ? Html.Raw(ViewBag.BaseUrl + @Url.Content("~/images/rapid_icon.png")) : Html.Raw("../images/rapid_icon.png"))" sizes="96x96" />*@
+    @*<link rel="icon" href=@Url.Content("~/images/rapid_icon.png") sizes="96x96" />*@
+    @*<link rel="icon" type="image/png" href=@Url.Content("~/images/rapid_icon.png") />*@
+    <title>@ViewBag.Title</title>
+
+    @*<script>
+            function loadCSS(e, t, n) {
+                "use strict";
+                var i = window.document.createElement("link");
+                var o = t || window.document.getElementsByTagName("script")[0];
+                i.rel = "stylesheet";
+                i.href = e;
+                i.media = "only x";
+                o.parentNode.insertBefore(i, o);
+                setTimeout(function () { i.media = n || "all" })
+            }
+            loadCSS('@((ViewBag.BaseUrl != null) ? Html.Raw(ViewBag.BaseUrl + @Url.Content("~/fonts/glyphicons-halflings-regular.woff2")) : Html.Raw("../fonts/glyphicons-halflings-regular.woff2"))');
+            loadCSS('@((ViewBag.BaseUrl != null) ? Html.Raw(ViewBag.BaseUrl + @Url.Content("~/fonts/fontawesome-webfont.woff2?v=4.7.0")) : Html.Raw("../fonts/fontawesome-webfont.woff2?v=4.7.0"))');
+        </script>*@
+
+
+    @*2.1.3.0 (2021-7-13)*@
+
+    <link href="~/Content/rapid_bundle.css" rel="stylesheet" />
+
+    @*@Styles.Render("~/Content/css")*@
+    @Scripts.Render("~/Scripts/jquery")
+    @Scripts.Render("~/Scripts/aes")
+
+    @Scripts.Render("~/Scripts/bootstrap")
+
+    @*please load jquery before angularjs*@
+    @if (@RapidHelper.IsDebug()) {
+        <script src="~/scripts/angular.js"></script>
+        <script src="~/Scripts/angular-animate.js"></script>
+        <script src="~/Scripts/angular-sanitize.js"></script>
+    }
+    else {
+        <script src="~/scripts/angular.min.js"></script>
+        <script src="~/Scripts/angular-animate.min.js"></script>
+        <script src="~/Scripts/angular-sanitize.min.js"></script>
+    }
+
+
+
+
+
+
+    @Scripts.Render("~/Scripts/signalr")
+    @Scripts.Render("~/Scripts/misc")
+    @Scripts.Render("~/Scripts/wijmo")
+    @Scripts.Render("~/Scripts/angularjs_layout")
+    @Scripts.Render("~/Scripts/angularjs_services")
+    @Scripts.Render("~/Scripts/angularjs_dctv")
+    @Scripts.Render("~/Scripts/angularjs_base")
+
+
+    @*~signlar/hub cannot bundle but may consider minify to remove comment*@
+    @*<script src="~/Scripts/signalr_hub.js"></script>*@
+
+
+
+
+
+
+
+
+    @*Loading Widget Config*@
+    @*Loading Init Reminder*@
+    <script>
+        var app = angular.module('app');
+
+        var cfg_b64 = "@ViewBag.WidgetConfig";
+        var cfg = (cfg === "") ? "" : JSON.parse(atob(cfg_b64));
+        app.value('_widget_config', cfg);
+
+        var reminder_b64 = "@ViewBag.Reminder";
+        var reminder = (reminder_b64 === "") ?  "" : JSON.parse(atob(reminder_b64));
+        app.value('_reminder', reminder);
+
+    </script>
+    @*Loading Font Async*@
+
+
+    @try {
+        foreach (string view in ViewBag.PartialViews) {
+            <script type="text/ng-template" id="@view">
+                @Html.Partial(view)
+            </script>
+        }
+    }
+    catch (Exception ex) {
+        System.Diagnostics.Debug.WriteLine("PartialView: " + ex.Message);
+    }
+
+    <style>
+         @@media not all and (min-resolution:.001dpcm) {
+                @@media {
+		         select {
+                        background: url('@( (ViewBag.BaseUrl != null) ? Html.Raw(ViewBag.BaseUrl + @Url.Content("~/images/select-arrow.svg")) : Html.Raw("../images/select-arrow.svg"))') right .4rem center/1.2rem .6rem no-repeat #fff;
+                    }
+	        }
+        }
+
+         @@media screen and (-webkit-min-device-pixel-ratio:0) and (min-resolution:.001dpcm) {
+            select {
+                background: url('@( (ViewBag.BaseUrl != null) ? Html.Raw(ViewBag.BaseUrl + @Url.Content("~/images/select-arrow.svg")) : Html.Raw("../images/select-arrow.svg"))') right .4rem center/1.2rem .6rem no-repeat #fff;
+            }
+        }
+
+
+         @@media all and (-ms-high-contrast: none), (-ms-high-contrast: active) {
+            select {
+                background: url('@( (ViewBag.BaseUrl != null) ? Html.Raw(ViewBag.BaseUrl + @Url.Content("~/images/select-arrow.svg")) : Html.Raw("../images/select-arrow.svg"))') right .4rem center/1.2rem .6rem no-repeat #fff;
+            }
+        }
+
+        @@-moz-document url-prefix() {
+            select {
+                background: url('@( (ViewBag.BaseUrl != null) ? Html.Raw(ViewBag.BaseUrl + @Url.Content("~/images/select-arrow.svg")) : Html.Raw("../images/select-arrow.svg"))') right .4rem center/1.2rem .6rem no-repeat #fff;
+            }
+        }
+
+        .splitter {
+            background: url('@( (ViewBag.BaseUrl != null) ? Html.Raw(ViewBag.BaseUrl + @Url.Content("~/images/v-sizegrip.svg")) : Html.Raw("../images/v-sizegrip.svg"))') center center no-repeat #ddd;
+        }
+
+        .splitter:hover {
+            background: url('@( (ViewBag.BaseUrl != null) ? Html.Raw(ViewBag.BaseUrl + @Url.Content("~/images/v-sizegrip.svg")) : Html.Raw("../images/v-sizegrip.svg"))') center center no-repeat rgb(255,255,240);
+        }
+
+        .splitter-horizontal{
+            background: url('@( (ViewBag.BaseUrl != null) ? Html.Raw(ViewBag.BaseUrl + @Url.Content("~/images/h-sizegrip.svg")) : Html.Raw("../images/h-sizegrip.svg"))') center center no-repeat #ddd;
+        }
+
+        .splitter-horizontal:hover{
+            background: url('@( (ViewBag.BaseUrl != null) ? Html.Raw(ViewBag.BaseUrl + @Url.Content("~/images/h-sizegrip.svg")) : Html.Raw("../images/h-sizegrip.svg"))') center center no-repeat  rgb(255,255,240);
+        }
+
+
+
+        .container-fluid{
+        }
+          .wj-flexgrid {
+            margin-bottom: 7px;
+        }
+
+        .popover  {
+            font-size:12px;
+        }
+        body{
+            font-size:12px;
+        }
+
+
+     .form-control3 {
+          display: inline-block;
+          font-size:12px;
+          vertical-align: middle;
+     }
+
+        .form-control3-text {
+          display: inline-block;
+          font-size:12px;
+          vertical-align: middle;
+
+     }
+
+
+      .form-control2 {
+          display: inline-block;
+          width: 100%;
+          vertical-align: middle;
+     }
+     .row {
+        margin-top:4px;
+       margin-bottom:4px;
+       margin-right: 0px;
+     }
+
+        .col-sm-1, .col-sm-2, .col-sm-3, .col-sm-4, .col-sm-5, .col-sm-6,
+        .col-sm-7, .col-sm-8, .col-sm-9, .col-sm-10, .com-sm-11, .col-sm-12 {
+            padding-right :0px;
+        }
+
+
+        .container {
+            width:97%
+        }
+
+        .loader {
+          position: fixed;
+          z-index: 999;
+          height: 2em;
+          width: 2em;
+          margin: auto;
+          top: 0;
+          left: 0;
+          bottom: 0;
+          right: 0;
+        }
+
+
+        .loader {
+          border: 16px solid #f3f3f3;
+          border-radius: 50%;
+          border-top: 16px solid #3498db;
+          width: 120px;
+          height: 120px;
+          -webkit-animation: spin 2s linear infinite;
+          animation: spin 2s linear infinite;
+            position:fixed;
+            top:50%;
+            left:50%;
+             margin-top:-150px;
+            margin-left:-150px;
+        }
+
+        @@-webkit-keyframes spin {
+          0% { -webkit-transform: rotate(0deg); }
+          100% { -webkit-transform: rotate(360deg); }
+        }
+
+        @@keyframes spin {
+          0% { transform: rotate(0deg); }
+          100% { transform: rotate(360deg); }
+        }
+
+
+
+        footer {
+           background:  #163f5e;
+            height: 40px;
+            position: fixed;
+            bottom: 0;
+            transition: bottom 0.2s ease-in-out;
+            width: 100%;
+            font-size:14px;
+            color: white;
+            z-index: 10;
+        }
+
+        .nav-down {
+            bottom: -40px;
+        }
+
+       .roundbtn{
+          width: 22px;
+          height: 22px;
+          text-align: center;
+          padding: 0 0;
+          line-height: 1.428571429;
+          border-radius: 50%;
+       }
+       .roundbtn .btn:focus {
+           outline: none;
+       }
+
+
+       .not-active {
+           pointer-events: none;
+           cursor: default;
+        }
+
+        .navbar-brand {
+          padding: 0px;
+        }
+
+        .svg {
+            height: 100%;
+            padding: 5px 15px;
+            width: 175px;
+        }
+
+        .svg path {
+        }
+
+       #resetBtn.btn-xs
+       {
+           color:#32a9ff;
+           border-color:#32a9ff;
+           background-color: transparent;
+           padding: 0px 10px;
+       }
+       #resetBtn.btn-xs:hover
+       {
+           color:#cccccc;
+           border-color:#cccccc;
+           background-color:transparent;
+       }
+
+       #searchBtn.btn-xs
+       {
+           color:#cc6666;
+           border-color:#cc6666;
+           background-color: transparent;
+           padding: 0px 10px;
+       }
+       #searchBtn.btn-xs:hover
+       {
+           color:#cccccc;
+           border-color:#cccccc;
+           background-color:transparent;
+       }
+
+       #advsearchBtn.btn-xs
+       {
+           color:#36b26e;
+           border-color:#36b26e;
+
+           background-color: transparent;
+           padding: 0px 10px;
+       }
+       #advsearchBtn.btn-xs:hover
+       {
+           color:#cccccc;
+           border-color:#cccccc;
+           background-color:transparent;
+       }
+
+        #advsearchBtn.btn-xs:focus, #searchBtn.btn-xs:focus,  #resetBtn.btn-xs:focus {
+            outline: 0;
+        }
+
+       .spinner-color {
+           color: rgb(200,200,200);
+       }
+
+    </style>
+
+    <script>
+
+        $(document).ready(function () {
+            $("#navContainer").on("click", "ul.dropdown-menu [data-toggle=dropdown]", function (event) {
+                event.preventDefault();
+                event.stopPropagation();
+                $(this).parent().siblings().removeClass("open");
+                $(this).parent().toggleClass("open");
+            });
+
+            $('.togglebtn').click(function () {
+                if ($(this).hasClass("glyphicoViewBagiewBag-chevron-down")) {
+                    $(this).removeClass("glyphicon-chevron-down");
+                    $(this).addClass("glyphicon-chevron-up");
+                }
+                else {
+                    $(this).removeClass("glyphicon-chevron-up");
+                    $(this).addClass("glyphicon-chevron-down");
+                }
+
+            });
+
+
+            $('.togglepanel').click(function (e) {
+                var $this = $(this);
+
+                $('.togglepanel').each(function () {
+                    if ($this != $(this)) {
+
+                        $(this).removeClass("glyphicon-menu-right");
+                        $(this).addClass("glyphicon-menu-up");
+                        $(this).removeClass("not-active");
+                    }
+
+                });
+
+                if ($(this).hasClass("glyphicon-menu-right")) {
+                    $(this).removeClass("glyphicon-menu-right");
+                    $(this).addClass("glyphicon-menu-up");
+                    $(this).removeClass("not-active");
+                }
+                else {
+                    $(this).removeClass("glyphicon-menu-up");
+                    $(this).addClass("glyphicon-menu-right");
+                    $(this).addClass("not-active");
+                }
+
+            });
+
+
+            $('footer').removeClass('nav-up').addClass('nav-down');
+
+            $('.collapse').on("shown.bs.collapse", function (e) {
+                window.scrollTo(0, document.body.scrollHeight);
+            });
+
+
+            $('img.svg').each(function () {
+                var $img = jQuery(this);
+                var imgID = $img.attr('id');
+                var imgClass = $img.attr('class');
+                var imgURL = $img.attr('src');
+
+                jQuery.get(imgURL, function (data) {
+                    var $svg = jQuery(data).find('svg');
+
+                    if (typeof imgID !== 'undefined') {
+                        $svg = $svg.attr('id', imgID);
+                    }
+                    if (typeof imgClass !== 'undefined') {
+                        $svg = $svg.attr('class', imgClass + ' replaced-svg');
+                    }
+
+                    $svg = $svg.removeAttr('xmlns:a');
+
+                    if (!$svg.attr('viewBox') && $svg.attr('height') && $svg.attr('width')) {
+                        $svg.attr('viewBox', '0 0 ' + $svg.attr('height') + ' ' + $svg.attr('width'))
+                    }
+
+                    $img.replaceWith($svg);
+
+                }, 'xml');
+
+            });
+        });
+
+    </script>
+
+    @*Customize uib datepick popup*@
+    <script type="text/ng-template" id="template/datepicker/popup_disable_clear_btn.html">
+        <ul role="presentation" class="uib-datepicker-popup dropdown-menu uib-position-measure" dropdown-nested ng-if="isOpen" ng-keydown="keydown($event)" ng-click="$event.stopPropagation()">
+            <li ng-transclude></li>
+            <li ng-if="showButtonBar" class="uib-button-bar">
+                <span class="btn-group pull-left">
+                    <button type="button" class="btn btn-sm btn-info uib-datepicker-current" ng-click="select('today', $event)" ng-disabled="isDisabled('today')">{{ getText('current') }}</button>
+                    <button type="button" class="btn btn-sm btn-danger uib-clear" ng-disabled="true" ng-click="select(null, $event)">{{ getText('clear') }}</button>
+                </span>
+                <button type="button" class="btn btn-sm btn-success pull-right uib-close" ng-click="close($event)">{{ getText('close') }}</button>
+            </li>
+        </ul>
+    </script>
+
+</head>
+<body ng-app="app" id="nav" ng-controller="navCtrl" ng-mousemove="onMouseMove($event)" ng-cloak x-ms-format-detection="none">
+    @*Navbar*@
+    <nav class="navbar navbar-custom navbar-fixed-top" id="navContainer">
+        <div class="container-fluid">
+            <div class="navbar-header">
+                <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#myNavbar">
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                </button>
+                <a class="navbar-brand" href="#">
+                    @*<img class="svg" src="~/images/RAPID_Logo.svg" alt="RaPID" />*@
+                    <img class="svg" src="~/images/Rapid-logo-reverse-2020.svg" alt="RaPID" />
+                    @*RaPID*@
+                </a>
+            </div>
+
+            <div class="collapse navbar-collapse" id="myNavbar" ng-model="menuItems" ng-init="loadMenuItems('@ViewBag.AppPath')">
+                @*Menu*@
+                <ul class="nav navbar-nav">
+                    @*Main Menu*@
+                    <li class="dropdown">
+                        <a class="dropdown-toggle" data-toggle="dropdown" href="#" style="font-size:14px;">
+                            @Resource.menu_Main
+                        </a>
+                        <ul class="dropdown-menu">
+                            <nav-menu ng-repeat="x in (result1 = (menuItems | filter : {'group' : '@Resource.menu_Main'}))" val="x" click="onClickMenu(action)"></nav-menu>
+                        </ul>
+                    </li>
+                    @*Billing Menu*@
+                    <li class="dropdown">
+                        <a class="dropdown-toggle" data-toggle="dropdown" href="#" style="font-size:14px;">
+                            @Resource.menu_Billing
+                        </a>
+                        <ul class="dropdown-menu">
+                            <nav-menu ng-repeat="x in (result2 = (menuItems | filter : {'group' : '@Resource.menu_Billing'}))" val="x" click="onClickMenu(action)"></nav-menu>
+                        </ul>
+                    </li>
+                    @*Admin Menu*@
+                    <li class="dropdown">
+                        <a class="dropdown-toggle" data-toggle="dropdown" href="#" style="font-size:14px;">
+                            @Resource.menu_Admin
+                        </a>
+                        <ul class="dropdown-menu">
+                            <nav-menu ng-repeat="x in (result3 = (menuItems | filter : {'group' : '@Resource.menu_Admin'}))" val="x" click="onClickMenu(action)"></nav-menu>
+                        </ul>
+                    </li>
+                </ul>
+
+                @*Search bar*@
+                <div class="navbar-form navbar-right" ng-show="showSearchBar" ng-class="getSearchBarClass()" style="margin-top:15px; margin-bottom:15px;">
+                    <button id="resetBtn" type="button" class="btn btn-xs" ng-click="onDoReset()">
+                        @Resource.btn_Reset
+                    </button>
+                    <div class="form-group">
+                        <select id="searchDropdown" class="form-control3" placeholder="Search"
+                                ng-model="search.selParam"
+                                ng-disabled="lockScreen"
+                                ng-options="x as x.name for x in searchFields"
+                                ng-change="onChangedField_SimpleSearch(search.selParam)"
+                                options-class="{ 'is-hitcount' : hitcount, 'not-hitcount' : !hitcount }"
+                                ng-keydown="onPressKeyDoSearch($event)">
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <div angucomplete-alt
+                             id="autoSearch1"
+                             input-name="autoSearch1"
+                             placeholder="@Resource.btn_Search"
+                             ng-disabled="lockScreen"
+                             ng-if="search.type === 'text'"
+                             ng-keydown="onPressKeyDoSearch($event)"
+                             pause="100"
+                             selected-object="selectedAuto"
+                             remote-api-handler="onAutoCompleteSearch"
+                             search-fields="s"
+                             title-field="s"
+                             minlength="1"
+                             maxlength="50"
+                             cleared-selected="true"
+                             text-searching="false"
+                             text-no-results="false"
+                             input-class="form-control3-text"
+                             match-class="highlight">
+                        </div>
+                        <input id="Search2" type="checkbox" class="form-control3"
+                               style="margin-left:25px;margin-right:25px;"
+                               placeholder="@Resource.btn_Search"
+                               ng-disabled="lockScreen"
+                               ng-if="search.type === 'checkbox'"
+                               ng-model="search.val_bool"
+                               ng-keydown="onPressKeyDoSearch($event)" />
+                        @*<wj-input-date id="Search3" class="form-control3"
+                                  format="@ValueFormat.ShortDate"
+                                  ng-model="search.val_dat"
+                                  ng-show="search.type === 'date'"
+                                  ng-keydown="[13, 32].includes($event.keyCode) &&  onDoSearch()">
+                            </wj-input-date>*@
+                        <date-input-popup id="Search3"
+                                          model="search.val_dat"
+                                          date-format="@ValueFormat.ShortDate"
+                                          time-zone="@ValueFormat.TimeZone"
+                                          enabled="!lockScreen"
+                                          show="search.type === 'date'"
+                                          location="navbar"
+                                          ng-keydown="onPressKeyDoSearch($event)">
+                        </date-input-popup>
+
+                    </div>
+
+                    <button id="searchBtn" type="button" class="btn btn-xs"
+                            ng-click="onDoSearch()">
+                        @Resource.btn_Search
+                    </button>
+                    <button id="advsearchBtn" type="button" class="btn btn-xs">
+                        @Resource.link_AdvancedSearch
+                    </button>
+
+                </div>
+
+            </div>
+        </div>
+    </nav>
+
+
+    <div class="container body-content">
+
+        <div style="height:2.5em">
+        </div>
+
+        @RenderBody()
+
+
+    </div>
+
+    @*2.0.12.0 (2020-6-5)*@
+    @*searching parameter display*@
+    <footer id="rapid-footer" ng-show="showFooterBar">
+        <p>&nbsp;{{qryparam}}</p>
+    </footer>
+
+
+    @*Advanced Search Popup*@
+    <wj-popup control="dialogs.advSearch"
+              modal="true"
+              owner="#advsearchBtn"
+              hide-trigger="Click"
+              show-trigger="Click"
+              ng-init="init_advsearch_popup()"
+              style="margin-right:15px"
+              fade-in="false"
+              fade-out="false">
+        <ng-include src="'@Url.Content("~/Home/LoadPartialView?form=popup1")'"></ng-include>
+    </wj-popup>
+
+    @*Confirm Dialog Box*@
+    <wj-popup show-trigger="None"
+              control="dialogs.confirm"
+              shown="onShownConfirmDlg(s,e)"
+              hide-trigger="Click"
+              fade-in="false"
+              fade-out="false">
+        <ng-include src="'@Url.Content("~/Home/confirmDialog")'"></ng-include>
+    </wj-popup>
+
+    @*Transaction Effective Date DialogBox*@
+    <wj-popup show-trigger="None"
+              control="dialogs.transEffDate"
+              hide-trigger="None"
+              fade-in="false"
+              fade-out="false">
+        <ng-include src="'@Url.Content("~/Home/transEffDateDialog")'"></ng-include>
+    </wj-popup>
+
+    @*Export File Dialog*@
+    <wj-popup show-trigger="None"
+              control="dialogs.export"
+              hide-trigger="None"
+              fade-in="false"
+              fade-out="false">
+        <ng-include src="'@Url.Content("~/Home/exportDialog")'"></ng-include>
+    </wj-popup>
+
+</body>
+
+
+</html>

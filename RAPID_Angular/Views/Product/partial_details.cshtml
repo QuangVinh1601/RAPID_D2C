@@ -1,0 +1,724 @@
+﻿
+@using RAPID_Angular.Resources
+@using RAPID_Angular.Helper
+
+<style>
+
+    #product_details .row {
+        padding-left: 9px;
+    }
+
+    #product_details .col-sm-1, .col-sm-2, .col-sm-3, .col-sm-4, .col-sm-5, .col-sm-6,
+    .col-sm-7, .col-sm-8, .col-sm-9, .col-sm-10, .col-sm-11, .col-sm-12 {
+        padding-left: 7px;
+    }
+
+    
+    #product_details .col-sm-1 {
+        width: 10%;
+    }
+
+    #product_details .col-sm-2 {
+        width: 12%;
+    }
+
+       #product_details .col-sm-3{
+        width: 18%;
+    }
+
+      #product_details .col-sm-4{
+        width: 35%;
+    }
+    #product_details .col-sm-5 {
+        width: 39%;
+    }
+</style>
+
+ @*This is D2C Customization Version*@ 
+<div id="product_details" ng-class="{ 'pointer-disabled':  isZeroRecord() }">
+
+   
+
+    <div class="row" style="margin-top:10px;margin-bottom:0px;">
+        <div class="col-sm-9"></div>
+        <div class="col-sm-3" style="width:25%;">
+            <span>@Resource.lbl_ProductId  &nbsp;{{Selected.ProductId}}</span>
+
+            <div class="pull-right btn-group-width">
+                <div class="btn-group-justified" role="group" id="cc_btn_grp">
+                    <div id="btn_confirm" class="btn-group" role="group">
+                        <button type="button" class="btn btn-xs" ng-click="onClickConfirm()" ng-disabled="!isEnabled.confirm">
+                            @Resource.btn_Confirm
+                        </button>
+                    </div>
+                    <div id="btn_cancel" class="btn-group" role="group">
+                        <button type="button" class="btn btn-xs" ng-click="onClickCancel()" ng-disabled="!isEnabled.cancel">
+                            @Resource.btn_Cancel
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row" style="margin-bottom:0px;margin-top:0px;">
+        <div class="col-sm-12">
+            <div class="line-header" style="margin-left:0px;margin-right:2px;">
+                <span>@Resource.lbl_ProductDetails</span>
+            </div>
+        </div>
+    </div>
+
+    @*row 1*@
+    <div class="row" style="margin-top:0px;">
+        <div class="col-sm-1">
+            <span class="form-caption">@Resource.lbl_ProductCode </span>
+        </div>
+        <div class="col-sm-1"> <input class="form-control2" 
+                                      ng-model="Selected.ProductCode"  
+                                      ng-model-options="{debounce: 200}" 
+                                      ng-disabled="!perm.u" /> 
+        </div>
+        <div class="col-sm-2"><span class="form-caption">@Resource.lbl_OriginalProductCode</span></div>
+        <div class="col-sm-2" style="width:13%">
+            <input class="form-control2" 
+                   ng-model="Selected.OriginalProductCode"
+                   ng-model-options="{debounce: 200}"  
+                   ng-disabled="!perm.u" /> 
+        </div>
+
+        <div class="col-sm-2"><span class="form-caption">@Resource.lbl_Refundable</span></div>
+        <div class="col-sm-2"><span class="form-control2"><input type="checkbox" ng-model="Selected.Refundable" ng-disabled="!perm.u" /></span></div>
+        <div class="col-sm-1" style="width:6%"></div>
+        <div class="col-sm-2"><span class="form-caption">@Resource.lbl_PolicyNumberPrefix</span></div>
+        <div class="col-sm-1">
+            <input class="form-control2" 
+                   ng-model="Selected.PolicyNumberPrefix"
+                   ng-model-options="{debounce: 200}"  
+                   ng-disabled="!perm.u" />
+        </div>
+        <div class="col-sm-1" style="width:3%"></div>
+    </div>
+    @*row 2*@
+    <div class="row" style="margin-top:0px;">
+        <div class="col-sm-1">
+            <span class="form-caption">@Resource.lbl_ProductName </span>
+        </div>
+        <div class="col-sm-4"> 
+            <input class="form-control2" 
+                   ng-model="Selected.ProductName"
+                   ng-model-options="{debounce: 200}"  
+                   ng-disabled="!perm.u" /> 
+        </div>
+        <div class="col-sm-2"><span class="form-caption">@Resource.lbl_PolicyDuration</span></div>
+        <div class="col-sm-1" style="width:4.5%">
+            <number-spin data-ng-model="Selected.PolicyDuration" 
+                         ng-disabled="!perm.u"
+                         min="0"
+                         max="999"
+                         data-step="1"></number-spin>
+        </div>
+        <div class="col-sm-1" style="width:10.5%">
+            <span class="form-caption"> @Resource.lbl_Month</span>
+        </div>
+        <div class="col-sm-1" style="width:3%"></div>
+        <div class="col-sm-2"><span class="form-caption">@Resource.lbl_PolicyNumberSuffix</span></div>
+        <div class="col-sm-1">
+              <input class="form-control2" 
+                     ng-model="Selected.PolicyNumberSuffix" 
+                     ng-model-options="{debounce: 200}" 
+                     ng-disabled="!perm.u" />
+        </div>
+        <div class="col-sm-1" style="width:3%"></div>
+    </div>
+  
+
+    @*row 3*@
+    <div class="row" style="margin-top:0px;">
+        <div class="col-sm-1">
+            <span class="form-caption">@Resource.lbl_Sponsor </span>
+        </div>
+        <div class="col-sm-4">
+            <select class="form-control2"
+                    ng-model="Selected.Sponsor"
+                    ng-disabled="!perm.u"
+                    ng-options="x.value as x.value for x in lov_sponsor"></select>
+
+        </div>
+        <div class="col-sm-2"><span class="form-caption">@Resource.lbl_PolicyOption</span></div>
+        <div class="col-sm-3">
+            <select class="form-control2"
+                    ng-model="Selected.PolicyOption"
+                    ng-disabled="!perm.u"
+                    ng-options="x.value as x.value for x in lov_policyoption"></select>
+        </div>
+      
+        <div class="col-sm-2"><span class="form-caption">@Resource.lbl_PolicyNumberDigits</span></div>
+        <div class="col-sm-1"  style="width:5%">
+            <number-spin data-ng-model="Selected.PolicyNumberDigits" 
+                         ng-disabled="!perm.u"
+                         min="0"
+                         max="999"
+                         data-step="1"></number-spin>
+        </div>
+
+    </div>
+
+        @*row 4*@
+    <div class="row" style="margin-top:0px;">
+        <div class="col-sm-1">
+            <span class="form-caption">@Resource.lbl_ProductType </span>
+        </div>
+        <div class="col-sm-4">
+            <select class="form-control2"
+                    ng-model="Selected.ProductType"
+                    ng-disabled="!perm.u"
+                    ng-options="x.value as x.value for x in lov_producttype"></select>
+
+        </div>
+        <div class="col-sm-2"><span class="form-caption">@Resource.lbl_BatchNo</span></div>
+            <div class="col-sm-3">
+                <input class="form-control2" 
+                       ng-model="Selected.BatchNo"
+                       ng-model-options="{debounce: 200}"  
+                       ng-disabled="!perm.u" />
+            </div>
+     
+     
+            <div class="col-sm-2"><span class="form-caption">@Resource.lbl_PolicyNumberSecondaryPrefix</span></div>
+            <div class="col-sm-1">
+                <input class="form-control2" 
+                       ng-model="Selected.PolicyNumberSecondaryPrefix" 
+                       ng-model-options="{debounce: 200}" 
+                       ng-disabled="!perm.u" />
+            </div>
+        <div class="col-sm-1" style="width:3%"></div>
+        </div>
+
+
+    @*row 5*@
+    <div class="row" style="margin-top:0px;">
+        <div class="col-sm-1">
+            <span class="form-caption">@Resource.lbl_ProductRateType </span>
+        </div>
+        <div class="col-sm-4">
+            <select class="form-control2"
+                    ng-model="Selected.ProductRateType"
+                    ng-disabled="!perm.u"
+                    ng-options="x.value as x.value for x in lov_productratetype"></select>
+
+        </div>
+        <div class="col-sm-2"><span class="form-caption">@Resource.lbl_StatementDesc</span></div>
+        <div class="col-sm-3">
+            <input class="form-control2" 
+                   ng-model="Selected.StatementDesc" 
+                   ng-model-options="{debounce: 200}" 
+                   ng-disabled="!perm.u" />
+        </div>
+       
+
+        <div class="col-sm-2"><span class="form-caption">@Resource.lbl_MinMonthInitialPremium</span></div>
+        <div class="col-sm-1" style="width:5%">
+            <number-spin data-ng-model="Selected.MinMonthInitialPremium" 
+                         ng-disabled="!perm.u"
+                         min="0"
+                         max="999"
+                         data-step="1"></number-spin>
+        </div>
+    
+    <div class="col-sm-1" style="width:6%">
+        <span class="form-caption"> &nbsp;@Resource.lbl_Month</span>
+    </div>
+       
+</div>
+    @*row 6*@
+    <div class="row" style="margin-top:0px;">
+        <div class="col-sm-1">
+            <span class="form-caption">@Resource.lbl_FreeRatePlan </span>
+        </div>
+        <div class="col-sm-4">
+            <select class="form-control2"
+                    ng-model="Selected.FreeRatePlan"
+                    ng-disabled="!perm.u"
+                    ng-options="x.value as x.value for x in lov_rateplanoption"></select>
+
+        </div>
+        <div class="col-sm-2"><span class="form-caption">@Resource.lbl_Indexation</span></div>
+        <div class="col-sm-3">
+            <span class="form-control2"><input type="checkbox" ng-model="Selected.Indexation" ng-disabled="!perm.u" />
+            </span>
+        </div>
+     
+        <div class="col-sm-2"><span class="form-caption">@Resource.lbl_CostPerPolicyIssue</span></div>
+        <div class="col-sm-1">
+            <input class="form-control2" 
+                   ng-model="Selected.CostPerPolicyIssue" 
+                   ng-model-options="{debounce: 200}" 
+                   currency-symbol=""
+                   ng-currency 
+                   fraction="2"
+                   ng-disabled="!perm.u" />
+        </div>
+        <div class="col-sm-1" style="width:3%"></div>
+    </div>
+
+
+    @*row 7*@
+    <div class="row" style="margin-top:0px;">
+        <div class="col-sm-1">
+            <span class="form-caption">@Resource.lbl_NumberFreeMonths </span>
+        </div>
+        <div class="col-sm-1" style="width:5.0%">
+            <number-spin data-ng-model="Selected.NumberFreeMonths" 
+                         ng-disabled="!perm.u"
+                         min="0"
+                         max="999"
+                         data-step="1"></number-spin>
+        </div>
+        <div class="col-sm-1" style="width:5.0%">
+
+        </div>
+        <div class="col-sm-2">
+            <span class="form-caption">@Resource.lbl_ProductTaxCategory </span>
+        </div>
+
+
+        <div class="col-sm-1"  style="width:13%">
+            <select class="form-control2"
+                    ng-model="Selected.ProductTaxCategory"
+                    ng-disabled="!perm.u"
+                    ng-options="x.value as x.value for x in lov_producttaxcategory"></select>
+
+        </div>
+
+       
+        <div class="col-sm-2"><span class="form-caption">@Resource.lbl_IndexationOption</span></div>
+        <div class="col-sm-3">
+            <select class="form-control2"
+                    ng-model="Selected.IndexationOption"
+                    ng-disabled="!perm.u || !Selected.Indexation"
+                    ng-options="x.value as x.value for x in lov_indexationoption"></select>
+        </div>
+ 
+        <div class="col-sm-2"><span class="form-caption">@Resource.lbl_CoolingOffPeriod</span></div>
+        <div class="col-sm-1" style="width:5%">
+            <number-spin data-ng-model="Selected.CoolingOffPeriod" 
+                         ng-disabled="!perm.u"
+                         min="0"
+                         max="999"
+                         data-step="1"></number-spin>
+        </div>
+        <div class="col-sm-1" style="width:5%">
+            <span class="form-control2"> @Resource.lbl_Day</span>
+        </div>
+      
+    </div>
+
+
+    @*row 8*@
+    <div class="row" style="margin-top:0px;">
+        <div class="col-sm-1">
+            <span class="form-caption">@Resource.lbl_PremiumTaxSpec</span>
+        </div>
+        <div class="col-sm-4">
+            <select class="form-control2"
+                    ng-model="Selected.PremiumTaxSpec"
+                    ng-disabled="!perm.u"
+                    ng-options="x.value as x.value for x in lov_premiumtaxspec"></select>
+
+        </div>
+        <div class="col-sm-2"><span class="form-caption">@Resource.lbl_IndexPremiumPct</span></div>
+        <div class="col-sm-3">
+            <input class="form-control2" 
+                   ng-model="Selected.IndexPremiumPct" 
+                   ng-model-options="{debounce: 200}"
+                   currency-symbol=""
+                   ng-currency 
+                   fraction="2"
+                   ng-disabled="!perm.u || !Selected.Indexation" />
+        </div>
+
+        <div class="col-sm-2"><span class="form-caption">@Resource.lbl_GracePeriod</span></div>
+        <div class="col-sm-1" style="width:5%">
+            <number-spin data-ng-model="Selected.GracePeriod" 
+                         ng-disabled="!perm.u"
+                         min="0"
+                         max="999"
+                         data-step="1"></number-spin>
+        </div>
+        <div class="col-sm-1" style="width:5%">
+            <span class="form-caption">@Resource.lbl_Day</span>
+        </div>
+
+    </div>
+
+    @*row 9*@
+    <div class="row" style="margin-top:0px;">
+        <div class="col-sm-1">
+            <span class="form-caption">@Resource.lbl_ChildProduct </span>
+        </div>
+        <div class="col-sm-1" style="width:4%">
+            <span class="form-control2"><input type="checkbox" ng-model="Selected.ChildProduct" ng-disabled="!perm.u" /></span>
+        </div>
+        <div class="col-sm-1" style="width:9%">
+            <span class="form-caption">@Resource.lbl_MaxNumberOfChild </span>
+        </div>
+        <div class="col-sm-1" style="width:5%">
+            <number-spin data-ng-model="Selected.MaxNumberOfChild"
+                         ng-disabled="!perm.u"
+                         min="0"
+                         max="999"
+                         data-step="1"></number-spin> 
+        </div>
+        <div class="col-sm-1">
+            <span class="form-caption">@Resource.lbl_SeniorProduct </span>
+        </div>
+        <div class="col-sm-1" style="width:4%">
+            <span class="form-control2"><input type="checkbox" ng-model="Selected.SeniorProduct" ng-disabled="!perm.u" /></span>
+        </div>
+
+        <div class="col-sm-1" style="width:3%"></div>
+        <div class="col-sm-2"><span class="form-caption">@Resource.lbl_IndexBenefitPct</span></div>
+        <div class="col-sm-3">
+            <input class="form-control2" 
+                   ng-model="Selected.IndexBenefitPct" 
+                   ng-model-options="{debounce: 200}"
+                   currency-symbol=""
+                   ng-currency 
+                   fraction="2" 
+                   ng-disabled="!perm.u || !Selected.Indexation" />
+        </div>
+  
+        <div class="col-sm-2"><span class="form-caption">@Resource.lbl_LapsedPeriod</span></div>
+        <div class="col-sm-1" style="width:5%">
+            <number-spin data-ng-model="Selected.LapsedPeriod" 
+                         ng-disabled="!perm.u"
+                         min="0"
+                         max="999"
+                         data-step="1"></number-spin> 
+        
+        </div>
+        <div class="col-sm-1" style="width:5%">
+            <span class="form-caption"> @Resource.lbl_Day</span>
+        </div>
+      
+    </div>
+
+
+    @*row 10*@
+    <div class="row" style="margin-top:0px;">
+        <div class="col-sm-1">
+            <span class="form-caption">@Resource.lbl_MinEntranceAge </span>
+        </div>
+        <div class="col-sm-1" style="width:4%">
+            <span class="form-caption">@Resource.lbl_Adult</span>
+        </div>
+        <div class="col-sm-1" style="width:5%">
+         <number-spin data-ng-model="Selected.MinEntranceAge" 
+                      ng-disabled="!perm.u"
+                      min="0"
+                      max="999"
+                      data-step="1"></number-spin>
+        </div>
+        <div class="col-sm-1" style="width:4%">
+            <span class="form-caption">@Resource.lbl_Child</span>
+        </div>
+        <div class="col-sm-1" style="width:5%">
+            <number-spin data-ng-model="Selected.MinEntranceAge_Child" 
+                         ng-disabled="!perm.u"
+                         min="0"
+                         max="999"
+                         data-step="1"></number-spin>
+        </div>
+        <div class="col-sm-1" style="width:4%">
+            <span class="form-caption">@Resource.lbl_Senior</span>
+        </div>
+        <div class="col-sm-1" style="width:5%">
+            <number-spin data-ng-model="Selected.MinEntranceAge_Senior" 
+                         ng-disabled="!perm.u"
+                         min="0"
+                         max="999"
+                         data-step="1"></number-spin>
+
+        </div>
+        <div class="col-sm-1" style="width:8%">
+
+
+        </div>
+       
+        <div class="col-sm-2"><span class="form-caption">@Resource.lbl_MaxIndexYears</span></div>
+        <div class="col-sm-1" style="width:4.5%">
+            <number-spin data-ng-model="Selected.MaxIndexYears" 
+                         ng-disabled="!perm.u || !Selected.Indexation"
+                         min="0"
+                         max="999"
+                         data-step="1"></number-spin>
+        </div>
+        <div class="col-sm-1" style="width:10.5%">
+           
+        </div>
+        <div class="col-sm-1" style="width:3%"></div>
+        <div class="col-sm-2"><span class="form-caption">@Resource.lbl_NewBusinessValidPeriod</span></div>
+        <div class="col-sm-1" style="width:5%">
+            <number-spin data-ng-model="Selected.NewBusinessValidPeriod" 
+                         ng-disabled="!perm.u"
+                         min="0"
+                         max="999"
+                         data-step="1"></number-spin>
+
+        </div>
+
+        <div class="col-sm-1" style="width:5%">
+            <span class="form-caption"> @Resource.lbl_Day</span>
+        </div>
+  
+
+    </div>
+
+
+
+    @*row 11*@
+    <div class="row" style="margin-top:0px;">
+        <div class="col-sm-1">
+            <span class="form-caption">@Resource.lbl_MaxRenewalAge </span>
+        </div>
+        <div class="col-sm-1" style="width:4%">
+            <span class="form-caption">@Resource.lbl_Adult</span>
+
+        </div>
+        <div class="col-sm-1" style="width:5%">
+            <number-spin data-ng-model="Selected.MaxRenewalAge" 
+                         ng-disabled="!perm.u"
+                         min="0"
+                         max="999"
+                         data-step="1"></number-spin>
+
+        </div>
+        <div class="col-sm-1" style="width:4%">
+            <span class="form-caption">@Resource.lbl_Child</span>
+
+        </div>
+        <div class="col-sm-1" style="width:5%">
+            <number-spin data-ng-model="Selected.MaxRenewalAge_Child" 
+                         ng-disabled="!perm.u"
+                         min="0"
+                         max="999"
+                         data-step="1"></number-spin>
+
+        </div>
+        <div class="col-sm-1" style="width:4%">
+            <span class="form-caption">@Resource.lbl_Senior</span>
+
+        </div>
+
+        <div class="col-sm-1" style="width:5%">
+            <number-spin data-ng-model="Selected.MaxRenewalAge_Senior" 
+                         ng-disabled="!perm.u"
+                         min="0"
+                         max="999"
+                         data-step="1"></number-spin>
+
+        </div>
+        <div class="col-sm-1" style="width:8%">
+
+
+        </div>
+       
+        <div class="col-sm-2"><span class="form-caption">@Resource.lbl_Takaful</span></div>
+        <div class="col-sm-1" style="width:5%">
+            <span class="form-control2"><input type="checkbox" ng-model="Selected.Takaful" ng-disabled="!perm.u" /></span>
+        </div>
+        <div class="col-sm-1" style="width:8%">
+            <span class="form-caption">@Resource.lbl_NoClaimBonus</span>
+        </div>
+        <div class="col-sm-1" style="width:5%">
+            <span class="form-control2"><input type="checkbox" ng-model="Selected.NoClaimBonus" ng-disabled="!perm.u" /></span>
+        </div>
+
+        <div class="col-sm-2"><span class="form-caption">@Resource.lbl_WaitingPeriod</span></div>
+        <div class="col-sm-1" style="width:5%">
+            <number-spin data-ng-model="Selected.WaitingPeriod" 
+                         ng-disabled="!perm.u"
+                         min="0"
+                         max="999"
+                         data-step="1"></number-spin>
+
+        </div>
+        <div class="col-sm-1" style="width:5%">
+            <span class="form-caption"> @Resource.lbl_Day</span>
+        </div>
+        <div class="col-sm-1" style="width:3%"></div>
+
+    </div>
+
+    
+    @*row 12*@
+    <div class="row" style="margin-top:0px;">
+        <div class="col-sm-1">
+            <span class="form-caption">@Resource.lbl_MaxEntranceAge </span>
+        </div>
+        <div class="col-sm-1" style="width:4%">
+            <span class="form-caption">@Resource.lbl_Adult</span>
+
+        </div>
+        <div class="col-sm-1" style="width:5%">
+            <number-spin data-ng-model="Selected.MaxEntranceAge" ng-disabled="!perm.u"
+                         data-step="1"></number-spin>
+
+        </div>
+        <div class="col-sm-1" style="width:4%">
+            <span class="form-caption">@Resource.lbl_Child</span>
+
+        </div>
+        <div class="col-sm-1" style="width:5%">
+            <number-spin data-ng-model="Selected.MaxEntranceAge_Child" 
+                         ng-disabled="!perm.u"
+                         min="0"
+                         max="999"
+                         data-step="1"></number-spin>
+
+        </div>
+        <div class="col-sm-1" style="width:4%">
+            <span class="form-caption">@Resource.lbl_Senior</span>
+
+        </div>
+
+        <div class="col-sm-1" style="width:5%">
+            <number-spin data-ng-model="Selected.MaxEntranceAge_Senior" ng-disabled="!perm.u"
+                         data-step="1"></number-spin>
+
+        </div>
+        <div class="col-sm-1" style="width:8%">
+
+
+        </div>
+  
+        <div class="col-sm-2"><span class="form-caption">@Resource.lbl_IndividualPolicyIndicator</span></div>
+        <div class="col-sm-3">
+            <span class="form-control2"><input type="checkbox" ng-model="Selected.IndividualPolicyIndicator" ng-disabled="!perm.u" /></span>
+        </div>
+    
+   
+        <div class="col-sm-2"><span class="form-caption">@Resource.lbl_PolicyTax</span></div>
+        <div class="col-sm-1" style="width:4.5%">
+            <span class="form-control2"><input type="checkbox" ng-model="Selected.PolicyTax" ng-disabled="!perm.u" /></span>
+
+        </div>
+        <div class="col-sm-1" style="width:5.5%">
+           
+        </div>
+
+
+    </div>
+
+    @*row 13*@
+    <div class="row" style="margin-top:0px;">
+        <div class="col-sm-1">
+            <span class="form-caption">@Resource.lbl_RerateType </span>
+        </div>
+        <div class="col-sm-4">
+            <select class="form-control2"
+                    ng-model="Selected.RerateType"
+                    ng-disabled="!perm.u"
+                    ng-options="x.value as x.value for x in lov_reratetype"></select>
+
+        </div>
+        <div class="col-sm-3"><span class="form-caption">@Resource.lbl_MasterPolicyNumber</span></div>
+        <div class="col-sm-2">
+            <input class="form-control2"
+                   ng-model="Selected.MasterPolicyNumber"
+                   ng-model-options="{debounce: 200}"
+                   ng-disabled="!perm.u" />
+        </div>
+        
+        <div class="col-sm-2"><span class="form-caption">@Resource.lbl_PolicyTaxPercent</span></div>
+        <div class="col-sm-1" style="width:5%">
+
+            <input class="form-control2"
+                   ng-model="Selected.PolicyTaxPercent"
+                   ng-model-options="{debounce: 200}"
+                   currency-symbol=""
+                   ng-currency
+                   fraction="2"
+                   ng-disabled="!perm.u || !Selected.PolicyTax" />
+        </div>
+
+    </div>
+
+
+
+    @*row 14*@
+    <div class="row" style="margin-top:0px;">
+        <div class="col-sm-1">
+            <span class="form-caption">@Resource.lbl_MaturityOn </span>
+        </div>
+        <div class="col-sm-4">
+            <select class="form-control2"
+                    ng-model="Selected.MaturityOn"
+                    ng-disabled="!perm.u"
+                    ng-options="x.value as x.value for x in lov_maturityon"></select>
+
+        </div>
+        <div class="col-sm-3" ><span class="form-caption" >@Resource.lbl_ANPValueOfNewBusiness</span></div>
+        <div class="col-sm-2" >
+            <input class="form-control2"
+                   ng-model="Selected.ANPValueOfNewBusiness"
+                   ng-model-options="{debounce: 200}"
+                   currency-symbol=""
+                   ng-currency
+                   fraction="2"
+                   ng-disabled="!perm.u" />
+        </div>
+
+        <div class="col-sm-2"><span class="form-caption">@Resource.lbl_CurrencyCode</span></div>
+        <div class="col-sm-1">
+            <select class="form-control2"
+                    ng-model="Selected.CurrencyCode"
+                    ng-disabled="!perm.u"
+                    ng-options="x.value as x.value for x in lov_currencycode"></select>
+        </div>
+
+    </div>
+
+
+    @*row 15*@
+    <div class="row" style="margin-top:0px;">
+        <div class="col-sm-1">
+            <span class="form-caption">@Resource.lbl_CoverStartBasis </span>
+        </div>
+        <div class="col-sm-4">
+            <select class="form-control2"
+                    ng-model="Selected.CoverStartBasis"
+                    ng-disabled="!perm.u"
+                    ng-options="x.value as x.value for x in lov_coverstartbasis"></select>
+        </div>
+        <div class="col-sm-3"><span class="form-caption">@Resource.lbl_ProductUnderwritingType</span></div>
+        <div class="col-sm-2" >
+            <select class="form-control2"
+                    ng-model="Selected.ProductUnderwritingType"
+                    ng-disabled="!perm.u"
+                    ng-options="x.value as x.value for x in lov_productunderwritingtype"></select>
+        </div>
+
+        <div class="col-sm-2"><span class="form-caption">@Resource.lbl_PremiumRoundRule</span></div>
+        <div class="col-sm-1" style="width:5%">
+            <number-spin data-ng-model="Selected.PremiumRoundRule"
+                         ng-disabled="!perm.u"
+                         min="0"
+                         max="999"
+                         data-step="1"></number-spin>
+        </div>
+
+    </div>
+
+
+    <div class="row">
+        <div class="col-sm-12">
+            <hr class="hr-rapid" />
+        </div>
+    </div>
+
+    @Html.Partial("../Shared/__CreatedByUpdatedBy")
+</div>
+
+  

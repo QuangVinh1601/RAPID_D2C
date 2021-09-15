@@ -1,0 +1,315 @@
+﻿
+@using RAPID_Angular.Resources
+@using RAPID_Angular.Helper
+ @*This is D2C Version*@ 
+
+<!DOCTYPE html>
+<style>
+   
+
+</style>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+</head>
+<body>
+    <form class="modal-content" style="width:1000px;  font-size:12px;">
+        <div class="modal-header">
+            <span>
+                {{ isCreateMode() ? "@Resource.msg_title_Insert_Billing" : "@Resource.msg_title_Update_Billing" }}
+            </span>
+            <button type="button" tabindex="-1" class="close" ng-click="onClickCancel(s,e)" ng-disabled="isRunning" >&times;</button>
+        </div>
+        <div class="modal-body">
+            <div class="container" style="padding-right:0px">
+                <div class="row">
+                    {{ isCreateMode() ? "@Resource.lbl_AddNewRecord" : "@Resource.lbl_EditRecord" }}
+                </div>
+
+                <!--Paid Debit Refund Datagrid-->
+                <div  ng-if="isCreateMode()  && !SubSelected.PartialPremium && isBillingType(SubSelected.BillingType, 'IDX_INVOICETYPE_CREDIT-ADJUSTMENT')">
+                    
+                    <div class="row" >@Resource.msg_msg_RefundPaidTransaction_SLM</div>
+
+                    <div class="row">
+                        <grid-wrapper time-zone="@ValueFormat.TimeZone"
+                                      items="cvPaidDebit"
+                                      ctrl-name="dgPaidDebit"
+                                      column-definitions="dgColumns_PaidDebit"
+                                      app-path="url.appPath"
+                                      token-header="tokenHeader"
+                                      @*form-name="perm.form"*@
+                                      dg-setup="dgSetup_PaidDebit"
+                                      cell-edit-ended="cellEditEnded_PaidDebit(s,e)"
+                                      itm-fmt="dgItemFormatter_PaidDebit(panel, r, c, cell)"
+                                      @*sel-changed="dgSelectionChanged(s,e)"*@
+                                      @*sel-changing="dgSelectionChanging(s,e)"*@>
+                        </grid-wrapper>
+                    </div>
+
+                    <div class="row" >                       
+                        <div class="col-sm-2">
+                            <!--For SLM, Confirm Button Enable only for Create Mode-->
+                            <div class="btn-group-justified" role="group" id="ss_btn_grp">
+                                <div  class="btn-group" role="group">
+                                    <button class="btn btn-xs" ng-click="onClickSelectAll()">
+                                        @Resource.btn_SelectAll
+                                    </button>
+                                </div>
+                                <div class="btn-group" role="group">
+                                    <button class="btn btn-xs" ng-click="onClickResetAll(true)">
+                                        @Resource.btn_ResetAll
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-sm-10">
+                            <span class="pull-right" style="font-weight:bold;">@Resource.lbl_TotalRefundAmount&nbsp;{{totalRefundAmount() | currency : @ValueFormat.AngularCurrency}}</span>
+                        </div>
+                    </div>
+                    
+                    <div class="row"><hr style="margin:5px 0px" /></div>
+                    
+
+                </div>
+
+                <!-- row 1-->
+                <div class="row">
+                    <div class="col-sm-2">
+                        <span class="form-caption">@Resource.lbl_BillingType</span>
+                    </div>
+                    <div class="col-sm-2">
+                        <select class="form-control2"
+                                ng-if="isCreateMode()"
+                                ng-change="onBillingTypeChanged()"
+                                ng-disabled="!partial_billing.perm.u"
+                                ng-model="SubSelected.BillingType"
+                                ng-options="x.value as x.value for x in lov_billingtype"></select>
+
+                        <span class="form-control2"
+                              ng-if="!isCreateMode()"
+                              ng-bind="SubSelected.BillingType" />
+                    </div>
+                    <div class="col-sm-2">
+                        <span class="form-caption">@Resource.lbl_BillingDateFrom</span>
+                    </div>
+                    <div class="col-sm-2">
+                        <date-input-popup 
+                                          show="isCreateMode()"
+                                          model="SubSelected.PremiumDateFrom"
+                                          date-format="@ValueFormat.ShortDate"
+                                          time-zone="@ValueFormat.TimeZone"
+                                          enabled="partial_billing.perm.u && SubSelected.PartialPremium"
+                                          show-button-bar="true"
+                                          allow-null="false"
+                                          close-text="@Resource.btn_Close"
+                                          clear-text="@Resource.btn_Clear"
+                                          current-text="@Resource.btn_Today">
+                        </date-input-popup>
+
+                        <span class="form-control2" 
+                              ng-if="!isCreateMode()"
+                              ng-bind="SubSelected.PremiumDateFrom | date: '@ValueFormat.AngularShortDate'  : '@ValueFormat.TimeZone'"></span>
+                    </div>
+
+                    <div class="col-sm-2">
+                        <span class="form-caption">@Resource.lbl_BillingDateTo</span>
+                    </div>
+                    <div class="col-sm-2">
+                        <date-input-popup 
+                                          show="isCreateMode()"
+                                          model="SubSelected.PremiumDateTo"
+                                          date-format="@ValueFormat.ShortDate"
+                                          time-zone="@ValueFormat.TimeZone"
+                                          enabled="partial_billing.perm.u && SubSelected.PartialPremium"
+                                          show-button-bar="true"
+                                          allow-null="false"
+                                          close-text="@Resource.btn_Close"
+                                          clear-text="@Resource.btn_Clear"
+                                          current-text="@Resource.btn_Today">
+                        </date-input-popup>
+                        <span class="form-control2"
+                              ng-if="!isCreateMode()"
+                              ng-bind="SubSelected.PremiumDateTo | date: '@ValueFormat.AngularShortDate'  : '@ValueFormat.TimeZone'"></span>
+
+                    </div>
+                </div>
+
+                <!-- row 2-->
+                <div class="row">
+                    <div class="col-sm-2">
+                        <span class="form-caption">@Resource.lbl_Amount</span>
+                    </div>
+                    <div class="col-sm-2">
+                        <input class="form-control2" 
+                               autocomplete="off"
+                               ng-if="isCreateMode()"
+                               ng-model="SubSelected.Amount" 
+                               ng-model-options="{debounce: 200}" 
+                               ng-disabled="!partial_billing.perm.u || !SubSelected.PartialPremium" 
+                               currency-symbol=""
+                               ng-currency 
+                               fraction="2" />
+                        <span class="form-control2"
+                              ng-if="!isCreateMode()"
+                              ng-bind="SubSelected.Amount  | currency : @ValueFormat.AngularCurrency" />
+                    </div>
+                    <div class="col-sm-2">
+                        <span class="form-caption">@Resource.lbl_TaxablePremiumAmount</span>
+                    </div>
+                    <div class="col-sm-2">
+                        <input class="form-control2" 
+                               autocomplete="off"
+                               ng-if="isCreateMode()"
+                               ng-model="SubSelected.TaxablePremiumAmount" 
+                               ng-model-options="{debounce: 200}" 
+                               ng-disabled="!partial_billing.perm.u || !SubSelected.PartialPremium"
+                               currency-symbol=""
+                               ng-currency 
+                               fraction="2" />
+                        <span class="form-control2"
+                              ng-if="!isCreateMode()"
+                              ng-bind="SubSelected.TaxablePremiumAmount  | currency : @ValueFormat.AngularCurrency" />
+                    </div>
+
+                    <div class="col-sm-2">
+                        <span class="form-caption">@Resource.lbl_TaxAmount</span>
+                    </div>
+                    <div class="col-sm-2">
+                        <input class="form-control2"
+                               autocomplete="off"
+                               ng-if="isCreateMode()" 
+                               ng-model="SubSelected.TaxAmount" 
+                               ng-model-options="{debounce: 200}" 
+                               ng-disabled="!partial_billing.perm.u || !SubSelected.PartialPremium" 
+                               currency-symbol=""
+                               ng-currency 
+                               fraction="2" />
+                        <span class="form-control2"
+                              ng-if="!isCreateMode()"
+                              ng-bind="SubSelected.TaxAmount  | currency : @ValueFormat.AngularCurrency" />
+
+                    </div>
+                </div>
+
+                <!-- row 3-->
+                <div class="row">
+                    <div class="col-sm-2">
+                        <span class="form-caption">@Resource.lbl_RebillFlag</span>
+                    </div>
+                    <div class="col-sm-2">
+                        <input type="checkbox" ng-model="SubSelected.RebillFlag" ng-disabled="true" />
+                    </div>
+                    <div class="col-sm-2">
+                        <span class="form-caption">@Resource.lbl_PartialPremium</span>
+                    </div>
+
+                    <div class="col-sm-2">
+                        <input type="checkbox"
+                               ng-change="onPartialPremiumChanged()" 
+                               ng-model="SubSelected.PartialPremium" 
+                               ng-disabled="!partial_billing.perm.u || !isCreateMode() || !isEnabledPartialPremium " />
+                    </div>
+
+                    <div class="col-sm-2">
+                        
+                    </div>
+                    <div class="col-sm-2">
+                        
+                    </div>
+                </div>
+
+                <!-- row 4-->
+                <div class="row">
+                    <div class="col-sm-2">
+                        <span class="form-caption">@Resource.lbl_PaymentFrequency</span>
+                    </div>
+                    <div class="col-sm-2">
+                        <span class="form-control2" ng-bind="SubSelected.PaymentFrequency"></span>
+                    </div>
+                    <div class="col-sm-2">
+                        <span class="form-caption">@Resource.lbl_AdjustmentReason</span>
+                    </div>
+                    <div class="col-sm-2">
+                        <select class="form-control2"
+                                ng-if="isCreateMode()"
+                                ng-disabled="!partial_billing.perm.u"
+                                ng-model="SubSelected.AdjustmentReason"
+                                ng-options="x.value as x.value for x in lov_adjustmentreason"></select>
+                        <span class="form-control2"
+                              ng-if="!isCreateMode()"
+                              ng-bind="SubSelected.AdjustmentReason" />
+                    </div>
+
+                    <div class="col-sm-2">
+                        <span class="form-caption">@Resource.lbl_BillMethod</span>
+                    </div>
+                    <div class="col-sm-2">
+                        <select class="form-control2"
+                                ng-if="isCreateMode()"
+                                ng-disabled="!partial_billing.perm.u"
+                                ng-model="SubSelected.BillMethod"
+                                ng-options="x.value as x.value for x in lov_billmethod"></select>
+                        <span class="form-control2"
+                              ng-if="!isCreateMode()"
+                              ng-bind="SubSelected.BillMethod" />
+                    </div>
+                </div>
+
+                <!-- row 5 -->
+                <div class="row">
+                    <div class="col-sm-2">
+                        <span class="form-caption">@Resource.lbl_Notes</span>
+                    </div>
+                    <div class="col-sm-10" style="padding-right: 0px">
+                        <textarea rows="2" class="form-control2"  ng-if="isCreateMode()" ng-model="SubSelected.Notes" ng-model-options="{debounce: 200}" ng-disabled="!partial_billing.perm.u"></textarea>
+                        <span class="form-control2"
+                              ng-if="!isCreateMode()"
+                              ng-bind="SubSelected.Notes" />
+                    </div>
+                </div>
+
+            </div>
+        </div>
+        <!--Footer -->
+        <div class="modal-footer">
+            
+            <div class="row">
+                <div ng-class="{'col-sm-10': isCreateMode(), 'col-sm-8': !isCreateMode()}">
+                    <p class="loading-status pull-left"  ng-if="billingStatus" style="padding-left:15px;">
+                        <span class="glyphicon glyphicon-refresh glyphicon-refresh-animate"></span>
+                        <span style="margin-left:5px;" ng-bind="billingStatus"></span>
+                    </p>
+                </div>
+                <div class="col-sm-1" ng-if="!isCreateMode()" style="padding-left:0px;">
+                    <button type="button" 
+                            class="btn btn-padding btn-block btn-success" 
+                            ng-if="hasVoid()"
+                            ng-click="onClickVoid()"
+                            ng-disabled="!partial_billing.perm.u || isRunning"  >
+                        @Resource.btn_Void
+                    </button>
+                </div>
+                <div class="col-sm-1" ng-if="!isCreateMode()">
+
+                </div>
+                <div class="col-sm-2">
+                    <div class="btn-group-justified" role="group" id="cc_btn_grp">
+                        <div id="btn_confirm" class="btn-group" role="group">
+                            <button type="button" class="btn btn-xs" ng-click="onClickConfirm(s,e)" ng-disabled="!partial_billing.perm.u|| !isCreateMode() || isRunning">
+                                @Resource.btn_Confirm
+                            </button>
+                        </div>
+                        <div id="btn_cancel" class="btn-group" role="group">
+                            <button type="button" class="btn btn-xs" ng-click="onClickCancel(s,e)" ng-disabled="isRunning">
+                                @Resource.btn_Cancel
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+           
+        </div>
+    </form>
+</body>
+</html>

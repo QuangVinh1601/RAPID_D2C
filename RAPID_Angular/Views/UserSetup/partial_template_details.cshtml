@@ -1,0 +1,118 @@
+﻿@using RAPID_Angular.Resources
+@using RAPID_Angular.Helper
+<style>
+
+       #templatesetup_details .col-sm-1, .col-sm-2, .col-sm-3, .col-sm-4, .col-sm-5, .col-sm-6,
+    .col-sm-7, .col-sm-8, .col-sm-9, .col-sm-10, .col-sm-11, .col-sm-12 {
+        padding-left: 7px;
+    }
+
+    #templatesetup_details .row {
+         padding-left: 7px;
+    }
+
+ 
+
+</style>
+<div id="templatesetup_details" ng-class="{ 'pointer-disabled':  isZeroRecord() }">
+
+   
+
+    <div class="row" style="margin-bottom:0px;">
+        <div class="col-sm-12">
+            <div class="line-header">
+                <span>@Resource.lbl_ProfileDetails</span>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="row" style="margin-top:0px;" >
+        <div class="col-sm-9">
+            &nbsp;&nbsp;
+        </div>
+        <div class="col-sm-3">
+            <div class="pull-right btn-group-width">
+                <div class="btn-group-justified" role="group" id="cc_btn_grp">
+                    <div id="btn_confirm" class="btn-group" role="group">
+                        <button type="button" class="btn btn-xs" ng-click="onClickConfirm()" ng-disabled="!isEnabled.confirm">
+                            @Resource.btn_Confirm
+                        </button>
+                    </div>
+                    <div id="btn_cancel" class="btn-group" role="group">
+                        <button type="button" class="btn btn-xs" ng-click="onClickCancel()" ng-disabled="!isEnabled.cancel">
+                            @Resource.btn_Cancel
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    @*row 1*@
+    <div class="row" >
+        <div class="col-sm-2">
+            <span class="form-caption">@Resource.lbl_ProfileName </span>
+        </div>
+        <div class="col-sm-3">
+            <input class="form-control2"
+                   ng-model="Selected.FullName"
+                   ng-disabled="!perm.u" />
+        </div>
+    </div>
+
+    @*row 2*@
+    <div class="row" >
+        <div class="col-sm-2">
+            <span class="form-caption">@Resource.lbl_Description </span>
+        </div>
+        <div class="col-sm-6">
+            <input class="form-control2"
+                   ng-model="Selected.Description"
+                   ng-disabled="!perm.u" />
+        </div>
+    </div>
+
+
+    @*row 3*@
+    <div class="row" >
+        <div class="col-sm-2">
+            <span class="form-caption">@Resource.lbl_PermissionTemplate </span>
+        </div>
+        <div class="col-sm-6">
+            <select class="form-control2"
+                    ng-model="template.permissionTemplate"
+                    ng-change="onPermissionTemplateChange()"
+                    ng-disabled="!perm.u"
+                    ng-options="x.value as x.value for x in lov_permissiontemplate"></select>
+        </div>
+    </div>
+
+
+
+
+
+    <div class="row" style="margin-bottom:0px;margin-top:0px;">
+        <div class="col-sm-12">
+            <div class="line-header" style="margin-left:0px;margin-right:2px;">
+                <span>@Resource.lbl_UserPermission</span>
+            </div>
+        </div>
+    </div>
+
+
+
+    @Html.Partial("partial_template_permission")
+
+
+    <div class="row">
+        <div class="col-sm-12">
+            <hr class="hr-rapid" />
+        </div>
+    </div>
+
+    @Html.Partial("../Shared/__CreatedByUpdatedBy")
+
+
+</div>

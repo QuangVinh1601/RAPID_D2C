@@ -1,0 +1,411 @@
+﻿
+@using RAPID_Angular.Resources
+@using RAPID_Angular.Helper
+
+<style>
+    #usersetup_details .col-sm-1, .col-sm-2, .col-sm-3, .col-sm-4, .col-sm-5, .col-sm-6,
+    .col-sm-7, .col-sm-8, .col-sm-9, .col-sm-10, .col-sm-11, .col-sm-12 {
+        padding-left: 7px;
+    }
+
+    #usersetup_details .row {
+        padding-left: 7px;
+    }
+
+
+    #usersetup_details .col-sm-0_5 {
+        float: left;
+        width: 4.1667%;
+        padding-left: 7px;
+    }
+
+    #usersetup_details .col-sm-1_5 {
+        float: left;
+        width: 12.5%;
+        padding-left: 7px;
+    }
+
+    #usersetup_details .col-sm-3_5 {
+        float: left;
+        width: 29.1667%;
+        padding-left: 7px;
+    }
+
+    #usersetup_details .col-sm-5_5 {
+        float: left;
+        width: 45.833%;
+        padding-left: 7px;
+    }
+
+
+
+    .pretty .state label:before {
+        /*border-color: rgb(112,112,112);*/
+    }
+
+    /*.query-email-btn {
+        padding: 1px 5px;
+        font-size: 12px;
+        line-height: 1.313 !important;
+        border-radius: 3px;
+        color: white;
+        background-color: #5cb85c;
+        border-color: #4cae4c;
+    }*/
+
+
+</style>
+
+<div id="usersetup_details" ng-class="{ 'pointer-disabled':  isZeroRecord() }">
+
+    <div class="row" style="margin-bottom:0px;">
+        <div class="col-sm-12">
+            <div class="line-header">
+                <span>@Resource.lbl_AccountDetails</span>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="row" style="margin-top:0px;">
+        <div class="col-sm-1_5">
+            <span class="form-caption"
+                  ng-if="isShowLastLogin()">
+                @Resource.lbl_Local_LastLoginDate
+            </span>
+            <div ng-if="!isShowLastLogin()">
+                &nbsp; &nbsp;
+            </div>
+        </div>
+        <div class="col-sm-3_5">
+            <span class="form-control2"
+                  ng-if="isShowLastLogin()"
+                  ng-bind="Selected.Local_LastLoginDate | date : '@ValueFormat.AngularLongDate' : '@ValueFormat.TimeZone'">
+            </span>
+            <div ng-if="!isShowLastLogin()">
+                &nbsp; &nbsp;
+            </div>
+        </div>
+        <div class="col-sm-2">
+            <span class="form-caption" ng-if="isLastPwdChg()">
+                @Resource.lbl_Local_LastPasswordChangedDate
+            </span>
+            <div ng-if="!isLastPwdChg()">
+                &nbsp; &nbsp;
+            </div>
+        </div>
+        <div class="col-sm-2">
+            <span class="form-control2"
+                  ng-if="isLastPwdChg()"
+                  ng-bind="Selected.Local_LastPasswordChangedDate | date : '@ValueFormat.AngularLongDate' : '@ValueFormat.TimeZone'">
+            </span>
+            <div ng-if="!isLastPwdChg()">
+                &nbsp; &nbsp;
+            </div>
+        </div>
+        <div class="col-sm-3">
+            <div class="pull-right btn-group-width">
+                <div class="btn-group-justified" role="group" id="cc_btn_grp">
+                    <div id="btn_confirm" class="btn-group" role="group">
+                        <button type="button" class="btn btn-xs" ng-click="onClickConfirm()" ng-disabled="!isEnabled.confirm">
+                            @Resource.btn_Confirm
+                        </button>
+                    </div>
+                    <div id="btn_cancel" class="btn-group" role="group">
+                        <button type="button" class="btn btn-xs" ng-click="onClickCancel()" ng-disabled="!isEnabled.cancel">
+                            @Resource.btn_Cancel
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    @*row 1*@
+    <div class="row">
+        <div class="col-sm-1_5">
+            <span class="form-caption">@Resource.lbl_AccountName </span>
+        </div>
+        <div class="col-sm-2">
+            <input class="form-control2"
+               ng-if="!isCreateMode() || (isCreateMode() && (Selected.AuthMode_ == 1))"
+               ng-model="Selected.UserName"
+               ng-disabled="!perm.u || Selected.AuthBuiltInAcc_"
+               ng-readonly="!isCreateMode()" />
+
+            <div angucomplete-alt
+                 ng-if="isCreateMode() && (Selected.AuthMode_ == 2)"
+                 id="auto_search_ad_user_name"
+                 input-name="auto_search_ad_user_name"
+                 placeholder=""
+                 pause="100"
+                 selected-object="user.new_user"
+                 remote-api-handler="queryADUser"
+                 search-fields="user_name"
+                 title-field="user_name"
+                 minlength="1"
+                 maxlength="50"
+                 cleared-selected="true"
+                 text-searching="false"
+                 text-no-results="false"
+                 input-class="form-control2"
+                 match-class="highlight">
+            </div>
+        </div>
+        <div class="col-sm-1_5">
+            &nbsp;&nbsp;
+        </div>
+        <div class="col-sm-2">
+            <span class="form-caption">@Resource.lbl_FullName </span>
+        </div>
+        <div class="col-sm-5">
+            <input class="form-control2"
+                   ng-model="Selected.FullName"
+                   ng-disabled="!perm.u || Selected.AuthBuiltInAcc_" />
+        </div>
+    </div>
+
+    @*For SQL Auth*@
+    @*row 2*@
+    <div class="row" ng-if="(Selected.AuthMode_ == 1) && !(alt_provider && isCreateMode())">
+        <div class="col-sm-1_5">
+            <span class="form-caption">@Resource.lbl_AccountCreated </span>
+        </div>
+        <div class="col-sm-1">
+
+            <div class="pretty p-default p-toggle">
+                <input type="checkbox"
+                       ng-model="Selected.AccountCreated_"
+                       ng-change="onAccountCreated()"
+                       ng-disabled="!perm.u || Selected.AuthBuiltInAcc_ || isCreateMode()" />
+                <div class="state p-success p-on">
+                    <label></label>
+                </div>
+                <div class="state p-danger p-off">
+                    <label></label>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-sm-2">
+            <span class="form-caption">@Resource.lbl_Administrator </span>
+        </div>
+        <div class="col-sm-0_5">
+            <input type="checkbox" ng-model="Selected.Administrator" ng-disabled="!perm.u || Selected.AuthBuiltInAcc_" />
+        </div>
+
+        @*2.1.3 (2021-4-7)*@
+        @*Only SLM version is not running role based user management and no email address field shown*@
+        <div class="col-sm-2">
+            <span class="form-caption" ng-if="!role_based">
+                @Resource.lbl_PermissionTemplate
+            </span>
+            <span class="form-caption" ng-if="role_based">
+                @Resource.lbl_EmailAddress
+            </span>
+        </div>
+        <div class="col-sm-5">
+            <select class="form-control2"
+                    ng-if="!role_based"
+                    ng-model="user.permissionTemplate"
+                    ng-change="onPermissionTemplateChange()"
+                    ng-disabled="!perm.u || Selected.AuthBuiltInAcc_"
+                    ng-options="x.value as x.value for x in lov_permissiontemplate">
+            </select>
+
+
+            <input class="form-control2"
+                   ng-if="role_based"
+                   ng-model="Selected.EmailAddress"
+                   ng-disabled="!perm.u || Selected.AuthBuiltInAcc_" />
+
+        </div>
+    </div>
+
+    @*For SQL Auth*@
+    @*row 3*@
+    <div class="row" ng-if="!isCreateMode() && (Selected.AuthMode_ == 1)">
+        <div class="col-sm-1_5">
+            <span class="form-caption">@Resource.lbl_AccountLockOut </span>
+        </div>
+        <div class="col-sm-1">
+
+            <input type="checkbox"
+                   ng-model="user.isLockedOut"
+                   ng-change="onAccountLockOut()"
+                   ng-disabled="!perm.u || Selected.AuthBuiltInAcc_ || !user.isLockedOut " />
+
+            @*<div class="pretty p-icon" >
+                    <input type="checkbox"
+                           ng-model="user.isLockedOut"
+                           ng-change="onAccountLockOut()"
+                           ng-disabled="!perm.u || Selected.AuthBuiltInAcc_ || !user.isLockedOut " />
+                    <div class="state p-danger"  >
+                        <i class="icon glyphicon glyphicon-ok"></i>
+                        <label></label>
+                    </div>
+                </div>*@
+
+        </div>
+        <div class="col-sm-2">
+            <span class="form-caption">@Resource.lbl_ResetAsDefaultPassword </span>
+        </div>
+        <div class="col-sm-0_5">
+            <input type="checkbox"
+                   ng-model="user.resetAsDefaultPassword"
+                   ng-change="onResetDefaultPassword()"
+                   ng-disabled="!perm.u || Selected.AuthBuiltInAcc_" />
+
+            @*<div class="pretty p-icon" >
+                    <input type="checkbox"
+                           ng-model="user.resetAsDefaultPassword"
+                           ng-change="onResetDefaultPassword()"
+                           ng-disabled="!perm.u || Selected.AuthBuiltInAcc_" />
+                    <div class="state p-primary"  >
+                        <i class="icon glyphicon glyphicon-ok"></i>
+                        <label></label>
+                    </div>
+                </div>*@
+        </div>
+
+        <div class="col-sm-2">
+            <span class="form-caption">@Resource.lbl_PasswordNeverExpires </span>
+        </div>
+        <div class="col-sm-0_5">
+            <input type="checkbox"
+                   ng-model="Selected.PasswordNeverExpire_"
+                   ng-disabled="!perm.u || Selected.AuthBuiltInAcc_" />
+        </div>
+
+        <div class="col-sm-1_5">
+            <span class="form-caption">@Resource.lbl_DefaultForms </span>
+        </div>
+        <div class="col-sm-3">
+            <select class="form-control2"
+                    ng-model="Selected.DefaultForms"
+                    ng-disabled="!perm.u || Selected.AuthBuiltInAcc_"
+                    ng-options="x.value as x.value for x in lov_defaultforms"></select>
+        </div>
+    </div>
+
+    @*For non - SQL Auth*@
+    @*row 3*@
+    <div class="row" ng-if="(Selected.AuthMode_ != 1) || ((Selected.AuthMode_ == 1) && alt_provider && isCreateMode())">
+        <div class="col-sm-1_5">
+            <span class="form-caption">@Resource.lbl_Administrator </span>
+        </div>
+        <div class="col-sm-1">
+            <input type="checkbox" ng-model="Selected.Administrator" ng-disabled="!perm.u || Selected.AuthBuiltInAcc_" />
+        </div>
+
+        <div class="col-sm-2">
+            <span class="form-caption">@Resource.lbl_EmailAddress </span>
+        </div>
+        <div class="col-sm-3">
+            @*<input class="form-control2"
+                ng-model="Selected.EmailAddress"
+                ng-disabled="!perm.u || Selected.AuthBuiltInAcc_" />*@
+            <div class="input-group">
+                <input class="form-control2"
+                       ng-model="Selected.EmailAddress"
+                       ng-disabled="!perm.u || Selected.AuthBuiltInAcc_" />
+                <span class="input-group-btn">
+                    <button class="btn btn-xs"
+                            type="button"
+                            ng-disabled="!perm.u || Selected.AuthBuiltInAcc_ || Selected.EmailAddress || !Selected.UserName"
+                            ng-click="queryEmailAddress()"
+                            @*tooltip-trigger="focus"
+                            tooltip-placement="top-right"
+                            uib-tooltip="@Resource.tooltip_SearchEmailAddress"*@
+                            id="searchEmailBtn">
+                        <i class="glyphicon glyphicon-search"></i>
+                    </button>
+                </span>
+            </div>
+        </div>
+        <div class="col-sm-1_5">
+            <span class="form-caption" ng-if="!isCreateMode()">
+                @Resource.lbl_DefaultForms
+            </span>
+
+            <span class="form-caption" ng-if="isCreateMode() && alt_provider">
+                @Resource.lbl_AuthMode
+            </span>
+        </div>
+        <div class="col-sm-3">
+            <select class="form-control2"
+                    ng-if="!isCreateMode()"
+                    ng-model="Selected.DefaultForms"
+                    ng-disabled="!perm.u || Selected.AuthBuiltInAcc_"
+                    ng-options="x.value as x.value for x in lov_defaultforms"></select>
+
+            <select class="form-control2"
+                    ng-if="isCreateMode() && alt_provider"
+                    ng-model="Selected.AuthMode_"
+                    ng-disabled="!perm.u"
+                    ng-options="x.id as x.value for x in lov_authmode"></select>
+        </div>
+    </div>
+
+
+
+    @*row 4*@
+    <div class="row">
+        <div class="col-sm-1_5">
+            <span class="form-caption">@Resource.lbl_ResignedFlag </span>
+        </div>
+        <div class="col-sm-1">
+            <input type="checkbox"
+                   ng-model="Selected.ResignedFlag"
+                   ng-disabled="!perm.u || Selected.AuthBuiltInAcc_ || isCreateMode()" />
+        </div>
+
+        <div class="col-sm-2">
+            <span class="form-caption">@Resource.lbl_Department </span>
+
+        </div>
+        <div class="col-sm-3">
+            <select class="form-control2"
+                    ng-model="Selected.Department"
+                    ng-disabled="!perm.u || Selected.AuthBuiltInAcc_"
+                    ng-options="x.value as x.value for x in lov_department"></select>
+
+        </div>
+        <div class="col-sm-1_5">
+            <span class="form-caption">@Resource.lbl_Function</span>
+        </div>
+        <div class="col-sm-3">
+            <select class="form-control2"
+                    ng-model="Selected.Function"
+                    ng-disabled="!perm.u || Selected.AuthBuiltInAcc_"
+                    ng-options="x.value as x.value for x in lov_function"></select>
+        </div>
+    </div>
+
+
+
+
+    @*Non-Role based or Role based*@
+    <div ng-include="getDetailsSubForm()">
+
+    </div>
+
+
+    <div>
+        <p class="loading-status pull-left" style="margin-left:10px;" ng-if="loadingStatus_UserInsert">
+            <span class="glyphicon glyphicon-refresh glyphicon-refresh-animate"></span>
+            <span style="margin-left:5px;" ng-bind="loadingStatus_UserInsert"></span>
+        </p>
+    </div>
+
+    <div class="row">
+        <div class="col-sm-12">
+            <hr class="hr-rapid" />
+        </div>
+    </div>
+
+    @Html.Partial("../Shared/__CreatedByUpdatedBy")
+
+</div>
+
+

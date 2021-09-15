@@ -1,0 +1,146 @@
+﻿
+@using RAPID_Angular.Resources
+@using RAPID_Angular.Helper
+<style>
+
+</style>
+<div>
+
+    <div class="line-header">
+        <span>@Resource.aci_PolicyInfo</span>
+    </div>
+
+    <!--row 1-->
+    <div class="row">
+        <div class="col-sm-2">
+            <span class="form-caption">@Resource.lbl_PolicyNumber </span>
+        </div>
+
+        <div class="col-sm-2">
+            <span class="form-control2" ng-bind="pol.PolicyNumber"> </span>
+        </div>
+
+        <div class="col-sm-2">
+            <span class="form-caption">@Resource.lbl_PolicyHolderName </span>
+        </div>
+        <div class="col-sm-2">
+            <span class="form-control2" ng-bind="pol.PolicyHolderName"> </span>
+        </div>
+
+        <div class="col-sm-2">
+            <span class="form-caption">@Resource.lbl_InsuredType </span>
+        </div>
+        <div class="col-sm-2">
+            <span class="form-control2" ng-bind="pol.InsuredType"> </span>
+        </div>
+
+    </div>
+
+    <!--row 2-->
+    <div class="row">
+        <div class="col-sm-2">
+            <span class="form-caption">@Resource.lbl_IntegrationId </span>
+        </div>
+        <div class="col-sm-2">
+            <span class="form-control2" ng-bind="pol.IntegrationId"> </span>
+        </div>
+
+        <div class="col-sm-2">
+            <span class="form-caption">@Resource.lbl_BirthDate </span>
+        </div>
+        <div class="col-sm-2">
+            <span class="form-control2" ng-bind="pol.BirthDate  | date: '@ValueFormat.AngularShortDate'  : '@ValueFormat.TimeZone'"> </span>
+        </div>
+
+        <div class="col-sm-2">
+            <span class="form-caption">@Resource.lbl_Gender </span>
+        </div>
+        <div class="col-sm-2">
+            <span class="form-control2" ng-bind="pol.Sex"> </span>
+        </div>
+    </div>
+
+    <!--row 3-->
+    <div class="row">
+        <div class="col-sm-2">
+            <span class="form-caption">@Resource.lbl_ProductCode </span>
+        </div>
+        <div class="col-sm-2">
+            <span class="form-control2" ng-bind="pol.ProductCode"> </span>
+        </div>
+        <div class="col-sm-2">
+            <span class="form-caption">@Resource.lbl_BenefitLevel </span>
+        </div>
+        <div class="col-sm-2">
+            <span class="form-control2" ng-bind="pol.BenefitLevel"> </span>
+        </div>
+        <div class="col-sm-2">
+            <span class="form-caption">@Resource.lbl_Coverage </span>
+        </div>
+        <div class="col-sm-2">
+            <span class="form-control2" ng-bind="pol.Coverage"> </span>
+        </div>
+
+    </div>
+
+    <!--row 4-->
+    <div class="row">
+        <div class="col-sm-2">
+            <span class="form-caption">@Resource.lbl_EffectiveDate </span>
+        </div>
+
+
+        <div class="col-sm-2">
+            <span class="form-control2" ng-bind="pol.EffectiveDate  | date: '@ValueFormat.AngularShortDate'  : '@ValueFormat.TimeZone'"> </span>
+        </div>
+
+        <div class="col-sm-2">
+            <span class="form-caption">@Resource.lbl_CancelDate </span>
+        </div>
+
+
+        <div class="col-sm-2">
+            <span class="form-control2" ng-bind="pol.CancelDate  | date: '@ValueFormat.AngularShortDate'  : '@ValueFormat.TimeZone'"> </span>
+        </div>
+
+        <div class="col-sm-2">
+            <span class="form-caption">@Resource.lbl_Status </span>
+        </div>
+
+
+        <div class="col-sm-2">
+            <span class="form-control2" ng-bind="pol.Status"> </span>
+        </div>
+
+    </div>
+
+    <!--row 5-->
+    <div class="row">
+        <div class="col-sm-2">
+            <span class="form-caption">@Resource.lbl_PaidToDate </span>
+        </div>
+        <div class="col-sm-2">
+            <span class="form-control2" ng-bind="pol.PaidToDate  | date: '@ValueFormat.AngularShortDate'  : '@ValueFormat.TimeZone'"> </span>
+        </div>
+        <div class="col-sm-2">
+            <span class="form-caption">@Resource.lbl_GrossPremium </span>
+        </div>
+        <div class="col-sm-2">
+            <span class="form-control2" ng-bind="pol.GrossPremium  || 0.00 | currency : @ValueFormat.AngularCurrency"> </span>
+        </div>
+
+        <div class="col-sm-2">
+            <span class="form-caption">@Resource.lbl_TotalPaidAmount </span>
+        </div>
+        <div class="col-sm-2">
+            <span class="form-control2" ng-bind="pol.TotalPaidAmount  || 0.00 | currency : @ValueFormat.AngularCurrency"> </span>
+        </div>
+
+    </div>
+
+    <br />
+    <br />
+    <br />
+
+</div>
+

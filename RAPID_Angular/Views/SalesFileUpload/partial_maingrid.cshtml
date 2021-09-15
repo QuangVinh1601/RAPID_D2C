@@ -1,0 +1,36 @@
+﻿@using RAPID_Angular.Resources
+@using RAPID_Angular.Helper
+<style>
+
+  
+</style>
+
+ @*2.0.3.0 (2018-11-20) remove popup menu*@ 
+<!-- MainGrid -->
+<grid-wrapper id="sfu_staging"
+              time-zone="@ValueFormat.TimeZone"
+              @*context-menu="mnu_cnt"*@
+              class="sfu-flex-grid"
+              @*menu-itm-fmt="menuItemFormatter(row, data)"*@
+              items="cvPaging"
+              child-items-path="childItemsPath"
+              ctrl-name="mainGrid"
+              column-definitions="dgColumns"
+              app-path="url.appPath"
+              token-header="tokenHeader"
+              form-name="perm.form"
+              dg-setup="dgSetup"
+              lock-screen="lockScreen"
+              frozen-columns="frozenColumns"
+              itm-fmt="dgItemFormatter(panel, r, c, cell)"
+              sel-changed="dgSelectionChanged(s,e)"
+              sel-changing="dgSelectionChanging(s,e)">
+</grid-wrapper>
+
+<!-- Context Menu -->
+@*<wj-menu id="mnu_cnt"
+         ng-show="false"
+         display-member-path="header"
+         item-clicked="onClickContextMenu(s, e)">
+</wj-menu>*@
+

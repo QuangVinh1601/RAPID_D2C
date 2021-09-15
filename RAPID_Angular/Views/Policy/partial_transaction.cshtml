@@ -1,0 +1,30 @@
+﻿@using RAPID_Angular.Resources
+@using RAPID_Angular.Helper
+
+<div class="line-header">
+    <span>@Resource.lbl_TransactionDetails</span>
+</div>
+<div ng-app="app" ng-controller="appCtrlPolicyTransaction">
+    <grid-wrapper time-zone="@ValueFormat.TimeZone"
+                  items="cvTransaction"
+                  ctrl-name="dgTransaction"
+                  dg-setup="dgSetup"
+                  column-definitions="partial_transaction.dgc"
+                  form-name="partial_transaction.perm.form"
+                  app-path="url.appPath"
+                  token-header="tokenHeader"
+                  itm-fmt="dgItemFormatter(panel, r, c, cell)"
+                  @*sel-changing="dgSelectionChanging(s,e)"*@>
+    </grid-wrapper>
+
+    <div>
+        <p class="loading-status pull-left" style="margin-left:5px;" ng-if="loadingStatus">
+            <span class="glyphicon glyphicon-refresh glyphicon-refresh-animate"></span>
+            <span style="margin-left:5px;" ng-bind="loadingStatus"></span>
+        </p>
+    </div>
+</div>
+<br />
+
+
+

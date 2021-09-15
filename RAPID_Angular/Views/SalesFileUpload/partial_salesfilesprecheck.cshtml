@@ -1,0 +1,17 @@
+﻿@using RAPID_Angular.Resources
+<div ng-app="app" ng-controller="appCtrlSalesUploadPreCheckUpload">
+    <div id="info" class="row" style="padding-right:7px">
+        <div class="col-sm-12" style="margin-left:9px;font-size:14px;">
+            <!--Information -->
+            <div style="float:left;">
+                <span>@Resource.info_SalesFilesPrecheck</span>
+            </div>
+
+            <!-- Paging -->
+            @Html.Partial("../Shared/__Paging")
+        </div>
+    </div>
+    <div style="font-size:12px">
+        @Html.Partial("partial_precheck_upload")
+    </div>
+</div>

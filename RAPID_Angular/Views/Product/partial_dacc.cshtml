@@ -1,0 +1,150 @@
+﻿@using RAPID_Angular.Resources
+
+<!-- For SLM ONLY  -->
+<style>
+    #dacc .row {
+        padding-left: 9px;
+    }
+
+    #dacc .col-sm-1, .col-sm-2, .col-sm-3, .col-sm-4, .col-sm-5, .col-sm-6,
+    .col-sm-7, .col-sm-8, .col-sm-9, .col-sm-10, .col-sm-11, .col-sm-12 {
+        padding-left: 7px;
+    }
+</style>
+
+<div ng-app="app" ng-controller="appCtrlProductDACC_SLM" id="dacc">
+    <!--line header-->
+    <div class="line-header">
+        <span>@Resource.lbl_ProductDACCDetails</span>
+    </div>
+    <div>
+
+        <div class="row">
+            <div class="col-sm-9"></div>
+            <div class="col-sm-3">
+                <div class="pull-right" style="width:125px;">
+                    <div class="btn-group-justified" role="group" id="cc_btn_grp">
+                        <div id="btn_confirm" class="btn-group" role="group">
+                            <button type="button" class="btn btn-xs" ng-disabled="!isEnabled.confirm" ng-click="onClickConfirm()">
+                                @Resource.btn_Confirm
+                            </button>
+                        </div>
+                        <div id="btn_cancel" class="btn-group" role="group">
+                            <button type="button" class="btn btn-xs" ng-disabled="!isEnabled.cancel" ng-click="onClickCancel()">
+                                @Resource.btn_Cancel
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- row 1 -->
+        <div class="row">
+            <div class="col-sm-3">
+                <span class="form-caption">@Resource.lbl_OFS_Seg1</span>
+            </div>
+            <div class="col-sm-3">
+                <input class="form-control2"
+                       autocomplete="off"
+                       ng-model="dacc.Seg1"
+                       ng-model-options="{debounce: 200}"
+                       ng-disabled="!partial_dacc.perm.u" />
+            </div>
+            <div class="col-sm-6">
+            </div>
+        </div>
+
+        <!-- row 2 -->
+        <div class="row">
+            <div class="col-sm-3">
+                <span class="form-caption">@Resource.lbl_OFS_Seg1_PA</span>
+            </div>
+            <div class="col-sm-3">
+                <input class="form-control2"
+                       autocomplete="off"
+                       ng-model="dacc.Seg1_PA"
+                       ng-model-options="{debounce: 200}"
+                       ng-disabled="!partial_dacc.perm.u" />
+            </div>
+            <div class="col-sm-6">
+            </div>
+        </div>
+
+        <!-- row 3 -->
+        <div class="row">
+            <div class="col-sm-3">
+                <span class="form-caption">@Resource.lbl_OFS_Seg1_Tabarru</span>
+            </div>
+            <div class="col-sm-3">
+                <input class="form-control2"
+                       autocomplete="off"
+                       ng-model="dacc.Seg1_Tabarru"
+                       ng-model-options="{debounce: 200}"
+                       ng-disabled="!partial_dacc.perm.u" />
+            </div>
+            <div class="col-sm-6">
+            </div>
+        </div>
+
+        <!-- row 4 -->
+        <div class="row">
+            <div class="col-sm-3">
+                <span class="form-caption">@Resource.lbl_OFS_Seg1_SharedHolder</span>
+            </div>
+            <div class="col-sm-3">
+                <input class="form-control2"
+                       autocomplete="off"
+                       ng-model="dacc.Seg1_SharedHolder"
+                       ng-model-options="{debounce: 200}"
+                       ng-disabled="!partial_dacc.perm.u" />
+            </div>
+            <div class="col-sm-6">
+            </div>
+        </div>
+
+        <!-- row 5 -->
+        <div class="row">
+            <div class="col-sm-3">
+                <span class="form-caption">@Resource.lbl_OFS_Seg5</span>
+            </div>
+            <div class="col-sm-3">
+                <input class="form-control2"
+                       autocomplete="off"
+                       ng-model="dacc.Seg5"
+                       ng-model-options="{debounce: 200}"
+                       ng-disabled="!partial_dacc.perm.u" />
+            </div>
+            <div class="col-sm-6">
+            </div>
+        </div>
+
+        <!-- row 6 -->
+        <div class="row">
+            <div class="col-sm-3">
+                <span class="form-caption">@Resource.lbl_OFS_Seg8</span>
+            </div>
+            <div class="col-sm-3">
+                <input class="form-control2"
+                       autocomplete="off"
+                       ng-model="dacc.Seg8"
+                       ng-model-options="{debounce: 200}"
+                       ng-disabled="!partial_dacc.perm.u" />
+            </div>
+            <div class="col-sm-6">
+            </div>
+        </div>
+
+        <br />
+        <br />
+        <br />
+        <br />
+        <br />
+        <br />
+    </div>
+
+
+</div>
+
+
+

@@ -1,0 +1,102 @@
+﻿
+@using RAPID_Angular.Resources
+@using RAPID_Angular.Helper
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <style>
+        .hr-cls {
+            margin:5px -7px 5px 0px;
+            height: 0px;
+            border: none;
+            border-top: 1px solid rgba(0,0,0,0.2);
+        }
+        .th-c-cls {
+            text-decoration: underline; 
+            text-align:center;
+            padding-bottom: 3px;
+        }
+         .th-cls {
+            text-decoration: underline;
+            padding-bottom: 3px; 
+        }
+    </style>
+</head>
+<body>
+    <form class="modal-content" style="width:900px;  font-size:12px;">
+        <div class="modal-header">
+            <span>
+               @Resource.str_ScaleOfIndemnity {{Selected.ClaimDesc_}} 
+            </span>
+            <button type="button" tabindex="-1" class="close" ng-click="onClickCancel_Indemnity(s,e)" >&times;</button>
+        </div>
+        <div class="modal-body">
+            <div class="container" style="padding-right:0px;">
+                <div class="task-panel" 
+                     ng-style="{height : ( heightIndemnityList() + 'px' ) }"
+                     style="overflow-y: auto; margin-bottom:5px; margin-top:5px;">
+                    <div ng-repeat="y in indemnity_grp">
+                        <div>
+                            <table style="width:100%">
+                                <colgroup>
+                                    <col style="width: 60%;">
+                                    <col style="width: 25%;">
+                                    <col style="width: 15%;">
+                                </colgroup>
+                                <thead>
+                                    <tr style="vertical-align:top">
+                                        <th class="th-cls">{{y.Order}}.&nbsp;&nbsp;{{y.Group}}</th>
+                                        <th class="th-c-cls">@Resource.dgc_SumCoveredPercentage</th>
+                                        <th class="th-c-cls">@Resource.dgc_Selected</th>
+                                    </tr>
+                                </thead>
+                                 <tbody>
+                                     <tr ng-repeat="x in y.Items" style="vertical-align:top">
+                                         <td>{{x.SubItemDesc}}</td>
+                                         <td align="center">{{x.Amount}}%</td>
+                                         <td align="center">
+                                            <input type="checkbox"
+                                                   ng-model="x.IsSelected"
+                                                   ng-disabled="!perm.u"  />
+                                         </td>
+                                     </tr>
+                                 </tbody>
+                            </table>
+                        </div>
+                        <hr class="hr-cls"  />
+                    </div>
+                </div>
+                <span class="pull-right" style="font-weight:bold;padding-bottom:3px;padding-top:3px">
+                    @Resource.lbl_TotalSumCoveredPercentage&nbsp;{{totalSum_Indemnity()}}%
+                </span>
+            </div>
+        </div>
+        <!--Footer -->
+        <div class="modal-footer">
+            <div class="row">
+                <div class="col-sm-10">
+                  
+                </div>
+                <div class="col-sm-2">
+                    <div class="btn-group-justified" role="group" id="cc_btn_grp">
+                        <div id="btn_confirm" class="btn-group" role="group">
+                            <button type="button" class="btn btn-xs" ng-click="onClickConfirm_Indemnity(s,e)" >
+                                @Resource.btn_Confirm
+                            </button>
+                        </div>
+                        <div id="btn_cancel" class="btn-group" role="group">
+                            <button type="button" class="btn btn-xs" ng-click="onClickCancel_Indemnity(s,e)" >
+                                @Resource.btn_Cancel
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </form>
+</body>
+</html>
+
+
+

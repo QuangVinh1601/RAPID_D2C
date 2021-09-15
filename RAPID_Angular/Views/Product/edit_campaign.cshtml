@@ -1,0 +1,138 @@
+﻿
+
+@using RAPID_Angular.Resources
+@using RAPID_Angular.Helper
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <style>
+
+
+    </style>
+</head>
+<body>
+    <form class="modal-content" style="width:800px;  font-size:12px;">
+        <div class="modal-header">
+            <span>
+                {{ isCreateMode() ? "@Resource.msg_title_Insert_CampaignCode" : "@Resource.msg_title_Update_CampaignCode" }}
+            </span>
+            <button type="button" tabindex="-1" class="close" ng-click="onClickCancel(s,e)" ng-disabled="isCopyMode">&times;</button>
+        </div>
+        <div class="modal-body">
+            <div class="container" style="padding-right:0px">
+
+                <div class="row">
+                    {{ isCreateMode() ? "@Resource.lbl_AddNewRecord" : "@Resource.lbl_EditRecord" }}
+                </div>
+
+                <!-- row 1 -->
+                <div class="row">
+                    <div class="col-sm-2">
+                        <span class="form-caption">@Resource.lbl_CampaignCode</span>
+                    </div>
+                    <div class="col-sm-4" >
+                        <input class="form-control2"
+                               autocomplete="off"
+                               ng-model="SubSelected.CampaignCode"
+                               ng-model-options="{debounce: 200}"
+                               ng-disabled="!partial_campaign.perm.u" />
+                    </div>
+                    <div class="col-sm-2">
+                        <span class="form-caption">@Resource.lbl_CampaignName </span>
+                    </div>
+                    <div class="col-sm-4">
+                        <input class="form-control2"
+                               autocomplete="off"
+                               ng-model="SubSelected.CampaignName"
+                               ng-model-options="{debounce: 200}"
+                               ng-disabled="!partial_campaign.perm.u" />
+                    </div>
+                </div>
+
+                <!-- row 2 -->
+                <div class="row">
+                    <div class="col-sm-2">
+                        <span class="form-caption">@Resource.lbl_StartDate </span>
+                    </div>
+                    <div class="col-sm-4">
+                        <date-input-popup model="SubSelected.StartDate"
+                                          date-format="@ValueFormat.ShortDate"
+                                          time-zone="@ValueFormat.TimeZone"
+                                          enabled="partial_campaign.perm.u"
+                                          show-button-bar="true"
+                                          allow-null="false"
+                                          close-text="@Resource.btn_Close"
+                                          clear-text="@Resource.btn_Clear"
+                                          current-text="@Resource.btn_Today" />
+                    </div>
+                    <div class="col-sm-2">
+                        <span class="form-caption">@Resource.lbl_EndDate </span>
+                    </div>
+                    <div class="col-sm-4">
+                        <date-input-popup model="SubSelected.EndDate"
+                                          date-format="@ValueFormat.ShortDate"
+                                          time-zone="@ValueFormat.TimeZone"
+                                          enabled="partial_campaign.perm.u"
+                                          show-button-bar="true"
+                                          allow-null="true"
+                                          close-text="@Resource.btn_Close"
+                                          clear-text="@Resource.btn_Clear"
+                                          current-text="@Resource.btn_Today" />
+                    </div>
+                </div>
+
+                <!-- row 3 -->
+                <div class="row">
+                    <div class="col-sm-2">
+                        <span class="form-caption">@Resource.lbl_Status </span>
+                    </div>
+                    <div class="col-sm-4">
+                        <select class="form-control2"
+                                ng-disabled="!partial_campaign.perm.u"
+                                ng-model="SubSelected.Status"
+                                ng-options="x.value as x.value for x in lov_campaignstatus">
+                        </select>
+                    </div>
+                    <div class="col-sm-2">
+                        <span class="form-caption">@Resource.lbl_DataSourceCode </span>
+                    </div>
+                    <div class="col-sm-4">
+                        <!-- 1.9.4.0 (BugFix)-->
+                        <input class="form-control2"
+                               autocomplete="off"
+                               ng-model="SubSelected.DataSourceCode"
+                               ng-model-options="{debounce: 200}"
+                               ng-disabled="!partial_campaign.perm.u" />
+                    </div>
+                </div>
+
+
+            </div>
+        </div>
+        <!--Footer -->
+        <div class="modal-footer">
+            <div class="row">
+                <div class="col-sm-10">
+
+                </div>
+                <div class="col-sm-2">
+                    <div class="btn-group-justified" role="group" id="cc_btn_grp">
+                        <div class="btn-group" role="group">
+                            <button type="button" class="btn btn-xs" ng-click="onClickConfirm(s,e)" ng-disabled="!partial_campaign.perm.u">
+                                @Resource.btn_Confirm
+                            </button>
+                        </div>
+                        <div class="btn-group" role="group">
+                            <button type="button" class="btn btn-xs" ng-click="onClickCancel(s,e)" ng-disabled="isCopyMode">
+                                @Resource.btn_Cancel
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </form>
+</body>
+</html>
+

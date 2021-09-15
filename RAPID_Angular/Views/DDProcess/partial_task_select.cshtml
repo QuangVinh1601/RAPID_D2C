@@ -1,0 +1,108 @@
+﻿@using RAPID_Angular.Resources
+@using RAPID_Angular.Helper
+
+
+
+<div class="task-panel">
+    <div >
+         @*body*@ 
+        <div class="task-panel-body">
+
+            <div class="line-header">
+                <span>@Resource.lbl_DDProcess_ImportExport</span>
+            </div>
+            <div class="row">
+                <div class="col-sm-1" style="width:4.1667%;"></div>
+                <div class="col-sm-8">
+                    <span class="form-caption">@Resource.lbl_SelectProcess_Type_Method </span>
+                </div>
+            </div>
+            <br />
+            <br />
+
+            @*Process Type*@
+            <div class="row task-row">
+                <div class="col-sm-4">
+                    <span class="form-caption caption-right">@Resource.lbl_ProcessType </span>
+                </div>
+                <div class="col-sm-5">
+                    <select class="form-control2"
+                            ng-change="onChangeProcessType()"
+                            ng-model="event.processType"
+                            ng-disabled="!perm.u || isRunning"
+                            ng-options="x.value as x.value for x in lov_processtype"></select>
+                </div>
+                <div class="col-sm-3">
+
+                </div>
+            </div>
+
+
+            @*Processing Method*@
+            <div class="row task-row">
+                <div class="col-sm-4">
+                    <span class="form-caption caption-right">@Resource.lbl_ProcessingMethod </span>
+                </div>
+                <div class="col-sm-5">
+                    <select class="form-control2"
+                            @*ng-change="onChangeProcessType()"*@
+                            ng-model="event.processingMethod"
+                            ng-disabled="!perm.u || isRunning"
+                            ng-options="x.value as x.value for x in lov_processingmethod"></select>
+                </div>
+                <div class="col-sm-3">
+
+                </div>
+            </div>
+
+            @*File Name*@
+            @*2.1.5.0 (2021-8-19)  Add Accept File Type*@
+            <div class="row task-row">
+                <div class="col-sm-4">
+                    <span class="form-caption caption-right">@Resource.lbl_FileName </span>
+                </div>
+                <div class="col-sm-7">
+                    <div class="input-group">
+                        <input type="text"
+                               class="file-browser-txt"
+                               ng-model="files[0].name"
+                               readonly
+                               ng-disabled="!perm.u || !isProcessType(event.processType, 'IDX_PROCESSTYPE_IMPORTDDAFILE') || isRunning">
+                        <label class="input-group-btn">
+                            <span class="btn btn-xs file-browser-btn"
+                                  ng-disabled="!perm.u || !isProcessType(event.processType, 'IDX_PROCESSTYPE_IMPORTDDAFILE') || isRunning">
+                                @Resource.btn_BrowseFile
+                                <input type="file"
+                                       id="file-input"
+                                       style="display:none;"
+                                       accept="@ViewBag.AcceptFileType"
+                                       ng-disabled="!perm.u || !isProcessType(event.processType, 'IDX_PROCESSTYPE_IMPORTDDAFILE') || isRunning"
+                                       onchange="angular.element(this).scope().onSelectFile(this)">
+                            </span>
+                        </label>
+                    </div>
+                </div>
+                <div class="col-sm-1">
+                </div>
+            </div>
+
+
+
+        </div>
+
+        @*footer*@
+        <div class="task-panel-footer">
+            <div class="row">
+                <div class="col-sm-9">
+
+                </div>
+                <div class="col-sm-3">
+                    <button type="button" class="btn btn-xs task-run-btn" ng-click="onClickRun(s,e)" ng-disabled="!perm.u || !event.processType || !event.processingMethod || isRunning">
+                        @Resource.btn_Run
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>

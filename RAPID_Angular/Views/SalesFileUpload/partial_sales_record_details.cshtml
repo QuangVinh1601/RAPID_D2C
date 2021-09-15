@@ -1,0 +1,71 @@
+﻿@using RAPID_Angular.Resources
+@using RAPID_Angular.Helper
+
+<style>
+    #sfu_details .row {
+        padding-left: 9px;
+        /*line-height: normal;*/
+    }
+</style>
+
+  @*This is D2C Customize Version*@ 
+<div id="sfu_details" ng-class="{ 'pointer-disabled':  isZeroRecord() }">
+    <div class="row">
+        <div class="col-sm-12">
+            <div class="line-header">
+                <span>@Resource.lbl_SalesRecordDetails</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="row" style="margin-bottom:0px;">
+        <div class="col-sm-2">
+            <span class="form-caption">@Resource.lbl_ErrorMessage</span>
+        </div>
+        <div class="col-sm-7">
+            <span class="form-control2 text-danger">{{showErrorReason()}}</span>
+        </div>
+        <div class="col-sm-3">
+            <div class="pull-right" style="width:125px;">
+                <div class="btn-group-justified" role="group" id="cc_btn_grp">
+                    <div id="btn_confirm" class="btn-group" role="group">
+                        <button type="button" class="btn btn-xs" ng-disabled="!isEnabled.confirm || $root.isConfirmShowAllUsers" ng-click="onClickConfirm()">
+                            @Resource.btn_Confirm
+                        </button>
+                    </div>
+                    <div id="btn_cancel" class="btn-group" role="group">
+                        <button type="button" class="btn btn-xs" ng-disabled="!isEnabled.cancel|| $root.isConfirmShowAllUsers" ng-click="onClickCancel()">
+                            @Resource.btn_Cancel
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-sm-2"><span class="form-caption">@Resource.lbl_SeqNo </span> </div>
+        <div class="col-sm-2" style="width:19.1667%"><span class="form-control2" ng-bind="Selected.SequenceNo"></span></div>
+        
+        <div class="col-sm-1" style="width:10.833%"><span class="form-caption">@Resource.lbl_RecordType</span></div>
+        <div class="col-sm-1" style="width:14.167%"><span class="form-control2" ng-bind="Selected.RecordType" ng-style="{color: (getColor(Selected.RecordTypeId)) }"> </span></div>
+        <div class="col-sm-1"><span class="form-caption">@Resource.lbl_SalesOrderDate</span></div>
+        <div class="col-sm-1" style="width:10.000%"><span class="form-control2" ng-bind="Selected.SalesOrderDate | date: '@ValueFormat.AngularShortDate'  : '@ValueFormat.TimeZone'"> </span></div>
+       
+        <div class="col-sm-1" style="width:10.833%"><span class="form-caption">@Resource.lbl_TMCode</span></div>
+        <div class="col-sm-1" style="width:10.0%"><span class="form-control2" ng-bind="Selected.TMCode"> </span></div>
+    </div>
+
+    <div class="row">
+        <div class="col-sm-2"><span class="form-caption">@Resource.lbl_TSRName </span> </div>
+        <div class="col-sm-2" style="width:19.1667%"><span class="form-control2" ng-bind="Selected.TSRName"></span></div>
+
+        <div class="col-sm-1" style="width:10.833%"><span class="form-caption">@Resource.lbl_SupervisorName</span></div>
+        <div class="col-sm-3" style="width:32.500%"><span class="form-control2" ng-bind="Selected.SupervisorName"> </span></div>
+        
+        <div class="col-sm-1" style="width:10.833%"><span class="form-caption">@Resource.lbl_SupervisorCode</span></div>
+        <div class="col-sm-1" style="width:10.000%"><span class="form-control2" ng-bind="Selected.SupervisorCode"> </span></div>
+    </div>
+
+</div>
+

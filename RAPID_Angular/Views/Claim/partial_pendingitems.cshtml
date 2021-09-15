@@ -1,0 +1,69 @@
+﻿@using RAPID_Angular.Helper
+@using RAPID_Angular.Resources
+<style>
+      /*#claim_pendingitems .row {
+        padding-left: 10px;
+    }*/
+</style>
+<div ng-app="app" ng-controller="appCtrlClaimPendingItems" ng-class="{ 'pointer-disabled':  isZeroRecord() }">
+
+    @Html.Partial("partial_claimcase")
+
+    <div id="claim_pendingitems">
+        <!--line header-->
+        <div class="line-header">
+            <span>@Resource.lbl_PendingItemDetails</span>
+        </div>
+
+
+        <!-- datagrid -->
+        <grid-wrapper time-zone="@ValueFormat.TimeZone"
+                      context-menu="mnu_pi"
+                      menu-itm-fmt="menuItemFormatter(row)"
+                      items="cvPendingItems"
+                      ctrl-name="dgPendingItems"
+                      dg-setup="dgSetup"
+                      column-definitions="partial_pi.dgc"
+                      form-name="partial_pi.perm.form"
+                      app-path="url.appPath"
+                      token-header="tokenHeader"
+                      dbl-click="dgDblClick(s, e)"
+                      itm-fmt="dgItemFormatter(panel, r, c, cell)">
+        </grid-wrapper>
+
+
+        <!-- Add New Button -->
+        <div>
+            <p class="loading-status pull-left" style="margin-left:5px;" ng-if="loadingStatus">
+                <span class="glyphicon glyphicon-refresh glyphicon-refresh-animate"></span>
+                <span style="margin-left:5px;" ng-bind="loadingStatus"></span>
+            </p>
+            <div class="pull-right add-btn-width">
+                <button class="btn btn-xs btn-block" ng-click="onClickAddNew()" ng-disabled="!partial_pi.perm.c">
+                    @Resource.btn_AddNew
+                </button>
+            </div>
+        </div>
+
+        <!--Edit Form-->
+        <wj-popup show-trigger="None"
+                  control="edit_pendingitems"
+                  hide-trigger="None"
+                  fade-in="false"
+                  fade-out="false">
+            <ng-include src="'@Url.Content("~/Claim/LoadPartialView?form=edit_pendingitems")'"></ng-include>
+        </wj-popup>
+
+        <!-- Context Menu -->
+        <wj-menu id="mnu_pi"
+                 ng-show="false"
+                 display-member-path="header"
+                 item-clicked="onClickContextMenu(s, e)">
+        </wj-menu>
+
+    </div>
+  
+
+</div>
+<br />
+<br />

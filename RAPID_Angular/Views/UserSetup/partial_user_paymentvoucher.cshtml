@@ -1,0 +1,102 @@
+﻿
+@using RAPID_Angular.Resources
+@using RAPID_Angular.Helper
+
+<style>
+   
+</style>
+
+
+<div id="payment_voucher" ng-app="app" ng-controller="appCtrlUserSetup_User_PaymentVoucher">
+
+ 
+    <div class="row" style="margin-top:10px;margin-bottom:0px;">
+        <div class="col-sm-9">
+        </div>
+        <div class="col-sm-3">
+            <div class="pull-right" style="width:125px;" >
+                <div class="btn-group-justified" role="group" id="cc_btn_grp">
+                    <div id="btn_confirm" class="btn-group" role="group">
+                        <button type="button" class="btn btn-xs" ng-disabled="!isEnabled.confirm" ng-click="onClickConfirm()">
+                            @Resource.btn_Confirm
+                        </button>
+                    </div>
+                    <div id="btn_cancel" class="btn-group" role="group">
+                        <button type="button" class="btn btn-xs" ng-disabled="!isEnabled.cancel" ng-click="onClickCancel()">
+                            @Resource.btn_Cancel
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+    <div class="row">
+            <div class="col-sm-6" style="padding-right:7px;" >
+                <div class="line-header">
+                    <span>@Resource.lbl_ConventionalDetails</span>
+                </div>
+                <div class="row" style="padding-left:7px;">
+                    <div class="col-sm-2">
+                        <span class="form-control2">@Resource.lbl_Creation </span>
+                    </div>
+                    <div class="col-sm-1">
+                        <input type="checkbox" 
+                               ng-change="enterEditMode()"
+                               ng-model="ca.Creation_CONV" 
+                               ng-disabled="!perm.u" />
+                    </div>
+                    <div class="col-sm-2">
+                        <span class="form-control2">@Resource.lbl_Approval </span>
+                    </div>
+                    <div class="col-sm-1">
+                        <input type="checkbox"
+                               ng-change="enterEditMode()" 
+                               ng-model="ca.Approval_CONV" 
+                               ng-disabled="!perm.u" />
+                    </div>
+                </div>
+
+                @Html.Partial("partial_user_paymentvoucher_conventional")
+               
+            </div>
+
+            <div class="col-sm-6" style="padding-left:14px;">
+                <div class="line-header">
+                    <span>@Resource.lbl_TakafulDetails</span>
+                </div>
+                <div class="row" style="padding-left:7px;">
+                    <div class="col-sm-2">
+                        <span class="form-control2">@Resource.lbl_Creation </span>
+                    </div>
+                    <div class="col-sm-1">
+                        <input type="checkbox" 
+                               ng-change="enterEditMode()"
+                               ng-model="ca.Creation_TAK" 
+                               ng-disabled="!perm.u" />
+                    </div>
+                    <div class="col-sm-2">
+                        <span class="form-control2">@Resource.lbl_Approval </span>
+                    </div>
+                    <div class="col-sm-1">
+                        <input type="checkbox" 
+                               ng-change="enterEditMode()"
+                               ng-model="ca.Approval_TAK" 
+                               ng-disabled="!perm.u" />
+                    </div>
+                </div>
+
+                @Html.Partial("partial_user_paymentvoucher_takaful")
+
+
+            </div>
+        </div>
+
+
+
+
+ 
+
+</div>

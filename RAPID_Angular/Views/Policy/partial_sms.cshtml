@@ -1,0 +1,116 @@
+﻿
+@using RAPID_Angular.Resources
+@using RAPID_Angular.Helper
+
+<style>
+    #policy_sms .col-sm-1, .col-sm-2, .col-sm-3, .col-sm-4, .col-sm-5, .col-sm-6,
+    .col-sm-7, .col-sm-8, .col-sm-9, .col-sm-10, .col-sm-11, .col-sm-12 {
+        padding-left: 7px;
+    }
+
+     #policy_sms .row {
+        padding-left: 9px;
+    }
+   
+      /*.btn-padding-sms {
+          padding: 5px 5px;
+          font-size: 12px;
+          line-height: 1.5;
+          border-radius: 3px;
+    }*/
+
+</style>
+
+
+<div id="policy_sms" ng-app="app" ng-controller="appCtrlPolicySMS" ng-class="{ 'pointer-disabled':  isZeroRecord() }">
+
+
+    <div class="row">
+        <div class="col-sm-12">
+            <div class="line-header">
+                <span>@Resource.lbl_SendSMSDetails</span>
+            </div>
+        </div>
+    </div>
+
+    <div>
+
+        
+        <br />
+
+        @*row 1*@
+        <div class="row">
+            <div class="col-sm-2">
+                <span class="form-caption">@Resource.lbl_PolicyHolderName </span>
+            </div>
+            <div class="col-sm-10">
+                <span class="form-control2" ng-bind="sms.PolicyHolderName"> </span>
+            </div>
+        </div>
+
+        @*row 2*@
+        <div class="row">
+            <div class="col-sm-2">
+                <span class="form-caption">@Resource.lbl_CellPhoneNo </span>
+            </div>
+            <div class="col-sm-10">
+                <span class="form-control2" ng-bind="sms.CellPhoneNo"> </span>
+            </div>
+        </div>
+
+        @*row 3*@
+        <div class="row" >
+            <div class="col-sm-2">
+                <span class="form-caption">@Resource.lbl_SMSType </span>
+            </div>
+            <div class="col-sm-3">
+                <select class="form-control2"
+                        ng-disabled="!perm.u || loadingStatus"
+                        ng-model="sel_sms"
+                        ng-options="x as x.value for x in lov_smstype"></select>
+            </div>
+            <div class="col-sm-2">
+                <button type="button" 
+                        class="btn btn-padding btn-success" 
+                        ng-click="onSendSMS()" 
+                        ng-disabled="!perm.u || !sel_sms || loadingStatus || !sms.CellPhoneNo">
+                    <i class="fa fa-comment" style="padding-right: 3px; font-size: 1em;"></i>
+                    @Resource.btn_SendSMS
+                </button>
+            </div>
+        </div>
+
+        <br />
+        <br />
+        <br />
+        <br />
+        <br />
+        <br />
+        <br />
+        <br />
+        <br />
+        <br />
+        <br />
+        <br />
+        <br />
+        <br />
+        <br />
+        <!-- Add New Button -->
+        <div>
+            <p class="loading-status pull-left" style="margin-left:5px;" ng-if="loadingStatus">
+                <span class="glyphicon glyphicon-refresh glyphicon-refresh-animate"></span>
+                <span style="margin-left:5px;" ng-bind="loadingStatus"></span>
+            </p>
+          
+        </div>
+        <br />
+        <br />
+    </div>
+
+</div>
+
+
+
+
+
+  

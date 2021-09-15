@@ -1,0 +1,124 @@
+﻿
+@using RAPID_Angular.Resources
+@using RAPID_Angular.Helper
+
+<style>
+   
+</style>
+ @*This is D2C Version*@  
+<div>
+    
+
+    <div class="line-header">
+        <span>@Resource.lbl_PaymentDetails</span>
+    </div>
+
+    <!--row 1-->
+    <div class="row">
+        <div class="col-sm-2">
+        </div>
+        <div class="col-sm-8">
+    
+        </div>
+
+        <div class="col-sm-2">
+            <div class="pull-right" style="width:125px;">
+                <div class="btn-group-justified" role="group" id="cc_btn_grp">
+                    <div id="btn_confirm" class="btn-group" role="group">
+                        <button type="button" class="btn btn-xs" ng-disabled="!isEnabled.confirm" ng-click="onClickConfirm()">
+                            @Resource.btn_Confirm
+                        </button>
+                    </div>
+                    <div id="btn_cancel" class="btn-group" role="group">
+                        <button type="button" class="btn btn-xs" ng-disabled="!isEnabled.cancel" ng-click="onClickCancel()">
+                            @Resource.btn_Cancel
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- row 2 -->
+    <div class="row">
+        <div class="col-sm-2">
+            <span class="form-caption">@Resource.lbl_ClaimPaymentType </span>
+        </div>
+        <div class="col-sm-3">
+            <select class="form-control2"
+                    ng-model="ClaimPayment.ClaimPaymentType"
+                    ng-disabled="!perm.u || isReadOnly()"
+                    ng-options="x.value as x.value for x in lov_claimpaymenttype"></select>
+        </div>
+        <div class="col-sm-2">
+            <span class="form-caption">@Resource.lbl_PaymentMedia </span>
+        </div>
+        <div class="col-sm-3">
+            <select class="form-control2"
+                    ng-model="ClaimPayment.PaymentMedia"
+                    ng-disabled="!perm.u || isReadOnly()"
+                    ng-options="x.value as x.value for x in lov_claimpaymentmedia"></select>
+        </div>
+    </div>
+
+
+    <!-- row 3 -->
+    <div class="row">
+        <div class="col-sm-2">
+            <span class="form-caption">@Resource.lbl_PaymentDate </span>
+        </div>
+        <div class="col-sm-3">
+            <date-input-popup model="ClaimPayment.PaymentDate"
+                              date-format="@ValueFormat.ShortDate"
+                              time-zone="@ValueFormat.TimeZone"
+                              enabled="perm.u && !isReadOnly()"
+                              scroll-to-bottom="true"
+                              show-button-bar="true"
+                              allow-null="false"
+                              close-text="@Resource.btn_Close"
+                              clear-text="@Resource.btn_Clear"
+                              current-text="@Resource.btn_Today" />
+        </div>
+        <div class="col-sm-2">
+            <span class="form-caption">@Resource.lbl_PaymentStatus </span>
+        </div>
+        <div class="col-sm-3">
+            <select class="form-control2"
+                    ng-model="ClaimPayment.AssessmentStatus"
+                    ng-disabled="!perm.u || isReadOnly()"
+                    ng-options="x.value as x.value for x in lov_claimpaymentstatus"></select>
+        </div>
+    </div>
+
+
+    <!--row 4-->
+    <div class="row">
+        <div class="col-sm-2">
+            <span class="form-caption">@Resource.lbl_Amount </span>
+        </div>
+        <div class="col-sm-3">
+            <span class="form-control2" ng-bind="ClaimPayment.FinalAmountPayable || 0.00 | currency : @ValueFormat.AngularCurrency"> </span>
+        </div>
+
+    </div>
+
+    <!--row 5-->
+    <div class="row">
+        <div class="col-sm-2">
+            <span class="form-caption">@Resource.lbl_Comments </span>
+        </div>
+        <div class="col-sm-8">
+            <textarea rows="4"
+                      class="form-control2"
+                      ng-model="ClaimPayment.Remarks"
+                      ng-disabled="!perm.u || isReadOnly()"></textarea>
+        </div>
+
+    </div>
+
+
+    <br />
+    <br />
+    <br />
+</div>
+

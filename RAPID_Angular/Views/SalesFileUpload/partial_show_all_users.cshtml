@@ -1,0 +1,83 @@
+﻿
+@using RAPID_Angular.Resources
+@using RAPID_Angular.Helper
+<style>
+    #show-all-users .row {
+        padding-left: 9px;
+        margin-top: 1px;
+        margin-bottom: 1px;
+        margin-right: 0px;
+    }
+</style>
+
+<div id="show-all-users" ng-if="!deleteMode">
+    <div class="row">
+
+        <div class="col-sm-5">
+            <div class="row">
+                <div class="col-sm-12" style="padding-top:2px;">
+                    <span>
+                        @Resource.lbl_ShowAllOtherSalesRecords &nbsp;
+                    </span>
+                    <input id="show-all-users"
+                           type="checkbox"
+                           style="margin-top:2px;"
+                           ng-disabled="!perm.u || lockScreen"
+                           ng-change="onClickShowAllUsers()"
+                           ng-model="$root.showAllUsers" />
+                    <span ng-if="$root.showAllUsers && $root.isConfirmShowAllUsers">
+                        &nbsp;&nbsp;&nbsp;@Resource.str_SalesStagingTableReadOnly
+                    </span>
+
+                   
+                </div>
+            </div>
+        </div>
+
+        <div class="col-sm-7">
+            <!--Transfer Records -->
+            <div class="row" ng-if="$root.showAllUsers && $root.isConfirmShowAllUsers && !deleteMode">
+                <div class="col-sm-4" style="padding-top:2px;">
+                    <span >
+                        @Resource.lbl_TransferRecFrom
+                    </span>
+                </div>
+                <div class="col-sm-6">
+                    <select class="form-control2"
+                            ng-model="transfer.user_id"
+                            ng-disabled="!perm.u">
+                        <option ng-repeat="x in transfer.lst_sfu_users track by x.user_id" value="{{x.user_id}}">{{x.desc}}</option>
+                    </select>
+                </div>
+                <div class="col-sm-2">
+                    <button type="button"
+                            class="btn btn-xs"
+                            ng-disabled="!perm.u || !transfer.user_id"
+                            ng-click="onConfirmTransfer()">
+                        @Resource.btn_Confirm
+                    </button>
+                </div>
+            </div>
+            <!-- Delete Records-->
+            <div class="row" 
+                 ng-if="!deleteMode && perm.d && !($root.showAllUsers && $root.isConfirmShowAllUsers)">
+                <div class="col-sm-8">
+
+                </div>
+                <div class="col-sm-4"
+                     uib-tooltip-template="'tooltip_delete_sfu_rec.html'"
+                     tooltip-enable="perm.d && !lockScreen"
+                     tooltip-trigger="focus"
+                     tooltip-placement="top-right">
+                    <div  style="float:right;">
+                        <a style="text-decoration: underline;"
+                           class="red-link"
+                           a-disabled="!perm.d || lockScreen"
+                           ng-click="onDeleteSelectedRecords()">@Resource.btn_DeleteSFURecords</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>

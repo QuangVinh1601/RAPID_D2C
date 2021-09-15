@@ -1,0 +1,457 @@
+﻿using RAPID_Angular.Models;
+using System;
+using System.Collections.Generic;
+using System.Data.Entity.Infrastructure;
+using System.Data.Entity.Core.Objects;
+using System.Linq;
+using System.Web;
+using System.Web.Mvc;
+using System.Diagnostics;
+using RAPID_Angular.Resources;
+using RAPID_Angular.Helper;
+using System.Text;
+using System.Data.Entity;
+using System.Net;
+
+namespace RAPID_Angular.Controllers
+{
+    [Permission(form_name = Permission.Product, form_name2 = Permission.Product_IndividualRate)]
+    public partial class ProductIndividualRateController : RapidBaseController
+    {
+        // 2.1.5.0 (2021-8-25)  Fix Pen Test: APPLICATION ERROR
+        #region "GetData"
+        [ValidateFormToken]
+        public ActionResult GetData(int? coverageOptionId)
+        {
+            try {
+                if (!coverageOptionId.HasValue || coverageOptionId.Value < 0) throw new ArgumentOutOfRangeException();  // 2.1.5.0 (2021-8-25)  Fix Pen Test: APPLICATION ERROR
+
+                var db = new RL2_Entities();
+                ObjectContext objContext = ((IObjectContextAdapter)db).ObjectContext;
+                ObjectQuery<Scr_Product_IndividualRate> query = new ObjectQuery<Scr_Product_IndividualRate>("RL2_Entities.Scr_Product_IndividualRate", objContext);
+                IOrderedQueryable<Scr_Product_IndividualRate> ioq = query.Where(c => c.CoverageOptionId == coverageOptionId)
+                                                                         .OrderBy(c => c.CoverageOption)
+                                                                         .ThenBy(c => c.AgeFrom)
+                                                                         .ThenBy(c => c.AgeTo);
+                return GetQuerySubData(ioq);
+            }
+            catch (Exception ex) {
+                return new HttpStatusCodeResult(HttpStatusCode.BadRequest);  // 2.1.5.0 (2021-8-25)  Fix Pen Test: APPLICATION ERROR
+            }
+           
+        }
+
+
+        #endregion
+
+        #region"LoadDgcInfo"
+        static public List<dgcInfo> LoadDgcInfo()
+        {
+
+            // Default Order
+            List<dgcInfo> dgci = new List<dgcInfo> {
+                new dgcInfo { order=1, header=Resource.dgc_PremiumCoverDuration, binding="PremiumCoverDuration", width="150", readOnly="true"},
+                new dgcInfo { order=2, header=Resource.dgc_IndividualRateType, binding="CoverageOption", width="200", readOnly="true" },
+                new dgcInfo { order=3, header=Resource.dgc_AgeFrom, binding="AgeFrom", width="100", readOnly="true" },
+                new dgcInfo { order=4, header=Resource.dgc_AgeTo, binding="AgeTo", width="100", readOnly="true"},
+                new dgcInfo { order=5, header=Resource.dgc_Premium, binding="Premium", width="100", readOnly="true" , datatype="Number", format="n2"},
+                new dgcInfo { order=6, header=Resource.dgc_TaxAmount, binding="TaxAmount", width="100", readOnly="true" , datatype="Number", format="n2"},
+                //new dgcInfo { order=7, header=Resource.dgc_TaxablePremiumAmount, binding="TaxablePremiumAmount", width="150", readOnly="true" , datatype="Number", format="n2"},         // SLM
+                new dgcInfo { order=7, header=Resource.dgc_Updated, binding="Updated", width="150", readOnly="true", datatype="Date", format=ValueFormat.LongDate},
+                new dgcInfo { order=8, header=Resource.dgc_UpdatedBy, binding="UpdatedBy", width="200", readOnly="true" }
+
+            };
+
+
+            // Customization
+            Customize_LoadDgcInfo(ref dgci);
+
+            // Revise Order and Width based on UserProfile
+            string edit_form = Permission.Product_IndividualRate;
+            SetDgcOrder_Width(ref dgci, edit_form);
+
+
+            // Send Result
+            return dgci.OrderBy(c => c.order).ToList();
+        }
+
+        static partial void Customize_LoadDgcInfo(ref List<dgcInfo> dgci);
+        #endregion
+
+        #region "LoadCxtMenu"
+        static public List<cxtMenu> LoadCxtMenu()
+        {
+            var cxtMenus = new List<cxtMenu>();
+            var perm = SessionManager.LoadLOVPermission(Permission.Product_IndividualRate);
+            if (perm != null) {
+
+
+                // Add New 
+                cxtMenus.Add(new cxtMenu()
+                {
+                    header = Resource.popup_menuAddNew,
+                    action = "addnew",
+                    isAllow = perm.Add.Value
+                });
+                // Edit
+                cxtMenus.Add(new cxtMenu()
+                {
+                    header = Resource.popup_menuEdit,
+                    action = "edit",
+                    isAllow = perm.Edit.Value
+                });
+
+                // Seperator
+                cxtMenus.Add(new cxtMenu() { isSeperator = true });
+
+                // Delete
+                cxtMenus.Add(new cxtMenu()
+                {
+                    header = Resource.popup_menuDelete,
+                    action = "delete",
+                    isAllow = perm.Delete.Value
+                });
+            }
+            return cxtMenus;
+        }
+        #endregion
+
+        // 2.1.5.0 (2021-8-25)  Fix Pen Test: APPLICATION ERROR
+        #region "NewRecord"
+        [ValidateFormToken]
+        public ActionResult NewRecord(int? coverageOptionId)
+        {
+            try {
+                if (!coverageOptionId.HasValue || coverageOptionId.Value < 0) throw new ArgumentOutOfRangeException();  // 2.1.5.0 (2021-8-25)  Fix Pen Test: APPLICATION ERROR
+
+                var db = new RL2_Entities();
+
+                // New Record
+                var rec = new Scr_Product_IndividualRate();
+
+                SetRecordDefaultValue(ref rec);
+
+                rec.CoverageOptionId = coverageOptionId;
+                rec.BenefitLevelId = db.Scr_Product_CoverageOption
+                                       .Where(c => c.CoverageId == coverageOptionId)
+                                       .Select(c => c.BenefitLevelId)
+                                       .FirstOrDefault();
+                rec.PremiumCoverDuration = db.Scr_Product_CoverageOption
+                                             .Where(c => c.CoverageId == coverageOptionId)
+                                             .Select(c => c.PremiumCoverDuration)
+                                             .FirstOrDefault();
+                rec.Premium = 0.0;
+                rec.AgeFrom = 0.0;
+                rec.AgeTo = 0.0;
+
+                // Customize
+                Customize_NewRecord(coverageOptionId.Value, ref rec);
+
+                DoEncryptTextField(rec);   // 2.1.5.0 (2021-9-8)    AppScan Fix: Unencrypted Connection
+
+                // Output Result
+                return new ContentResult { Content = JsonSerialization(rec), ContentType = "application/json" };
+
+            }
+            catch (Exception ex) {
+                return new HttpStatusCodeResult(HttpStatusCode.BadRequest);  // 2.1.5.0 (2021-8-25)  Fix Pen Test: APPLICATION ERROR
+            }
+          
+
+        }
+
+        partial void Customize_NewRecord(int coverageOptionId, ref Scr_Product_IndividualRate rec);
+        #endregion
+
+        #region "AddNew"
+
+        [ValidateFormToken]
+        [SchudulerJobRunning]
+        public ActionResult AddNew(ValidateModel<Scr_Product_IndividualRate, IEnumerable<Options>> data)
+        {
+            DoDecryptTextField(data.rec1);   // 2.1.5.0 (2021-9-8)    AppScan Fix: Unencrypted Connection
+
+            var strErr = new StringBuilder();
+            dynamic selected = null;
+
+
+            bool isOK = ValidateRecord(data.rec1, data.rec2, ref strErr, CRUD.Create);
+            if (isOK) {
+                try {
+
+                    var db = new RL2_Entities();
+
+                    int? product_id = db.Scr_Product_BenefitLevel
+                                        .Where(c => c.BenefitLevelId == data.rec1.BenefitLevelId)
+                                        .Select(c => c.ProductId).FirstOrDefault();
+
+                    db.Scr_Product_IndividualRate.Add(data.rec1);
+                    db.SaveChanges();
+
+
+                    selected = ProductController.GetProduct(product_id, db);  // 2.1.5.0 (2021-9-8)    AppScan Fix: Unencrypted Connection
+
+                }
+                catch (Exception ex) {
+                    strErr.AppendLine(ParseException(ex, GetMethodName()));
+                    isOK = false;
+                }
+            }
+
+
+            // Output Result 
+            dynamic result = new
+            {
+                isOK = isOK,
+                selected = selected
+            };
+            if (!isOK) {
+
+                // --------------------------------------------------------------------
+                dynamic dlg = new
+                {
+                    title = Resource.msg_title_Insert_IndividualRate,
+                    icon = "error",
+                    content = TextToHtml(strErr.ToString()),
+                    button1 = Resource.btn_OK
+                };
+                result = TypeMerger.Merger.Merge(result, dlg);
+
+            }
+            return new ContentResult { Content = JsonSerialization(result), ContentType = "application/json" };
+        }
+
+
+
+        [ValidateFormToken]
+        [SchudulerJobRunning]
+        public ActionResult ValidateAddNew(ValidateModel<Scr_Product_IndividualRate, IEnumerable<Options>> data)
+        {
+            DoDecryptTextField(data.rec1);   // 2.1.5.0 (2021-9-8)    AppScan Fix: Unencrypted Connection
+
+            var strErr = new StringBuilder();
+
+            bool isOK = ValidateRecord(data.rec1, data.rec2, ref strErr, CRUD.Create);
+
+            // Output Result 
+            dynamic result = new
+            {
+                isOK = isOK
+            };
+            if (!isOK) {
+
+                // --------------------------------------------------------------------
+                dynamic dlg = new
+                {
+                    title = Resource.msg_title_Insert_IndividualRate,
+                    icon = "error",
+                    content = TextToHtml(strErr.ToString()),
+                    button1 = Resource.btn_OK
+                };
+                result = TypeMerger.Merger.Merge(result, dlg);
+
+            }
+            return new ContentResult { Content = JsonSerialization(result), ContentType = "application/json" };
+        }
+        #endregion
+
+        #region "Update"
+
+        [ValidateFormToken]
+        [SchudulerJobRunning]
+        public ActionResult Update(ValidateModel<Scr_Product_IndividualRate, IEnumerable<Options>> data)
+        {
+            DoDecryptTextField(data.rec1);   // 2.1.5.0 (2021-9-8)    AppScan Fix: Unencrypted Connection
+
+            var strErr = new StringBuilder();
+            dynamic selected = null;
+
+            bool isOK = ValidateRecord(data.rec1, data.rec2, ref strErr, CRUD.Update);
+            if (isOK) {
+                try {
+
+                    var db = new RL2_Entities();
+
+                    int? product_id = db.Scr_Product_BenefitLevel
+                                        .Where(c => c.BenefitLevelId == data.rec1.BenefitLevelId)
+                                        .Select(c => c.ProductId).FirstOrDefault();
+
+                    // UpdatedBy
+                    var rs = SessionManager.Get<RapidSession>("rapid_session");
+                    data.rec1.UpdatedBy = rs._UserName;
+
+
+                    db.Entry(data.rec1).State = EntityState.Modified;
+                    db.SaveChanges();
+
+                    selected = ProductController.GetProduct(product_id, db);  // 2.1.5.0 (2021-9-8)    AppScan Fix: Unencrypted Connection
+
+                }
+                catch (Exception ex) {
+                    strErr.AppendLine(ParseException(ex, GetMethodName()));
+                    isOK = false;
+                }
+            }
+
+
+            // Output Result 
+            dynamic result = new
+            {
+                isOK = isOK,
+                selected = selected
+            };
+            if (!isOK) {
+
+                // --------------------------------------------------------------------
+                dynamic dlg = new
+                {
+                    title = Resource.msg_title_Update_IndividualRate,
+                    icon = "error",
+                    content = TextToHtml(strErr.ToString()),
+                    button1 = Resource.btn_OK
+                };
+                result = TypeMerger.Merger.Merge(result, dlg);
+
+            }
+            return new ContentResult { Content = JsonSerialization(result), ContentType = "application/json" };
+        }
+
+
+
+        [ValidateFormToken]
+        [SchudulerJobRunning]
+        public ActionResult ValidateUpdate(ValidateModel<Scr_Product_IndividualRate, IEnumerable<Options>> data)
+        {
+            DoDecryptTextField(data.rec1);   // 2.1.5.0 (2021-9-8)    AppScan Fix: Unencrypted Connection
+
+            var strErr = new StringBuilder();
+
+            bool isOK = ValidateRecord(data.rec1, data.rec2, ref strErr, CRUD.Update);
+
+            // Output Result 
+            dynamic result = new
+            {
+                isOK = isOK
+            };
+            if (!isOK) {
+
+                // --------------------------------------------------------------------
+                dynamic dlg = new
+                {
+                    title = Resource.msg_title_Update_IndividualRate,
+                    icon = "error",
+                    content = TextToHtml(strErr.ToString()),
+                    button1 = Resource.btn_OK
+                };
+                result = TypeMerger.Merger.Merge(result, dlg);
+
+            }
+            return new ContentResult { Content = JsonSerialization(result), ContentType = "application/json" };
+        }
+        #endregion
+
+        #region "Delete"
+        [ValidateFormToken]
+        [SchudulerJobRunning]
+        public ActionResult Delete(ValidateModel<Scr_Product_IndividualRate, IEnumerable<Options>> data)
+        {
+            DoDecryptTextField(data.rec1);   // 2.1.5.0 (2021-9-8)    AppScan Fix: Unencrypted Connection
+
+            var strErr = new StringBuilder();
+            dynamic selected = null;
+
+
+            bool isOK = true;
+            try {
+
+                var db = new RL2_Entities();
+
+                int? product_id = db.Scr_Product_BenefitLevel
+                                       .Where(c => c.BenefitLevelId == data.rec1.BenefitLevelId)
+                                       .Select(c => c.ProductId).FirstOrDefault();
+
+                // UpdatedBy
+                var rs = SessionManager.Get<RapidSession>("rapid_session");
+                data.rec1.UpdatedBy = rs._UserName;
+
+                db.Entry(data.rec1).State = EntityState.Deleted;
+                db.SaveChanges();
+
+                selected = ProductController.GetProduct(product_id, db);  // 2.1.5.0 (2021-9-8)    AppScan Fix: Unencrypted Connection
+
+            }
+            catch (Exception ex) {
+                strErr.AppendLine(ParseException(ex, GetMethodName()));
+                isOK = false;
+            }
+
+            // Output Result 
+            dynamic result = new
+            {
+                isOK = isOK,
+                selected = selected
+            };
+            if (!isOK) {
+
+                // --------------------------------------------------------------------
+                dynamic dlg = new
+                {
+                    title = Resource.msg_title_Delete_IndividualRate,
+                    icon = "error",
+                    content = TextToHtml(strErr.ToString()),
+                    button1 = Resource.btn_OK
+                };
+                result = TypeMerger.Merger.Merge(result, dlg);
+
+            }
+            return new ContentResult { Content = JsonSerialization(result), ContentType = "application/json" };
+        }
+
+        #endregion
+
+        #region "Validation Rule"
+        private bool ValidateRecord(Scr_Product_IndividualRate rec, IEnumerable<Options> options, ref StringBuilder strErr, CRUD operation_mode = CRUD.Update)
+        {
+            bool ret = true;
+
+            var db = new RL2_Entities();
+
+
+            if (string.IsNullOrEmpty(rec.PremiumCoverDuration)) {
+                strErr.AppendLine(Resource.msg_msg_NullPremiumCoverDuration);
+                ret = false;
+            }
+            else {
+
+
+                if (string.IsNullOrEmpty(rec.CoverageOption)) {
+                    strErr.AppendLine(Resource.msg_msg_NullIndividualRateType);
+                    ret = false;
+                }
+
+
+
+                // 1.2.4.136 (2013-4-23) Skip the validation 
+                //                       as this is very complicated when there is "Gender", "Occupation Class" and "Smoking Status".
+
+                //' Same PaymentFreq, Coverage Option, Age Group
+                //Dim results = From c In ocdDataGrid _
+                //              Where c.PremiumCoverDuration = rec.PremiumCoverDuration _
+                //              And ((rec.AgeFrom >= c.AgeFrom) And (rec.AgeFrom <= c.AgeTo)) Or _
+                //              ((rec.AgeTo >= c.AgeFrom) And (rec.AgeTo <= c.AgeTo))
+                //If (From c In results Where c.CoverageOption = rec.CoverageOption).Count() > 1 Then
+                //    strErr.AppendLine(String.Format(Resource.msg_msg_RepeatedIndividualRate, _
+                //                                    rec.PremiumCoverDuration, _
+                //                                    rec.CoverageOption, _
+                //                                    rec.AgeFrom, _
+                //                                    rec.AgeTo))
+                //    ret = False
+                //End If
+            }
+
+
+            return ret;
+        }
+        #endregion
+    }
+}

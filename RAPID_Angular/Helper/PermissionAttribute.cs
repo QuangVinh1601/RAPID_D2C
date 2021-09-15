@@ -1,0 +1,184 @@
+﻿using RAPID_Angular.Models;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Web;
+using System.Web.Mvc;
+using System.Diagnostics;
+using System.Web.Http;
+using System.Net;
+using System.Net.Http;
+using System.Security.Authentication;
+using System.Data.Entity.Core.Objects;
+
+namespace RAPID_Angular.Helper
+{
+    public partial class PermissionAttribute : ActionFilterAttribute
+    {
+        // Custom Property
+        public string form_name { get; set; }                   // Check for View Permission (Main Controller)
+
+        public string form_name2 { get; set; }                  // Check for View/Edit/Add/Delete Permission (Main, Sub Controller)
+
+        public bool internal_access { get; set; } = false;      // Currently, only SystemSettingController set true.
+
+        // 2.1.4.0 (2021-8-9)   Pen Test Fix: ARBITRARY HOST HEADER ACCEPTED
+        // 2.1.5.0 (2021-8-19)  Pen Test Fix: INFORMATION DISCLOSURE
+        // 2.1.5.0 (2021-8-31)  AppScan Fix:  CHECK REFERER
+        public override void OnActionExecuting(ActionExecutingContext filterContext)
+        {
+            
+            // CHECK REFERER 
+            // If Referer URL is null, OK ? (No referer which is input URL from Address bar of browser directly)
+            // If Referer URL is not null, then validate URL whenever is RaPID URL
+            string refer_url = filterContext.HttpContext.Request.Headers["Referer"];
+            if (refer_url != null) {
+                var uri = new Uri(refer_url);
+                if (!IPAddressHelper.CheckIPAddress(uri.Host)) {
+                    filterContext.HttpContext.Response.StatusCode = 400;
+                    filterContext.Result = new HttpStatusCodeResult(HttpStatusCode.BadRequest);
+                    return;
+                }
+            }
+
+
+            // Check HEADER Host IP Address
+            if (!IPAddressHelper.CheckIPAddress(filterContext.HttpContext.Request.Headers["Host"])) {
+                filterContext.HttpContext.Response.StatusCode = 400;
+                filterContext.Result = new HttpStatusCodeResult(HttpStatusCode.BadRequest);
+                return;
+            }
+
+            // Check whenever the user has Rapid Session
+            RapidSession rs = SessionManager.Get<RapidSession>("rapid_session");
+            if (rs == null) {
+                //send them off to the login page
+                var url1 = new UrlHelper(filterContext.RequestContext);
+                string returnUrl = "?ReturnUrl=" + HttpUtility.UrlEncode(filterContext.HttpContext.Request.RawUrl);
+                var loginUrl = url1.Content("~/account/login" + returnUrl);
+                filterContext.HttpContext.Response.Redirect(loginUrl, true);
+            }
+            else {
+
+                // 2.1.5.0 (2021-8-19)  check Web Page only availble if access with localhost URL.
+                if (internal_access && !IPAddressHelper.CheckIPLocalHost(filterContext.HttpContext.Request.Url.Host)) {
+                    // send them to internal access page
+                    var cjs = new CryptoJS();                                                                               // 2.1.5.0 (2021-8-19)  
+                    string param = cjs.OpenSSLEncrypt(filterContext.HttpContext.Request.Path, CJS.pass_code);
+                    var url2 = new UrlHelper(filterContext.RequestContext);
+                    var internalAccessUrl = url2.Content("~/internalaccess?param=" + HttpUtility.UrlEncode(param));             // 2.1.5.0 (2021-8-19)
+                    filterContext.HttpContext.Response.Redirect(internalAccessUrl, true);
+                }
+
+
+                if (!SessionManager.CheckPermission(form_name)) {
+                    // send them to access denied page
+                    var cjs = new CryptoJS();                                                                               // 2.1.5.0 (2021-8-19)  
+                    string param = cjs.OpenSSLEncrypt(filterContext.HttpContext.Request.Path, CJS.pass_code);        
+                    var url3 = new UrlHelper(filterContext.RequestContext);
+                    var accessDeniedUrl = url3.Content("~/accessdenied?param=" + HttpUtility.UrlEncode(param));             // 2.1.5.0 (2021-8-19)
+                    filterContext.HttpContext.Response.Redirect(accessDeniedUrl, true);
+                }
+                else {
+                    // 2.1.4.0 (2021-7-21)   Pen Test:  Missing Function Level Access Control (MFLAC)
+                    if (!CheckPermission(filterContext)) {
+                        filterContext.HttpContext.Response.StatusCode = 403;
+                        filterContext.Result = new HttpStatusCodeResult(HttpStatusCode.Forbidden);
+                        //HttpCachePolicyBase cache = filterContext.HttpContext.Response.Cache;
+                        //cache.SetCacheability(HttpCacheability.NoCache);
+                        return;
+                    } else {
+                        base.OnActionExecuting(filterContext);
+                    }
+                }
+            }
+
+        }
+
+
+        // 2.1.4.0 (2021-7-21)   Pen Test:  Missing Function Level Access Control (MFLAC)
+        private bool CheckPermission(ActionExecutingContext filterContext) 
+        {
+            bool ret = true;
+
+            string exe_url = filterContext.HttpContext.Request.CurrentExecutionFilePath;
+            var descriptor = filterContext.ActionDescriptor;
+            var actionName = descriptor.ActionName;
+            var controllerName = descriptor.ControllerDescriptor.ControllerName;
+
+            if (!string.IsNullOrWhiteSpace(form_name2)) {
+
+                string[] edit_urls = { "update", "validateupdate", "validateaddneworupdate", "validateuploadfile", 
+                                       "insertprocesslog", "download", "exportfile", "importfile" };  // "gettoken"
+                string[] add_urls = { "addnew", "copy", "validateaddnew",  "validatecopy", "validateuploadfile" };  // "newrecord",
+                string[] del_urls = { "delete", "validatedelete" };
+
+                if (!string.IsNullOrWhiteSpace(exe_url)) {
+                    if (MvcApplication.perm_lst.Any(c => c.form_name == form_name2 && exe_url.ToLower().Contains(c.path))) {
+                        var perm = MvcApplication.perm_lst.Where(c => c.form_name == form_name2 && exe_url.ToLower().Contains(c.path)).FirstOrDefault();
+                        if (perm != null) {
+                            ret = SessionManager.CheckPermission(perm.form_name_act, perm.crud);       // PERMISSION ON LIST
+                            //ret = false;
+                        }
+                        else {
+                            ret = false;
+                        }
+                        // Debug.WriteLine("Check Permission, Controller: {0}, url: {1}", controllerName, exe_url);
+                    }
+                    else if (edit_urls.Any(c => exe_url.ToLower().Contains(c))) {
+                        ret = SessionManager.CheckPermission(form_name2, CRUD.Update);                  // EDIT
+                        //perm = false;
+                    }
+                    else if (add_urls.Any(c => exe_url.ToLower().Contains(c))) {
+                        ret = SessionManager.CheckPermission(form_name2, CRUD.Create);                  // ADD
+                        //ret = false;
+                    }
+                    else if (del_urls.Any(c => exe_url.ToLower().Contains(c))) {
+                        ret = SessionManager.CheckPermission(form_name2, CRUD.Delete);                  // DELETE
+                    } 
+                    else {
+                        ret = SessionManager.CheckPermission(form_name2, CRUD.Read);                    // VIEW
+                    }
+                }
+            }
+            else {
+                Debug.WriteLine("PermissionAttribute Missing form_name2 for Controller: {0}, url: {1}", controllerName, exe_url);
+            }
+
+            return ret;
+
+        }
+
+
+        // 2.1.4.0 (2021-7-14)
+        public override void OnActionExecuted(ActionExecutedContext filterContext)
+        {
+            //if(filterContext.HttpContext.Response != null) {
+
+            //}
+            
+
+            HttpCachePolicyBase cache = filterContext.HttpContext.Response.Cache;
+            cache.SetCacheability(HttpCacheability.NoCache);
+
+            base.OnActionExecuted(filterContext);
+        }
+
+        // 2.1.5.0 (2021-8-29)
+        public override void OnResultExecuting(ResultExecutingContext filterContext)
+        {
+            string exe_url = filterContext.HttpContext.Request.CurrentExecutionFilePath;
+            if (exe_url.Contains("PolicyBilling/GetData")) {
+                var response = filterContext.HttpContext.Response;
+                if(response != null) {
+                    var result = filterContext.Result;
+                    if(result != null) {
+                        
+                    }
+                }
+            }
+
+            base.OnResultExecuting(filterContext);
+        }
+    }
+}

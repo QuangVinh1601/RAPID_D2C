@@ -1,0 +1,229 @@
+﻿
+@using RAPID_Angular.Resources
+@using RAPID_Angular.Helper
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <style>
+        #edit-benf-grp .btn-warning {
+            color: #fff;
+            background-color: #ec971f;
+            border-color: #d58512;
+        }
+        #edit-benf-grp .btn-warning:hover {
+            color: #fff;
+            background-color: #f59f25;
+             border-color: #d47e02;
+            /*background-color: #ec781f;
+            border-color: #d57712;*/
+        }
+    </style>
+</head>
+<body>
+    <form class="modal-content" style="width:950px;  font-size:12px;">
+        <div id="edit-benf-grp">
+            <div class="modal-header">
+                <span>
+                    @Resource.msg_title_ModifyBeneficiary
+                </span>
+                <button type="button" tabindex="-1" class="close" ng-click="onClickCancel_Grp(s,e)" ng-disabled="isRunning">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="container" style="padding-right:0px">
+
+                    <div class="row">
+                        <grid-wrapper time-zone="@ValueFormat.TimeZone"
+                                      items="cvModifyBeneficiary"
+                                      ctrl-name="dialogs.edit_beneficiary_grp"
+                                      dg-setup="dgSetup"
+                                      column-definitions="partial_beneficiary.dgc_grp"
+                                      @*form-name="partial_beneficiary.perm.form"*@
+                                      app-path="url.appPath"
+                                      token-header="tokenHeader"
+                                      sel-changed="dgSelectionChanged_Grp(s,e)"
+                                      @*itm-fmt="dgItemFormatter(panel, r, c, cell)"*@
+                                      @*sel-changing="dgSelectionChanging(s,e)"*@>
+                        </grid-wrapper>
+                    </div>
+
+
+                    <!-- hr -->
+                    <div class="row">
+                        <hr style="margin:5px 0px" />
+                    </div>
+
+                    <!-- row 1 -->
+                    <div class="row">
+                        <div class="col-sm-2">
+                            <span class="form-caption">@Resource.lbl_BeneficiaryName</span>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="input-group">
+                                <input class="form-control2"
+                                       readonly
+                                       ng-model="SubSelected.BeneficiaryName"
+                                       ng-disabled="countModifyRecord() == 0 || isRunning" />
+                                <span class="input-group-btn">
+                                    <button class="btn btn-xs"
+                                            type="button"
+                                            ng-disabled="countModifyRecord() == 0 || isRunning"
+                                            ng-click="initContactSearch()"
+                                            id="searchBeneficiaryBtn_Grp">
+                                        <i class="glyphicon glyphicon-option-horizontal"></i>
+                                    </button>
+                                </span>
+                            </div>
+
+                            <wj-popup show-trigger="Click"
+                                      owner="#searchBeneficiaryBtn_Grp"
+                                      control="SearchContact.benef_grp"
+                                      hide-trigger="Click"
+                                      fade-in="false"
+                                      fade-out="false">
+                                <ng-include src="'@Url.Content("~/Home/LoadPartialView?form=searchcontactDialog")'"></ng-include>
+                            </wj-popup>
+
+                        </div>
+                        <div class="col-sm-1" style="width:10.666%;padding-left:7px;">
+                            <span class="form-caption">@Resource.lbl_Percentage</span>
+                        </div>
+                        <div class="col-sm-1">
+                            <input class="form-control2"
+                                   style="text-align:right;"
+                                   ng-model="SubSelected.Percentage"
+                                   ng-model-options="{debounce: 200}"
+                                   ng-disabled="countModifyRecord() == 0 || isRunning"
+                                   currency-symbol=""
+                                   ng-currency
+                                   fraction="2" />
+
+                        </div>
+                        <div class="col-sm-1" style="width:6.0%;padding-left:7px;">
+                            <span class="form-caption">@Resource.lbl_Age</span>
+
+                        </div>
+                        <div class="col-sm-1">
+                            <number-spin data-ng-model="SubSelected.Age" ng-disabled="countModifyRecord() == 0 || isRunning"
+                                         data-step="1" data-max="150" data-min="0"></number-spin>
+                        </div>
+                    </div>
+
+                    <!-- row 2 -->
+                    <div class="row">
+                        <div class="col-sm-2">
+                            <span class="form-caption">@Resource.lbl_BeneficiaryType</span>
+
+                        </div>
+                        <div class="col-sm-2">
+                            <select class="form-control2"
+                                    ng-model="SubSelected.BeneficiaryType"
+                                    ng-disabled="countModifyRecord() == 0 || isRunning"
+                                    ng-options="x.value as x.value for x in lov_beneficiarytype"></select>
+                        </div>
+
+
+                        <div class="col-sm-2">
+                            <span class="form-caption">@Resource.lbl_BeneficiaryRelationship</span>
+                        </div>
+                        <div class="col-sm-2">
+                            <select class="form-control2"
+                                    ng-model="SubSelected.BeneficiaryRelationship"
+                                    ng-disabled="countModifyRecord() == 0 || isRunning"
+                                    ng-options="x.value as x.value for x in lov_beneficiaryrelationship"></select>
+
+                        </div>
+                        <div class="col-sm-2">
+                            <span class="form-caption">@Resource.lbl_InceptionDate</span>
+                        </div>
+                        <div class="col-sm-2">
+                            <date-input-popup model="SubSelected.InceptionDate"
+                                              date-format="@ValueFormat.ShortDate"
+                                              time-zone="@ValueFormat.TimeZone"
+                                              enabled="countModifyRecord()  > 0"
+                                              scroll-to-bottom="true"
+                                              show-button-bar="true"
+                                              allow-null="true"
+                                              close-text="@Resource.btn_Close"
+                                              clear-text="@Resource.btn_Clear"
+                                              current-text="@Resource.btn_Today" />
+                        </div>
+
+
+                    </div>
+
+
+                </div>
+            </div>
+            <!--Footer -->
+            <div class="modal-footer">
+
+                <div class="row">
+                    <div class="col-sm-5">
+
+
+                    </div>
+                    <div class="col-sm-1">
+                        <button type="button"
+                                id="grp-term-btn"
+                                ng-disabled="countExistRecord() == 0 || countModifyRecord() > 0 || isRunning"
+                                ng-click="terminate_Grp()"
+                                class="btn btn-padding btn-warning"
+                                style="padding: 1px 8px;">
+                            @Resource.btn_Terminate
+                        </button>
+                    </div>
+                    <div class="col-sm-1">
+
+                    </div>
+                    <div class="col-sm-2">
+                        <div class="btn-group-justified" role="group" id="ss_btn_grp">
+                            <div class="btn-group" role="group">
+                                <button type="button"
+                                        id="grp-add-btn"
+                                        ng-click="addRecord_Grp()"
+                                        ng-disabled="is_grp_addrec || isRunning"
+                                        class="btn btn-padding btn-success active">
+                                    @Resource.btn_Add
+                                </button>
+                            </div>
+                            <div class="btn-group" role="group">
+                                <button type="button"
+                                        ng-click="removeRecord_Grp()"
+                                        ng-disabled="countModifyRecord() == 0 || is_grp_addrec || isRunning"
+                                        class="btn btn-padding btn-danger">
+                                    @Resource.btn_Remove
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-1">
+
+                    </div>
+                    <div class="col-sm-2">
+                        <div class="btn-group-justified" role="group" id="cc_btn_grp">
+                            <div class="btn-group" role="group">
+                                <button type="button"
+                                        ng-click="onClickConfirm_Grp(s,e)"
+                                        ng-disabled="countModifyRecord() == 0 || is_grp_addrec || isRunning"
+                                        class="btn btn-xs">
+                                    @Resource.btn_Confirm
+                                </button>
+                            </div>
+                            <div class="btn-group" role="group">
+                                <button ng-click="onClickCancel_Grp(s,e)"
+                                        ng-disabled="isRunning"
+                                        type="button"
+                                        class="btn btn-xs">
+                                    @Resource.btn_Cancel
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </form>
+</body>
+</html>
+

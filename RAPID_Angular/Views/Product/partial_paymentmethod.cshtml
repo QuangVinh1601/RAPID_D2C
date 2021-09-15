@@ -1,0 +1,114 @@
+﻿
+@using RAPID_Angular.Resources
+@using RAPID_Angular.Helper
+
+
+<div ng-app="app" ng-controller="appCtrlProductPaymentMethod" ng-class="{ 'pointer-disabled':  isZeroRecord() }">
+    <div class="line-header">
+        <span>@Resource.lbl_PaymentMethodDetails</span>
+    </div>
+    <div >
+        <grid-wrapper time-zone="@ValueFormat.TimeZone"
+                      items="cvPaymentMethod"
+                      ctrl-name="dgPaymentMethod"
+                      context-menu="mnu_paymentmethod"
+                      menu-itm-fmt="menuItemFormatter(row)"
+                      dg-setup="dgSetup"
+                      column-definitions="partial_payment.dgc"
+                      form-name="partial_payment.perm.form"
+                      app-path="url.appPath"
+                      token-header="tokenHeader"
+                      itm-fmt="dgItemFormatter(panel, r, c, cell)"
+                      dbl-click="dgDblClick(s, e)"
+                      sel-changed="dgSelectionChanged(s,e)">
+        </grid-wrapper>
+        <div>
+            <p class="loading-status pull-left" style="margin-left:5px;" ng-if="loadingStatus">
+                <span class="glyphicon glyphicon-refresh glyphicon-refresh-animate"></span>
+                <span style="margin-left:5px;" ng-bind="loadingStatus"></span>
+            </p>
+            <div class="pull-right add-btn-width">
+                <button class="btn btn-xs btn-block" ng-click="onClickAddNew()" ng-disabled="!partial_payment.perm.c">
+                    @Resource.btn_AddNew
+                </button>
+            </div>
+        </div>
+
+
+        <!-- Context Menu -->
+        <wj-menu id="mnu_paymentmethod"
+                 ng-show="false"
+                 display-member-path="header"
+                 item-clicked="onClickContextMenu(s, e)">
+        </wj-menu>
+
+        <!--Edit Form-->
+        <wj-popup show-trigger="None"
+                  control="edit_paymentmethod"
+                  hide-trigger="None"
+                  fade-in="false"
+                  fade-out="false">
+            <ng-include src="'@Url.Content("~/Product/LoadPartialView?form=edit_paymentmethod")'"></ng-include>
+        </wj-popup>
+
+    </div>
+
+    <br />
+    <br />
+
+    <div class="line-header">
+        <span>@Resource.lbl_TransactionChargesDetails {{selAccountDesc}}</span>
+    </div>
+
+    <div ng-app="app" ng-controller="appCtrlProductTransactionCharges">
+        <grid-wrapper time-zone="@ValueFormat.TimeZone"
+                      items="cvTransactionCharges"
+                      ctrl-name="dgTransactionCharges"
+                      context-menu="mnu_transactioncharges"
+                      menu-itm-fmt="menuItemFormatter(row)"
+                      dg-setup="dgSetup"
+                      column-definitions="partial_transaction.dgc"
+                      form-name="partial_transaction.perm.form"
+                      app-path="url.appPath"
+                      token-header="tokenHeader"
+                      itm-fmt="dgItemFormatter(panel, r, c, cell)"
+                      dbl-click="dgDblClick(s, e)">
+        </grid-wrapper>
+
+        <div>
+            <p class="loading-status pull-left" style="margin-left:5px;" ng-if="loadingStatus">
+                <span class="glyphicon glyphicon-refresh glyphicon-refresh-animate"></span>
+                <span style="margin-left:5px;" ng-bind="loadingStatus"></span>
+            </p>
+            <div class="pull-right add-btn-width">
+                <button class="btn btn-xs btn-block" ng-click="onClickAddNew()" ng-disabled="!partial_transaction.perm.c || !selAccountDesc">
+                    @Resource.btn_AddNew
+                </button>
+            </div>
+        </div>
+
+        <!-- Context Menu -->
+        <wj-menu id="mnu_transactioncharges"
+                 ng-show="false"
+                 display-member-path="header"
+                 item-clicked="onClickContextMenu(s, e)">
+        </wj-menu>
+
+        <!--Edit Form-->
+        <wj-popup show-trigger="None"
+                  control="edit_transactioncharges"
+                  hide-trigger="None"
+                  fade-in="false"
+                  fade-out="false">
+            <ng-include src="'@Url.Content("~/Product/LoadPartialView?form=edit_transactioncharges")'"></ng-include>
+        </wj-popup>
+
+
+    </div>
+
+</div>
+<br />
+<br />
+
+
+

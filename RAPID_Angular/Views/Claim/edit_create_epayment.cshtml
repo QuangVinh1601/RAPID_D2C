@@ -1,0 +1,279 @@
+﻿@using RAPID_Angular.Resources
+@using RAPID_Angular.Helper
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <style>
+        #claim_epayment .col-sm-5 {
+            padding-right: 10px;
+        }
+
+        #claim_epayment .col-sm-1 {
+            padding-left: 7px;
+        }
+
+        
+    </style>
+</head>
+<body>
+    <form class="modal-content" style="width:950px;  font-size:12px;">
+        <div class="modal-header">
+            <span>
+                @Resource.msg_title_Insert_ePaymentAccount
+            </span>
+            <button type="button" tabindex="-1" class="close" ng-click="onClickCancel_epayment(s,e)" ng-disabled="isRunning">&times;</button>
+        </div>
+        <div class="modal-body" id="claim_epayment">
+            <div class="container" style="padding-right:0px">
+                <div class="row">
+                    @Resource.lbl_AddNewRecord
+                </div>
+
+                 @*row 1*@ 
+                <div class="row">
+                    <div class="col-sm-2">
+                        <span class="form-caption">@Resource.lbl_AccountHolder</span>
+                    </div>
+                    <div class="col-sm-5">
+                        <div class="input-group">
+                            <input class="form-control2"
+                                   readonly
+                                   ng-model="epayment.AccountHolder"
+                                    />
+                            <span class="input-group-btn">
+                                <button class="btn btn-xs"
+                                        type="button"
+                                        ng-click="initContactSearch(nric, 'epayment')"
+                                        id="searchAccountHolderBtn">
+                                    <i class="glyphicon glyphicon-option-horizontal"></i>
+                                </button>
+                            </span>
+                        </div>
+                         @*Search Contact*@  
+                        <wj-popup show-trigger="Click"
+                                  owner="#searchAccountHolderBtn"
+                                  control="SearchContact.epayment"
+                                  hide-trigger="Click"
+                                  fade-in="false"
+                                  fade-out="false">
+                            <ng-include src="'@Url.Content("~/Home/LoadPartialView?form=searchcontactDialog")'"></ng-include>
+                        </wj-popup>
+
+                    </div>
+
+                    <div class="col-sm-2">
+                        <span class="form-caption">@Resource.lbl_AccountHolderId</span>
+                    </div>
+                    <div class="col-sm-3">
+                        <span class="form-control2"
+                              ng-bind="epayment.AccountHolderId">
+                        </span>
+                    </div>
+                </div>
+
+
+                 @*row 2*@ 
+                <div class="row">
+                    <div class="col-sm-2">
+                        <span class="form-caption">@Resource.lbl_BankName</span>
+                    </div>
+                    <div class="col-sm-5">
+                        <select class="form-control2"
+                                ng-model="epayment.BankName"
+                                ng-options="x.value as x.value for x in lov_ofsbankname track by x.id"></select>
+                    </div>
+                    <div class="col-sm-2">
+                        <span class="form-caption">@Resource.lbl_DefaultAccount</span>
+                    </div>
+                    <div class="col-sm-3">
+                        <input type="checkbox"
+                               ng-model="epayment.DefaultAccount"
+                               />
+                    </div>
+                </div>
+
+
+                 @*row 3*@ 
+                <div class="row">
+                    <div class="col-sm-2">
+                        <span class="form-caption">@Resource.lbl_AccountType</span>
+                    </div>
+                    <div class="col-sm-5">
+                        <select class="form-control2"
+                                ng-model="epayment.AccountType"
+                                ng-options="x.account_type as x.account_type for x in lov_ofsaccounttype | filter: {bank_name : epayment.BankName} : true"></select>
+                    </div>
+                    <div class="col-sm-2">
+                        <span class="form-caption">@Resource.lbl_AccountNumber</span>
+                    </div>
+                    <div class="col-sm-3">
+                        <input class="form-control2"
+                               autocomplete="off"
+                               ng-model="epayment.AccountNum"
+                               ng-model-options="{debounce: 200}"
+                              />
+                    </div>
+                </div>
+
+                 @*hr*@ 
+                <div class="row">
+                    <hr style="margin:5px 0px" />
+                </div>
+
+                 @*Address 1*@  
+                <div class="row">
+                    <div class="col-sm-2">
+                        <span class="form-caption">@Resource.lbl_Address1</span>
+                    </div>
+                    <div class="col-sm-5">
+                        <span class="form-control2"
+                              ng-bind="epayment.Address1">
+                        </span>
+                    </div>
+
+                    <div class="col-sm-2">
+                        <span class="form-caption">@Resource.lbl_EmailAddress</span>
+                    </div>
+                    <div class="col-sm-3">
+                        <span class="form-control2"
+                              ng-bind="epayment.EmailAddress">
+                        </span>
+                    </div>
+                </div>
+
+                 @*Address 2*@  
+                <div class="row">
+                    <div class="col-sm-2">
+                        <span class="form-caption">@Resource.lbl_Address2</span>
+                    </div>
+                    <div class="col-sm-5">
+                        <span class="form-control2"
+                              ng-bind="epayment.Address2">
+                        </span>
+                    </div>
+
+                    <div class="col-sm-2">
+                        <span class="form-caption">@Resource.lbl_HomeTel</span>
+                    </div>
+                    <div class="col-sm-3">
+                        <span class="form-control2"
+                              ng-bind="epayment.HomePhoneNo">
+                        </span>
+                    </div>
+                </div>
+
+                 @*Address 3*@  
+                <div class="row">
+                    <div class="col-sm-2">
+                        <span class="form-caption">@Resource.lbl_Address3</span>
+                    </div>
+                    <div class="col-sm-5">
+                        <span class="form-control2"
+                              ng-bind="epayment.Address3">
+                        </span>
+                    </div>
+
+                    <div class="col-sm-2">
+                        <span class="form-caption">@Resource.lbl_CellPhoneNo</span>
+                    </div>
+                    <div class="col-sm-3">
+                        <span class="form-control2"
+                              ng-bind="epayment.CellPhoneNo">
+                        </span>
+                    </div>
+                </div>
+
+                 @*Address 4*@  
+                <div class="row">
+                    <div class="col-sm-2">
+                        <span class="form-caption">@Resource.lbl_Address4</span>
+                    </div>
+                    <div class="col-sm-5">
+                        <span class="form-control2"
+                              ng-bind="epayment.Address4">
+                        </span>
+                    </div>
+
+                    <div class="col-sm-2">
+                        <span class="form-caption">@Resource.lbl_WorkPhoneNo</span>
+                    </div>
+                    <div class="col-sm-3">
+                        <span class="form-control2"
+                              ng-bind="epayment.WorkPhoneNo">
+                        </span>
+                    </div>
+                </div>
+
+                 @*Address Post Code, State, Country*@  
+                <div class="row">
+                    <div class="col-sm-2">
+                        <span class="form-caption">@Resource.lbl_PostCode</span>
+                    </div>
+                    <div class="col-sm-2">
+                        <span class="form-control2"
+                              ng-bind="epayment.PostCode">
+                        </span>
+                    </div>
+
+                    <div class="col-sm-1">
+                        <span class="form-caption">@Resource.lbl_State</span>
+                    </div>
+                    <div class="col-sm-2">
+                        <span class="form-control2"
+                              ng-bind="epayment.State">
+                        </span>
+                    </div>
+
+                    <div class="col-sm-2">
+                        <span class="form-caption">@Resource.lbl_Country</span>
+                    </div>
+                    <div class="col-sm-3">
+                        <span class="form-control2"
+                              ng-bind="epayment.Country">
+                        </span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+        @*Footer*@ 
+        <div class="modal-footer" id="policy_epayment_footer">
+            <div class="row">
+                <div class="col-sm-7">
+
+                </div>
+
+
+                <div class="col-sm-2">
+
+                </div>
+                <div class="col-sm-1">
+
+                </div>
+
+                <div class="col-sm-2">
+                    <div class="btn-group-justified" role="group" id="cc_btn_grp">
+                        <div id="btn_confirm" class="btn-group" role="group">
+                            <button type="button"
+                                    ng-click="onClickConfirm_epayment(s,e)"
+                                    ng-disabled="isRunning"
+                                    class="btn btn-xs btn-primary">
+                                @Resource.btn_Confirm
+                            </button>
+                        </div>
+                        <div id="btn_cancel" class="btn-group" role="group">
+                            <button ng-click="onClickCancel_epayment(s,e)"
+                                    ng-disabled="isRunning"
+                                    type="button"
+                                    class="btn btn-xs btn-primary">
+                                @Resource.btn_Cancel
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </form>
+</body>
+</html>

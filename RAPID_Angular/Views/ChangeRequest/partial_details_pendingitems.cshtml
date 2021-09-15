@@ -1,0 +1,229 @@
+﻿@using RAPID_Angular.Resources
+@using RAPID_Angular.Helper
+<style>
+
+</style>
+<div>
+
+    <div class="row">
+        <div class="col-sm-12">
+            <span class="span-bold_underline">
+                @Resource.str_ChangeRequest {{selItem.request_item_id}}{{selItem.request_item_id ? ' : ' : ' '  }}{{selItem.type}}{{selItem.sub_type ? ' - ' : ' '  }}{{selItem.sub_type}}
+            </span>
+        </div>
+    </div>
+
+    <div class="row row-cr">
+
+        <div class="col-sm-3">
+        </div>
+        <div class="col-sm-4" style="width:37.5%">
+            <span class="span-bold_underline">@Resource.str_CurrentValue</span>
+        </div>
+        <div class="col-sm-4" style="width:37.5%">
+            <span class="span-bold_underline">@Resource.str_ChangeValue</span>
+        </div>
+
+    </div>
+
+     @*Item expect Payment Details*@ 
+    <div class="row row-cr" ng-if="!isPaymentDetails(selItem.sub_type_id, selItem.old_value, selItem.new_value)">
+        <div class="col-sm-3">
+            <span class="span-bold-caption form-caption">{{selItem.sub_type}}{{selItem.sub_type ? ':' : ' ' }}</span>
+        </div>
+        <div class="col-sm-4" style="width:37.5%">
+            <span ng-bind-html="formatValue(selItem.old_value, selItem.sub_type_id)"></span>
+        </div>
+        <div class="col-sm-4" style="width:37.5%">
+            <span ng-bind-html="formatValue(selItem.new_value, selItem.sub_type_id)"></span>
+        </div>
+    </div>
+
+     @*Payment Details*@ 
+    <div ng-if="isPaymentDetails(selItem.sub_type_id, selItem.old_value, selItem.new_value)">
+        <div class="row row-cr-top">
+            <div class="col-sm-3">
+                <span class="span-bold-caption form-caption">@Resource.lbl_AccountHolder</span>
+            </div>
+            <div class="col-sm-4" style="width:37.5%">
+                <span ng-bind-html="get_payment_value(old_value_payment, 0)"></span>
+            </div>
+            <div class="col-sm-4" style="width:37.5%">
+                <span ng-bind-html="get_payment_value(new_value_payment, 0)"></span>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-sm-3">
+                <span class="span-bold-caption form-caption">@Resource.lbl_AccountType</span>
+            </div>
+            <div class="col-sm-4" style="width:37.5%">
+                <span ng-bind-html="get_payment_value(old_value_payment, 1)"></span>
+            </div>
+            <div class="col-sm-4" style="width:37.5%">
+                <span ng-bind-html="get_payment_value(new_value_payment, 1)"></span>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-sm-3">
+                <span class="span-bold-caption form-caption">@Resource.lbl_CardExpDate</span>
+            </div>
+            <div class="col-sm-4" style="width:37.5%">
+                <span ng-bind-html="get_payment_value(old_value_payment, 2)"></span>
+            </div>
+            <div class="col-sm-4" style="width:37.5%">
+                <span ng-bind-html="get_payment_value(new_value_payment, 2)"></span>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-sm-3">
+                <span class="span-bold-caption form-caption">@Resource.lbl_AccountNumber</span>
+            </div>
+            <div class="col-sm-4" style="width:37.5%">
+                <span ng-bind-html="get_payment_value(old_value_payment, 3)"></span>
+            </div>
+            <div class="col-sm-4" style="width:37.5%">
+                <span ng-bind-html="get_payment_value(new_value_payment, 3)"></span>
+            </div>
+        </div>
+
+        <div class="row row-cr-bottom">
+            <div class="col-sm-3">
+                <span class="span-bold-caption form-caption">@Resource.lbl_BankCode</span>
+            </div>
+            <div class="col-sm-4" style="width:37.5%">
+                <span ng-bind-html="get_payment_value(old_value_payment, 4)"></span>
+            </div>
+            <div class="col-sm-4" style="width:37.5%">
+                <span ng-bind-html="get_payment_value(new_value_payment, 4)"></span>
+            </div>
+        </div>
+    </div>
+
+
+     @*hr*@ 
+    <div class="row">
+        <hr class="hr-cr" />
+    </div>
+
+     @*Result*@ 
+    <div class="row row-cr">
+
+        <div class="col-sm-3">
+            <span class="span-bold-caption form-caption">@Resource.lbl_Result</span>
+        </div>
+        <div class="col-sm-8">
+
+            <div class="pretty p-default p-round" style="padding-right:30px;">
+                <input type="radio"
+                       name="rbApprove"
+                       ng-model="selItem.approve"
+                       ng-click="onClickResult()"
+                       ng-value="true"
+                       ng-disabled="!isEditable() || !isValidate()" />
+                <div class="state p-success-o">
+                    <label>@Resource.str_Approved</label>
+                </div>
+            </div>
+
+            <div class="pretty p-default p-round">
+                <input type="radio"
+                       name="rbApprove"
+                       ng-model="selItem.approve"
+                       ng-value="false"
+                       ng-click="onClickResult()"
+                       ng-disabled="!isEditable()" />
+                <div class="state p-danger-o">
+                    <label>@Resource.str_Rejected</label>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="col-sm-1">
+
+        </div>
+    </div>
+
+     @*Comment*@ 
+    <div class="row row-cr">
+
+        <div class="col-sm-3">
+            <span class="span-bold-caption form-caption">@Resource.lbl_Comments</span>
+        </div>
+        <div class="col-sm-8">
+            <textarea rows="2"
+                      style="border: 1px solid rgb(188,188,188);"
+                      id="change-request-comment"
+                      class="form-control2"
+                      ng-change="onChangeComment()"
+                      ng-model="selItem.comment"
+                      ng-model-options="{debounce: 200}"
+                      ng-readonly="!isEditable()"
+                      ng-disabled="!perm.u"></textarea>
+        </div>
+
+        <div class="col-sm-1">
+
+        </div>
+    </div>
+
+
+     @*hr*@ 
+    <div class="row">
+        <hr class="hr-cr" />
+    </div>
+
+     @*Validation*@  
+    <div class="row row-cr" ng-if="selItem.validation">
+
+        <div class="col-sm-3">
+            <span class="span-bold-caption form-caption">@Resource.lbl_Validation</span>
+        </div>
+        <div class="col-sm-8">
+            <span ng-bind="selItem.validation" class="red-text">
+            </span>
+        </div>
+
+        <div class="col-sm-1">
+
+        </div>
+    </div>
+
+     @*Last Updated Date*@ 
+    <div class="row row-cr">
+
+        <div class="col-sm-3">
+            <span class="span-bold-caption form-caption">@Resource.lbl_LastUpdatedDate</span>
+        </div>
+        <div class="col-sm-8">
+            <span ng-bind="selItem.last_change_date | date: '@ValueFormat.AngularLongDate' : '@ValueFormat.TimeZone'" style="padding-right:30px;"></span>
+            <span ng-bind="selItem.last_change_date_wordphase"
+                  ng-class="{ 'red-text' : selItem.last_change_after_submit, 'blue-text' : !selItem.last_change_after_submit }">
+            </span>
+        </div>
+
+        <div class="col-sm-1">
+
+        </div>
+    </div>
+
+
+     @*Last Updated By*@ 
+    <div class="row row-cr">
+
+        <div class="col-sm-3">
+            <span class="span-bold-caption form-caption">@Resource.lbl_LastUpdatedBy</span>
+        </div>
+        <div class="col-sm-8">
+            <span class="form-control2" ng-bind="selItem.last_change_by"></span>
+        </div>
+
+        <div class="col-sm-1">
+
+        </div>
+    </div>
+
+</div>

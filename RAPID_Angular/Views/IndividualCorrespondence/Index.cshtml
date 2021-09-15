@@ -1,0 +1,180 @@
+﻿@using RAPID_Angular.Resources
+@using RAPID_Angular.Helper
+@{
+    Layout = "~/Views/Shared/__Layout.cshtml";
+}
+<style>
+     .generate-btn  {
+            /*font-size:14px;*/
+            display: inline;
+            width: 50%;
+            margin:auto;
+        }
+      .bottom {
+          position:absolute;
+          bottom:0;
+          right:0;
+      }
+
+       #return-to-policy.btn-xs
+       {
+           color:#367eb2;
+           border-color:#367eb2;
+           background-color: transparent;
+       }
+       #return-to-policy.btn-xs:hover
+       {
+           color:#286090;
+           border-color:#286090;
+           /*color:#0062cc;
+           border-color:#0062cc;*/
+           background-color:#ffffe5;
+       }
+
+
+</style>
+<div ng-app="app" ng-controller="appCtrlIndividualCorrespondence">
+    <br />
+    <br />
+
+    <div >
+
+        <!-- Individual Correspondence Generate -->
+        <div id="IndvCorrespondence">
+
+            <!--Return to Policy -->
+            <div class="row">
+                <div class="col-sm-3">
+                    @*<span>
+                        <a ng-click="onReturnToPolicy()"><span class="glyphicon glyphicon-triangle-left"></span>&nbsp;@ViewBag.returnToPolicy</a>
+                    </span>*@
+                    <button id="return-to-policy" type="button" class="btn btn-default btn-xs" ng-click="onReturnToPolicy()">
+                        <span class="glyphicon glyphicon-triangle-left" aria-hidden="true"></span>&nbsp;@ViewBag.returnToPolicy&nbsp;
+                    </button>
+                </div>
+                <div class="col-sm-3">
+
+                </div>
+                <div class="col-sm-3">
+
+                </div>
+            </div>
+
+            <!--Product Type-->
+            <div class="row">
+                <div class="col-sm-3">
+                    <span class="form-caption">@Resource.lbl_ProductType</span>
+                </div>
+                <div class="col-sm-3">
+                    @ViewBag.productType
+                </div>
+                <div class="col-sm-3">
+
+                </div>
+            </div>
+
+            <!-- Correspondence Type -->
+            <div class="row">
+                <div class="col-sm-3">
+                    <span class="form-caption">@Resource.lbl_CorrespondenceType </span>
+                </div>
+                <div class="col-sm-3">
+                    @ViewBag.correspondenceType
+                </div>
+                <div class="col-sm-3">
+
+                </div>
+            </div>
+
+              @*2.0.5.0 (2019-3-11)  BSOMPO: Change Caption - Policy No. => Cover Note No.*@ 
+            <!-- Policy Number-->
+            <div class="row">
+                <div class="col-sm-3">
+                    <span class="form-caption">{{ client === "BSOMPO" ? "@Resource.lbl_CoverNoteNumber" : "@Resource.lbl_PolicyNumber" }}</span>
+                </div>
+                <div class="col-sm-3">
+                    @ViewBag.policyNumber
+                </div>
+                <div class="col-sm-3">
+                    <button type="button"
+                            style="font-size: 14px;"
+                            class="btn btn-xs generate-btn"
+                            ng-click="onClickRun(@ViewBag.policyId, '@ViewBag.correspondenceType', '@ViewBag.productType')"
+                            ng-disabled="!perm.u || isRunning ">
+                        @Resource.btn_Generate
+                    </button>
+                </div>
+            </div>
+
+            <div ng-if="loadingStatus">
+                <div class="row" style="margin-top:15px;">
+                    <div class="col-sm-12">
+                        <p class="loading-status pull-left" style="padding:0px;margin:0px;">
+                            <span class="glyphicon glyphicon-refresh glyphicon-refresh-animate" ng-if="loadingStatus"></span>
+                            <span style="margin-left:5px;" ng-bind="loadingStatus"></span>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row" style="margin-bottom:0px;margin-top:15px;">
+            <div class="col-sm-12">
+                <hr style="margin:8px 0px" />
+            </div>
+        </div>
+
+        <!-- Correspondence History -->
+        <div id="CorrHistory">
+            <div class="row">
+                <div class="col-sm-3">
+                    <span>
+                        <a style="text-decoration: underline;"
+                           a-disabled="!perm.u || isRunning"
+                           ng-click="onSelectAll()">@Resource.btn_SelectAll</a>
+                    </span>
+                    &nbsp;&nbsp;&nbsp;&nbsp;
+                    <span>
+                        <a style="text-decoration: underline;"
+                           a-disabled="!perm.u || isRunning"
+                           ng-click="onUnselectAll()">@Resource.btn_UnselectAll</a>
+                    </span>
+                </div>
+                <div class="col-sm-3">
+                    <span>
+                        <a style="text-decoration: underline;"
+                           class="green-link"
+                           a-disabled="!perm.u || isRunning"
+                           ng-click="onClearSelected()">
+                            @Resource.btn_ClearCorrespondence ({{getCountSelected() | number}})
+                        </a>
+                    </span>
+                </div>
+                <div class="col-sm-3">
+                    <span>
+                        <a style="text-decoration: underline;"
+                           class="blue-link"
+                           a-disabled="!perm.u || isRunning"
+                           ng-click="onClearAll()">
+                            @Resource.btn_ClearAllSearchCorrespondence_ ({{getCount() | number}})
+                        </a>
+                    </span>
+                </div>
+                <div class="col-sm-3">
+
+                </div>
+            </div>
+
+            <!-- History -->
+            <div class="row">
+                <div class="col-sm-12">
+                    @Html.Partial("partial_history")
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- app scripts and styles -->
+    @Scripts.Render("~/Scripts/angularjs_individualcorrespondence")
+</div>

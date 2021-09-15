@@ -1,0 +1,17 @@
+﻿@using RAPID_Angular.Resources
+@using RAPID_Angular.Helper
+
+@*This is a common shared view.*@
+<div >
+    <grid-wrapper id="task_event"
+                  time-zone="@ValueFormat.TimeZone"
+                  items="cvEvents"
+                  ctrl-name="dgEvents"
+                  dg-setup="dgSetupEvents"
+                  column-definitions="dgColumns"
+                  form-name="perm.form"
+                  app-path="url.appPath"
+                  token-header="tokenHeader">
+    </grid-wrapper>
+ </div>
+

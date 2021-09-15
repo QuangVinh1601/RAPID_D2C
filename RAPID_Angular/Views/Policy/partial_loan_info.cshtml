@@ -1,0 +1,156 @@
+﻿
+@using RAPID_Angular.Resources
+@using RAPID_Angular.Helper
+
+<style>
+    #policy_loan_info .col-sm-1, .col-sm-2, .col-sm-3, .col-sm-4, .col-sm-5, .col-sm-6,
+    .col-sm-7, .col-sm-8, .col-sm-9, .col-sm-10, .col-sm-11, .col-sm-12 {
+        padding-left: 7px;
+    }
+
+     #policy_loan_info .row {
+        padding-left: 9px;
+    }
+   
+
+</style>
+
+
+<div id="policy_loan_info" ng-app="app" ng-controller="appCtrlPolicyLoanInfo" ng-class="{ 'pointer-disabled':  isZeroRecord() }">
+
+
+    <div class="row">
+        <div class="col-sm-12">
+            <div class="line-header">
+                <span>@Resource.lbl_LoanDetails</span>
+            </div>
+        </div>
+    </div>
+
+    <div>
+        <br />
+       
+
+
+
+        @*row 1*@
+        <div class="row">
+            <div class="col-sm-3">
+                <span class="form-caption">@Resource.lbl_TypeOfLoan </span>
+            </div>
+            <div class="col-sm-3">
+                <span class="form-control2" ng-bind="loan.TypeOfLoan"> </span>
+            </div>
+            <div class="col-sm-3">
+                <span class="form-caption">@Resource.lbl_LoanAmount </span>
+            </div>
+            <div class="col-sm-3">
+                <span class="form-control2" ng-bind="loan.LoanAmount || 0.00 | currency : @ValueFormat.AngularCurrency" />
+            </div>
+
+        </div>
+
+        @*row 2*@
+        <div class="row">
+            <div class="col-sm-3">
+                <span class="form-caption">@Resource.lbl_LoanMonthlyInstallment </span>
+            </div>
+            <div class="col-sm-3">
+                <span class="form-control2" ng-bind="loan.LoanMonthlyInstallment || 0.00 | currency : @ValueFormat.AngularCurrency" />
+            </div>
+
+            <div class="col-sm-3">
+                <span class="form-caption">@Resource.lbl_InterestRate </span>
+            </div>
+            <div class="col-sm-3">
+                <span class="form-control2" ng-bind="loan.InterestRate || 0.00 | currency : @ValueFormat.AngularCurrency" />
+            </div>
+          
+
+           
+        </div>
+
+        @*row 3*@
+        <div class="row">
+            <div class="col-sm-3">
+                <span class="form-caption">@Resource.lbl_InstallmentPeriodInMonth </span>
+            </div>
+            <div class="col-sm-3">
+                <span class="form-control2" ng-bind="loan.InstallmentPeriodInMonth"> </span>
+            </div>
+            <div class="col-sm-3">
+                <span class="form-caption">@Resource.lbl_CoveragePeriodInMonth </span>
+            </div>
+            <div class="col-sm-3">
+                <span class="form-control2" ng-bind="loan.CoveragePeriodInMonth"> </span>
+            </div>
+           
+        </div>
+
+        @*row 4*@
+        <div class="row">
+            <div class="col-sm-3">
+                <span class="form-caption">@Resource.lbl_LoanApprovalDate </span>
+            </div>
+            <div class="col-sm-3">
+                <span class="form-control2" ng-bind="loan.LoanApprovalDate | date: '@ValueFormat.AngularShortDate' : '@ValueFormat.TimeZone'" />
+            </div>
+            <div class="col-sm-3">
+                <span class="form-caption">@Resource.lbl_LoanDisbursementDate </span>
+            </div>
+            <div class="col-sm-3">
+                <span class="form-control2" ng-bind="loan.LoanDisbursementDate | date: '@ValueFormat.AngularShortDate' : '@ValueFormat.TimeZone'" />
+            </div>
+        </div>
+
+        @*row 5*@
+        <div class="row">
+            <div class="col-sm-3">
+                <span class="form-caption">@Resource.lbl_LoanMaturityDate </span>
+            </div>
+            <div class="col-sm-3">
+                <span class="form-control2" ng-bind="loan.LoanMaturityDate | date: '@ValueFormat.AngularShortDate' : '@ValueFormat.TimeZone'" />
+            </div>
+          
+            <div class="col-sm-3">
+                <span class="form-caption">@Resource.lbl_Premium </span>
+            </div>
+            <div class="col-sm-3">
+                <span class="form-control2" ng-bind="loan.Premium  | currency : @ValueFormat.AngularCurrency" />
+            </div>
+        </div>
+
+        @*row 6*@
+        <div class="row">
+            <div class="col-sm-3">
+                <span class="form-caption">@Resource.lbl_TransactionAuthorizationCode </span>
+            </div>
+            <div class="col-sm-3">
+                <span class="form-control2" ng-bind="loan.TransactionAuthorizationCode"> </span>
+            </div>
+            <div class="col-sm-3">
+                <span class="form-caption">@Resource.lbl_BatchReferenceNumber </span>
+            </div>
+            <div class="col-sm-3">
+                <span class="form-control2" ng-bind="loan.BatchReferenceNumber"> </span>
+            </div>
+          
+        </div>
+
+        <br />
+        <br />
+        <br />
+        <br />
+
+        <br />
+        <br />
+        <br />
+    </div>
+
+</div>
+
+
+
+
+
+  

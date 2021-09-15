@@ -1,0 +1,52 @@
+﻿@using RAPID_Angular.Resources
+@using RAPID_Angular.Helper
+<div ng-app="app" ng-controller="appCtrlPolicyServiceRequest" ng-class="{ 'pointer-disabled':  isZeroRecord() }">
+    <div class="line-header">
+        <span>@Resource.lbl_ServiceRequestDetails</span>
+    </div>
+
+    <!-- Datagrid -->
+    <grid-wrapper time-zone="@ValueFormat.TimeZone"
+                  context-menu="mnu_csr"
+                  menu-itm-fmt="menuItemFormatter(row)"
+                  items="cvServiceRequest"
+                  ctrl-name="dgServiceRequest"
+                  dg-setup="dgSetup"
+                  column-definitions="partial_csr.dgc"
+                  form-name="partial_csr.perm.form"
+                  app-path="url.appPath"
+                  token-header="tokenHeader"
+                  dbl-click="dgDblClick(s, e)">
+    </grid-wrapper>
+    <!-- Add New Button -->
+    <div>
+        <p class="loading-status pull-left" style="margin-left:5px;" ng-if="loadingStatus">
+            <span class="glyphicon glyphicon-refresh glyphicon-refresh-animate"></span>
+            <span style="margin-left:5px;" ng-bind="loadingStatus"></span>
+        </p>
+        <div class="pull-right add-btn-width">
+            <button class="btn btn-xs btn-block" ng-click="onClickAddNew()" ng-disabled="!partial_csr.perm.c">
+                @Resource.btn_AddNew
+            </button>
+        </div>
+    </div>
+
+    <!--Edit Form-->
+    <wj-popup show-trigger="None"
+              control="edit_servicerequest"
+              hide-trigger="None"
+              fade-in="false"
+              fade-out="false">
+        <ng-include src="'@Url.Content("~/Policy/LoadPartialView?form=edit_servicerequest")'"></ng-include>
+    </wj-popup>
+
+    <!-- Context Menu -->
+    <wj-menu id="mnu_csr"
+             ng-show="false"
+             display-member-path="header"
+             item-clicked="onClickContextMenu(s, e)">
+    </wj-menu>
+
+</div>
+<br />
+<br />

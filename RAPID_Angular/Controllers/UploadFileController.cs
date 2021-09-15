@@ -1,0 +1,271 @@
+﻿using RAPID_Angular.Helper;
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using System.Net;
+using System.Net.Http;
+using System.Threading.Tasks;
+using System.Web;
+using System.Web.Http;
+using System.Web.Mvc;
+using System.Diagnostics;
+using System.Web.Helpers;
+using WFC_wcf_ClientLib;
+using System.Threading;
+using RAPID_Angular.Models;
+using System.Text.RegularExpressions;
+
+namespace RAPID_Angular.Controllers
+{
+    [System.Web.Http.RoutePrefix("api/uploadfile")]
+    public partial class UploadFileController : ApiController
+    {
+
+        // 2.1.3.0 (2021-7-8)       Pen Test fix: File Path Traversal
+        // 2.1.4.0 (2021-8-3)       Pen Test fix: Malicious File Upload
+        // 2.1.4.0 (2021-8-9)       Pen Test Fix: ARBITRARY HOST HEADER ACCEPTED
+        public async Task<HttpResponseMessage> Post()
+        {
+            string err = "";
+
+            // --------------------------------------------------------------------------------------------
+            // Validate REFERER HEADER
+            try {
+                string referer = Request.Headers.GetValues("Referer").FirstOrDefault();
+                if (referer != null) {
+                    var uri = new Uri(referer);
+                    if (!IPAddressHelper.CheckIPAddress(uri.Host)) {
+                        return Request.CreateErrorResponse(HttpStatusCode.BadRequest, "");
+                    }
+                }
+            } catch(Exception ex) {
+                return Request.CreateErrorResponse(HttpStatusCode.BadRequest, "");
+            }
+
+
+            // --------------------------------------------------------------------------------------------
+            // Validate HOST HEADER
+            try {
+                string host = Request.Headers.GetValues("Host").FirstOrDefault();
+                bool isValidIP =  IPAddressHelper.CheckIPAddress(host);
+                if (!isValidIP) {
+                    return Request.CreateErrorResponse(HttpStatusCode.BadRequest, "");
+                }
+            } catch(Exception ex) {
+                return Request.CreateErrorResponse(HttpStatusCode.BadRequest, "");
+            }
+
+            // --------------------------------------------------------------------------------------------
+            // Validate AntiForgery Token
+            try {
+                if(Request.Headers != null) {
+
+                    string form_token = Request.Headers.GetValues("__RequestVerificationToken").FirstOrDefault();
+                    string cookie_token = string.Empty;
+                    var cvh = Request.Headers.GetCookies().FirstOrDefault();
+                    if (cvh != null) {
+                        if(cvh.Cookies != null) {
+                            cookie_token = cvh.Cookies.Where(c => c.Name.Contains(AntiForgeryConfig.CookieName)).FirstOrDefault().Value;
+                        }
+                    }
+
+                    AntiForgery.Validate(cookie_token, form_token);
+                }
+
+            } catch(Exception ex) {
+#if DEBUG
+                err = ex.Message;
+#endif
+                return Request.CreateErrorResponse(HttpStatusCode.Forbidden, err);
+
+            }
+
+            // --------------------------------------------------------------------------------------------
+            // Validate JWT
+            
+            try {
+                if (Request.Headers != null) {
+                    bool perm = false;
+                    string jwt = Request.Headers.GetValues(".U_JWT").FirstOrDefault();
+                    var jwt_vr = RapidBaseController.VerifyJWT(jwt);
+                    if (jwt_vr.is_ok) {
+                        if (jwt_vr.payload != null) {
+                            object value;
+                            if(jwt_vr.payload.TryGetValue("controller", out value)) {
+                                switch (((string)value).ToLower()) {
+                                    case "policyattachment":
+                                        perm = SessionManager.CheckPermission(Permission.Policy_Attachment, CRUD.Create);
+                                        break;
+                                    case "contactattachment":
+                                        perm = SessionManager.CheckPermission(Permission.Contact_Attachement, CRUD.Create);
+                                        break;
+                                    case "claimattachment":
+                                        perm = SessionManager.CheckPermission(Permission.Claim_Attachment, CRUD.Create);
+                                        break;
+                                    case "salesfileuploaduploadevents":
+                                        perm = SessionManager.CheckPermission(Permission.SalesFileUpload, CRUD.Update);
+                                        break;
+                                    case "importreconfile":
+                                        perm = SessionManager.CheckPermission(Permission.Import_ReconFile, CRUD.Update);
+                                        break;
+                                    case "ddprocess":
+                                        perm = SessionManager.CheckPermission(Permission.DDProcess, CRUD.Update);
+                                        break;
+                                }
+                            }
+
+                            if (!perm) {
+#if DEBUG
+                                err = "No Access to upload.";
+#endif
+                            }
+
+                            //Debug.WriteLine(perm);
+                        }
+                    }
+                    else {
+#if DEBUG
+                        err = jwt_vr.err_msg;
+#endif
+                    }
+
+                    if (!perm) {
+                        return Request.CreateErrorResponse(HttpStatusCode.Forbidden, err);
+                    }
+
+                }
+            }
+            catch (Exception ex) {
+#if DEBUG
+                err = ex.Message;
+#endif
+                return Request.CreateErrorResponse(HttpStatusCode.Forbidden, err);
+            }
+
+            // --------------------------------------------------------------------------------------------------------- 
+            string _localFileName = string.Empty;
+            bool isOK = true;
+            string uploadPath = HttpContext.Current.Server.MapPath("~/Uploads");      // For Rapid2, there is only one folder "Uploads" for storing temparory uploaded files
+
+
+
+            if (!Request.Content.IsMimeMultipartContent("form-data")) {
+                return Request.CreateErrorResponse(HttpStatusCode.UnsupportedMediaType, "Unsupported media type");
+            }
+
+            try {
+
+                var multipartFormDataStreamProvider = new UploadMultipartFormProvider(uploadPath);
+
+                // Read the MIME multipart asynchronously 
+                await Request.Content.ReadAsMultipartAsync(multipartFormDataStreamProvider);
+
+                 _localFileName = multipartFormDataStreamProvider
+                    .FileData.Select(multiPartData => multiPartData.LocalFileName).FirstOrDefault();
+            }
+            catch (Exception ex) {
+                  isOK = false;
+                   return Request.CreateErrorResponse(HttpStatusCode.BadRequest, ex.GetBaseException().Message);
+            }
+
+            // Request Scan
+            string fileName = FileUtilities.GetFileName(_localFileName);            // 2.1.3.0 (2021-7-8)
+            isOK = RequestVirusScan(uploadPath, fileName);                          // 2.1.4.0 (2021-8-6)
+
+
+
+            // Return Result
+            var result = new
+            {
+                isOK = isOK,                                                        // 2.1.4.0 (2021-8-6)
+               // localFilePath = _localFileName,
+                fileName = fileName                                                 // 2.1.3.0 (2021-7-8)
+            };
+            return this.Request.CreateResponse(HttpStatusCode.OK, result);
+
+        }
+
+
+        // 2.1.4.0 (2021-8-4)   Request Virus Scan on related web server local path by Command line 
+        #region "RequestVirusScan"
+        public bool RequestVirusScan(string local_path, string local_file)
+        {
+            bool ret = true;
+
+            // Work for RELEASE MODE
+#if !DEBUG
+            try {
+                int wait_exit_sec = 30;
+                var db = new RL2_Entities();
+                if (db.Scr_SystemSetting.Any(c => c.Argument == "UploadPathScanEnable" && c.ControlValue == "1")) {
+                    string exec_file = db.Scr_SystemSetting.Where(c => c.Argument == "UploadPathScanToolCmd").Select(c => c.ControlValue).FirstOrDefault();
+                    if (!string.IsNullOrEmpty(exec_file)) {
+
+                        DateTime start_date = DateTime.Now;
+
+                        exec_file = exec_file.Replace("<<path>>", local_path);
+
+                        string url = StoredProcedure_SV.WS_URL;
+                        string domain = StoredProcedure_SV.WS_DOMAIN;
+                        string user = StoredProcedure_SV.WS_USER;
+                        string password = StoredProcedure_SV.WS_PASSWORD;
+
+                        string std_out = WFC_Client.ExecCmdPrompt(exec_file, null, wait_exit_sec, url, domain, user, password);
+
+
+                        // Analysis Scan Result
+                        string result_regex = db.Scr_SystemSetting.Where(c => c.Argument == "UploadPathScanResultRegex").Select(c => c.ControlValue).FirstOrDefault();
+                        if (!string.IsNullOrEmpty(result_regex)) {
+                            ret = !Regex.IsMatch(std_out, result_regex);
+                        }
+
+
+                        // Pause at least 100 ms
+                        int timeout_ms = 100;
+                        string scan_pause = db.Scr_SystemSetting.Where(c => c.Argument == "UploadPathScanPause").Select(c => c.ControlValue).FirstOrDefault();
+                        if (!string.IsNullOrEmpty(scan_pause)) {
+                            if (!Int32.TryParse(scan_pause, out timeout_ms)) {
+                                timeout_ms = 100;
+                            }
+                            else {
+                                if (timeout_ms < 100)
+                                    timeout_ms = 100;
+                            }
+                        }
+                        Thread.Sleep(timeout_ms);
+
+                        DateTime end_date = DateTime.Now;
+
+                        //Add Log into Database
+                        if (!string.IsNullOrEmpty(exec_file)) {
+                            exec_file = exec_file.Replace("'", "''");
+                        }
+                        if (!string.IsNullOrEmpty(std_out)) {
+                            std_out = std_out.Replace("'", "''");
+                        }
+
+                        string sql = "INSERT INTO [UploadPathScanLog]([StartDate],[EndDate],[UploadFile],[ExecCmd],[CmdOutput]) ";
+                        sql = sql + string.Format("VALUES('{0}', '{1}', '{2}', '{3}', '{4}');",
+                                    start_date.ToString("yyyy-MM-dd HH:mm:ss.fff"),
+                                    end_date.ToString("yyyy-MM-dd HH:mm:ss.fff"),
+                                    local_file,
+                                    exec_file,
+                                    std_out);
+                        db.Database.ExecuteSqlCommand(sql);
+
+
+                    }
+                }
+            }
+            catch (Exception ex) {
+                Debug.WriteLine("RequestVirusScan: " + ex.Message);
+            }
+
+#endif
+            return ret;
+
+        }
+        #endregion
+    }
+}

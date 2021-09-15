@@ -1,0 +1,63 @@
+﻿
+@using RAPID_Angular.Resources
+@using RAPID_Angular.Helper
+
+@*This is D2C Customization Version*@
+<style>
+
+     #claim_details .row {
+        padding-left: 9px;
+    }
+
+    #claim_details .col-sm-1, .col-sm-2, .col-sm-3, .col-sm-4, .col-sm-5, .col-sm-6,
+    .col-sm-7, .col-sm-8, .col-sm-9, .col-sm-10, .col-sm-11, .col-sm-12 {
+        padding-left: 7px;
+    }
+
+    /*#claim_details .col-sm-1 {
+        width: 11.0%;
+    }
+
+    #claim_details .col-sm-2 {
+        width: 14.0%;
+    }
+
+    #claim_details .col-sm-3 {
+        width: 22.333%;
+    }
+
+    #claim_details .col-sm-4 {
+        width: 30.666%;
+    }*/
+</style>
+
+
+
+@Html.Partial("partial_claimcase")
+
+<div id="claim_details" ng-class="{ 'pointer-disabled':  isZeroRecord() }">
+
+    <div class="line-header" >
+        <span>@Resource.lbl_ClaimDetails</span>
+    </div>
+    
+    <!-- Detail SubForm -->
+   <div ng-include="getDetailsSubForm()">
+
+   </div>
+
+    <hr class="hr-rapid" />
+
+    @Html.Partial("../Shared/__CreatedByUpdatedBy")
+
+
+    <!--Edit Form-->
+    <wj-popup show-trigger="None"
+              control="indemnity.edit_form"
+              hide-trigger="None"
+              fade-in="false"
+              fade-out="false">
+        <ng-include src="'@Url.Content("~/Claim/LoadPartialView?form=edit_indemnity")'"></ng-include>
+    </wj-popup>
+
+</div>

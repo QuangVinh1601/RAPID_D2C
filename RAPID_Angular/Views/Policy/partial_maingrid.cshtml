@@ -1,0 +1,38 @@
+﻿@using RAPID_Angular.Resources
+@using RAPID_Angular.Helper
+
+
+ @*2.0.5.0 (2019-3-11)  BSOMPO: Change Caption - Policy No. => Cover Note No.*@ 
+<!--Information -->
+<div style="float:left;font-size:14px;">
+    <span>{{ client === "BSOMPO" ? "@Resource.info_CoverNote" : "@Resource.info_Policy" }} - </span>
+    <span ng-bind="Selected.PolicyNumber"> </span>
+    <span ng-if="Selected.ClientMasterPolicyNumber">&nbsp;( @Resource.info_ClientMasterPolicyNumber : </span>
+    <span ng-if="Selected.ClientMasterPolicyNumber" ng-bind="Selected.ClientMasterPolicyNumber"></span>
+    <span ng-if="Selected.ClientMasterPolicyNumber">)</span>
+</div>
+
+<!-- Paging -->
+@Html.Partial("../Shared/__Paging")
+<hr />
+
+
+<!-- MainGrid -->
+<grid-wrapper id="policy"
+              time-zone="@ValueFormat.TimeZone"
+              @*context-menu="mnu_cnt"*@
+              menu-itm-fmt="menuItemFormatter(row)"
+              items="cvPaging"
+              ctrl-name="mainGrid"
+              column-definitions="dgColumns"
+              app-path="url.appPath"
+              token-header="tokenHeader"
+              form-name="perm.form"
+              dg-setup="dgSetup"
+              lock-screen="lockScreen"
+              itm-fmt="dgItemFormatter(panel, r, c, cell)"
+              sel-changed="dgSelectionChanged(s,e)"
+              sel-changing="dgSelectionChanging(s,e)">
+</grid-wrapper>
+
+

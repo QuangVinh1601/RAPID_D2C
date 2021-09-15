@@ -1,0 +1,172 @@
+﻿
+@using RAPID_Angular.Resources
+@using RAPID_Angular.Helper
+@using RAPID_Angular.Models
+@{
+    Layout = "~/Views/Shared/__Layout.cshtml";
+}
+<style>
+    .form-reset {
+        max-width: 600px;
+        padding: 15px;
+        margin: 0 auto;
+    }
+
+    .form-reset 
+    .form-reset .checkbox {
+        margin-bottom: 10px;
+    }
+
+    .form-reset .form-control {
+        position: relative !important;
+        height: auto !important;
+        -webkit-box-sizing: border-box !important;
+        box-sizing: border-box !important;
+        padding: 10px !important;
+        font-size: 16px !important;
+        border-color: #ccc !important;
+    }
+
+    .form-reset .form-control:focus {
+        z-index: 2;
+    }
+
+    .form-reset .form-control:disabled {
+        background-color: #eee !important;
+    }
+
+     .form-reset .form-control:read-only {
+        background-color: #eee !important;
+    }
+
+    .form-reset input {
+        margin-bottom: -1px;
+        /*border-bottom-right-radius: 0;
+        border-bottom-left-radius: 0;*/
+    }
+    .form-reset label{
+        font-size: 16px;
+        font-weight: normal;
+    }
+    .form-reset span {
+        font-size: 16px;
+    }
+
+    .message-reset  {
+        font-size: 16px;
+    }
+
+    .login-information {
+         /*background-color: #00539B;*/
+          background-color: #2997c8;
+        color: white;
+        font-size: 15px;
+        padding:3px 10px;
+        text-align: center;
+    }
+
+
+      #btn-confirm.btn {
+            vertical-align: middle;
+            color:white;
+            /*background-color: #367eb2;
+           border-color: #367eb2;*/
+            
+               background-color: #057eb2;
+            border-color: #057eb2;
+
+         /*background-color:#118cc1;
+         border-color: #118cc1;*/
+        }
+
+      
+       #btn-confirm.btn:hover:not([disabled])
+       {
+          
+           color:white;
+           /*background-color:#0f6099;
+           border-color:#0062cc;*/
+            /*background-color: #057eb2;
+            border-color: #057eb2;*/
+
+              background-color:#118cc1;
+         border-color: #118cc1;
+       }
+
+</style>
+<div ng-app="app" ng-controller="appCtrlPasswordReset">
+    <br />
+    <br />
+
+    <div class="row">
+        <div class="col-sm-12">
+            <span class="message-reset" ng-class="reset.reasonClsName">{{reset.reason}}</span>
+        </div>
+    </div>
+
+    <div class="container">
+
+        <br />
+        <br />
+
+        <div ng-style="{padding : ( formPadding + 'px 0px' ) }">
+            <form class="form-reset">
+                <div class="form-group row">
+                    <label for="login-name" class="col-sm-4 col-form-label">@Resource.lbl_LoginName</label>
+                    <div class="col-sm-8">
+                        <input id="login-name" class="form-control" ng-model="reset.loginName" readonly />
+                    </div>
+                </div>
+                <div class="form-group row">
+                    <label for="old-password" class="col-sm-4 col-form-label">@Resource.lbl_OldPassword</label>
+                    <div class="col-sm-8">
+                        <input type="password" id="old-password" class="form-control" ng-keydown="keyPress()" ng-model="pwd.oldPassword" ng-disabled="!reset.isEnabled" />
+                    </div>
+                </div>
+                <div class="form-group row">
+                    <label for="new-password" class="col-sm-4 col-form-label">@Resource.lbl_NewPassword</label>
+                    <div class="col-sm-8">
+                        <input type="password" id="new-password" class="form-control" ng-keydown="keyPress()" ng-model="pwd.newPassword" ng-disabled="!reset.isEnabled" />
+                    </div>
+                </div>
+                <div class="form-group row">
+                    <label for="confirm-password" class="col-sm-4 col-form-label">@Resource.lbl_ConfirmPassword</label>
+                    <div class="col-sm-8">
+                        <input type="password" id="confirm-password" class="form-control" ng-keydown="keyPress()" ng-model="pwd.confirmPassword" ng-disabled="!reset.isEnabled" />
+                    </div>
+                </div>
+
+                <div class="row" style="margin-bottom:15px;margin-top:15px">
+                    <div class="col-sm-12">
+                        <span ng-class="responseClsName">{{response}}</span>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-sm-12">
+                        <button id="btn-confirm" class="btn btn-lg btn-block" ng-click="onResetPassword()" ng-disabled="!reset.isEnabled || isRunning">@Resource.btn_Confirm</button>
+                    </div>
+                </div>
+
+            </form>
+        </div>
+
+        <br />
+        <br />
+        <br />
+        <br />
+        <br />
+
+    </div>
+
+    <div class="row">
+        <p class="login-information">{{reset.loginInfo}}</p>
+    </div>
+
+    @Scripts.Render("~/Scripts/aes")
+    @Scripts.Render("~/Scripts/angularjs_passwordreset")
+
+    @Html.Hidden("__Rapid_Par1", (object)ViewBag.Parameter1)
+    @Html.Hidden("__Rapid_Par2", (object)ViewBag.Parameter2)
+
+</div>

@@ -1,0 +1,20 @@
+﻿@using RAPID_Angular.Resources
+@using RAPID_Angular.Helper
+
+
+<div >
+    <grid-wrapper id="precheck_upload"
+                  time-zone="@ValueFormat.TimeZone"
+                  items="cvPaging"
+                  ctrl-name="mainGrid"
+                  column-definitions="dgColumns"
+                  app-path="url.appPath"
+                  token-header="tokenHeader"
+                  form-name="perm.form"
+                  dg-setup="dgSetup"
+                  itm-fmt="dgItemFormatter(panel, r, c, cell)"
+                  sel-changed="dgSelectionChanged(s,e)"
+                  sel-changing="dgSelectionChanging(s,e)">
+    </grid-wrapper>
+</div>
+

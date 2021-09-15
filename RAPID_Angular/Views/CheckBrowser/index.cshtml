@@ -1,0 +1,21 @@
+﻿@using RAPID_Angular.Resources
+@using RAPID_Angular.Helper
+@using RAPID_Angular.Models
+<!DOCTYPE html>
+
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <link rel="SHORTCUT ICON" href=@Url.Content("~/images/rapid1.ico") type="image/x-icon" />
+    <title>@Resource.lbl_RAPID</title>
+</head>
+<body>
+    @if (@ViewBag.ShowText) {
+        <p>@ViewBag.CurrentBrowser</p>
+        <p>@Resource.str_CheckBrowser_BrowserRecommend</p>
+    }
+    @if (@ViewBag.CompatibilityMode) {
+        <p>@Resource.str_CheckBrowser_TurnOffCompatibilityMode</p>
+    }
+</body>
+</html>

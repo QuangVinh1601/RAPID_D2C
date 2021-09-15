@@ -1,0 +1,126 @@
+﻿@using RAPID_Angular.Resources
+@using RAPID_Angular.Helper
+
+<div>
+    <div class="row">
+        <div class="col-sm-12">
+            <div class="line-header">
+                <span>@Resource.lbl_PaymentDetails</span>
+            </div>
+        </div>
+    </div>
+
+    @*row 1*@
+    <div class="row">
+        <div class="col-sm-3">
+            <span class="form-caption">@Resource.lbl_AccountHolder </span>
+        </div>
+        <div class="col-sm-6"> <input class="form-control2" ng-model="Selected.AccountHolder" ng-disabled="!perm.u || $root.isConfirmShowAllUsers" /> </div>
+
+    </div>
+
+    @*row 2*@
+    <div class="row">
+        <div class="col-sm-3">
+            <span class="form-caption">@Resource.lbl_AccountHolderId </span>
+        </div>
+        <div class="col-sm-6"> <input class="form-control2" ng-model="Selected.AccountHolderId" ng-disabled="!perm.u || $root.isConfirmShowAllUsers" /> </div>
+    </div>
+
+    <!-- STMB -->
+    <div class="row" ng-if="client == 'STMB'">
+        <div class="col-sm-3"><span class="form-caption">@Resource.lbl_AccountHolderRelationToPH</span></div>
+        <div class="col-sm-6">
+            <select class="form-control2"
+                    ng-model="Selected.DecQ09Comments"
+                    ng-disabled="!perm.u || $root.isConfirmShowAllUsers"
+                    sfu-select-handler="lov_accountholder_relationship"
+                    ng-options="x.value as x.value for x in lov_accountholder_relationship"></select>
+        </div>
+    </div>
+
+
+    @*row 3*@
+    <div class="row">
+        <div class="col-sm-3"><span class="form-caption">@Resource.lbl_AccountType</span></div>
+        <div class="col-sm-6">
+             @*2.0.2.0 (2018-10-11) Remove Filter*@ 
+            <select class="form-control2"
+                    ng-model="Selected.AccountType"
+                    ng-disabled="!perm.u || $root.isConfirmShowAllUsers"
+                    sfu-select-handler-f="lov_accounttype_f"
+                    ng-options="x.value as x.value for x in lov_accounttype_f"></select>
+        </div>
+    </div>
+
+    @*row 4*@
+    <div class="row">
+        <div class="col-sm-3"><span class="form-caption">@Resource.lbl_CardExpDate</span></div>
+        <div class="col-sm-3">
+            <date-input-popup model="Selected.ExpiryDate"
+                              date-format="@ValueFormat.CardExpiryDate"
+                              time-zone="@ValueFormat.TimeZone"
+                              enabled="perm.u && !$root.isConfirmShowAllUsers"
+                              scroll-to-bottom="true"
+                              show-button-bar="true"
+                              allow-null="true"
+                              close-text="@Resource.btn_Close"
+                              clear-text="@Resource.btn_Clear"
+                              current-text="@Resource.btn_Today" />
+        </div>
+
+    </div>
+
+    @*row 5*@
+    <div class="row">
+        <div class="col-sm-3"><span class="form-caption">@Resource.lbl_BankCode</span></div>
+        <div class="col-sm-6">
+            <input class="form-control2" ng-model="Selected.BankCode" ng-disabled="!perm.u || $root.isConfirmShowAllUsers" />
+        </div>
+    </div>
+
+    @*row 6*@
+    <div class="row">
+        <div class="col-sm-3"><span class="form-caption">@Resource.lbl_BranchCode</span></div>
+        <div class="col-sm-6">
+            <input class="form-control2" ng-model="Selected.BranchCode" ng-disabled="!perm.u || $root.isConfirmShowAllUsers" />
+        </div>
+    </div>
+
+    @*row 7*@
+    <div class="row">
+        <div class="col-sm-3"><span class="form-caption">@Resource.lbl_AccountNumber</span></div>
+        <div class="col-sm-6">
+            <input class="form-control2"
+                   ng-model="Selected.AccountNo" ng-model-options="{debounce: 200}"
+                   ng-disabled="!perm.u || $root.isConfirmShowAllUsers"
+                   ui-mask="{{convertMasking(Selected.AccountType, Selected.ProductCode)}}" ui-mask-placeholder-char="" />
+        </div>
+    </div>
+
+
+    @*row 8*@
+    <div class="row" ng-if="client == 'D2C'">
+        <div class="col-sm-3"><span class="form-caption">@Resource.lbl_Init_Payment_Settled</span></div>
+        <div class="col-sm-6">
+            <span class="form-control2" ng-bind="Selected.Init_Payment_Settled"> </span>
+        </div>
+    </div>
+
+    @*row 9*@
+    <div class="row" ng-if="client == 'D2C'">
+        <div class="col-sm-3"><span class="form-caption">@Resource.lbl_Init_Payment_Settled_Date</span></div>
+        <div class="col-sm-6">
+            <span class="form-control2" ng-bind="Selected.Init_Payment_Settled_Date | date: '@ValueFormat.AngularShortDate'  : '@ValueFormat.TimeZone'"> </span>
+        </div>
+    </div>
+
+    @*row 10*@
+    <div class="row" ng-if="client == 'D2C'">
+        <div class="col-sm-3"><span class="form-caption">@Resource.lbl_Init_ApprovalCode</span></div>
+        <div class="col-sm-6">
+            <span class="form-control2" ng-bind="Selected.Init_ApprovalCode"> </span>
+        </div>
+    </div>
+
+</div>

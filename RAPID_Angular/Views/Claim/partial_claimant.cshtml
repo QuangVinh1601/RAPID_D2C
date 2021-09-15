@@ -1,0 +1,275 @@
+﻿
+
+@using RAPID_Angular.Resources
+@using RAPID_Angular.Helper
+
+<style>
+
+      #claimant .row {
+        padding-left: 9px;
+    }
+
+        #claimant .col-sm-1, .col-sm-2, .col-sm-3, .col-sm-4, .col-sm-5, .col-sm-6,
+    .col-sm-7, .col-sm-8, .col-sm-9, .col-sm-10, .col-sm-11, .col-sm-12 {
+        padding-left: 7px;
+    }
+
+    
+    #claimant .col-sm-1 {
+        width: 10%;
+    }
+
+    #claimant .col-sm-2 {
+        width: 12%;
+    }
+
+       #claimant .col-sm-3{
+        width: 18%;
+    }
+
+      #claimant .col-sm-4{
+        width: 35%;
+    }
+    #claimant .col-sm-5 {
+        width: 39%;
+    }
+
+      #claimant .col-sm-6 {
+        width: 43%;
+    }
+
+</style>
+<div ng-app="app" ng-controller="appCtrlClaimClaimant" ng-class="{ 'pointer-disabled':  isZeroRecord() }">
+
+    @Html.Partial("partial_claimcase")
+
+    <div id="claimant" >
+     
+        <div class="row" style="margin-bottom:0px;margin-top:0px;">
+            <div class="col-sm-12">
+                <div class="line-header" style="margin-left:0px;margin-right:2px;">
+                    <span>@Resource.lbl_ClaimantComboDatarmation</span>
+                </div>
+            </div>
+        </div>
+
+        <!--row 1-->
+        <div class="row">
+            <div class="col-sm-2">
+                <span class="form-caption">@Resource.lbl_ClaimantName </span>
+            </div>
+            <div class="col-sm-6">
+                <div class="input-group">
+                    <input class="form-control2" 
+                           id="claimantInput"
+                           ng-model="ClaimClaimant.ClaimantName" 
+                           ng-disabled="!partial_cln.perm.u" />
+                    <span class="input-group-btn">
+                        <button class="btn btn-xs"
+                                type="button"
+                                ng-disabled="!partial_cln.perm.u"
+                                ng-click="onClickClaimantBtn()"
+                                id="claimantBtn">
+                            <i class="glyphicon glyphicon-option-horizontal"></i>
+                        </button>
+                    </span>
+                </div>
+
+                <wj-popup show-trigger="None"
+                          owner="#claimantInput"
+                          control="SearchCln.dialogs"
+                          hide-trigger="None"
+                          fade-in="false"
+                          fade-out="false">
+                     <div class="popover-content" style="padding:1px;">
+                         <wj-list-box
+                                class="form-control2"
+                                ng-dblclick="onDblClickClaimantList()"
+                                items-source="SearchCln.cvClaimants" 
+                                ng-model="SearchCln.Selected"   
+                                style="height:100px;border:none;">
+                             <wj-item-template>
+                                 <div>
+                                     <span ng-class="{ 'gray-text' : $item.other, 'black-text' : !$item.other }" >{{$item.value}}</span>
+                                 </div>
+                             </wj-item-template>
+                         </wj-list-box>
+                     </div>
+                </wj-popup>
+
+            </div>
+        </div>
+
+        <!--row 2-->
+        <div class="row">
+            <div class="col-sm-2">
+                <span class="form-caption">@Resource.lbl_IntegrationId </span>
+            </div>
+            <div class="col-sm-2">
+                <input class="form-control2" ng-model="ClaimClaimant.IntegrationId" ng-disabled="!partial_cln.perm.u" />
+            </div>
+            <div class="col-sm-2">
+                <span class="form-caption">@Resource.lbl_AlternativeId </span>
+            </div>
+            <div class="col-sm-2">
+                <input class="form-control2" ng-model="ClaimClaimant.AlternativeId" ng-disabled="!partial_cln.perm.u" />
+            </div>
+        </div>
+
+        <!--row 3-->
+        <div class="row">
+            <div class="col-sm-2">
+                <span class="form-caption">@Resource.lbl_BirthDate </span>
+            </div>
+            <div class="col-sm-2">
+                <date-input-popup model="ClaimClaimant.BirthDate"
+                                  date-format="@ValueFormat.ShortDate"
+                                  time-zone="@ValueFormat.TimeZone"
+                                  enabled="partial_cln.perm.u"
+                                  scroll-to-bottom="true"
+                                  show-button-bar="true"
+                                  allow-null="false"
+                                  close-text="@Resource.btn_Close"
+                                  clear-text="@Resource.btn_Clear"
+                                  current-text="@Resource.btn_Today" />
+            </div>
+            <div class="col-sm-2">
+                <span class="form-caption">@Resource.lbl_Gender </span>
+            </div>
+            <div class="col-sm-2">
+                <select class="form-control2"
+                        ng-disabled="!partial_cln.perm.u"
+                        ng-model="ClaimClaimant.Gender"
+                        ng-options="x.value as x.value for x in lov_gender"></select>
+            </div>
+        </div>
+
+        <!--row 4-->
+        <div class="row">
+            <div class="col-sm-2">
+                <span class="form-caption">@Resource.lbl_Address1 </span>
+            </div>
+            <div class="col-sm-6">
+                <input class="form-control2" ng-model="ClaimClaimant.Address1" ng-disabled="!partial_cln.perm.u" />
+            </div>
+
+        </div>
+
+        <!--row 5-->
+        <div class="row">
+            <div class="col-sm-2">
+                <span class="form-caption">@Resource.lbl_Address2 </span>
+            </div>
+            <div class="col-sm-6">
+                <input class="form-control2" ng-model="ClaimClaimant.Address2" ng-disabled="!partial_cln.perm.u" />
+            </div>
+
+        </div>
+
+        <!--row 6-->
+        <div class="row">
+            <div class="col-sm-2">
+                <span class="form-caption">@Resource.lbl_Address3 </span>
+            </div>
+            <div class="col-sm-6">
+                <input class="form-control2" ng-model="ClaimClaimant.Address3" ng-disabled="!partial_cln.perm.u" />
+            </div>
+
+        </div>
+
+        <!--row 7-->
+        <div class="row">
+            <div class="col-sm-2">
+                <span class="form-caption">@Resource.lbl_Address4 </span>
+            </div>
+            <div class="col-sm-6">
+                <input class="form-control2" ng-model="ClaimClaimant.Address4" ng-disabled="!partial_cln.perm.u" />
+            </div>
+
+        </div>
+
+        <!--row 8-->
+        <div class="row">
+            <div class="col-sm-2">
+                <span class="form-caption">@Resource.lbl_City </span>
+            </div>
+            <div class="col-sm-6">
+                <input class="form-control2" ng-model="ClaimClaimant.Address5" ng-disabled="!partial_cln.perm.u" />
+            </div>
+
+        </div>
+
+        <!--row 9-->
+        <div class="row">
+            <div class="col-sm-2">
+                <span class="form-caption">@Resource.lbl_PostCode </span>
+            </div>
+            <div class="col-sm-2">
+                <input class="form-control2" ng-model="ClaimClaimant.PostCode" ng-disabled="!partial_cln.perm.u" />
+            </div>
+            <div class="col-sm-2">
+                <span class="form-caption">@Resource.lbl_State </span>
+            </div>
+            <div class="col-sm-2">
+                <input class="form-control2" 
+                       list="lst_state"
+                       autocomplete="off"
+                       type="text"
+                       ng-model="ClaimClaimant.State" 
+                       ng-disabled="!partial_cln.perm.u" />
+                <datalist id="lst_state">
+                    <option ng-repeat="x in lov_state track by x.id" value="{{x.value}}">
+                </datalist>
+            </div>
+        </div>
+
+        <!--row 10-->
+        <div class="row">
+            <div class="col-sm-2">
+                <span class="form-caption">@Resource.lbl_HomePhoneNo </span>
+            </div>
+            <div class="col-sm-2">
+                <input class="form-control2" ng-model="ClaimClaimant.HomePhone" ng-disabled="!partial_cln.perm.u" />
+            </div>
+
+        </div>
+
+        <!--row 11-->
+        <div class="row">
+            <div class="col-sm-2">
+                <span class="form-caption">@Resource.lbl_OfficeTel </span>
+            </div>
+            <div class="col-sm-2">
+                <input class="form-control2" ng-model="ClaimClaimant.OfficePhone" ng-disabled="!partial_cln.perm.u" />
+            </div>
+
+        </div>
+
+        <!--row 12-->
+        <div class="row">
+            <div class="col-sm-2">
+                <span class="form-caption">@Resource.lbl_MobileNumber </span>
+            </div>
+            <div class="col-sm-2">
+                <input class="form-control2" ng-model="ClaimClaimant.MobilePhone" ng-disabled="!partial_cln.perm.u" />
+            </div>
+
+        </div>
+
+        <!--row 13-->
+        <div class="row">
+            <div class="col-sm-2">
+                <span class="form-caption">@Resource.lbl_EmailAddress </span>
+            </div>
+            <div class="col-sm-2">
+                <input class="form-control2" ng-model="ClaimClaimant.EmailAddress" ng-disabled="!partial_cln.perm.u" />
+            </div>
+
+        </div>
+
+        <br />
+     
+
+    </div>
+
+</div>

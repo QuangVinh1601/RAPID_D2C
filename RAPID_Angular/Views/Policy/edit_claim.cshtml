@@ -1,0 +1,347 @@
+﻿
+@using RAPID_Angular.Resources
+@using RAPID_Angular.Helper
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <style>
+
+
+    </style>
+</head>
+<body>
+    <form class="modal-content" style="width:1000px;  font-size:12px;" ng-app="app" ng-controller="baseCtrlClaimInsert_D2C" >
+        <div class="modal-header">
+            <span>
+                {{edit_form_title}}
+            </span>
+            <button type="button" tabindex="-1" class="close" ng-click="onClickCancel(s,e)"  ng-disabled="isRunning">&times;</button>
+        </div>
+        <div class="modal-body">
+            <div class="container" style="padding-right:0px">
+
+                 @*row 1*@ 
+                <div class="row" >
+                      @*2.0.5.0 (2019-3-11)  BSOMPO: Change Caption - Policy No. => Cover Note No.*@ 
+                    <div class="col-sm-2" style="width:18%;">
+                        <span class="form-caption">{{ client === "BSOMPO" ? "@Resource.lbl_CoverNoteNumber" : "@Resource.lbl_PolicyNumber" }}</span>
+                    </div>
+                    <div class="col-sm-4" style="width:32%;">
+                        <span class="form-control2" ng-if="claim.PolicyNumber" ng-bind="claim.PolicyNumber" />
+                      
+
+                        <div class="input-group" ng-if="!claim.PolicyNumber" >
+                            <span class="form-control2 blue-text">
+                                @Resource.lbl_ClaimPolicySearch
+                            </span>
+                            <span class="input-group-btn">
+                                <button class="btn btn-xs"
+                                        type="button"
+                                        id="searchPolicy">
+                                    <i class="glyphicon glyphicon-option-horizontal"></i>
+                                </button>
+                            </span>
+                        </div>
+
+                        <wj-popup show-trigger="Click"
+                                  owner="#searchPolicy"
+                                  control="claim.searchCtrl"
+                                  hide-trigger="Click"
+                                  fade-in="false"
+                                  fade-out="false">
+                            <ng-include src="'@Url.Content("~/Home/LoadPartialView?form=searchpolicyDialog")'"></ng-include>
+                        </wj-popup>
+
+                    </div>
+                    <div class="col-sm-2">
+
+                    </div>
+                    <div class="col-sm-4">
+
+                    </div>
+                </div>
+
+                 @*row 2*@ 
+                <div class="row">
+                    <div class="col-sm-2" style="width:18%;">
+                        <span class="form-caption">@Resource.lbl_InsuredName</span>
+                    </div>
+                    <div class="col-sm-4" style="width:32%;">
+                        <select class="form-control2"
+                                ng-disabled="!claim.PolicyNumber"
+                                ng-change="onInsuredNameChanged()"
+                                ng-model="claim.cbInsuredId">
+                            <option ng-repeat="x in lov_clm_insured track by x.id"
+                                    ng-value="x.id">
+                                {{x.value}}
+                            </option>
+                        </select>  
+                    </div>
+                    <div class="col-sm-2">
+                        <span class="form-caption">@Resource.lbl_ClaimReceiveDate</span>
+                    </div>
+                    <div class="col-sm-2">
+                        <date-input-popup model="SubSelected.ClaimRecvDate"
+                                          date-format="@ValueFormat.ShortDate"
+                                          time-zone="@ValueFormat.TimeZone"
+                                          enabled="claim.PolicyNumber"
+                                          scroll-to-bottom="true"
+                                          show-button-bar="true"
+                                          allow-null="false"
+                                          close-text="@Resource.btn_Close"
+                                          clear-text="@Resource.btn_Clear"
+                                          current-text="@Resource.btn_Today" />
+                    </div>
+                    <div class="col-sm-2">
+                    </div>
+                </div>
+
+                 @*row 3*@ 
+                <div class="row">
+                    <div class="col-sm-2" style="width:18%;">
+                        <span class="form-caption">@Resource.lbl_ClaimantName</span>
+                    </div>
+                    <div class="col-sm-4" style="width:32%;">
+                        <select class="form-control2"
+                                ng-change="onClaimantChanged()"
+                                ng-disabled="!claim.PolicyNumber"
+                                ng-model="claim.cbClaimantId">
+                            <option ng-repeat="x in lov_clm_claimant track by x.id"
+                                    ng-class="{ 'gray-text' : x.other, 'black-text' : !x.other }" 
+                                    ng-value="x.id">
+                                {{x.value}}
+                            </option>
+                        </select>
+                    </div>
+                    <div class="col-sm-2">
+                        <span class="form-caption">@Resource.lbl_ClaimSubmitDate</span>
+                    </div>
+                    <div class="col-sm-2">
+                        <date-input-popup model="SubSelected.ClaimSubmitDate"
+                                          date-format="@ValueFormat.ShortDate"
+                                          time-zone="@ValueFormat.TimeZone"
+                                          enabled="claim.PolicyNumber"
+                                          scroll-to-bottom="true"
+                                          show-button-bar="true"
+                                          allow-null="false"
+                                          close-text="@Resource.btn_Close"
+                                          clear-text="@Resource.btn_Clear"
+                                          current-text="@Resource.btn_Today" />
+                    </div>
+                    <div class="col-sm-2">
+                    </div>
+                </div>
+
+                 @*row 4*@  
+                 @*1.9.3.0 (2018-5-15 Bugfix to use InputClaimNumber)*@
+                <div class="row">
+                    <div class="col-sm-2" style="width:18%;">
+                        <span class="form-control2" ng-if="syscfg.claimnumber_manualinput" >@Resource.lbl_ClaimNumber</span>
+                    </div>
+                    <div class="col-sm-4" style="width:32%;">
+                        <input class="form-control2" 
+                               autocomplete="off"
+                               ng-if="syscfg.claimnumber_manualinput" 
+                               ng-model="SubSelected.InputClaimNumber" 
+                               ng-model-options="{debounce: 200}" 
+                               ng-disabled="!claim.PolicyNumber" />
+                    </div>
+                    <div class="col-sm-2">
+                        <span class="form-caption">@Resource.lbl_IncidentDate</span>
+                    </div>
+                    <div class="col-sm-2">
+                        <date-input-popup model="SubSelected.IncidentDate"
+                                          date-format="@ValueFormat.ShortDate"
+                                          time-zone="@ValueFormat.TimeZone"
+                                          enabled="claim.PolicyNumber"
+                                          scroll-to-bottom="true"
+                                          show-button-bar="true"
+                                          allow-null="false"
+                                          close-text="@Resource.btn_Close"
+                                          clear-text="@Resource.btn_Clear"
+                                          current-text="@Resource.btn_Today" />
+                       
+                    </div>
+                    <div class="col-sm-2">
+
+                        <div class="input-group" style="width:100px">
+                            <input id="timeIncidentDateInput"
+                                   class="tm-popup-txt"
+                                   readonly
+                                   time-only-format
+                                   placeholder="@ValueFormat.AngularTimePickerFormat"
+                                   show-meridian="@ValueFormat.AngularMeridian"
+                                   uib-timepicker-timezone="@ValueFormat.TimeZone"
+                                   ng-model="SubSelected.IncidentDate"
+                                   ng-disabled="!claim.PolicyNumber" />
+                            <span class="input-group-btn">
+                                <button class="btn btn-xs tm-popup-btn"
+                                        type="button"
+                                        ng-disabled="!claim.PolicyNumber"
+                                        ng-click="clickTimePicker()">
+                                    <i class="glyphicon glyphicon-time"></i>
+                                </button>
+                            </span>
+                        </div>
+
+                        <wj-popup show-trigger="None"
+                                  owner="#timeIncidentDateInput"
+                                  control="dialogs.timepicker"
+                                  hide-trigger="None"
+                                  fade-in="false"
+                                  fade-out="false">
+                            <div class="popover-content">
+                                <div uib-timepicker
+                                     class="time-picker"
+                                     uib-timepicker-timezone="@ValueFormat.TimeZone"
+                                     ng-model="SubSelected.IncidentDate"
+                                     hour-step="@ValueFormat.AngularTimePickerHourStep"
+                                     minute-step="@ValueFormat.AngularTimePickerMinStep"
+                                     show-meridian="@ValueFormat.AngularMeridian">
+                                </div>
+                                <div ><hr style="margin:5px 0px" /></div>
+                                <div >
+                                    <button type="button" 
+                                            class="btn btn-sm btn-success pull-right uib-close" 
+                                            ng-click="clickTimePicker()"
+                                            style="padding:3px 6px;margin-bottom:5px;">@Resource.btn_Close</button>
+                                </div>
+                            </div>
+                        </wj-popup>
+                    </div>
+
+                </div>
+
+                @*row 5*@ 
+                <div class="row">
+                    <div class="col-sm-2" style="width:18%;">
+                        <span class="form-control2">@Resource.lbl_ClaimNatureBenefit</span>
+                    </div>
+                    <div class="col-sm-4" style="width:32%;">
+                        <select class="form-control2"
+                                ng-change="onClaimNatureBenefitChanged()"
+                                ng-disabled="!claim.PolicyNumber"
+                                ng-model="claim.cbClaimNatureBenefitId">
+                            <option ng-repeat="x in lov_clm_claimnaturebenefit | filter: {insuredtype_id : claim.insuredtype_id} : true track by x.id"
+                                    ng-value="x.id">
+                                {{x.value}}
+                            </option>
+                        </select>
+                    </div>
+                    <div class="col-sm-2">
+                        <span class="form-control2">
+                            @Resource.lbl_FurtherCase &nbsp;
+                            <input type="checkbox"
+                                   style="vertical-align:bottom"
+                                   ng-model="SubSelected.FurtherCase"
+                                   ng-disabled="!claim.PolicyNumber || !claim.isEnabledFurtherCase" /> 
+                        </span>
+                       
+                    </div>
+                    <div class="col-sm-2">
+                    </div>
+                    <div class="col-sm-2">
+                        <time-input-popup id="timeIncidentDate"
+                                           enabled="claim.PolicyNumber" 
+                                           time-zone="@ValueFormat.TimeZone"
+                                           model="SubSelected.IncidentDate"
+                                           hour-step="@ValueFormat.AngularTimePickerHourStep"
+                                           minute-step="@ValueFormat.AngularTimePickerMinStep"
+                                           show-meridian="@ValueFormat.AngularMeridian"
+                                           close-text="@Resource.btn_Close" />
+                    </div>
+                </div>
+
+                 @*row 6*@ 
+                <div class="row" ng-if="claim.hasSubType">
+                    <div class="col-sm-2" style="width:18%;">
+                        <span class="form-control2">@Resource.lbl_ClaimBenefitSubType</span>
+                    </div>
+                    <div class="col-sm-4" style="width:32%;">
+                        <select class="form-control2"
+                                ng-model="claim.subtype"
+                                ng-disabled="!claim.PolicyNumber"
+                                ng-options="x as x.value for x in lov_claimsubtype"></select>
+                    </div>
+                    <div class="col-sm-2">
+                    </div>
+                    <div class="col-sm-2">
+
+                    </div>
+                    <div class="col-sm-2">
+                    </div>
+                </div>
+
+                <div class="row" >
+                    <grid-wrapper time-zone="@ValueFormat.TimeZone"
+                                  items="cvRelatedCase"
+                                  ctrl-name="dgRelatedCase"
+                                  column-definitions="dgColumns_RelatedCase"
+                                  app-path="url.appPath"
+                                  enabled="SubSelected.FurtherCase && claim.PolicyNumber"
+                                  token-header="tokenHeader"
+                                  dg-setup="dgSetup_RelatedCase"
+                                  itm-fmt="dgItemFormatter_RelatedCase(panel, r, c, cell)"
+                                  @*cell-edit-ended="cellEditEnded_RelatedCase(s,e)"*@>
+                    </grid-wrapper>
+                </div>
+
+
+                <div class="row">
+                    <div class="line-header">
+                        <span>@Resource.lbl_BenefitCodeDescDetails</span>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <grid-wrapper time-zone="@ValueFormat.TimeZone"
+                                  items="cvBenefitCode"
+                                  ctrl-name="dgBenefitCode"
+                                  column-definitions="dgColumns_BenefitCode"
+                                  app-path="url.appPath"
+                                  enabled="claim.PolicyNumber"
+                                  token-header="tokenHeader"
+                                  dg-setup="dgSetup_BenefitCode"
+                                  @*cell-edit-ended="cellEditEnded_PaidDebit(s,e)"*@
+                          >
+                    </grid-wrapper>
+                </div>
+
+
+               
+
+            </div>
+        </div>
+        @*Footer*@ 
+        <div class="modal-footer">
+            <div class="row">
+                <div class="col-sm-10">
+               
+                 </div>
+                <div class="col-sm-2">
+                    <div class="btn-group-justified" role="group" id="cc_btn_grp">
+                        <div id="btn_confirm" class="btn-group" role="group">
+                            <button type="button"
+                                    ng-click="onClickConfirm(s,e)"
+                                    ng-disabled="!claim.PolicyNumber || isRunning"
+                                    class="btn btn-xs btn-primary">
+                                @Resource.btn_Confirm
+                            </button>
+                        </div>
+                        <div id="btn_cancel" class="btn-group" role="group">
+                            <button ng-click="onClickCancel(s,e)"
+                                    ng-disabled="isRunning"
+                                    type="button"
+                                    class="btn btn-xs btn-primary">
+                                @Resource.btn_Cancel
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </form>
+</body>
+</html>
+

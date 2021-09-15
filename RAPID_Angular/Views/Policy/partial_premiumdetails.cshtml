@@ -1,0 +1,148 @@
+﻿@using RAPID_Angular.Helper
+@using RAPID_Angular.Resources
+
+<!DOCTYPE html>
+<!-- tooltip template for uib-tooltip -->
+<script type="text/ng-template" id="tooltip_premdetails.html">
+    <div  style="text-align:left" >
+        <span >
+            @Resource.lbl_NetPremium {{Selected.NetPremium || 0.00 | currency : @ValueFormat.AngularCurrency}}
+        </span>
+        <br />
+        <span>
+            @Resource.lbl_TaxablePremiumAmount {{Selected.TaxablePremiumAmount || 0.00 | currency : @ValueFormat.AngularCurrency}}
+        </span>
+        <br />
+        <span>
+            @Resource.lbl_TaxAmount {{Selected.TaxAmount || 0.00 | currency : @ValueFormat.AngularCurrency}}
+        </span>
+        <br />
+        <span>
+            @Resource.lbl_DocumentaryStampDuty {{Selected.DocumentaryStampDuty || 0.00 | currency : @ValueFormat.AngularCurrency}}
+        </span>
+        <br />
+        <span>
+            @Resource.lbl_InitialModalPremium {{Selected.InitialModalPremium || 0.00 | currency : @ValueFormat.AngularCurrency}}
+        </span>
+        <br ng-if="client == 'D2C'" />
+        <span ng-if="client == 'D2C'">
+            @Resource.lbl_DiscountedPremium {{Selected.DiscountedPremium || 0.00 | currency : @ValueFormat.AngularCurrency}}
+        </span>
+        <br ng-if="client == 'D2C'" />
+        <span ng-if="client == 'D2C'">
+            @Resource.lbl_DiscountValidFor {{Selected.DiscountValidFor}} @Resource.lbl_Month
+        </span>
+    </div>
+   
+</script>
+
+<style>
+     
+
+     .hrtoggle {
+            margin-top: 3px;
+            margin-bottom: 3px;
+        }
+ 
+</style>
+
+ @*This is customized version of D2C*@ 
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+</head>
+<body>
+    <div >
+
+        <table class="expander">
+            <tr>
+                 <td>
+                    <span class="form-control2 expander-control">@Resource.lbl_NetPremium </span>
+                 </td>
+                 <td></td>
+                 <td style="padding-right:6px">
+                    <span class="form-control2 expander-control" 
+                          ng-class="{ 'value-changed': isRecalcPrem, 'value-not-changed': !isRecalcPrem}"
+                          ng-bind="Selected.NetPremium  || 0.00 | currency : @ValueFormat.AngularCurrency"></span>
+                </td>
+            </tr>
+
+
+            <tr>
+                <td><span class="form-control2 expander-control">@Resource.lbl_TaxablePremiumAmount</span></td>
+                <td></td>
+                <td>
+                    <span class="form-control2 expander-control"
+                          ng-class="{ 'value-changed': isRecalcPrem, 'value-not-changed': !isRecalcPrem}"
+                          ng-bind="Selected.TaxablePremiumAmount  || 0.00 | currency : @ValueFormat.AngularCurrency"></span>
+                </td>
+            </tr>
+
+            <tr>
+                <td><span class="form-control2 expander-control">@Resource.lbl_TaxAmount</span></td>
+                <td></td>
+                <td>
+                    <span class="form-control2 expander-control"
+                          ng-class="{ 'value-changed': isRecalcPrem, 'value-not-changed': !isRecalcPrem}"
+                          ng-bind="Selected.TaxAmount  || 0.00 | currency : @ValueFormat.AngularCurrency"></span>
+                </td>
+            </tr>
+
+
+            <tr><td colspan="3" style="padding:0 3px 0 3px"> <hr style="margin:0px"  /></td></tr>
+            
+            <tr>
+                <td><span class="form-control2 expander-control">@Resource.lbl_DocumentaryStampDuty</span></td>
+                <td></td>
+                <td>
+                    <!--This one not update value when RecalcPrem ??? -->
+                    <span class="form-control2 expander-control"
+                          ng-class="{ 'value-changed': isRecalcPrem, 'value-not-changed': !isRecalcPrem}"
+                          ng-bind="Selected.DocumentaryStampDuty  || 0.00 | currency : @ValueFormat.AngularCurrency"></span>
+                </td>
+            </tr>
+
+            <tr>
+                <td><span class="form-control2 expander-control">@Resource.lbl_InitialModalPremium</span></td>
+                <td></td>
+                <td>
+                    <span class="form-control2 expander-control"
+                          ng-class="{ 'value-changed': isRecalcPrem, 'value-not-changed': !isRecalcPrem}"
+                          ng-bind="Selected.InitialModalPremium  || 0.00 | currency : @ValueFormat.AngularCurrency"></span>
+                </td>
+            </tr>
+
+            <tr ng-if="client == 'D2C'"><td colspan="3" style="padding:0 3px 0 3px"> <hr style="margin:0px" /></td></tr>
+
+            <tr ng-if="client == 'D2C'">
+                <td><span class="form-control2 expander-control">@Resource.lbl_DiscountedPremium</span></td>
+                <td></td>
+                <td>
+                    <span class="form-control2 expander-control"
+                          ng-bind="Selected.DiscountedPremium  || 0.00 | currency : @ValueFormat.AngularCurrency"></span>
+                </td>
+            </tr>
+            <tr ng-if="client == 'D2C'">
+                <td><span class="form-control2 expander-control">@Resource.lbl_DiscountValidFor</span></td>
+                <td></td>
+                <td>
+                    <div class="form-control2 expander-control">
+                        <span 
+                              ng-bind="Selected.DiscountValidFor"></span>
+                        <span>@Resource.lbl_Month</span>
+                    </div>
+                 
+                </td>
+            </tr>
+        </table>
+      
+      
+
+
+    </div>
+ 
+   
+
+
+</body>
+    </html>

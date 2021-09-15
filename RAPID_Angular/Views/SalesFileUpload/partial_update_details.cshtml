@@ -1,0 +1,73 @@
+﻿
+@using RAPID_Angular.Resources
+@using RAPID_Angular.Helper
+
+<style>
+    #salesupload_update_details .col-sm-1, .col-sm-2, .col-sm-3, .col-sm-4, .col-sm-5, .col-sm-6,
+    .col-sm-7, .col-sm-8, .col-sm-9, .col-sm-10, .col-sm-11, .col-sm-12 {
+        padding-left: 7px;
+    }
+
+
+</style>
+
+
+<div id="salesupload_update_details" ng-class="{ 'pointer-disabled':  isZeroRecord() }">
+    @Html.Partial("partial_sales_record_details")
+
+    <div class="col-sm-12">
+        <div class="row">
+            <div class="col-sm-12">
+                <div class="line-header">
+                    <span>@Resource.lbl_UpgradeDetails</span>
+                </div>
+            </div>
+        </div>
+
+        @*row 1*@
+        <div class="row">
+            <div class="col-sm-2">
+                <span class="form-caption">@Resource.lbl_PolicyNumber </span>
+            </div>
+            <div class="col-sm-3">
+                <input class="form-control2" ng-model="Selected.PolicyNumber" ng-disabled="!perm.u || $root.isConfirmShowAllUsers" />
+            </div>
+
+        </div>
+
+        @*row 2*@
+        <div class="row">
+            <div class="col-sm-2">
+                <span class="form-caption">@Resource.lbl_ResponderID </span>
+            </div>
+            <div class="col-sm-3">
+                <input class="form-control2" ng-model="Selected.ResponderId" ng-disabled="!perm.u || $root.isConfirmShowAllUsers" />
+            </div>
+        </div>
+
+        <br />
+        <br />
+        <br />
+        <br />
+        <br />
+        <br />
+        <br />
+        <br />
+    </div>
+   
+
+</div>
+
+
+<div class="row">
+    <div class="col-sm-12">
+        <hr class="hr-rapid" />
+    </div>
+</div>
+
+@Html.Partial("../Shared/__CreatedByUpdatedBy")
+
+
+
+
+

@@ -1,0 +1,228 @@
+﻿@using RAPID_Angular.Resources
+@using RAPID_Angular.Helper
+
+
+  @*This is D2C Version.*@ 
+<div>
+    <div class="row" ng-if="getDetailsSubForm()">
+        <div class="col-sm-12">
+            <div class="line-header">
+                <span>@Resource.lbl_PersonalDetails</span>
+            </div>
+        </div>
+    </div>
+
+    @*row 1*@
+    <div class="row">
+        <div class="col-sm-3">
+            <span class="form-caption">@Resource.lbl_Name </span>
+        </div>
+        <div class="col-sm-9"> <input class="form-control2" ng-model="Selected.Name" ng-disabled="!perm.u || $root.isConfirmShowAllUsers" /> </div>
+    </div>
+
+
+    @*row 2*@
+    <div class="row">
+        <div class="col-sm-3">
+            <span class="form-caption">@Resource.lbl_Race </span>
+        </div>
+        <div class="col-sm-3">
+            <select class="form-control2"
+                    ng-model="Selected.Race"
+                    ng-disabled="!perm.u || $root.isConfirmShowAllUsers"
+                    sfu-select-handler="lov_race"
+                    ng-options="x.value as x.value for x in lov_race"></select>
+        </div>
+        <div class="col-sm-3">
+            <span class="form-caption">@Resource.lbl_Title</span>
+        </div>
+        <div class="col-sm-3">
+            <select class="form-control2"
+                    ng-model="Selected.Title"
+                    ng-disabled="!perm.u || $root.isConfirmShowAllUsers"
+                    sfu-select-handler="lov_salutation"
+                    ng-options="x.value as x.value for x in lov_salutation"></select>
+        </div>
+    </div>
+
+    @*row 3*@
+    <div class="row">
+        <div class="col-sm-3">
+            <span class="form-caption">@Resource.lbl_IntegrationId </span>
+        </div>
+        <div class="col-sm-3"> <input class="form-control2" ng-model="Selected.PersonalId" ng-disabled="!perm.u || $root.isConfirmShowAllUsers" /> </div>
+        <div class="col-sm-3">
+            <span class="form-caption">@Resource.lbl_Type</span>
+        </div>
+        <div class="col-sm-3">
+            <select class="form-control2"
+                    ng-model="Selected.IntegrationIdType"
+                    ng-disabled="!perm.u || $root.isConfirmShowAllUsers"
+                    sfu-select-handler="lov_personalidtype"
+                    ng-options="x.value as x.value for x in lov_personalidtype"></select>
+        </div>
+    </div>
+
+    @*row 4*@
+    <div class="row">
+        <div class="col-sm-3">
+            <span class="form-caption">@Resource.lbl_AlternativeId </span>
+        </div>
+        <div class="col-sm-3"> <input class="form-control2" ng-model="Selected.Contact_AltID" ng-disabled="!perm.u || $root.isConfirmShowAllUsers" /> </div>
+        <div class="col-sm-3">
+            <span class="form-caption">@Resource.lbl_Type</span>
+        </div>
+        <div class="col-sm-3">
+            <select class="form-control2"
+                    ng-model="Selected.AlternativeIdType"
+                    ng-disabled="!perm.u || $root.isConfirmShowAllUsers"
+                    sfu-select-handler="lov_personalidtype"
+                    ng-options="x.value as x.value for x in lov_personalidtype"></select>
+        </div>
+    </div>
+
+
+  
+
+    @*row 5*@
+    <div class="row">
+        <div class="col-sm-3">
+            <span class="form-caption">@Resource.lbl_BirthDate </span>
+        </div>
+        <div class="col-sm-3">
+            <date-input-popup model="Selected.DOB"
+                              date-format="@ValueFormat.ShortDate"
+                              time-zone="@ValueFormat.TimeZone"
+                              enabled="perm.u && !$root.isConfirmShowAllUsers"
+                              scroll-to-bottom="true"
+                              show-button-bar="true"
+                              allow-null="true"
+                              close-text="@Resource.btn_Close"
+                              clear-text="@Resource.btn_Clear"
+                              current-text="@Resource.btn_Today" />
+        </div>
+        <div class="col-sm-3">
+            <span class="form-caption">@Resource.lbl_Sex </span>
+        </div>
+        <div class="col-sm-3">
+            <select class="form-control2"
+                    ng-model="Selected.Sex"
+                    ng-disabled="!perm.u || $root.isConfirmShowAllUsers"
+                    sfu-select-handler="lov_gender"
+                    ng-options="x.value as x.value for x in lov_gender"></select>
+        </div>
+    </div>
+
+  
+
+    @*row 6*@
+    <div class="row">
+        <div class="col-sm-3">
+            <span class="form-caption">@Resource.lbl_MaritalStatus </span>
+        </div>
+        <div class="col-sm-3">
+            <select class="form-control2"
+                    ng-model="Selected.MaritalStatus"
+                    ng-disabled="!perm.u || $root.isConfirmShowAllUsers"
+                    sfu-select-handler="lov_maritalstatus"
+                    ng-options="x.value as x.value for x in lov_maritalstatus"></select>
+        </div>
+        <div class="col-sm-6">
+            <span class="form-control2">
+                <button id="heightAndWeightBtn"
+                        type="button"
+                        class="btn btn-xs glyphicon glyphicon-chevron-down togglebtn roundbtn"
+                        tooltip-enable="isPopoverShow('heightAndWeightBtn')"
+                        uib-tooltip-template="'tooltip_heightweight.html'"
+                        tooltip-trigger="focus"></button>
+                @Resource.lbl_HeightAndWeight
+            </span>
+            <wj-popup class="popover" owner="#heightAndWeightBtn" show-trigger="Click" hide-trigger="Click" fade-in="false" fade-out="false">
+                <ng-include src="'@Url.Content("~/SalesFileUpload/LoadPartialView?form=partial_heightweight")'"></ng-include>
+            </wj-popup>
+        </div>
+    </div>
+
+
+    @*row 7*@
+    <div class="row">
+        <div class="col-sm-3">
+            <span class="form-caption">@Resource.lbl_PreferredCommMed </span>
+        </div>
+        <div class="col-sm-3">
+            <select class="form-control2"
+                    ng-model="Selected.PreferredCommunicationsChannel"
+                    ng-disabled="!perm.u || $root.isConfirmShowAllUsers"
+                    sfu-select-handler="lov_prefcommchannel"
+                    ng-options="x.value as x.value for x in lov_prefcommchannel"></select>
+        </div>
+        <div class="col-sm-3">
+            <span class="form-caption">@Resource.lbl_BirthPlace </span>
+        </div>
+        <div class="col-sm-3">
+            <input class="form-control2" ng-model="Selected.BirthPlace" ng-disabled="!perm.u || $root.isConfirmShowAllUsers" />
+        </div>
+    </div>
+
+    @*row 8*@
+    <div class="row">
+        <div class="col-sm-3">
+            <span class="form-caption">@Resource.lbl_ReferenceCode1 </span>
+        </div>
+
+        <div class="col-sm-3">
+            <input class="form-control2" ng-model="Selected.ReferenceCode1" ng-disabled="!perm.u || $root.isConfirmShowAllUsers" />
+        </div>
+        <div class="col-sm-3">
+            <span class="form-caption">@Resource.lbl_OptOut </span>
+        </div>
+        <div class="col-sm-3">
+            <input type="checkbox"
+                   ng-model="Selected.OptOut"
+                   ng-true-value="'Y'"
+                   ng-false-value="'N'"
+                   ng-disabled="!perm.u || $root.isConfirmShowAllUsers" />
+        </div>
+    </div>
+
+    @*row 9*@
+    <div class="row">
+        <div class="col-sm-3">
+            <span class="form-caption">@Resource.lbl_ReferenceCode2 </span>
+        </div>
+        <div class="col-sm-3">
+            <input class="form-control2" ng-model="Selected.ReferenceCode2" ng-disabled="!perm.u || $root.isConfirmShowAllUsers" />
+        </div>
+        <div class="col-sm-3">
+            <span class="form-caption">@Resource.lbl_SpouseIndicator </span>
+        </div>
+        <div class="col-sm-3">
+            <input type="checkbox"
+                   ng-model="Selected.SpouseIndicator"
+                   ng-true-value="'Y'"
+                   ng-false-value="'N'"
+                   ng-disabled="!perm.u || $root.isConfirmShowAllUsers" />
+        </div>
+    </div>
+
+    @*row 10*@
+    <div class="row">
+        <div class="col-sm-3">
+            <span class="form-caption">@Resource.lbl_ReferenceCode3_Contact_Sunlife </span>
+        </div>
+        <div class="col-sm-3">
+            <input class="form-control2" ng-model="Selected.ReferenceCode3" ng-disabled="!perm.u || $root.isConfirmShowAllUsers" />
+        </div>
+        <div class="col-sm-3">
+            <span class="form-caption" ng-if="Selected.RecordTypeId === 1">@Resource.lbl_DMCPhoneType_</span>
+        </div>
+        <div class="col-sm-3">
+            <select class="form-control2"
+                    ng-if="Selected.RecordTypeId === 1"
+                    ng-model="Selected.DMCPhoneNumber"
+                    ng-disabled="!perm.u || $root.isConfirmShowAllUsers"
+                    sfu-select-handler="lov_dmcphonetype"
+                    ng-options="x.value as x.value for x in lov_dmcphonetype"></select>
+        </div>
+    </div>
+</div>

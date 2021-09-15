@@ -1,0 +1,60 @@
+﻿
+@using RAPID_Angular.Resources
+@using RAPID_Angular.Helper
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <style>
+        .export-btn {
+            display: block;
+            width: 90%;
+            margin:auto;
+        }
+    </style>
+</head>
+<body>
+    <form class="modal-content" style="width:800px;  font-size:12px;">
+        <div class="modal-header">
+            <span>
+                {{export.title}}
+            </span>
+            <button type="button" tabindex="-1"  class="close" ng-click="onCloseExportDialog(s,e)">&times;</button>
+        </div>
+        <div class="modal-body">
+            <div class="container" style="padding-right:0px">
+                <div class="row">
+                    <div class="col-sm-12">
+                        <p ng-bind-html="export.content"></p>
+                    </div>
+                </div>
+                <div class="row" ng-repeat="x in export.files track by x.file_name">
+                    <div class="col-sm-4">
+                        <span>{{x.desc}}</span>
+                    </div>
+                    <div class="col-sm-8">
+                        <a style="text-decoration: underline;" ng-click="downloadFile(x)">{{x.file_name}}</a>
+                    </div>
+                </div>
+                <br />
+                <br />
+            </div>
+        </div>
+        <!--Footer -->
+        <div class="modal-footer">
+            <div class="row">
+                <div class="col-sm-10">
+
+                </div>
+                <div class="col-sm-2">
+                    <button type="button" class="btn btn-xs export-btn" ng-click="onCloseExportDialog(s,e)">
+                        @Resource.btn_Close
+                    </button>
+                </div>
+            </div>
+        </div>
+    </form>
+</body>
+</html>
+
+

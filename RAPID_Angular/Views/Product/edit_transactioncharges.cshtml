@@ -1,0 +1,129 @@
+﻿@using RAPID_Angular.Resources
+@using RAPID_Angular.Helper
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <style>
+    </style>
+</head>
+<body>
+    <form class="modal-content" style="width:800px;  font-size:12px;">
+        <div class="modal-header">
+            <span>
+                {{ isCreateMode() ? "@Resource.msg_title_Insert_TransactionCharge" : "@Resource.msg_title_Update_TransactionCharge" }}
+            </span>
+            <button type="button" tabindex="-1" class="close" ng-click="onClickCancel(s,e)">&times;</button>
+        </div>
+        <div class="modal-body">
+            <div class="container" style="padding-right:0px">
+
+                <div class="row">
+                    {{ isCreateMode() ? "@Resource.lbl_AddNewRecord" : "@Resource.lbl_EditRecord" }}
+                </div>
+
+                <!-- row 1 -->
+                <div class="row">
+                    <div class="col-sm-2">
+                        <span class="form-caption">@Resource.lbl_ChargeType</span>
+                    </div>
+                    <div class="col-sm-4">
+                        <select class="form-control2"
+                                ng-disabled="!partial_transaction.perm.u"
+                                ng-model="SubSelected.ChargeType"
+                                ng-options="x.value as x.value for x in lov_chargetype"></select>
+                    </div>
+                    <div class="col-sm-2">
+                        <span class="form-caption">@Resource.lbl_PaidOn</span>
+                    </div>
+                    <div class="col-sm-4">
+                        <select class="form-control2"
+                                ng-disabled="!partial_transaction.perm.u"
+                                ng-model="SubSelected.PaidOn"
+                                ng-options="x.value as x.value for x in lov_paidon"></select>
+                    </div>
+                </div>
+
+                <!-- row 2 -->
+                <div class="row" ng-if="!isTransactionFee()">
+                    <div class="col-sm-2">
+                        <span class="form-caption">@Resource.lbl_AgeFrom</span>
+                    </div>
+                    <div class="col-sm-1" style="padding-left:7px;">
+                        <number-spin data-ng-model="SubSelected.AgeFrom" 
+                                     ng-disabled="!partial_transaction.perm.u || isTransactionFee()"
+                                     data-step="1">
+                        </number-spin>
+                    </div>
+                    <div class="col-sm-3">
+
+                    </div>
+                    <div class="col-sm-2">
+                        <span class="form-caption">@Resource.lbl_AgeTo</span>
+                    </div>
+                    <div class="col-sm-1" style="padding-left:7px;">
+                        <number-spin data-ng-model="SubSelected.AgeTo"
+                                     ng-disabled="!partial_transaction.perm.u || isTransactionFee()"
+                                     data-step="1">
+                        </number-spin>
+                    </div>
+                    <div class="col-sm-3">
+
+                    </div>
+                </div>
+
+                <!-- row 3 -->
+                <div class="row">
+                    <div class="col-sm-2">
+                        <span class="form-caption">@Resource.lbl_FixAmount</span>
+                    </div>
+                    <div class="col-sm-4">
+                        <input type="checkbox" ng-model="SubSelected.FixedAmount" ng-disabled="!partial_transaction.perm.u" />
+                    </div>
+                    <div class="col-sm-2">
+                        <span class="form-caption">{{SubSelected.FixedAmount ? "@Resource.lbl_FixAmount" : "@Resource.lbl_Percentage"}}</span>
+                    </div>
+                    <div class="col-sm-2">
+                        <input class="form-control2"
+                               autocomplete="off"
+                               ng-model="SubSelected.Amount"
+                               ng-model-options="{debounce: 200}"
+                               currency-symbol=""
+                               ng-currency
+                               fraction="3"
+                               ng-disabled="!partial_transaction.perm.u" />
+                    </div>
+                    <div class="col-sm-2">
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+        <!--Footer -->
+        <div class="modal-footer">
+            <div class="row">
+                <div class="col-sm-10">
+
+                </div>
+                <div class="col-sm-2">
+                    <div class="btn-group-justified" role="group" id="cc_btn_grp">
+                        <div class="btn-group" role="group">
+                            <button type="button" class="btn btn-xs" ng-click="onClickConfirm(s,e)" ng-disabled="!partial_transaction.perm.u">
+                                @Resource.btn_Confirm
+                            </button>
+                        </div>
+                        <div class="btn-group" role="group">
+                            <button type="button" class="btn btn-xs" ng-click="onClickCancel(s,e)">
+                                @Resource.btn_Cancel
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </form>
+</body>
+</html>
+
+

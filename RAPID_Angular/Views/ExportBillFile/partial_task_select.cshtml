@@ -1,0 +1,60 @@
+﻿@using RAPID_Angular.Resources
+@using RAPID_Angular.Helper
+
+
+
+<div class="task-panel">
+    <div >
+        <!-- body -->
+        <div class="task-panel-body">
+
+            <div class="line-header">
+                <span>@Resource.lbl_ExportBillFiles</span>
+            </div>
+            <div class="row">
+                <div class="col-sm-1" style="width:4.1667%;"></div>
+                <div class="col-sm-6">
+                    <span class="form-caption">@Resource.lbl_SelectProcessingMethod </span>
+                </div>
+            </div>
+            <br />
+            <br />
+
+           
+
+            <!-- Processing Method -->
+            <div class="row task-row">
+                <div class="col-sm-4">
+                    <span class="form-caption caption-right">@Resource.lbl_ProcessingMethod </span>
+                </div>
+                <div class="col-sm-5">
+                    <select class="form-control2"
+                            @*ng-change="onChangeProcessType()"*@
+                            ng-model="event.processingMethod"
+                            ng-disabled="!perm.u || isRunning"
+                            ng-options="x.value as x.value for x in lov_processingmethod"></select>
+                </div>
+                <div class="col-sm-3">
+
+                </div>
+            </div>
+
+
+        </div>
+
+        <!--footer-->
+        <div class="task-panel-footer">
+            <div class="row">
+                <div class="col-sm-9">
+
+                </div>
+                <div class="col-sm-3">
+                    <button type="button" class="btn btn-xs task-run-btn" ng-click="onClickRun(s,e)" ng-disabled="!perm.u || !event.processingMethod || isRunning">
+                        @Resource.btn_Run
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>

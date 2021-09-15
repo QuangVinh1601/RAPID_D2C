@@ -1,0 +1,90 @@
+﻿@using RAPID_Angular.Resources
+<style>
+    #aml .row {
+        padding-left: 9px;
+    }
+
+    #aml .col-sm-1, .col-sm-2, .col-sm-3, .col-sm-4, .col-sm-5, .col-sm-6,
+    .col-sm-7, .col-sm-8, .col-sm-9, .col-sm-10, .col-sm-11, .col-sm-12 {
+        padding-left: 7px;
+    }
+</style>
+
+<div ng-app="app" ng-controller="appCtrlContactAML" id="aml">
+    <div class="line-header">
+        <span>@Resource.lbl_AML_Information</span>
+    </div>
+    <div>
+        <div class="row">
+            <div class="col-sm-9"></div>
+            <div class="col-sm-3">
+                <div class="pull-right" style="width:125px;">
+                    <div class="btn-group-justified" role="group" id="cc_btn_grp">
+                        <div id="btn_confirm" class="btn-group" role="group">
+                            <button type="button" class="btn btn-xs" ng-disabled="!isEnabled.confirm" ng-click="onClickConfirm()">
+                                @Resource.btn_Confirm
+                            </button>
+                        </div>
+                        <div id="btn_cancel" class="btn-group" role="group">
+                            <button type="button" class="btn btn-xs" ng-disabled="!isEnabled.cancel" ng-click="onClickCancel()">
+                                @Resource.btn_Cancel
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-sm-2">
+                <span class="form-caption">@Resource.lbl_PEPIndicator</span>
+            </div>
+            <div class="col-sm-4">
+                <select class="form-control2"
+                        ng-disabled="!partial_aml.perm.u"
+                        ng-model="AML.PEPIndicator"
+                        ng-options="x.value as x.value for x in lov_pepindicator">
+
+                </select>
+
+
+                @*<select class="form-control2" ng-model="AML.PEPIndicator" ng-disabled="!partial_aml.perm.u">
+                    <option ng-repeat="x in lov_pepindicator track by x.id" value="{{x.value}}">{{x.value}}</option>
+                </select>*@
+            </div>
+            <div class="col-sm-1">&nbsp;</div>
+            <div class="col-sm-3">&nbsp;</div>
+            <div class="col-sm-1">&nbsp;</div>
+            <div class="col-sm-1">&nbsp;</div>
+        </div>
+
+        <div class="row">
+            <div class="col-sm-2">
+                <span class="form-caption">@Resource.lbl_AML_Remark</span>
+            </div>
+            <div class="col-sm-6">
+                <textarea rows="5" cols="50" ng-model="AML.AML_Remark" ng-trim="false" ng-model-options="{debounce: 200}" ng-disabled="!partial_aml.perm.u"></textarea>
+            </div>
+            <div class="col-sm-1">&nbsp;</div>
+            <div class="col-sm-1">&nbsp;</div>
+            <div class="col-sm-1">&nbsp;</div>
+            <div class="col-sm-1">&nbsp;</div>
+        </div>
+
+        <br />
+        <br />
+        <br />
+        <br />
+        <br />
+        <br />
+        <br />
+        <br />
+        <br />
+
+    </div>
+
+
+   
+
+</div>
+

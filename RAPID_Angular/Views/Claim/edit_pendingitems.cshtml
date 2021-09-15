@@ -1,0 +1,116 @@
+﻿
+@using RAPID_Angular.Resources
+@using RAPID_Angular.Helper
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <style>
+        #claim_pendingitems .col-sm-4 {
+            padding-right:10px;
+        }
+        #claim_pendingitems .col-sm-1 {
+            padding-left: 7px;
+        }
+
+     
+    </style>
+</head>
+<body>
+    <form class="modal-content" style="width:800px;  font-size:12px;">
+        <div class="modal-header">
+            <span>
+                {{ isCreateMode() ? "@Resource.msg_title_Insert_PendingItem" : "@Resource.msg_title_Update_PendingItem" }}
+            </span>
+            <button type="button" tabindex="-1" class="close" ng-click="onClickCancel(s,e)">&times;</button>
+        </div>
+        <div class="modal-body" id="claim_pendingitems">
+            <div class="container" style="padding-right:0px">
+                <div class="row">
+                    {{ isCreateMode() ? "@Resource.lbl_AddNewRecord" : "@Resource.lbl_EditRecord" }}
+                </div>
+
+
+                <div class="row">
+                    <div class="col-sm-2">
+                        <span class="form-caption">@Resource.lbl_PendingItem</span>
+                    </div>
+                    <div class="col-sm-10">
+                        <input class="form-control2" 
+                               autocomplete="off"
+                               ng-model="SubSelected.Description" 
+                               ng-model-options="{debounce: 200}" 
+                               ng-disabled="!partial_pi.perm.u" />
+                    </div>
+                </div>
+
+
+                <div class="row">
+                    <div class="col-sm-2">
+                        <span class="form-caption">@Resource.lbl_Completed</span>
+                    </div>
+                    <div class="col-sm-4">
+                        <input type="checkbox" 
+                               ng-change="onCompletedChanged()"
+                               ng-model="SubSelected.Completed" 
+                               ng-disabled="!partial_pi.perm.u" />
+                    </div>
+                    <div class="col-sm-2">
+                        <span class="form-caption">@Resource.lbl_CompletedDate</span>
+                    </div>
+                    <div class="col-sm-4">
+                        <date-input-popup model="SubSelected.FollowupDate"
+                                          date-format="@ValueFormat.ShortDate"
+                                          time-zone="@ValueFormat.TimeZone"
+                                          enabled="partial_pi.perm.u"
+                                          scroll-to-bottom="true"
+                                          show-button-bar="true"
+                                          allow-null="true"
+                                          close-text="@Resource.btn_Close"
+                                          clear-text="@Resource.btn_Clear"
+                                          current-text="@Resource.btn_Today" />
+                    </div>
+                </div>
+
+            </div>
+        </div>
+        <!--Footer -->
+        <div class="modal-footer" id="claim_pendingitems_footer">
+
+            <div class="row">
+                <div class="col-sm-7">
+
+                </div>
+                <div class="col-sm-2">
+
+                </div>
+                <div class="col-sm-1">
+
+                </div>
+                <div class="col-sm-2">
+                    <div class="btn-group-justified" role="group" id="cc_btn_grp" >
+                        <div id="btn_confirm" class="btn-group" role="group">
+                            <button 
+                                    type="button"
+                                    ng-click="onClickConfirm(s,e)"
+                                    ng-disabled="!partial_pi.perm.u"
+                                    class="btn btn-xs btn-primary">
+                                @Resource.btn_Confirm
+                            </button>
+                        </div>
+                        <div id="btn_cancel" class="btn-group" role="group">
+                            <button ng-click="onClickCancel(s,e)"
+                                    type="button"
+                                    class="btn btn-xs btn-primary">
+                                @Resource.btn_Cancel
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            </div>
+    </form>
+</body>
+</html>
+

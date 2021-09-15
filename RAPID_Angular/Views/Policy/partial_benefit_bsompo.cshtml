@@ -1,0 +1,88 @@
+﻿
+
+@using RAPID_Angular.Resources
+@using RAPID_Angular.Helper
+<style>
+    #policy_benefit .row {
+        padding-left: 9px;
+    }
+
+    #policy_benefit .col-sm-1, .col-sm-2, .col-sm-3, .col-sm-4, .col-sm-5, .col-sm-6,
+    .col-sm-7, .col-sm-8, .col-sm-9, .col-sm-10, .col-sm-11, .col-sm-12 {
+        padding-left: 7px;
+    }    
+</style>
+ @*This is BSOMPO Customization Version*@ 
+<div id="policy_benefit" ng-app="app" ng-controller="appCtrlPolicyBenefit_BSOMPO">
+    <div class="line-header">
+        <span>@Resource.lbl_BenefitLevelDetails</span>
+    </div>
+
+    <div class="row">
+        <div class="col-sm-2">
+            <span class="form-caption">@Resource.lbl_ProductName </span>
+        </div>
+        <div class="col-sm-10">
+            <span class="form-control2" ng-bind="Selected.ProductName"> </span>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-sm-2">
+            <span class="form-caption">@Resource.lbl_BenefitLevel </span>
+        </div>
+        <div class="col-sm-2">
+            <span class="form-control2" ng-bind="Selected.BenefitLevel"> </span>
+        </div>
+        <div class="col-sm-2">
+            <span class="form-caption">@Resource.lbl_Description </span>
+        </div>
+        <div class="col-sm-6">
+            <span class="form-control2" ng-bind="Selected.BenefitLevelDescription_"> </span>
+        </div>
+    </div>
+    
+    <div class="row">
+        <div class="col-sm-2">
+            <span class="form-caption">@Resource.lbl_Amount </span>
+        </div>
+        <div class="col-sm-10">
+            <span class="form-control2" ng-bind="Selected.BenefitAmount_ || 0.00 | currency : @ValueFormat.AngularCurrency" ng-if="!ncr_amt"> </span>
+            <span class="form-control2" ng-bind-html="ncr_amt" ng-if="ncr_amt"> </span>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-sm-2">
+            <span class="form-caption">@Resource.lbl_PolicyAnniversary </span>
+        </div>
+        <div class="col-sm-4">
+            <span class="form-control2" ng-bind="anv_date"></span>
+        </div>
+    </div>
+
+    <div >
+        <div class="line-header">
+            <span>@Resource.lbl_BenefitCodeDescDetails</span>
+        </div>
+        <grid-wrapper items="cvBenefit"
+                      ctrl-name="dgBenefit"
+                      dg-setup="dgSetup"
+                      column-definitions="partial_ben.dgc"
+                      form-name="partial_ben.perm.form"
+                      app-path="url.appPath"
+                      token-header="tokenHeader"
+                      itm-fmt="dgItemFormatter(panel, r, c, cell)"
+                      @*sel-changing="dgSelectionChanging(s,e)"*@>
+        </grid-wrapper>
+        <div>
+            <p class="loading-status pull-left" style="margin-left:5px;" ng-if="loadingStatus">
+                <span class="glyphicon glyphicon-refresh glyphicon-refresh-animate"></span>
+                <span style="margin-left:5px;" ng-bind="loadingStatus"></span>
+            </p>
+        </div>
+    </div>
+    
+</div>
+
+<br />

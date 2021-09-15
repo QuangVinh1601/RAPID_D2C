@@ -1,0 +1,117 @@
+﻿@using RAPID_Angular.Resources
+@using RAPID_Angular.Helper
+
+<style>
+   
+   
+     #v_btn_grp  .btn {
+        background-color: #c1c5c5;
+        color: #444444;
+        border: 1px solid #b2b7b7;
+     }
+
+      #v_btn_grp  .btn:hover:not([disabled]) {
+        background-color:    ivory;
+        color: #6b6d6d;
+        border: 1px solid #b2b7b7;
+     }
+
+
+     .vcenter {
+        display: inline-block;
+        vertical-align: middle;
+        float: none;
+    }
+
+</style>
+
+<div id="lookupvalue_details" ng-class="{ 'pointer-disabled':  isZeroRecord() }">
+
+
+    <div class="row" style="margin-top:8px; margin-bottom:0px;">
+        <div class="col-sm-9"></div>
+        <div class="col-sm-3" style="width:25%;">
+
+            <div class="pull-right btn-group-width">
+                <div class="btn-group-justified" role="group" id="cc_btn_grp">
+                    <div id="btn_confirm" class="btn-group" role="group">
+                        <button type="button" class="btn btn-xs" ng-click="onClickConfirm()" ng-disabled="!isEnabled.confirm">
+                            @Resource.btn_Confirm
+                        </button>
+                    </div>
+                    <div id="btn_cancel" class="btn-group" role="group">
+                        <button type="button" class="btn btn-xs" ng-click="onClickCancel()" ng-disabled="!isEnabled.cancel">
+                            @Resource.btn_Cancel
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="row" style="margin-bottom:0px;margin-top:0px;">
+        <div class="col-sm-12">
+            <div class="line-header" style="margin-left:0px;margin-right:2px;">
+                <span>@Resource.lbl_LookupValueDetails</span>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="row row-flex">
+        <div class="col-sm-9 vcenter">
+            <!-- Datagrid -->
+            <grid-wrapper time-zone="@ValueFormat.TimeZone"
+                          context-menu="mnu_lov"
+                          menu-itm-fmt="menuItemFormatter(row)"
+                          items="cvLOV"
+                          ctrl-name="dgLOV.ctrlName"
+                          dg-setup="dgSetupLOV"
+                          column-definitions="dgcLOV"
+                          form-name="perm.form"
+                          app-path="url.appPath"
+                          token-header="tokenHeader"
+                          show-sort="false"
+                          sorting-column="sortingColumn(s,e)"
+                          cell-edit-ending="cellEditEnding(s, e)"
+                          sel-changed="dgSelectionChanged_Details(s,e)">
+            </grid-wrapper>
+            <!-- Add New Button -->
+            <div>
+                <p class="loading-status pull-left" style="margin-left:5px;" ng-if="loadingStatus">
+                    <span class="glyphicon glyphicon-refresh glyphicon-refresh-animate"></span>
+                    <span style="margin-left:5px;" ng-bind="loadingStatus"></span>
+                </p>
+                <div class="pull-right add-btn-width">
+                    <button class="btn btn-xs btn-block" ng-click="onClickAddNew()" ng-disabled="!perm.c">
+                        @Resource.btn_AddNew
+                    </button>
+                </div>
+            </div>
+        </div>
+       <div class="col-sm-1 vcenter">
+           <div class="btn-group-vertical" id="v_btn_grp">
+               <button type="button" class="btn" ng-disabled="!perm.u" ng-click="onMoveRowUp()">
+                        <i class="fa fa-chevron-up" aria-hidden="true"></i>
+               </button>
+               <button type="button" class="btn" ng-disabled="!perm.u" ng-click="onMoveRowDown()">
+                        <i class="fa fa-chevron-down" aria-hidden="true"></i>
+               </button>
+           </div>
+       </div>
+        <div class="col-sm-2 vcenter">
+            @*<span>{{editItem.id}}</span>*@
+        </div>
+    </div>
+
+   
+
+
+    <div class="row">
+        <div class="col-sm-12">
+            <hr class="hr-rapid" />
+        </div>
+    </div>
+   @Html.Partial("../Shared/__CreatedByUpdatedBy")
+</div>

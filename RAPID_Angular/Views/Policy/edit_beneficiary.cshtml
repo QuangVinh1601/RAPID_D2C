@@ -1,0 +1,245 @@
+﻿
+@using RAPID_Angular.Resources
+@using RAPID_Angular.Helper
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <style>
+
+
+    </style>
+</head>
+<body>
+    <form class="modal-content" style="width:950px;  font-size:12px;">
+        <div class="modal-header">
+            <span>
+                {{ isCreateMode() ? "@Resource.msg_title_Insert_PolicyBeneficiary" : "@Resource.msg_title_Update_PolicyBeneficiary" }}
+            </span>
+            <button type="button" tabindex="-1" class="close" ng-click="onClickCancel(s,e)" ng-disabled="isRunning">&times;</button>
+        </div>
+        <div class="modal-body">
+            <div class="container" style="padding-right:0px">
+                <div class="row">
+                    {{ isCreateMode() ? "@Resource.lbl_AddNewRecord" : "@Resource.lbl_EditRecord" }}
+                </div>
+
+                <!-- row 1 -->
+                <div class="row">
+                    <div class="col-sm-2">
+                        <span class="form-caption">@Resource.lbl_BeneficiaryName</span>
+                        
+                    </div>
+                    <div class="col-sm-8">
+                        <span ng-show="syscfg.benef_grpmode || (!syscfg.benef_grpmode && !isCreateMode())" 
+                              class="form-control2" 
+                              ng-bind="SubSelected.BeneficiaryName" >
+                        </span>
+
+                        <div class="input-group" ng-show="!syscfg.benef_grpmode &&  isCreateMode()" >
+                            <input class="form-control2"
+                                   readonly
+                                   ng-model="SubSelected.BeneficiaryName"
+                                   ng-disabled="!partial_beneficiary.perm.u" />
+                            <span class="input-group-btn">
+                                <button class="btn btn-xs"
+                                        type="button"
+                                        ng-disabled="!partial_beneficiary.perm.u"
+                                        ng-click="initContactSearch()"
+                                        id="searchBeneficiaryBtn">
+                                    <i class="glyphicon glyphicon-option-horizontal"></i>
+                                </button>
+                            </span>
+                        </div>
+
+                        <!-- Search Contact  -->
+                        <wj-popup show-trigger="Click"
+                                  owner="#searchBeneficiaryBtn"
+                                  control="SearchContact.benef_indv"
+                                  hide-trigger="Click"
+                                  fade-in="false"
+                                  fade-out="false">
+                            <ng-include src="'@Url.Content("~/Home/LoadPartialView?form=searchcontactDialog")'"></ng-include>
+                        </wj-popup>
+
+                    </div>
+                  
+                    <div class="col-sm-2">
+
+                    </div>
+                </div>
+
+                <!--row 2-->
+                <div class="row">
+                    <div class="col-sm-2" >
+                        <span class="form-caption">@Resource.lbl_Percentage</span>
+                    </div>
+                    <div class="col-sm-1" style="padding-left:7px" >
+                         @*???*@ 
+                        <span ng-if="syscfg.benef_grpmode"
+                              class="form-control2"
+                              ng-bind="SubSelected.Percentage || 0.00 | currency : @ValueFormat.AngularCurrency">
+                        </span>
+
+                         @*2.0.6.0 (2019-3-21) Add isEnableBenefPerct()*@ 
+                        <input ng-if="!syscfg.benef_grpmode"
+                               class="form-control2"
+                               style="text-align:right;"
+                               ng-model="SubSelected.Percentage"
+                               ng-model-options="{debounce: 200}"
+                               ng-disabled="!partial_beneficiary.perm.u || !isEnableBenefPerct()"
+                               currency-symbol=""
+                               ng-currency
+                               fraction="2" />
+                    </div>
+                    <div class="col-sm-3">
+
+                    </div>
+                    <div class="col-sm-2" >
+                        <span class="form-caption">@Resource.lbl_Age</span>
+
+                    </div>
+                    <div class="col-sm-1" style="padding-left:7px">
+                        <span ng-if="syscfg.benef_grpmode"
+                              class="form-control2"
+                              ng-bind="SubSelected.Age">
+                        </span>
+                        <number-spin ng-if="!syscfg.benef_grpmode"
+                                     data-ng-model="SubSelected.Age"
+                                     ng-disabled="!partial_beneficiary.perm.u"
+                                     data-step="1"
+                                     data-max="150"
+                                     data-min="0"></number-spin>
+                    </div>
+                    <div class="col-sm-3">
+
+                    </div>
+                </div>
+
+
+                <!-- row 3 -->
+                <div class="row">
+                    <div class="col-sm-2">
+                        <span class="form-caption">@Resource.lbl_BeneficiaryType</span>
+                    </div>
+                    <div class="col-sm-4">
+                        <span ng-if="syscfg.benef_grpmode"
+                              class="form-control2"
+                              ng-bind="SubSelected.BeneficiaryType">
+                        </span>
+
+                         @*2.0.6.0 (2019-3-21) Add ng-change*@  
+                        <select class="form-control2"
+                                ng-if="!syscfg.benef_grpmode"
+                                ng-change="onBeneficiaryTypeChange()"
+                                ng-model="SubSelected.BeneficiaryType"
+                                ng-disabled="!partial_beneficiary.perm.u"
+                                ng-options="x.value as x.value for x in lov_beneficiarytype">
+                        </select>
+                    </div>
+            
+                
+                    <div class="col-sm-2">
+                        <span class="form-caption">@Resource.lbl_BeneficiaryRelationship</span>
+                    </div>
+                    <div class="col-sm-4">
+                        <span ng-if="syscfg.benef_grpmode"
+                              class="form-control2"
+                              ng-bind="SubSelected.BeneficiaryRelationship">
+                        </span>
+                        <select ng-if="!syscfg.benef_grpmode"
+                                class="form-control2"
+                                ng-model="SubSelected.BeneficiaryRelationship"
+                                ng-disabled="!partial_beneficiary.perm.u"
+                                ng-options="x.value as x.value for x in lov_beneficiaryrelationship">
+                        </select>
+                    </div>
+                  
+                </div>
+               
+
+                <!-- row 4 -->
+                <div class="row">
+                    <div class="col-sm-2">
+                        <span class="form-caption">@Resource.lbl_InceptionDate</span>
+                    </div>
+                    <div class="col-sm-4">
+                        <span ng-if="syscfg.benef_grpmode"
+                              class="form-control2" 
+                              ng-bind="pol.InceptionDate | date: '@ValueFormat.AngularShortDate'  : '@ValueFormat.TimeZone'">
+                        </span>
+                        <date-input-popup show="!syscfg.benef_grpmode"
+                                          model="SubSelected.InceptionDate"
+                                          date-format="@ValueFormat.ShortDate"
+                                          time-zone="@ValueFormat.TimeZone"
+                                          enabled="partial_beneficiary.perm.u"
+                                          scroll-to-bottom="true"
+                                          show-button-bar="true"
+                                          allow-null="true"
+                                          close-text="@Resource.btn_Close"
+                                          clear-text="@Resource.btn_Clear"
+                                          current-text="@Resource.btn_Today" />
+                    </div>
+                    <div class="col-sm-2">
+                        <span class="form-caption">@Resource.lbl_TerminationDate</span>
+                    </div>
+                    <div class="col-sm-4">
+                        <span ng-if="syscfg.benef_grpmode"
+                              class="form-control2 red-text"
+                              ng-bind="SubSelected.TerminationDate | date: '@ValueFormat.AngularShortDate'  : '@ValueFormat.TimeZone'">
+                        </span>
+                        <date-input-popup show="!syscfg.benef_grpmode"
+                                          model="SubSelected.TerminationDate"
+                                          date-format="@ValueFormat.ShortDate"
+                                          time-zone="@ValueFormat.TimeZone"
+                                          enabled="partial_beneficiary.perm.u"
+                                          scroll-to-bottom="true"
+                                          show-button-bar="true"
+                                          allow-null="true"
+                                          close-text="@Resource.btn_Close"
+                                          clear-text="@Resource.btn_Clear"
+                                          current-text="@Resource.btn_Today" />
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+        <!--Footer -->
+        <div class="modal-footer">
+            <div class="row">
+                <div class="col-sm-7">
+
+                </div>
+                <div class="col-sm-2">
+
+                </div>
+                <div class="col-sm-1">
+                </div>
+                <div class="col-sm-2">
+                    <div class="btn-group-justified" role="group" id="cc_btn_grp">
+                        <div class="btn-group" role="group">
+                            <button 
+                                    type="button"
+                                    ng-click="onClickConfirm(s,e)"
+                                    ng-disabled="syscfg.benef_grpmode || !partial_beneficiary.perm.u || isRunning"
+                                    class="btn btn-xs">
+                                @Resource.btn_Confirm
+                            </button>
+                        </div>
+                        <div class="btn-group" role="group">
+                            <button type="button"
+                                    ng-click="onClickCancel(s,e)"
+                                    ng-disabled="isRunning"
+                                    class="btn btn-xs">
+                                @Resource.btn_Cancel
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+         </div>
+    </form>
+</body>
+</html>
+

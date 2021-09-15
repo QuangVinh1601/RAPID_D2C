@@ -1,0 +1,241 @@
+﻿@using RAPID_Angular.Resources
+@using RAPID_Angular.Helper
+
+<style>
+
+   
+</style>
+
+ @*This is ATUM Version*@ 
+<div id="alltrans_details" ng-class="{ 'pointer-disabled':  isZeroRecord() }">
+
+
+    <div class="row" style="margin-top:8px; margin-bottom:0px;">
+        <div class="col-sm-9"></div>
+        <div class="col-sm-3" style="width:25%;">
+
+            <div class="pull-right btn-group-width">
+                <div class="btn-group-justified" role="group" id="cc_btn_grp">
+                    <div id="btn_confirm" class="btn-group" role="group">
+                        <button type="button" class="btn btn-xs" ng-click="onClickConfirm()" ng-disabled="!isEnabled.confirm">
+                            @Resource.btn_Confirm
+                        </button>
+                    </div>
+                    <div id="btn_cancel" class="btn-group" role="group">
+                        <button type="button" class="btn btn-xs" ng-click="onClickCancel()" ng-disabled="!isEnabled.cancel">
+                            @Resource.btn_Cancel
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="row" style="margin-bottom:0px;margin-top:0px;">
+        <div class="col-sm-12">
+            <div class="line-header" style="margin-left:0px;margin-right:2px;">
+                <span>@Resource.lbl_TransactionDetails</span>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="row">
+          @*2.0.5.0 (2019-3-11)  BSOMPO: Change Caption - Policy No. => Cover Note No.*@ 
+        <div class="col-sm-2">
+            <span class="form-caption">{{ client === "BSOMPO" ? "@Resource.lbl_CoverNoteNumber" : "@Resource.lbl_PolicyNumber" }}</span>
+        </div>
+        <div class="col-sm-2">
+            <span class="form-control2" ng-bind="Selected.PolicyNumber" ></span>
+        </div>
+        <div class="col-sm-2">
+            <span class="form-caption">@Resource.lbl_BillPeriod</span>
+        </div>
+        <div class="col-sm-2">
+            <span class="form-control2" ng-bind="Selected.BillPeriod | date: 'MM/yyyy'  : '@ValueFormat.TimeZone'"></span>
+        </div>
+        <div class="col-sm-2">
+            <span class="form-caption">@Resource.lbl_TransactionCycle</span>
+        </div>
+        <div class="col-sm-2">
+            <span class="form-control2" ng-bind="Selected.TransactionCycle"></span>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-sm-2">
+            <span class="form-caption">@Resource.lbl_PaymentFrequency</span>
+        </div>
+        <div class="col-sm-2">
+            <span class="form-control2" ng-bind="Selected.PaymentFrequency"></span>
+        </div>
+        <div class="col-sm-2">
+            <span class="form-caption">@Resource.lbl_PremiumDateFrom</span>
+        </div>
+        <div class="col-sm-2">
+            <span class="form-control2" ng-bind="Selected.PremiumDateFrom | date: '@ValueFormat.AngularShortDate'  : '@ValueFormat.TimeZone'"></span>
+        </div>
+        <div class="col-sm-2">
+            <span class="form-caption">@Resource.lbl_PremiumDateTo</span>
+        </div>
+        <div class="col-sm-2">
+            <span class="form-control2" ng-bind="Selected.PremiumDateTo | date: '@ValueFormat.AngularShortDate'  : '@ValueFormat.TimeZone'"></span>
+        </div>
+    </div>
+
+
+
+    <div class="row">
+        <div class="col-sm-2">
+            <span class="form-caption">@Resource.lbl_BillingType</span>
+        </div>
+        <div class="col-sm-2">
+            <span class="form-control2" ng-bind="Selected.BillingType"></span>
+        </div>
+        <div class="col-sm-2">
+            <span class="form-caption">@Resource.lbl_BillAmount</span>
+        </div>
+        <div class="col-sm-2">
+            <span class="form-control2" ng-bind="Selected.BillAmount || 0.00 | currency : @ValueFormat.AngularCurrency" />
+        </div>
+        <div class="col-sm-2">
+            <span class="form-caption">@Resource.lbl_Sponsor</span>
+        </div>
+        <div class="col-sm-2">
+            <span class="form-control2" ng-bind="Selected.Sponsor"></span>
+        </div>
+    </div>
+
+
+    <div class="row">
+        <div class="col-sm-2">
+            <span class="form-caption">@Resource.lbl_AccountType</span>
+        </div>
+        <div class="col-sm-2">
+            <span class="form-control2" ng-bind="Selected.AccountType"></span>
+        </div>
+        <div class="col-sm-2">
+            <span class="form-caption">@Resource.lbl_AccountNumber</span>
+        </div>
+        <div class="col-sm-2">
+            <span class="form-control2" ng-bind="Selected.AccountNumber"></span>
+        </div>
+        <div class="col-sm-2">
+            <span class="form-caption">@Resource.lbl_PolicyAge</span>
+        </div>
+        <div class="col-sm-2">
+            <span class="form-control2" ng-bind="Selected.PolicyAge"></span>
+        </div>
+    </div>
+
+
+    <div class="row">
+        <div class="col-sm-2">
+            <span class="form-caption">@Resource.lbl_PaymentStatus</span>
+        </div>
+        <div class="col-sm-4">
+             @*SLM Customize ng-change="onPaymentStatusChanged()*@ 
+            <select class="form-control2"
+                    ng-model="Selected.PaymentStatus"
+                    ng-change="onPaymentStatusChanged()"
+                    ng-disabled="!perm.u "
+                    ng-options="x.value as x.value for x in lov_paymentstatus"></select>
+        </div>
+        <div class="col-sm-2">
+            <span class="form-caption">@Resource.lbl_FundTransferDate</span>
+        </div>
+        <div class="col-sm-4">
+            <date-input-popup model="Selected.PremiumDeductedDate"
+                              date-format="@ValueFormat.ShortDate"
+                              time-zone="@ValueFormat.TimeZone"
+                              enabled="perm.u && !isOFS(Selected.ProcessingMethod)"
+                              scroll-to-bottom="true"
+                              show-button-bar="true"
+                              allow-null="false"
+                              close-text="@Resource.btn_Close"
+                              clear-text="@Resource.btn_Clear"
+                              current-text="@Resource.btn_Today" />
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-sm-2">
+            <span class="form-caption">@Resource.lbl_BankRejectReason</span>
+        </div>
+        <div class="col-sm-4">
+            <select class="form-control2"
+                    ng-model="Selected.BankRejectReason"
+                    ng-disabled="!perm.u "
+                    ng-options="x.value as x.value for x in lov_bankrejectreason | filter: filterProcessingMethod(Selected.ProcessingMethod)"></select>
+        </div>
+        <div class="col-sm-2">
+            <span class="form-caption">@Resource.lbl_CashInCompanyAccountDate</span>
+        </div>
+        <div class="col-sm-4">
+            <date-input-popup model="Selected.CashInCompanyAccountDate"
+                              date-format="@ValueFormat.ShortDate"
+                              time-zone="@ValueFormat.TimeZone"
+                              enabled="perm.u && !isOFS(Selected.ProcessingMethod)"
+                              scroll-to-bottom="true"
+                              show-button-bar="true"
+                              allow-null="false"
+                              close-text="@Resource.btn_Close"
+                              clear-text="@Resource.btn_Clear"
+                              current-text="@Resource.btn_Today" />
+        </div>
+    </div>
+
+
+    @*D2C Version*@ 
+    <div class="row">
+        <div class="col-sm-2">
+            <span class="form-caption">@Resource.lbl_TransactionFee</span>
+        </div>
+        <div class="col-sm-4">
+            <span class="form-control2" ng-bind="Selected.TransactionFee || 0.00 | currency : @ValueFormat.AngularCurrency_4_Decml" />
+        </div>
+        <div class="col-sm-2">
+            <span class="form-caption">@Resource.lbl_CommissionAmount</span>
+        </div>
+        <div class="col-sm-4">
+            <span class="form-control2" ng-bind="Selected.CommissionAmount || 0.00 | currency : @ValueFormat.AngularCurrency_4_Decml" />
+        </div>
+    </div>
+
+
+    <div class="row">
+        <div class="col-sm-2">
+            <span class="form-caption">@Resource.lbl_ProcessingMethod</span>
+        </div>
+        <div class="col-sm-4">
+            <span class="form-control2" ng-bind="Selected.ProcessingMethod" />
+        </div>
+        <div class="col-sm-2">
+            <span class="form-caption">@Resource.lbl_BankTransactionAmount</span>
+        </div>
+        <div class="col-sm-2">
+            @*D2C Version*@ 
+            <input class="form-control2"
+                   autocomplete="off"
+                   ng-model="Selected.BankTransactionAmount"
+                   ng-model-options="{debounce: 200}"
+                   ng-disabled="!perm.u "
+                   currency-symbol=""
+                   ng-currency
+                   fraction="4" />
+        </div>
+        <div class="col-sm-2">
+
+        </div>
+    </div>
+    <br />
+    <br />
+    <br />
+    <div class="row">
+        <div class="col-sm-12">
+            <hr class="hr-rapid" />
+        </div>
+    </div>
+   @Html.Partial("../Shared/__CreatedByUpdatedBy")
+</div>

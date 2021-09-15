@@ -1,0 +1,38 @@
+﻿@using RAPID_Angular.Resources
+@using RAPID_Angular.Helper
+
+
+<div >
+    <grid-wrapper time-zone="@ValueFormat.TimeZone"
+                  items="cvVoucherConv"
+                  ctrl-name="dgVoucherConv"
+                  context-menu="mnu_conv"
+                  menu-itm-fmt="menuItemFormatter(row, 'false')"
+                  dg-setup="dgSetupVoucherConv"
+                  column-definitions="partial_voucher_conv.dgc"
+                  form-name="partial_voucher_conv.perm.form"
+                  app-path="url.appPath"
+                  token-header="tokenHeader"
+                  cell-edit-ending="cellEditEnding(s, e)">
+    </grid-wrapper>
+    <div>
+        <p class="loading-status pull-left" style="margin-left:10px;" ng-if="loadingStatus">
+            <span class="glyphicon glyphicon-refresh glyphicon-refresh-animate"></span>
+            <span style="margin-left:5px;" ng-bind="loadingStatus"></span>
+        </p>
+        <div class="pull-right add-btn-width">
+            <button class="btn btn-xs btn-block" ng-click="onClickAddNew('false')" ng-disabled="!partial_voucher_conv.perm.c">
+                @Resource.btn_AddNew
+            </button>
+        </div>
+    </div>
+
+     @*Context Menu*@ 
+    <wj-menu id="mnu_conv"
+             ng-show="false"
+             display-member-path="header"
+             item-clicked="onClickContextMenu(s, e, 'false')">
+    </wj-menu>
+
+</div>
+

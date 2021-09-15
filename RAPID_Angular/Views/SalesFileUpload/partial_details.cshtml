@@ -1,0 +1,73 @@
+﻿
+@using RAPID_Angular.Resources
+@using RAPID_Angular.Helper
+
+<style>
+    #salesupload_contact_details .col-sm-1, .col-sm-2, .col-sm-3, .col-sm-4, .col-sm-5, .col-sm-6,
+    .col-sm-7, .col-sm-8, .col-sm-9, .col-sm-10, .col-sm-11, .col-sm-12 {
+        padding-left: 7px;
+    }
+
+
+    /*option.option-not-in-list,
+    option:checked.option-not-in-list, 
+    option:hover.option-not-in-list {
+       color: #a94442;
+    }*/
+
+  
+
+    /*#salesupload_contact_details .col-sm-1 {
+        width: 10%;
+    }
+
+    #salesupload_contact_details .col-sm-2 {
+        width: 12%;
+    }
+
+       #salesupload_contact_details .col-sm-3{
+        width: 18%;
+    }
+
+      #salesupload_contact_details .col-sm-4{
+        width: 35%;
+    }
+    #salesupload_contact_details .col-sm-5 {
+        width: 39%;
+    }*/
+</style>
+
+
+<div id="salesupload_contact_details" ng-class="{ 'pointer-disabled':  isZeroRecord() }">
+
+    @Html.Partial("partial_sales_record_details")   
+   
+    <div class="row" style="padding-left: 9px;" ng-if="!getDetailsSubForm()">
+        <div class="col-sm-12">
+            <div class="line-header">
+                <span>@Resource.lbl_PersonalDetails</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-sm-6" style="padding-right:7px;">
+        @Html.Partial("partial_subform_personal")
+    </div>
+
+    <div class="col-sm-6" style="padding-left:14px;" >
+        <div ng-include="getDetailsSubForm()">
+
+        </div>
+    </div>
+
+</div>
+        
+ <div class="row">
+    <div class="col-sm-12">
+        <hr class="hr-rapid" />
+    </div>
+</div>
+
+@Html.Partial("../Shared/__CreatedByUpdatedBy")
+
+  

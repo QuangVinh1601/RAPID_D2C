@@ -1,0 +1,137 @@
+﻿
+@using RAPID_Angular.Resources
+@using RAPID_Angular.Helper
+
+<style>
+    #claim_home_content_addr .col-sm-1, .col-sm-2, .col-sm-3, .col-sm-4, .col-sm-5, .col-sm-6,
+    .col-sm-7, .col-sm-8, .col-sm-9, .col-sm-10, .col-sm-11, .col-sm-12 {
+        padding-left: 7px;
+    }
+
+   
+
+</style>
+
+
+<div id="claim_home_content_addr" ng-app="app" ng-controller="appCtrlClaimHomeContentAddr">
+    @Html.Partial("partial_claimcase")
+
+
+    <div style="margin-left:7px;">
+
+        <div class="row">
+            <div class="col-sm-12">
+                <div class="line-header">
+                    <span>@Resource.lbl_HomeContentAddressDetails</span>
+                </div>
+            </div>
+        </div>
+
+        @*row 1*@
+        <div class="row">
+            <div class="col-sm-2">
+                <span class="form-caption">@Resource.lbl_PropertyType </span>
+            </div>
+            <div class="col-sm-3">
+                <span class="form-control2" ng-bind="hca.AddressType"> </span>
+            </div>
+        </div>
+
+        @*row 2*@
+        <div class="row">
+            <div class="col-sm-2">
+                <span class="form-caption">@Resource.lbl_Address1 </span>
+            </div>
+            <div class="col-sm-5">
+                <span class="form-control2" ng-bind="hca.Address1"> </span>
+            </div>
+        </div>
+
+        @*row 3*@
+        <div class="row">
+            <div class="col-sm-2">
+                <span class="form-caption">@Resource.lbl_Address2 </span>
+            </div>
+            <div class="col-sm-5">
+                <span class="form-control2" ng-bind="hca.Address2"> </span>
+            </div>
+        </div>
+
+        @*row 4*@
+        <div class="row">
+            <div class="col-sm-2">
+                <span class="form-caption">@Resource.lbl_Address3 </span>
+            </div>
+            <div class="col-sm-5">
+                <span class="form-control2" ng-bind="hca.Address3"> </span>
+            </div>
+        </div>
+
+        @*row 5*@
+        <div class="row">
+            <div class="col-sm-2">
+                <span class="form-caption">@Resource.lbl_Address4 </span>
+            </div>
+            <div class="col-sm-5">
+                <span class="form-control2" ng-bind="hca.Address4"> </span>
+            </div>
+        </div>
+
+        @*row 6*@
+        <div class="row">
+            <div class="col-sm-2">
+                <span class="form-caption">@Resource.lbl_City </span>
+            </div>
+            <div class="col-sm-5">
+                <span class="form-control2" ng-bind="hca.Address5"> </span>
+            </div>
+        </div>
+
+        @*row 7*@
+        <div class="row">
+            <div class="col-sm-2">
+                <span class="form-caption">@Resource.lbl_PostCode </span>
+            </div>
+            <div class="col-sm-2">
+                <span class="form-control2" ng-bind="hca.PostCode"> </span>
+            </div>
+        </div>
+
+        @*row 8*@
+        <div class="row">
+            <div class="col-sm-2">
+                <span class="form-caption">@Resource.lbl_State </span>
+            </div>
+            <div class="col-sm-3">
+                <span class="form-control2" ng-bind="hca.State"> </span>
+            </div>
+        </div>
+
+        @*row 9*@
+        <div class="row">
+            <div class="col-sm-2">
+                <span class="form-caption">@Resource.lbl_Country</span>
+            </div>
+            <div class="col-sm-3">
+                <span class="form-control2" ng-bind="hca.Country"> </span>
+            </div>
+        </div>
+
+        <br />
+        <br />
+        <br />
+        <br />
+
+
+
+    </div>
+
+
+
+</div>
+
+
+
+
+
+  

@@ -1,0 +1,63 @@
+﻿
+
+@using RAPID_Angular.Resources
+@using RAPID_Angular.Helper
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <style>
+    </style>
+</head>
+<body>
+    <form class="modal-content" style="width:400px;  font-size:12px;">
+        <div class="modal-header">
+            <span>
+                {{copy.title}}
+            </span>
+            <button type="button" tabindex="-1" class="close" ng-click="onClickCancel_Copy(s,e)" >&times;</button>
+        </div>
+        <div class="modal-body">
+            <div class="container" style="padding-right:0px">
+                <div class="row">
+                    <div class="col-sm-8">
+                        @Resource.lbl_EnterNewProductCode
+                    </div>
+                    <div class="col-sm-4">
+                        <input class="form-control2"
+                               autocomplete="off"
+                               ng-model="copy.data.dsc_prod_code"/>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!--Footer -->
+        <div class="modal-footer">
+            <div class="row">
+                <div class="col-sm-8">
+                    @*<p class="loading-status pull-left" style="padding-left:15px;" ng-if="uploadFileStatus">
+                        <span class="glyphicon glyphicon-refresh glyphicon-refresh-animate"></span>
+                        <span style="margin-left:5px;" ng-bind="uploadFileStatus"></span>
+                    </p>*@
+                </div>
+                <div class="col-sm-4">
+                    <div class="btn-group-justified" role="group" id="cc_btn_grp">
+                        <div id="btn_confirm" class="btn-group" role="group">
+                            <button type="button" class="btn btn-xs" ng-click="onClickConfirm_Copy(s,e)" >
+                                @Resource.btn_Confirm
+                            </button>
+                        </div>
+                        <div id="btn_cancel" class="btn-group" role="group">
+                            <button type="button" class="btn btn-xs" ng-click="onClickCancel_Copy(s,e)" >
+                                @Resource.btn_Cancel
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </form>
+</body>
+</html>
+
+

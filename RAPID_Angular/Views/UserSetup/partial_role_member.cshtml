@@ -1,0 +1,68 @@
+﻿@using RAPID_Angular.Helper
+@using RAPID_Angular.Resources
+
+<style>
+
+</style>
+
+ @*Datagrid*@ 
+<div ng-class="{ 'pointer-disabled':  isZeroRecord() }">
+    <div class="line-header">
+        <span>@Resource.lbl_MemberDetails</span>
+    </div>
+  
+
+    <grid-wrapper time-zone="@ValueFormat.TimeZone"
+                  context-menu="mnu_member"
+                  menu-itm-fmt="menuItemFormatter_Member(row)"
+                  items="cvMember"
+                  ctrl-name="dgMember"
+                  dg-setup="dgSetupMember"
+                  column-definitions="partial_member.dgc"
+                  form-name="partial_member.perm.form"
+                  app-path="url.appPath"
+                  token-header="tokenHeader"
+                  cell-edit-ending="cellEditEnding(s, e)">
+    </grid-wrapper>
+
+     @*Add New Button*@ 
+    <div>
+        <p class="loading-status pull-left" style="margin-left:5px;" ng-if="loadingStatus">
+            <span class="glyphicon glyphicon-refresh glyphicon-refresh-animate"></span>
+            <span style="margin-left:5px;" ng-bind="loadingStatus"></span>
+        </p>
+        <div class="pull-right add-btn-width">
+            <button class="btn btn-xs btn-block" ng-click="onClickAddNew_Member()" ng-disabled="!partial_member.perm.c">
+                @Resource.btn_AddNew
+            </button>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-sm-12">
+            &nbsp; &nbsp;
+        </div>
+    </div>
+
+    @*Edit Form*@
+    <wj-popup show-trigger="None"
+              control="role.edit_role_member"
+              hide-trigger="None"
+              fade-in="false"
+              fade-out="false">
+        <ng-include src="'@Url.Content("~/UserSetup/LoadPartialView?form=edit_role_member")'"></ng-include>
+    </wj-popup>
+
+     @*Context Menu*@ 
+    <wj-menu id="mnu_member"
+             ng-show="false"
+             display-member-path="header"
+             item-clicked="onClickContextMenu_Member(s, e)">
+    </wj-menu>
+
+</div>
+
+
+
+
+

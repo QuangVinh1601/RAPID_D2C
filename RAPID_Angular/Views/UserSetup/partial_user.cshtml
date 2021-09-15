@@ -1,0 +1,37 @@
+﻿@using RAPID_Angular.Resources
+@using RAPID_Angular.Helper
+
+
+<div ng-app="app" ng-controller="appCtrlUserSetup_User">
+
+     @*Information Bar*@ 
+    <div id="info" class="row" style="padding-right:7px">
+        <div class="col-sm-12" style="margin-left:9px;font-size:14px;">
+            <div style="float:left;">
+                <span>@Resource.info_Users - </span>
+                <span ng-bind="Selected.FullName"> </span>
+            </div>
+
+            <div style="float:right;font-size:14px;">
+                @Resource.lbl_infobar_count {{ paging.totalCount | number}}
+            </div>
+        </div>
+    </div>
+
+
+    @Html.Partial("partial_user_maingrid")
+
+
+    <div id="tabcontent" class="container" style="width:100%;padding-left:0px; padding-right:0px">
+        <ul class="nav nav-tabs" id="MainTab"
+            ng-class="{ 'pointer-disabled': lockScreen, 'pointer-enabled': !lockScreen }">
+            <nav-tab ng-repeat="x in tabItems">
+            </nav-tab>
+        </ul>
+        <div class="tab-content">
+            <nav-pane ng-repeat="x in tabItems">
+            </nav-pane>
+        </div>
+    </div>
+</div>
+

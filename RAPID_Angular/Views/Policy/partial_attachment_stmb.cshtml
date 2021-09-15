@@ -1,0 +1,66 @@
+﻿@using RAPID_Angular.Resources
+@using RAPID_Angular.Helper
+
+<!-- This is STMB Customization -->
+<div ng-app="app" ng-controller="appCtrlPolicyAttachment_D2C" ng-class="{ 'pointer-disabled':  isZeroRecord() }">
+    <!--line header-->
+    <div class="line-header">
+        <span>@Resource.lbl_AttachmentDetails</span>
+    </div>
+    <!-- datagrid -->
+    <grid-wrapper time-zone="@ValueFormat.TimeZone"
+                  context-menu="mnu_att"
+                  menu-itm-fmt="menuItemFormatter(row)"
+                  items="cvAttachment"
+                  ctrl-name="dgAttachment"
+                  dg-setup="dgSetup"
+                  column-definitions="partial_att.dgc"
+                  form-name="partial_att.perm.form"
+                  app-path="url.appPath"
+                  token-header="tokenHeader"
+                  dbl-click="dgDblClick(s, e)"
+                  itm-fmt="dgItemFormatter(panel, r, c, cell)">
+    </grid-wrapper>
+
+    <!-- Add New Button -->
+    <div>
+        <p class="loading-status pull-left" style="margin-left:5px;" ng-if="loadingStatus">
+            <span class="glyphicon glyphicon-refresh glyphicon-refresh-animate"></span>
+            <span style="margin-left:5px;" ng-bind="loadingStatus"></span>
+        </p>
+        <div class="pull-right add-btn-width">
+            <button class="btn btn-xs btn-block" ng-click="onClickAddNew()" ng-disabled="!partial_att.perm.c">
+                @Resource.btn_AddNew
+            </button>
+        </div>
+    </div>
+
+    <!--Edit Form-->
+    <wj-popup show-trigger="None"
+              control="edit_attachment"
+              hide-trigger="None"
+              fade-in="false"
+              fade-out="false">
+        <ng-include src="'@Url.Content("~/Policy/LoadPartialView?form=edit_attachment_stmb")'"></ng-include>
+    </wj-popup>
+
+    <!-- Context Menu -->
+    <wj-menu id="mnu_att"
+             ng-show="false"
+             display-member-path="header"
+             item-clicked="onClickContextMenu(s, e)">
+    </wj-menu>
+
+
+    <!--Send eMail -->
+    <wj-popup show-trigger="None"
+              control="edit_send_email"
+              hide-trigger="None"
+              fade-in="false"
+              fade-out="false">
+        <ng-include src="'@Url.Content("~/Policy/LoadPartialView?form=edit_send_email")'"></ng-include>
+    </wj-popup>
+
+</div>
+<br />
+<br />

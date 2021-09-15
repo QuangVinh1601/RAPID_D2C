@@ -1,0 +1,79 @@
+﻿<!-- This is for SLM  -->
+@using RAPID_Angular.Resources
+@using RAPID_Angular.Helper
+<!DOCTYPE html>
+
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    
+</head>
+<body>
+    <form class="modal-content" style="width:500px;  font-size:12px;">
+        <div class="modal-header">
+             <span>
+                 @Resource.msg_title_PolicyProRata_Calc
+             </span>
+            <button type="button" tabindex="-1" class="close" ng-click="onClickProRataCancel()" >&times;</button>
+        </div>
+        <div class="modal-body">
+            <div class="container" style="padding-right:0px">
+
+                <!-- row 1 -->
+                <div class="row">
+                    <div class="col-sm-4">
+                        @Resource.lbl_PaymentFrequency
+                    </div>
+                    <div class="col-sm-8" style="padding-right: 0px">
+                        <span ng-bind="prorata.paymentFreq"></span>
+                    </div>
+                </div>
+
+
+                <!-- row 2-->
+                <div class="row">
+                    <div class="col-sm-4">
+                        @Resource.lbl_ChangePremiumDate
+                    </div>
+                    <div class="col-sm-8" style="padding-right: 0px">
+                        <date-input-popup model="prorata.changeDate"
+                                          date-format="@ValueFormat.ShortDate"
+                                          time-zone="@ValueFormat.TimeZone"
+                                          enabled="perm.u"
+                                          show-button-bar="true"
+                                          allow-null="false"
+                                          close-text="@Resource.btn_Close"
+                                          clear-text="@Resource.btn_Clear"
+                                          current-text="@Resource.btn_Today">
+                        </date-input-popup>
+                    </div>
+                </div>
+
+                <!-- hr -->
+                <div class="row">
+                    <hr style="margin:5px 0px" />
+                </div>
+
+                <!-- row 3-->
+                <div class="row">
+                    <div class="col-sm-12">
+                        <p ng-bind-html="prorata.result"></p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+        <!--Footer -->
+        <div class="modal-footer">
+
+            <button type="button" class="btn btn-xs" ng-click="onClickProRataCalc()" ng-disabled="prorata.inProgress" >
+                @Resource.btn_Calculate
+            </button>
+            @*&nbsp;
+            <button type="button" class="btn btn-xs" ng-click="onClickProRataCancel(s,e)">
+                @Resource.btn_Close
+            </button>*@
+        </div>
+    </form>
+</body>
+</html>

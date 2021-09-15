@@ -1,0 +1,144 @@
+﻿@using RAPID_Angular.Resources
+@using RAPID_Angular.Helper
+
+<div>
+
+    <div class="row">
+        <div class="col-sm-12">
+            <div class="line-header">
+                <span>@Resource.lbl_ProductDetails</span>
+            </div>
+        </div>
+    </div>
+
+    @*row 1*@
+    <div class="row">
+        <div class="col-sm-3">
+            <span class="form-caption">@Resource.lbl_ProductCode </span>
+        </div>
+        <div class="col-sm-6">
+            <select class="form-control2"
+                    ng-model="Selected.ProductCode"
+                    ng-disabled="!perm.u || $root.isConfirmShowAllUsers"
+                    ng-change="onProductCodeChange()"
+                    sfu-select-handler="lov_prodcode_all"
+                    ng-options="x.value as x.value for x in lov_prodcode_all"></select>
+        </div>
+    </div>
+
+    @*row 2*@
+    <div class="row">
+        <div class="col-sm-3">
+            <span class="form-caption">@Resource.lbl_BenefitLevel </span>
+        </div>
+        <div class="col-sm-6">
+             @*2.0.2.0 (2018-10-11) Remove Filter*@ 
+            <select class="form-control2"
+                    ng-model="Selected.BenefitLevel"
+                    ng-disabled="!perm.u || $root.isConfirmShowAllUsers"
+                    sfu-select-handler-f="lov_benefitlevel_f"
+                    ng-options="x.value as x.value for x in lov_benefitlevel_f"></select>
+        </div>
+    </div>
+
+    @*row 3*@
+    <div class="row">
+        <div class="col-sm-3">
+            <span class="form-caption">@Resource.lbl_Coverage </span>
+        </div>
+        <div class="col-sm-6">
+             @*2.0.2.0 (2018-10-11) Remove Filter*@ 
+            <select class="form-control2"
+                    ng-model="Selected.CoverCode"
+                    ng-disabled="!perm.u || $root.isConfirmShowAllUsers"
+                    sfu-select-handler-f="lov_coverage_f"
+                    ng-options="x.value as x.value for x in lov_coverage_f"></select>
+        </div>
+    </div>
+
+    @*row 4*@
+    <div class="row">
+        <div class="col-sm-3">
+            <span class="form-caption">@Resource.lbl_PaymentFrequency </span>
+        </div>
+        <div class="col-sm-6">
+             @*2.0.2.0 (2018-10-11) Remove Filter*@ 
+            <select class="form-control2"
+                    ng-model="Selected.PaymentFrequency"
+                    ng-disabled="!perm.u || $root.isConfirmShowAllUsers"
+                    sfu-select-handler-f="lov_paymentfreq_f"
+                    ng-options="x.value as x.value for x in lov_paymentfreq_f"></select>
+
+        </div>
+    </div>
+
+    @*row 5*@
+    <div class="row">
+        <div class="col-sm-3">
+            <span class="form-caption">@Resource.lbl_CampaignCode </span>
+        </div>
+        <div class="col-sm-6">
+             @*2.0.2.0 (2018-10-11) Remove Filter*@ 
+            <select class="form-control2"
+                    ng-model="Selected.CampaignCode"
+                    ng-disabled="!perm.u || $root.isConfirmShowAllUsers"
+                    sfu-select-handler-f="lov_campaigncode_f"
+                    ng-options="x.value as x.value for x in lov_campaigncode_f"></select>
+        </div>
+    </div>
+
+    @*row 6*@
+    <div class="row">
+        <div class="col-sm-3">
+            <span class="form-caption">@Resource.lbl_ReferenceCode1 </span>
+        </div>
+        <div class="col-sm-6"> <input class="form-control2" ng-model="Selected.Policy_RefCode1" ng-disabled="!perm.u || $root.isConfirmShowAllUsers" /> </div>
+
+    </div>
+
+    @*row 7*@
+    <div class="row">
+        <div class="col-sm-3">
+            <span class="form-caption">@Resource.lbl_ReferenceCode2 </span>
+        </div>
+        <div class="col-sm-6"> <input class="form-control2" ng-model="Selected.Policy_RefCode2" ng-disabled="!perm.u || $root.isConfirmShowAllUsers" /> </div>
+
+    </div>
+
+    @*row 8*@
+    <div class="row">
+        <div class="col-sm-3">
+            <span class="form-caption">@Resource.lbl_ReferenceCode3_Policy_Sunlife </span>
+        </div>
+        <div class="col-sm-6"> <input class="form-control2" ng-model="Selected.Policy_RefCode3" ng-disabled="!perm.u || $root.isConfirmShowAllUsers" /> </div>
+    </div>
+
+  
+    @*row 9*@
+    <div class="row" ng-if="client == 'D2C'">
+        <div class="col-sm-3"><span class="form-caption">@Resource.lbl_DiscountedPremium</span></div>
+        <div class="col-sm-2" style="width:12.5%">
+            <input class="form-control2" ng-model="Selected.DiscountedPremium" ng-disabled="!perm.u || $root.isConfirmShowAllUsers" />
+        </div>
+        <div class="col-sm-3">
+            <div class="pull-right">
+                <span class="form-caption">
+                    @Resource.lbl_DiscountValidFor
+                </span>
+            </div>
+        </div>
+        <div class="col-sm-2" style="width:12.5%">
+            <input class="form-control2" ng-model="Selected.DiscountValidFor" ng-disabled="!perm.u || $root.isConfirmShowAllUsers" />
+        </div>
+        <div class="col-sm-2" style="width:12.5%"><span class="form-caption">@Resource.lbl_Month</span></div>
+    </div>
+
+    @*row 10*@
+    <div class="row" ng-if="client == 'D2C'">
+        <div class="col-sm-3"><span class="form-caption">@Resource.lbl_FirstPremiumAmount</span></div>
+        <div class="col-sm-2" style="width:12.5%">
+            <input class="form-control2" ng-model="Selected.FirstPremiumAmount" ng-disabled="!perm.u || $root.isConfirmShowAllUsers" />
+        </div>
+    </div>
+
+</div>

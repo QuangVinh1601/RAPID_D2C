@@ -1,0 +1,12 @@
+﻿
+@using RAPID_Angular.Resources
+@using RAPID_Angular.Helper
+
+<div class="row">
+    <div class="col-sm-1" style="width:12.5%"><span class="form-caption">@Resource.lbl_CreatedBy</span></div>
+    <div class="col-sm-3" style="width:22.5%"><span class="form-control2" ng-bind="Selected.CreatedBy" /> </div>
+    <div class="col-sm-2" style="width:15.0%"><span class="form-control2" ng-bind="Selected.Created | date: '@ValueFormat.AngularLongDate' : '@ValueFormat.TimeZone'"></span></div>
+    <div class="col-sm-1" style="width:12.5%"><span class="form-caption">@Resource.lbl_UpdatedBy</span></div>
+    <div class="col-sm-3" style="width:22.5%"><span class="form-control2" ng-bind="Selected.UpdatedBy"></span></div>
+    <div class="col-sm-2" style="width:15.0%"><span class="form-control2" ng-bind="Selected.Updated | date : '@ValueFormat.AngularLongDate' : '@ValueFormat.TimeZone'"></span></div>
+</div>

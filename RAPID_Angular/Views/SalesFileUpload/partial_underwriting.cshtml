@@ -1,0 +1,166 @@
+﻿
+@using RAPID_Angular.Resources
+@using RAPID_Angular.Helper
+
+<style>
+    #salesupload_underwriting .col-sm-1, .col-sm-2, .col-sm-3, .col-sm-4, .col-sm-5, .col-sm-6,
+    .col-sm-7, .col-sm-8, .col-sm-9, .col-sm-10, .col-sm-11, .col-sm-12 {
+        padding-left: 7px;
+    }
+
+  
+</style>
+
+
+<div id="salesupload_underwriting" ng-class="{ 'pointer-disabled':  isZeroRecord() }">
+
+    @Html.Partial("partial_sales_record_details")
+
+    <div class="col-sm-12">
+
+        <div class="row">
+            <div class="col-sm-12">
+                <div class="line-header">
+                    <span>@Resource.lbl_UnderWritingDetails</span>
+                </div>
+            </div>
+        </div>
+
+        @*row 1*@
+        <div class="row">
+            <div class="col-sm-2">
+                <span class="form-caption">@Resource.lbl_AssignedPolicyNumber </span>
+            </div>
+            <div class="col-sm-3">
+                <input class="form-control2" ng-model="Selected.AssignedPolicyNumber" ng-disabled="!perm.u || $root.isConfirmShowAllUsers" />
+            </div>
+        </div>
+
+        @*row 2*@
+        <div class="row">
+            <div class="col-sm-2">
+                <span class="form-caption">@Resource.lbl_UWApplicationNumber </span>
+            </div>
+            <div class="col-sm-3">
+                <input class="form-control2" ng-model="Selected.UWApplicationNumber" ng-disabled="!perm.u || $root.isConfirmShowAllUsers" />
+            </div>
+        </div>
+
+        @*row 3*@
+        <div class="row">
+            <div class="col-sm-2">
+                <span class="form-caption">@Resource.lbl_UWApplicationDate </span>
+            </div>
+            <div class="col-sm-3">
+                <date-input-popup model="Selected.UWApplicationDate"
+                                  date-format="@ValueFormat.ShortDate"
+                                  time-zone="@ValueFormat.TimeZone"
+                                  enabled="perm.u && !$root.isConfirmShowAllUsers"
+                                  scroll-to-bottom="true"
+                                  show-button-bar="true"
+                                  allow-null="true"
+                                  close-text="@Resource.btn_Close"
+                                  clear-text="@Resource.btn_Clear"
+                                  current-text="@Resource.btn_Today" />
+            </div>
+        </div>
+
+
+        <div class="row">
+            <div class="col-sm-12">
+                <div class="line-header">
+                    <span>@Resource.lbl_QuestionDetails</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-sm-1">
+                <span class="form-caption">#1 </span>
+            </div>
+            <div class="col-sm-1">
+                <span class="form-caption">@Resource.lbl_Answer </span>
+            </div>
+            <div class="col-sm-3">
+                <input class="form-control2" ng-model="Selected.DecQ01Answer" ng-disabled="!perm.u || $root.isConfirmShowAllUsers" />
+            </div>
+            <div class="col-sm-1">
+                <span class="form-caption">@Resource.lbl_Comments </span>
+            </div>
+            <div class="col-sm-6">
+                <input class="form-control2" ng-model="Selected.DecQ01Comments" ng-disabled="!perm.u || $root.isConfirmShowAllUsers" />
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-sm-1">
+                <span class="form-caption">#2 </span>
+            </div>
+            <div class="col-sm-1">
+                <span class="form-caption">@Resource.lbl_Answer </span>
+            </div>
+            <div class="col-sm-3">
+                <input class="form-control2" ng-model="Selected.DecQ02Answer" ng-disabled="!perm.u || $root.isConfirmShowAllUsers" />
+            </div>
+            <div class="col-sm-1">
+                <span class="form-caption">@Resource.lbl_Comments </span>
+            </div>
+            <div class="col-sm-6">
+                <input class="form-control2" ng-model="Selected.DecQ02Comments" ng-disabled="!perm.u || $root.isConfirmShowAllUsers" />
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-sm-1">
+                <span class="form-caption">#3 </span>
+            </div>
+            <div class="col-sm-1">
+                <span class="form-caption">@Resource.lbl_Answer </span>
+            </div>
+            <div class="col-sm-3">
+                <input class="form-control2" ng-model="Selected.DecQ03Answer" ng-disabled="!perm.u || $root.isConfirmShowAllUsers" />
+            </div>
+            <div class="col-sm-1">
+                <span class="form-caption">@Resource.lbl_Comments </span>
+            </div>
+            <div class="col-sm-6">
+                <input class="form-control2" ng-model="Selected.DecQ03Comments" ng-disabled="!perm.u || $root.isConfirmShowAllUsers" />
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-sm-1">
+                <span class="form-caption">#4 </span>
+            </div>
+            <div class="col-sm-1">
+                <span class="form-caption">@Resource.lbl_Answer </span>
+            </div>
+            <div class="col-sm-3">
+                <input class="form-control2" ng-model="Selected.DecQ04Answer" ng-disabled="!perm.u || $root.isConfirmShowAllUsers" />
+            </div>
+            <div class="col-sm-1">
+                <span class="form-caption">@Resource.lbl_Comments </span>
+            </div>
+            <div class="col-sm-6">
+                <input class="form-control2" ng-model="Selected.DecQ04Comments" ng-disabled="!perm.u || $root.isConfirmShowAllUsers" />
+            </div>
+        </div>
+
+        <br />
+        <br />
+    </div>
+</div>
+
+
+<div class="row">
+    <div class="col-sm-12">
+        <hr class="hr-rapid" />
+    </div>
+</div>
+
+@Html.Partial("../Shared/__CreatedByUpdatedBy")
+
+
+
+
+  

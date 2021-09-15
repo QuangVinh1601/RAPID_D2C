@@ -1,0 +1,108 @@
+﻿@using RAPID_Angular.Resources
+@using RAPID_Angular.Helper
+
+<div class="line-header">
+    <span>@Resource.lbl_CampaignDetails</span>
+</div>
+<div ng-app="app" ng-controller="appCtrlProductCampaign" ng-class="{ 'pointer-disabled':  isZeroRecord() }">
+    <grid-wrapper time-zone="@ValueFormat.TimeZone"
+                  context-menu="mnu_campaign"
+                  menu-itm-fmt="menuItemFormatter(row)"
+                  items="cvCampaign"
+                  ctrl-name="dgCampaign"
+                  dg-setup="dgSetup"
+                  column-definitions="partial_campaign.dgc"
+                  form-name="partial_campaign.perm.form"
+                  app-path="url.appPath"
+                  token-header="tokenHeader"
+                  dbl-click="dgDblClick(s, e)"
+                  sel-changed="dgSelectionChanged(s,e)">
+    </grid-wrapper>
+
+    <div>
+        <p class="loading-status pull-left" style="margin-left:5px;" ng-if="loadingStatus">
+            <span class="glyphicon glyphicon-refresh glyphicon-refresh-animate"></span>
+            <span style="margin-left:5px;" ng-bind="loadingStatus"></span>
+        </p>
+        <button class="btn btn-xs pull-right" ng-click="onClickAddNew()" ng-disabled="!partial_campaign.perm.c">
+            @Resource.btn_AddNew
+        </button>
+    </div>
+
+    <!-- Context Menu -->
+    <wj-menu id="mnu_campaign"
+             ng-show="false"
+             display-member-path="header"
+             item-clicked="onClickContextMenu(s, e)">
+    </wj-menu>
+
+    <!--Edit Form-->
+    <wj-popup show-trigger="None"
+              control="edit_campaign"
+              hide-trigger="None"
+              fade-in="false"
+              fade-out="false">
+        <ng-include src="'@Url.Content("~/Product/LoadPartialView?form=edit_campaign")'"></ng-include>
+    </wj-popup>
+
+    <div ng-if="syscfg.campaign_ques">
+
+        <br />
+        <br />
+
+        <div class="line-header">
+            <span>@Resource.lbl_QuestionDetails {{selCampaignCode}}</span>
+        </div>
+
+        <div ng-app="app" ng-controller="appCtrlProductQuestions">
+            <grid-wrapper time-zone="@ValueFormat.TimeZone"
+                          items="cvQuestions"
+                          ctrl-name="dgQuestions"
+                          context-menu="mnu_questions"
+                          menu-itm-fmt="menuItemFormatter(row)"
+                          dg-setup="dgSetup"
+                          column-definitions="partial_questions.dgc"
+                          form-name="partial_questions.perm.form"
+                          app-path="url.appPath"
+                          token-header="tokenHeader"
+                          itm-fmt="dgItemFormatter(panel, r, c, cell)"
+                          dbl-click="dgDblClick(s, e)">
+            </grid-wrapper>
+
+            <div>
+                <p class="loading-status pull-left" style="margin-left:5px;" ng-if="loadingStatus">
+                    <span class="glyphicon glyphicon-refresh glyphicon-refresh-animate"></span>
+                    <span style="margin-left:5px;" ng-bind="loadingStatus"></span>
+                </p>
+                <div class="pull-right add-btn-width">
+                    <button class="btn btn-xs btn-block" ng-click="onClickAddNew()" ng-disabled="!partial_questions.perm.c || !selCampaignCode">
+                        @Resource.btn_AddNew
+                    </button>
+                </div>
+            </div>
+
+            <!-- Context Menu -->
+            <wj-menu id="mnu_questions"
+                     ng-show="false"
+                     display-member-path="header"
+                     item-clicked="onClickContextMenu(s, e)">
+            </wj-menu>
+
+            <!--Edit Form-->
+            <wj-popup show-trigger="None"
+                      control="edit_questions"
+                      hide-trigger="None"
+                      fade-in="false"
+                      fade-out="false">
+                <ng-include src="'@Url.Content("~/Product/LoadPartialView?form=edit_questions")'"></ng-include>
+            </wj-popup>
+
+
+        </div>
+    </div>
+
+   
+
+</div>
+<br />
+<br />

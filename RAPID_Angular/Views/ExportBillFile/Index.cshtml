@@ -1,0 +1,80 @@
+﻿
+@using RAPID_Angular.Resources
+@using RAPID_Angular.Helper
+@{
+    Layout = "~/Views/Shared/__Layout.cshtml";
+}
+<style>
+
+
+</style>
+<div style="font-size:12px" ng-app="app" ng-controller="appCtrlExportBillFile">
+    <br />
+    <br />
+    <div class="container" style="width:100%;padding-left:0px; padding-right:0px">
+        <ul class="nav nav-tabs" id="sfuTab" ng-class="{ 'pointer-disabled': lockScreen, 'pointer-enabled': !lockScreen }">
+            <li class="active"><a data-toggle="tab" href="#tab_export_event" ng-click="onClickTab('tab_export_event')"><span>@Resource.tab_Export</span></a></li>
+            <li><a data-toggle="tab" href="#tab_temp_storage" ng-click="onClickTab('tab_temp_storage')"><span>@Resource.tab_TempStorage</span></a></li>
+        </ul>
+
+        <div class="tab-content">
+
+            <!-- Export Event -->
+            <div id="tab_export_event" class="tab-pane active" ng-app="app" ng-controller="appCtrlExportBillFileEvent">
+                <div class="container" style="width:100%;padding-right:0px;">
+
+                    <div class="row" id="processtype_and_status">
+                        <!-- Process Type Panel -->
+                        <div class="col-sm-6 task-panel-left" style="padding-left:0px;padding-right:5px;">
+                            @Html.Partial("partial_task_select")
+                        </div>
+                        <!-- Status Panel-->
+                        <div class="col-sm-6 task-panel-right">
+                            @Html.Partial("../Shared/__partial_task_status")
+                        </div>
+                    </div>
+                    <!-- Event Log -->
+                    <div class="row">
+                        @Html.Partial("../Shared/__partial_task_event")
+                    </div>
+                </div>
+
+                <!-- Export File Dialog -->
+                <wj-popup show-trigger="None"
+                          control="export_dlg"
+                          hide-trigger="None"
+                          fade-in="false"
+                          fade-out="false">
+                    <ng-include src="'@Url.Content("~/Home/exportDialog")'"></ng-include>
+                </wj-popup>
+            </div>
+
+            <!-- Temp Storage -->
+            <div id="tab_temp_storage" class="tab-pane" ng-app="app" ng-controller="appCtrlExportBillFileArchive">
+                <div class="row" >
+                    <div class="col-sm-3">
+                        <span><a style="text-decoration: underline;" a-disabled="!perm.u" ng-click="onSelectAll()">@Resource.btn_SelectAll</a></span>
+                        &nbsp;&nbsp;&nbsp;&nbsp;
+                        <span><a style="text-decoration: underline;" a-disabled="!perm.u" ng-click="onUnselectAll()">@Resource.btn_UnselectAll</a></span>
+                    </div>
+                    <div class="col-sm-6">
+                        <span><a style="text-decoration: underline;" class="red-link" a-disabled="!perm.u" ng-click="onDeleteFiles()">@Resource.btn_DeleteFile</a></span>
+                    </div>
+                    <div class="col-sm-3">
+                        <div style="float:right;">
+                            <span>@Resource.lbl_infobar_count {{ getCount() | number}}</span>
+                        </div>
+                    </div>
+                </div>
+                <div style="font-size:12px">
+                    @Html.Partial("partial_temp_storage")
+                </div>
+            </div>
+
+
+        </div>
+    </div>
+
+    <!-- app scripts and styles -->
+    @Scripts.Render("~/Scripts/angularjs_exportbillfile")
+</div>

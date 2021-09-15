@@ -1,0 +1,31 @@
+﻿@using RAPID_Angular.Resources
+<div style="float:right" class="btn-group" ng-class="{ 'pointer-disabled': lockScreen, 'pointer-enabled': !lockScreen }">
+    <button type="button" class="btn btn-xs"
+            ng-click="moveToPage(1, formId)"
+            ng-disabled="paging.currPage <= 1">
+        <span class="glyphicon glyphicon-fast-backward"></span>
+    </button>
+    <button type="button" class="btn btn-xs"
+            ng-click="moveToPage(paging.currPage - 1, formId)"
+            ng-disabled="paging.currPage <= 1">
+        <span class="glyphicon glyphicon-step-backward"></span>
+    </button>
+    <button type="button" class="btn btn-xs" disabled style="width:100px">
+        {{ paging.currPage | number}} / {{ paging.totalPage | number}}
+    </button>
+    <button type="button" class="btn btn-xs"
+            ng-click="moveToPage(paging.currPage + 1, formId)"
+            ng-disabled="paging.currPage >= paging.totalPage">
+        <span class="glyphicon glyphicon-step-forward"></span>
+    </button>
+    <button type="button" class="btn btn-xs"
+            ng-click="moveToPage(paging.totalPage, formId)"
+            ng-disabled="paging.currPage >= paging.totalPage">
+        <span class="glyphicon glyphicon-fast-forward"></span>
+    </button>
+    &nbsp;&nbsp;&nbsp;&nbsp;
+    <div style="float:right;font-size:14px;">
+        ( {{ paging.itemStart | number}} - {{ paging.itemEnd | number}} )
+        @Resource.lbl_infobar_count {{ paging.totalCount | number}}
+    </div>
+</div>

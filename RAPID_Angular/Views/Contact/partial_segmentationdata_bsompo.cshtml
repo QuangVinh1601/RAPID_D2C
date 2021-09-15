@@ -1,0 +1,258 @@
+﻿@using RAPID_Angular.Resources
+<style>
+     #segmentationdata .row {
+        padding-left: 9px;
+    }
+
+        #segmentationdata .col-sm-1, .col-sm-2, .col-sm-3, .col-sm-4, .col-sm-5, .col-sm-6,
+    .col-sm-7, .col-sm-8, .col-sm-9, .col-sm-10, .col-sm-11, .col-sm-12 {
+        padding-left: 7px;
+    }
+
+</style>
+ @*2.1.1.0 (2020-12-22) BSOMPO Customization Version*@ 
+ @*2.1.1.0 (2020-11-6)  use sfu-select-handler*@ 
+<div ng-app="app" ng-controller="appCtrlContactSegmentationData_BSOMPO" id="segmentationdata" ng-class="{ 'pointer-disabled':  isZeroRecord() }">
+    <!--line header-->
+    <div class="line-header">
+        <span>@Resource.lbl_SegmentationData</span>
+    </div>
+    <div>
+        <div class="row">
+            <div class="col-sm-9"></div>
+            <div class="col-sm-3">
+                <div class="pull-right" style="width:125px;">
+                    <div class="btn-group-justified" role="group" id="cc_btn_grp">
+                        <div id="btn_confirm" class="btn-group" role="group">
+                            <button type="button" class="btn btn-xs" ng-disabled="!isEnabled.confirm" ng-click="onClickConfirm()">
+                                @Resource.btn_Confirm
+                            </button>
+                        </div>
+                        <div id="btn_cancel" class="btn-group" role="group">
+                            <button type="button" class="btn btn-xs" ng-disabled="!isEnabled.cancel" ng-click="onClickCancel()">
+                                @Resource.btn_Cancel
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-sm-2">
+                <span class="form-caption">@Resource.lbl_AnnualIncome</span>
+            </div>
+            <div class="col-sm-4">
+                <select class="form-control2"
+                        ng-disabled="!partial_seg.perm.u"
+                        ng-model="SegmentationData.AnnualIncome"
+                        sfu-select-handler="lov_annualincome"
+                        ng-options="x.value as x.value for x in lov_annualincome">
+                </select>
+
+                @*<select class="form-control2" ng-model="SegmentationData.AnnualIncome" ng-disabled="!partial_seg.perm.u">
+                    <option ng-repeat="x in lov_annualincome track by x.id" value="{{x.value}}">{{x.value}}</option>
+                </select>*@
+            </div>
+            <div class="col-sm-1">&nbsp;</div>
+            <div class="col-sm-3">&nbsp;</div>
+            <div class="col-sm-1">&nbsp;</div>
+            <div class="col-sm-1">&nbsp;</div>
+        </div>
+        <div class="row">
+            <div class="col-sm-2">
+                <span class="form-caption">@Resource.lbl_DependantsSpousePartner</span>
+            </div>
+
+            <div class="col-sm-4"><input type="checkbox" ng-model="SegmentationData.SpousePartner" ng-disabled="!partial_seg.perm.u" /> </div>
+            <div class="col-sm-1">&nbsp;</div>
+            <div class="col-sm-3">&nbsp;</div>
+            <div class="col-sm-1">&nbsp;</div>
+            <div class="col-sm-1">&nbsp;</div>
+        </div>
+        <div class="row">
+            <div class="col-sm-2">
+                <span class="form-caption">@Resource.lbl_DependantsNumberChildren</span>
+            </div>
+
+            <div class="col-sm-1" style="padding-left:7px;width:5%;">
+                @*<wj-input-number value="SegmentationData.NumberChildren"
+                                 ng-disabled="!partial_seg.perm.u"
+                                 step="1"
+                                 format="n0">
+                </wj-input-number>*@
+
+                <number-spin data-ng-model="SegmentationData.NumberChildren" 
+                             ng-disabled="!partial_seg.perm.u"
+                             min="0"
+                             max="999"
+                             data-step="1">
+                </number-spin>
+
+            </div>
+            <div class="col-sm-3"></div>
+            <div class="col-sm-1">&nbsp;</div>
+            <div class="col-sm-3">&nbsp;</div>
+            <div class="col-sm-1">&nbsp;</div>
+            <div class="col-sm-1">&nbsp;</div>
+        </div>
+        <div class="row">
+            <div class="col-sm-2">
+                <span class="form-caption">@Resource.lbl_DependantsNumberOtherDependants</span>
+            </div>
+            <div class="col-sm-4"><input class="form-control2" ng-model="SegmentationData.OtherDependants" ng-trim="false" ng-model-options="{debounce: 200}" ng-disabled="!partial_seg.perm.u" /> </div>
+            <div class="col-sm-1">&nbsp;</div>
+            <div class="col-sm-3">&nbsp;</div>
+            <div class="col-sm-1">&nbsp;</div>
+            <div class="col-sm-1">&nbsp;</div>
+        </div>
+        <div class="row">
+            <div class="col-sm-2">
+                <span class="form-caption">@Resource.lbl_EmploymentStatus</span>
+            </div>
+            <div class="col-sm-4">
+                <select class="form-control2"
+                        ng-disabled="!partial_seg.perm.u"
+                        ng-model="SegmentationData.EmploymentStatus"
+                        sfu-select-handler="lov_employmentstatus"
+                        ng-options="x.value as x.value for x in lov_employmentstatus">
+                </select>
+
+                @*<select class="form-control2" ng-model="SegmentationData.EmploymentStatus" ng-disabled="!partial_seg.perm.u">
+                    <option ng-repeat="x in lov_employmentstatus track by x.id" value="{{x.value}}">{{x.value}}</option>
+                </select>*@
+            </div>
+            <div class="col-sm-1">&nbsp;</div>
+            <div class="col-sm-3">&nbsp;</div>
+            <div class="col-sm-1">&nbsp;</div>
+            <div class="col-sm-1">&nbsp;</div>
+        </div>
+        <div class="row">
+            <div class="col-sm-2">
+                <span class="form-caption">@Resource.lbl_EducationalLevel</span>
+            </div>
+            <div class="col-sm-4">
+                <select class="form-control2"
+                        ng-disabled="!partial_seg.perm.u"
+                        ng-model="SegmentationData.EducationalLevel"
+                        sfu-select-handler="lov_educationallevel"
+                        ng-options="x.value as x.value for x in lov_educationallevel">
+                </select>
+
+                @*<select class="form-control2" ng-model="SegmentationData.EducationalLevel" ng-disabled="!partial_seg.perm.u">
+                    <option ng-repeat="x in lov_educationallevel track by x.id" value="{{x.value}}">{{x.value}}</option>
+                </select>*@
+            </div>
+            <div class="col-sm-1">&nbsp;</div>
+            <div class="col-sm-3">&nbsp;</div>
+            <div class="col-sm-1">&nbsp;</div>
+            <div class="col-sm-1">&nbsp;</div>
+        </div>
+        
+
+        <div class="row">
+            <div class="col-sm-2">
+                <span class="form-caption">@Resource.lbl_OccupationClass</span>
+            </div>
+            <div class="col-sm-4">
+                @*<select class="form-control2"
+                        ng-disabled="!partial_seg.perm.u"
+                        ng-model="SegmentationData.OccupationClass"
+                        sfu-select-handler="lov_occupationclass"
+                        ng-options="x.value as x.value for x in lov_occupationclass"></select>*@
+                <span class="form-control2" ng-bind="SegmentationData.OccupationClass" ></span>
+            </div>
+            <div class="col-sm-1">&nbsp;</div>
+            <div class="col-sm-3">&nbsp;</div>
+            <div class="col-sm-1">&nbsp;</div>
+            <div class="col-sm-1">&nbsp;</div>
+        </div>
+
+        <div class="row">
+            <div class="col-sm-2">
+                <span class="form-caption">@Resource.lbl_OccupationalCategory</span>
+            </div>
+            <div class="col-sm-4">
+                <select class="form-control2"
+                        ng-disabled="!partial_seg.perm.u"
+                        ng-model="SegmentationData.OccupationalCategory"
+                        sfu-select-handler="lov_occupationalcategory"
+                        ng-change="onChangeOccupationalCategory()"
+                        ng-options="x.value as x.value disable when !x.enable  for x in lov_occupationalcategory">
+                </select>
+
+                @*<select class="form-control2" ng-model="SegmentationData.OccupationalCategory" ng-disabled="!partial_seg.perm.u">
+                    <option ng-repeat="x in lov_occupationalcategory track by x.id" value="{{x.value}}">{{x.value}}</option>
+                </select>*@
+            </div>
+            <div class="col-sm-1">&nbsp;</div>
+            <div class="col-sm-3">&nbsp;</div>
+            <div class="col-sm-1">&nbsp;</div>
+            <div class="col-sm-1">&nbsp;</div>
+        </div>
+
+        <div class="row">
+            <div class="col-sm-2">
+                <span class="form-caption">@Resource.lbl_CustomerValueIndicator</span>
+            </div>
+            <div class="col-sm-1" style="padding-left:7px;width:5%;">
+
+                <number-spin data-ng-model="SegmentationData.CustomerValue"
+                             ng-disabled="!partial_seg.perm.u"
+                             min="0"
+                             max="999"
+                             data-step="1">
+                </number-spin>
+
+                @*<wj-input-number value="SegmentationData.CustomerValue"
+                                 ng-disabled="!partial_seg.perm.u"
+                                 step="1"
+                                 format="n0">
+                </wj-input-number>*@
+            </div>
+            <div class="col-sm-3"></div>
+            <div class="col-sm-1">&nbsp;</div>
+            <div class="col-sm-3">&nbsp;</div>
+            <div class="col-sm-1">&nbsp;</div>
+            <div class="col-sm-1">&nbsp;</div>
+        </div>
+
+        <div class="row">
+            <div class="col-sm-2">
+                <span class="form-caption">@Resource.lbl_SmokingStatus</span>
+            </div>
+            <div class="col-sm-4">
+                <select class="form-control2"
+                        ng-disabled="!partial_seg.perm.u"
+                        ng-model="SegmentationData.SmokingStatus"
+                        sfu-select-handler="lov_smokingstatus"
+                        ng-options="x.value as x.value for x in lov_smokingstatus"></select>
+            </div>
+            <div class="col-sm-1">&nbsp;</div>
+            <div class="col-sm-3">&nbsp;</div>
+            <div class="col-sm-1">&nbsp;</div>
+            <div class="col-sm-1">&nbsp;</div>
+        </div>
+       
+        <div class="row">
+            <div class="col-sm-2">
+                <span class="form-caption">@Resource.lbl_ReligionStatus</span>
+            </div>
+            <div class="col-sm-4">
+                <select class="form-control2"
+                        ng-disabled="!partial_seg.perm.u"
+                        ng-model="SegmentationData.ReligionStatus"
+                        sfu-select-handler="lov_religionstatus"
+                        ng-options="x.value as x.value for x in lov_religionstatus"></select>
+            </div>
+            <div class="col-sm-1">&nbsp;</div>
+            <div class="col-sm-3">&nbsp;</div>
+            <div class="col-sm-1">&nbsp;</div>
+            <div class="col-sm-1">&nbsp;</div>
+        </div>
+
+     
+        <br />
+    </div>
+</div>
+
+

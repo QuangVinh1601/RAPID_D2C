@@ -1,0 +1,55 @@
+﻿@using RAPID_Angular.Resources
+@using RAPID_Angular.Helper
+
+<div class="line-header">
+    <span>@Resource.lbl_RefundableScheduleDetails</span>
+</div>
+<div ng-app="app" ng-controller="appCtrlProductRefundableSchedule" ng-class="{ 'pointer-disabled':  isZeroRecord() }">
+    <grid-wrapper time-zone="@ValueFormat.TimeZone"
+                  items="cvRefundableSchedule"
+                  ctrl-name="dgRefundableSchedule"
+                  context-menu="mnu_rfndschedule"
+                  menu-itm-fmt="menuItemFormatter(row)"
+                  dg-setup="dgSetup"
+                  column-definitions="partial_rfnd.dgc"
+                  form-name="partial_rfnd.perm.form"
+                  app-path="url.appPath"
+                  token-header="tokenHeader"
+                  itm-fmt="dgItemFormatter(panel, r, c, cell)"
+                  dbl-click="dgDblClick(s, e)">
+    </grid-wrapper>
+    <div>
+        <p class="loading-status pull-left" style="margin-left:5px;" ng-if="loadingStatus">
+            <span class="glyphicon glyphicon-refresh glyphicon-refresh-animate"></span>
+            <span style="margin-left:5px;" ng-bind="loadingStatus"></span>
+        </p>
+        <div class="pull-right add-btn-width">
+            <button class="btn btn-xs btn-block" ng-click="onClickAddNew()" ng-disabled="!partial_rfnd.perm.c">
+                @Resource.btn_AddNew
+            </button>
+        </div>
+
+    </div>
+
+   
+    <!-- Context Menu -->
+    <wj-menu id="mnu_rfndschedule"
+             ng-show="false"
+             display-member-path="header"
+             item-clicked="onClickContextMenu(s, e)">
+    </wj-menu>
+
+    <!--Edit Form-->
+    <wj-popup show-trigger="None"
+              control="edit_rfndschedule"
+              hide-trigger="None"
+              fade-in="false"
+              fade-out="false">
+        <ng-include src="'@Url.Content("~/Product/LoadPartialView?form=edit_rfndschedule")'"></ng-include>
+    </wj-popup>
+
+
+
+</div>
+<br />
+<br />

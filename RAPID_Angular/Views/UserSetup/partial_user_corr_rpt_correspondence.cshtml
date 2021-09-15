@@ -1,0 +1,18 @@
+﻿@using RAPID_Angular.Resources
+@using RAPID_Angular.Helper
+
+
+<div >
+    <grid-wrapper time-zone="@ValueFormat.TimeZone"
+                  items="cvCorrespondence"
+                  ctrl-name="dgCorrespondence"
+                  enabled="!Selected.AuthBuiltInAcc_"
+                  dg-setup="dgSetupCorrespondence"
+                  column-definitions="partial_correspondence.dgc"
+                  form-name="partial_correspondence.perm.form"
+                  app-path="url.appPath"
+                  token-header="tokenHeader"
+                  cell-edit-ending="cellEditEnding(s, e)">
+    </grid-wrapper>
+</div>
+

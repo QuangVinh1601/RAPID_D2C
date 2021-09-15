@@ -1,0 +1,71 @@
+﻿@using RAPID_Angular.Resources
+@using RAPID_Angular.Helper
+
+<style>
+     #claim_case .row {
+        padding-left: 9px;
+    }
+</style>
+
+<div id="claim_case" ng-class="{ 'pointer-disabled':  isZeroRecord() }">
+    <div class="line-header">
+        <span>@Resource.lbl_ClaimCase</span>
+    </div>
+
+    <div class="row">
+        <div class="col-sm-9">
+        </div>
+        <div class="col-sm-3">
+            <div class="pull-right" style="width:125px;" ng-if="showButtons">
+                <div class="btn-group-justified" role="group" id="cc_btn_grp">
+                    <div id="btn_confirm" class="btn-group" role="group">
+                        <button type="button" class="btn btn-xs" ng-disabled="!isEnabled.confirm" ng-click="onClickConfirm()">
+                            @Resource.btn_Confirm
+                        </button>
+                    </div>
+                    <div id="btn_cancel" class="btn-group" role="group">
+                        <button type="button" class="btn btn-xs" ng-disabled="!isEnabled.cancel" ng-click="onClickCancel()">
+                            @Resource.btn_Cancel
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!--row 1-->
+    <div class="row">
+        <div class="col-sm-2" style="width:20.833%">
+            <span class="form-caption">@Resource.lbl_ClaimNumber </span>
+        </div>
+        <div class="col-sm-2">
+            <span class="form-control2" ng-bind="Selected.ClaimNumber"> </span>
+        </div>
+        <div class="col-sm-2" style="width:20.833%">
+            <span class="form-caption">@Resource.lbl_ClaimNatureBenefit </span>
+        </div>
+        <div class="col-sm-5">
+            <span class="form-control2">
+                {{Selected.ClaimNature}}  | {{Selected.ClaimBenefit}}&nbsp;&nbsp;({{Selected.ClaimDesc_}})
+            </span>
+        </div>
+    </div>
+
+    <!--row 2-->
+    <div class="row" >
+        <div class="col-sm-2" style="width:20.833%">
+            <span class="form-caption">@Resource.lbl_AssessmentStatus </span>
+        </div>
+        <div class="col-sm-2">
+            <span class="form-control2" ng-bind="Selected.AssessmentStatus"> </span>
+        </div>
+        <div class="col-sm-2" style="width:20.833%">
+            <span class="form-caption">@Resource.lbl_AssessmentDeclineReason </span>
+        </div>
+        <div class="col-sm-5">
+            <span class="form-control2" ng-bind="Selected.AssessmentDeclineReason"> </span>
+        </div>
+    </div>
+
+
+</div>

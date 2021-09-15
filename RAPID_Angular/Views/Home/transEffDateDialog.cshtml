@@ -1,0 +1,49 @@
+﻿@using RAPID_Angular.Resources
+@using RAPID_Angular.Helper
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+</head>
+<body>
+    <form style="width:300px">
+        <div class="modal-header">
+            <span>
+               @Resource.msg_title_TransactionEffDate
+            </span>
+            <button type="button" tabindex="-1" class="close wj-hide">&times;</button>
+        </div>
+        <div class="modal-body">
+           <div div class="container" style="padding-right:0px">
+               <div class="row" style="padding-top:10px;padding-bottom:10px">
+                   <div class="col-sm-5">
+                       <span >
+                           @Resource.lbl_TransactionEffectiveDate
+                       </span>
+                   </div>
+                   <div class="col-sm-7">
+                       <date-input-popup model="transEffDtDlg.date"
+                                         date-format="@ValueFormat.ShortDate"
+                                         time-zone="@ValueFormat.TimeZone"
+                                         enabled="true"
+                                         show-button-bar="true"
+                                         allow-null="false"
+                                         close-text="@Resource.btn_Close"
+                                         clear-text="@Resource.btn_Clear"
+                                         current-text="@Resource.btn_Today">
+                       </date-input-popup>
+                   </div>
+               </div>
+             
+           </div>
+        </div>
+        <div class="modal-footer">
+            <div class="pull-right add-btn-width">
+                <button class="btn btn-xs btn-block" ng-click="onClickEffDateOK()">
+                    @Resource.btn_OK
+                </button>
+            </div>
+        </div>
+    </form>
+</body>
+</html>
