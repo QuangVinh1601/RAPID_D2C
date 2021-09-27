@@ -56,6 +56,7 @@ namespace RAPID_Angular.Helper
                 var url1 = new UrlHelper(filterContext.RequestContext);
                 string returnUrl = "?ReturnUrl=" + HttpUtility.UrlEncode(filterContext.HttpContext.Request.RawUrl);
                 var loginUrl = url1.Content("~/account/login" + returnUrl);
+                SetResponseCache(filterContext.HttpContext.Response);                                                   // 2.2.0.0 (2021-9-24)
                 filterContext.HttpContext.Response.Redirect(loginUrl, true);
             }
             else {
@@ -67,7 +68,9 @@ namespace RAPID_Angular.Helper
                     string param = cjs.OpenSSLEncrypt(filterContext.HttpContext.Request.Path, CJS.pass_code);
                     var url2 = new UrlHelper(filterContext.RequestContext);
                     var internalAccessUrl = url2.Content("~/internalaccess?param=" + HttpUtility.UrlEncode(param));             // 2.1.5.0 (2021-8-19)
+                    SetResponseCache(filterContext.HttpContext.Response);                                                   // 2.2.0.0 (2021-9-24)
                     filterContext.HttpContext.Response.Redirect(internalAccessUrl, true);
+                   
                 }
 
 
@@ -77,15 +80,17 @@ namespace RAPID_Angular.Helper
                     string param = cjs.OpenSSLEncrypt(filterContext.HttpContext.Request.Path, CJS.pass_code);        
                     var url3 = new UrlHelper(filterContext.RequestContext);
                     var accessDeniedUrl = url3.Content("~/accessdenied?param=" + HttpUtility.UrlEncode(param));             // 2.1.5.0 (2021-8-19)
+                    SetResponseCache(filterContext.HttpContext.Response);                                                   // 2.2.0.0 (2021-9-24)
                     filterContext.HttpContext.Response.Redirect(accessDeniedUrl, true);
+                    
+                   
                 }
                 else {
                     // 2.1.4.0 (2021-7-21)   Pen Test:  Missing Function Level Access Control (MFLAC)
                     if (!CheckPermission(filterContext)) {
                         filterContext.HttpContext.Response.StatusCode = 403;
                         filterContext.Result = new HttpStatusCodeResult(HttpStatusCode.Forbidden);
-                        //HttpCachePolicyBase cache = filterContext.HttpContext.Response.Cache;
-                        //cache.SetCacheability(HttpCacheability.NoCache);
+                        SetResponseCache(filterContext.HttpContext.Response);                                                   // 2.2.0.0 (2021-9-24)
                         return;
                     } else {
                         base.OnActionExecuting(filterContext);
@@ -95,6 +100,13 @@ namespace RAPID_Angular.Helper
 
         }
 
+        private void SetResponseCache(HttpResponseBase response)
+        {
+            response.Cache.SetCacheability(HttpCacheability.NoCache);
+            //response.Cache.AppendCacheExtension("no-store, must-revalidate");
+            //response.AppendHeader("Pragma", "no-cache");
+            //response.AppendHeader("Expires", "0");
+        }
 
         // 2.1.4.0 (2021-7-21)   Pen Test:  Missing Function Level Access Control (MFLAC)
         private bool CheckPermission(ActionExecutingContext filterContext) 

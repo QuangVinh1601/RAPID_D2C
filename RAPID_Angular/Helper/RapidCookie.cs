@@ -44,6 +44,8 @@ namespace RAPID_Angular.Helper
 
                     var cookie = new HttpCookie(RapidConst.COOKIES_TIME_STAMP);
                     cookie.Value = RapidEncrypt.EncryptKey(utc_date.Value.ToString("yyyy-MM-ddTHH:mm:ss.fffZ"), pwd);
+                    cookie.HttpOnly = true;                             // 2.2.0.0 (2021-9-18)  
+                    cookie.SameSite = SameSiteMode.Strict;              // 2.2.0.0 (2021-9-18)
 
                     //if (httpContext != null)
                     //    Debug.WriteLine("*TimeStampCookie: " + cookie.Value);
@@ -154,6 +156,8 @@ namespace RAPID_Angular.Helper
                                 var ticket_new = new FormsAuthenticationTicket(ticket.Version, ticket.Name, DateTime.Now, DateTime.Now.AddMinutes(tckTimeOut), ticket.IsPersistent, ticket.UserData, ticket.CookiePath);
                                 string ticket_enc = FormsAuthentication.Encrypt(ticket_new);
                                 cookie.Value = ticket_enc;
+                                cookie.HttpOnly = true;                             // 2.2.0.0 (2021-9-18)  
+                                cookie.SameSite = SameSiteMode.Strict;              // 2.2.0.0 (2021-9-18)
                                 httpContext.Response.SetCookie(cookie);
                                 Debug.WriteLine("-- ** New Expiration Date: " + ticket_new.Expiration);
 

@@ -7,7 +7,7 @@ using System.Web;
 // 2.1.4.0 (2021-7-22)
 namespace RAPID_Angular
 {
-    public class PermissionConfig
+    public partial class PermissionConfig
     {
         public static void LoadData(List<PermissionData> lst) 
         {
@@ -30,6 +30,7 @@ namespace RAPID_Angular
                 new PermissionData( Permission.Policy_Attachment, "get_emailinfo", CRUD.Update, Permission.Policy_Attachment_SendEmail),
                 new PermissionData( Permission.Policy_Attachment, "send_email", CRUD.Update, Permission.Policy_Attachment_SendEmail),
                 new PermissionData( Permission.Policy, "sendsms", CRUD.Update),
+                new PermissionData( Permission.Policy, "generatecorrespondence", CRUD.Update ),         // 2.2.0.0 (2021-9-17)
 
                 // Correspondence
                 new PermissionData( Permission.WFC_Correspondences, "generatecorrespondence", CRUD.Update ),
@@ -70,10 +71,16 @@ namespace RAPID_Angular
                 new PermissionData( Permission.UserSetup, "queryaduser", CRUD.Update ),
             };
 
-            lst.AddRange(data);
-        } 
-    }
+            Customize_LoadData(data);           // 2.2.0 (2021-9-17)
 
+            lst.AddRange(data);
+
+
+        }
+
+        static partial void Customize_LoadData(List<PermissionData> data);
+    }
+    
     
     public partial class PermissionData
     {

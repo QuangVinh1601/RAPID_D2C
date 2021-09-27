@@ -55,6 +55,7 @@ namespace RAPID_Angular.Helper
                                     string param = cjs.OpenSSLEncrypt(text, CJS.pass_code);
                                     var url2 = new UrlHelper(filterContext.RequestContext);
                                     var invalidAccessUrl = url2.Content("~/invalidaccess?param=" + HttpUtility.UrlEncode(param));             // 2.1.5.0 (2021-8-19)
+                                    SetResponseCache(filterContext.HttpContext.Response);                                                     // 2.2.0.0 (2021-9-24)
                                     filterContext.HttpContext.Response.Redirect(invalidAccessUrl, true);
                                  
                                 }
@@ -68,7 +69,14 @@ namespace RAPID_Angular.Helper
             }
         }
 
-     
+        // 2.2.0.0 (2021-9-24)
+        private void SetResponseCache(HttpResponseBase response)
+        {
+            response.Cache.SetCacheability(HttpCacheability.NoCache);
+            //response.Cache.AppendCacheExtension("no-store, must-revalidate");
+            //response.AppendHeader("Pragma", "no-cache");
+            //response.AppendHeader("Expires", "0");
+        }
 
     }
 }

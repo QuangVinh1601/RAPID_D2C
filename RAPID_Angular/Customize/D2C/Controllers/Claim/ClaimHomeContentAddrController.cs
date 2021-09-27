@@ -32,6 +32,7 @@ namespace RAPID_Angular.Controllers
                 IQueryable<Scr_ClaimHomeContent> ioq = query.Where(c => c.ClaimId == claimId);
 
                 var result = GetQuerySubData_SingleOrNew(ioq);
+                DoEncryptTextFieldList(result);     // 2.1.5.0 (2021-9-8)    AppScan Fix: Unencrypted Connection
                 return new ContentResult { Content = JsonSerialization(result), ContentType = "application/json" };
             }
             catch (Exception ex) {

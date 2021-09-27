@@ -699,9 +699,12 @@ namespace RAPID_Angular.Controllers
         #region "EncryptFields"
         public static string[] LoadEncryptFields()
         {
-            string[] field_names = { "OldValue", "NewValue", "Description", "ControlValue",
-                                     "EmailAddress", "email_address", 
-                                     "AccountNum", "AccountNumPrev", "AccountNumber", "AccountNo" };
+            string[] field_names = { 
+                "OldValue", "NewValue", "Description", "ControlValue",
+                "EmailAddress", "email_address", 
+                "AccountNum", "AccountNumPrev", "AccountNumber", "AccountNo" ,
+                "BeneficiaryAccountNum"                                       // 2.2.0.0 (2021-9-17)  
+            };
           //  string[] field_names = {  };
             return field_names;
         }
@@ -1282,9 +1285,9 @@ namespace RAPID_Angular.Controllers
             try {
                 var db = new RL2_Entities();
                 string exception_msg = string.Empty;
-                string supportId = DateTime.Today.ToString("yyMM") + GetUniqueKey();
+                string support_id = DateTime.Today.ToString("yyMM") + GetUniqueKey();
 
-                display_msg = string.Format(Resource.msg_msg_exception_error_generic, supportId);
+                display_msg = string.Format(Resource.msg_msg_exception_error_generic, support_id);
 
 
                 if (ex is DbUpdateConcurrencyException) {
@@ -1342,8 +1345,12 @@ namespace RAPID_Angular.Controllers
 
                 }
                 else if (ex is UnauthorizedAccessException ua_ex) {
-                    exception_msg = ex.Message;
-                    display_msg = string.Format(Resource.msg_msg_UnauthorizedAccessException_Generic, supportId);
+                    exception_msg = ua_ex.Message;
+                    display_msg = string.Format(Resource.msg_msg_UnauthorizedAccessException_Generic, support_id);
+                }
+                else if (ex is RapidException r_ex) {       // 2.2.0.0 (2021-9-18)   RapidException allow to view at frontend.
+                    exception_msg = r_ex.Message;
+                    display_msg = r_ex.Message;
                 }
                 else {
                     exception_msg = ex.Message;
@@ -1359,12 +1366,25 @@ namespace RAPID_Angular.Controllers
                 //}
 
                 // Insert Error Log
-                var rs = SessionManager.Get<RapidSession>("rapid_session");
+                int? session_id = null;
+                int? user_id = null;
+                string controller = null;
+                try {
+                    var rs = SessionManager.Get<RapidSession>("rapid_session");
+                    session_id = rs._SessionId;
+                    user_id = rs._UserId;
+                    controller = RapidHelper.GetController();
+                }
+                catch (Exception ex2) {
+                    Debug.WriteLine("ParseException: " + ex2.Message);
+                }
+               
+                
                 var param = new ErrorLogParam {
-                    SupportId = supportId,
-                    SessionId = rs._SessionId,
-                    UserId = rs._UserId.Value,
-                    Controller = RapidHelper.GetController(),
+                    SupportId = support_id,
+                    SessionId = session_id,
+                    UserId =   user_id,
+                    Controller = controller,
                     Method = method,
                     ExceptionType = ex.GetType().Name,
                     DisplayMessage = display_msg,
@@ -1384,8 +1404,8 @@ namespace RAPID_Angular.Controllers
         public class ErrorLogParam 
         {
             public string SupportId { get; set; }
-            public int SessionId { get; set; }
-            public int UserId { get; set; }
+            public int? SessionId { get; set; }
+            public int? UserId { get; set; }
             public string Controller { get; set; }
             public string Method { get; set; }
             public string ExceptionType { get; set; }

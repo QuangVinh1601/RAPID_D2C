@@ -170,9 +170,9 @@ namespace RAPID_Angular
         // 2.1.5.0 (2021-9-4)   AppScan Fix:   Cross-Site Request Forgery
         protected void Application_PreSendRequestHeaders(object sender, EventArgs e)
         {
-            if (sender is HttpApplication application) {
-                var response = application.Response;
-                var request = application.Request;
+            if (sender is HttpApplication app) {
+                var response = app.Response;
+                var request = app.Request;
 
                 // 2.1.1.0 (2021-2-9)   Remove Unwanted Responder Header information
                 RemoveUnwantHeaders(response);
@@ -184,17 +184,26 @@ namespace RAPID_Angular
 
                 // 2.1.5.0 (2021-9-3)  Add PathToken to LoginUrl
                 RedirectLoginUrl_AddToken(request, response);
+
+                //2.2.0.0 (2021-9-24)  Set Cache-Contol, Prama, Expires for non-static content
+                if (!string.IsNullOrEmpty(app.Context.Request.Path)) {
+                    //Debug.WriteLine("url:" + app.Context.Request.Path);
+                    SetResponseCache(response);
+                }
+
+
             }
+        }
+
+        
 
 
-            //var app = (HttpApplication)sender;
-            //var uriObject = app.Context.Request.Url;
-            //if (uriObject != null) {
-            //    Debug.WriteLine("url: " +uriObject.AbsoluteUri);
-            //}
-            //Response.Headers.Set("Cache-Control", "no-cache, no-store, must-revalidate, pre-check=0, post-check=0, max-age=0, s-maxage=0");
-
-
+        private void SetResponseCache(HttpResponse response) 
+        {
+            response.Cache.SetCacheability(HttpCacheability.NoCache);
+            //response.Cache.AppendCacheExtension("no-store, must-revalidate");
+            //response.AppendHeader("Pragma", "no-cache");
+            //response.AppendHeader("Expires", "0");
         }
 
         private void AntiForgerySetCookies(HttpRequest request)
@@ -232,6 +241,9 @@ namespace RAPID_Angular
                         if (!string.IsNullOrEmpty(aspnet_sessionid)) {
                             string token = PathToken.Generate(aspnet_sessionid, "/account/login", null, AccountController.GeneratePassPharse(0, 1));  
                             response.RedirectLocation = UrlAddTokenQueryString(redirectUrl, token);
+
+                            // 2.2.0.0 (2021-9-24)  Set Cache-Contol, Prama, Expires for non-static content
+                            SetResponseCache(response);
 
                             // For some case, .ASPNET_SessionId response cookies is null if do Redirect
                             // And hence, fill back the original .ASPNET_SessionId

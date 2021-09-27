@@ -236,7 +236,7 @@ namespace RAPID_Angular.Helper
             var db_l = new LOV_Entities();
             var user = db_l.LOV_User.Where(c => c.LoginID.ToLower() == user_name.ToLower()).FirstOrDefault();
             if (user == null) {
-                throw new Exception(string.Format(Resource.msg_msg_UserNoProfile, user_name));
+                throw new RapidException(string.Format(Resource.msg_msg_UserNoProfile, user_name));      // 2.2.0.0 (2021-9-18)
             }
 
             // --------------------------------------------------------------------

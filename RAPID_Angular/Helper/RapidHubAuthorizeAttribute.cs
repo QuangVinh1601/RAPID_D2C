@@ -8,6 +8,7 @@ using System.Diagnostics;
 using System.Web.Security;
 using RAPID_Angular.Models;
 using RAPID_Angular.Hubs;
+using System.Web.Configuration;
 
 namespace RAPID_Angular.Helper
 {
@@ -66,11 +67,18 @@ namespace RAPID_Angular.Helper
                     if (!string.IsNullOrEmpty(jwt)) {
                         var result = RapidTaskHub.Verify_SignalR_JWT(jwt);
                         if (result.isOK) {
+                            // 2.2.0.0 (2021-9-23)
                             // Verify session_id
-                            var cookies = request.Cookies["ASP.NET_SessionId"];
-                            if(cookies.Value != result.session_id) {
-                                result.isOK = false;
+                            var sessionSection = (SessionStateSection)WebConfigurationManager.GetSection("system.web/sessionState");
+                            if (sessionSection != null) {
+                                var cookies = request.Cookies[sessionSection.CookieName];
+                                if (cookies.Value != result.session_id) {
+                                    result.isOK = false;
+                                }
+                            } else {
+                                ret = false;
                             }
+                            
                         } else {
                             ret = false;
                         }

@@ -449,4 +449,21 @@ namespace RAPID_Angular.Models
         public string Replacement { get; set; }
     }
 
+    // 2.2.0.0 (2021-9-18)
+    // RapidException:  Error Message can be visible for frontend.
+    [Serializable]
+    class RapidException : Exception
+    {
+        public RapidException() 
+        { 
+        
+        }
+
+        public RapidException(string err_msg)
+            : base(err_msg)
+        {
+
+        }
+    }
+
 }

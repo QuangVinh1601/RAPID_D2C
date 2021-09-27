@@ -33,6 +33,8 @@ namespace RAPID_Angular.Helper
         public override void OnActionExecuted(ActionExecutedContext filterContext)
         {
 
+            SetResponseCache(filterContext.HttpContext.Response);
+
             // Check HEADER Host IP Address
             if (!IPAddressHelper.CheckIPAddress(filterContext.HttpContext.Request.Headers["Host"])) {
                 filterContext.HttpContext.Response.StatusCode = 400;
@@ -40,11 +42,16 @@ namespace RAPID_Angular.Helper
                 return;
             }
 
-            HttpCachePolicyBase cache = filterContext.HttpContext.Response.Cache;
-            cache.SetCacheability(HttpCacheability.NoCache);
-
-
             base.OnActionExecuted(filterContext);
+        }
+
+        // 2.2.0.0 (2021-9-24)
+        private void SetResponseCache(HttpResponseBase response)
+        {
+            response.Cache.SetCacheability(HttpCacheability.NoCache);
+            //response.Cache.AppendCacheExtension("no-store, must-revalidate");
+            //response.AppendHeader("Pragma", "no-cache");
+            //response.AppendHeader("Expires", "0");
         }
     }
 }

@@ -2362,6 +2362,7 @@ namespace RAPID_Angular.Controllers
         #endregion
 
         // 2.0.4.0 (2019-1-10)   Support Account Number Encrypt
+        // 2.2.0.0 (2021-9-21)   Bug Fix
         #region "GetPolicy"
         static public Scr_Policy GetPolicy(int? policy_id, bool bEncrypt = true)
         {
@@ -2375,6 +2376,11 @@ namespace RAPID_Angular.Controllers
 
                     // Query Request
                     pol = db.Scr_Policy.Where(c => c.PolicyId == policy_id).FirstOrDefault();
+
+                    // Set Default Values
+                    List<DefaultValues> d_lst = new List<DefaultValues>();
+                    d_lst.Add(new DefaultValues("AccountNumPrev", typeof(string), null, true, "AccountNum"));     // Copy Value from AccountNum
+                    DoSetRecordDefaultValue(pol, d_lst);
 
                     // Close Symmetric Key
                     CloseSymKeyPAN(db);

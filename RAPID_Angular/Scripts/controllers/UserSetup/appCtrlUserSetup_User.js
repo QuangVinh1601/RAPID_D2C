@@ -304,16 +304,21 @@ app.controller('appCtrlUserSetup_User', ['$interval','$filter', '$controller', '
         // -------------------------------------------------------------------------------------------------------
         // Common Private Function
 
+        // 2.2.0.0 (2021-9-17)
         function Validate(urlValidate, urlSave, rec) {
 
             $('html, body').css("cursor", "wait");  // 1.9.7.0 (2018-7-27)
-
             var rec2 = GetRoleData();
+            var data = {
+                rec1: _service.encryptRecordFields(rec),         // 2.1.5.0 (2021-9-8)    AppScan Fix: Unencrypted Connection
+                rec2: _service.encryptRecordFieldsList(rec2)     // 2.1.5.0 (2021-9-8)    AppScan Fix: Unencrypted Connection
+            };
+           
             $http({
                 method: 'POST',
                 url: urlValidate,
                 headers: $scope.tokenHeader,
-                data: { rec1: rec, rec2: rec2 }            // 1.9.1.0
+                data: data           // 1.9.1.0
             }).then(function (response) {
                 $('html, body').css("cursor", "auto");  // 1.9.7.0 (2018-7-27)
                 Callback_Validate(response.data, urlSave, rec);
@@ -331,16 +336,23 @@ app.controller('appCtrlUserSetup_User', ['$interval','$filter', '$controller', '
             }
         };
 
+        // 2.2.0.0 (2021-9-17)
         function Save(urlSave, rec) {
 
             $('html, body').css("cursor", "wait");  // 1.9.7.0 (2018-7-27)
 
             var rec2 = GetRoleData();
+            var data = {
+                rec1: _service.encryptRecordFields(rec),         // 2.1.5.0 (2021-9-8)    AppScan Fix: Unencrypted Connection
+                rec2: _service.encryptRecordFieldsList(rec2),    // 2.1.5.0 (2021-9-8)    AppScan Fix: Unencrypted Connection
+                rec3: $scope.cvPermission.items
+            };
+
             $http({
                 method: 'POST',
                 url: urlSave,
                 headers: $scope.tokenHeader,
-                data: { rec1: rec, rec2: rec2, rec3: $scope.cvPermission.items }         // 1.9.1.0
+                data: data        // 1.9.1.0
             }).then(function (response) {
 
                 $('html, body').css("cursor", "auto");  // 1.9.7.0 (2018-7-27)

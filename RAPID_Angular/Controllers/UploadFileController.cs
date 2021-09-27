@@ -137,10 +137,9 @@ namespace RAPID_Angular.Controllers
                 }
             }
             catch (Exception ex) {
-#if DEBUG
-                err = ex.Message;
-#endif
-                return Request.CreateErrorResponse(HttpStatusCode.Forbidden, err);
+                return Request.CreateErrorResponse(
+                               HttpStatusCode.Forbidden,
+                               RapidBaseController.ParseException(ex, RapidBaseController.GetMethodName()));       // 2.2.0.0 (2021-9-17)
             }
 
             // --------------------------------------------------------------------------------------------------------- 
@@ -166,7 +165,9 @@ namespace RAPID_Angular.Controllers
             }
             catch (Exception ex) {
                   isOK = false;
-                   return Request.CreateErrorResponse(HttpStatusCode.BadRequest, ex.GetBaseException().Message);
+                   return Request.CreateErrorResponse(
+                            HttpStatusCode.BadRequest, 
+                            RapidBaseController.ParseException(ex, RapidBaseController.GetMethodName()));       // 2.2.0.0 (2021-9-17)
             }
 
             // Request Scan

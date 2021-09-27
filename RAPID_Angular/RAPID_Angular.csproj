@@ -1524,6 +1524,7 @@
     <Content Include="Content\bootstrap-theme.min.css.map" />
     <Content Include="Content\bootstrap-theme.css.map" />
     <None Include="bundleconfig.json" />
+    <Content Include="fonts\Web.config" />
     <None Include="Properties\PublishProfiles\Rapid2 deployment.pubxml" />
     <Content Include="Scripts\directives\Resizer.js" />
     <Content Include="Scripts\directives\timepickerPopup.js" />

@@ -1,4 +1,4 @@
-﻿'use strict';
+﻿//'use strict';     // 2.2.0.0 (2021-9-18)
 
 // add controller to app module
 app.controller('appCtrlPolicy', ['$interval', '$filter', '$controller', '$rootScope', '$scope', '$http', '$compile', '_service', '_enum',

@@ -68,6 +68,7 @@ namespace RAPID_Angular.Helper
 
 
                         string checkBrowserUrl = url.Content(path);
+                        SetResponseCache(filterContext.HttpContext.Response);           // 2.2.0.0 (2021-9-24)
                         filterContext.HttpContext.Response.Redirect(checkBrowserUrl, true);
 
                     }
@@ -78,6 +79,15 @@ namespace RAPID_Angular.Helper
                 }
             }
 
+        }
+
+        // 2.2.0.0 (2021-9-24)
+        private void SetResponseCache(HttpResponseBase response)
+        {
+            response.Cache.SetCacheability(HttpCacheability.NoCache);
+            //response.Cache.AppendCacheExtension("no-store, must-revalidate");
+            //response.AppendHeader("Pragma", "no-cache");
+            //response.AppendHeader("Expires", "0");
         }
     }
 }

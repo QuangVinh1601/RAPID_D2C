@@ -371,7 +371,8 @@ app.controller('baseCtrlAttachment', ['Upload', '$timeout', '$controller', '$sco
 
         // 2.0.8.0 (2019-7-10)
         $scope.callback_UploadFileErr = function (response) {
-            var err = "msg_msg_Api_UploadFile_Error" + "|" + response.status + "|" + response.statusText + "|" + response.data.message;
+            /* var err = "msg_msg_Api_UploadFile_Error" + "|" + response.status + "|" + response.statusText + "|" + response.data.message;*/
+            var err = response.data.message;        // 2.2.0.0 (2021-9-17)
             _service.promptMessageBox({
                 clickAction1: '',
                 clickOption1: null,                         
