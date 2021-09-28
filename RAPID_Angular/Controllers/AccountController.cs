@@ -27,17 +27,23 @@ namespace RAPID_Angular.Controllers
         public ActionResult Login()
         {
             // Verify Path Token
-            var result = VerifyPathToken(HttpContext.Request);
-            if (!result.is_ok) {
-                if (result.code == PathToken.ErrorCode.EXP_Expired) {
-                    // If token is expired, redirect /account/login again with new token
-                    return Redirect(RenewAccountLoginUrl(HttpContext.Request));      
+            // 2.2.0.0 (2021-9-28)
+            try {
+                var result = VerifyPathToken(HttpContext.Request);
+                if (!result.is_ok) {
+                    if (result.code == PathToken.ErrorCode.EXP_Expired) {
+                        // If token is expired, redirect /account/login again with new token
+                        return Redirect(RenewAccountLoginUrl(HttpContext.Request));
+                    }
+                    else {
+                        // Invalid token, => 403
+                        return new HttpStatusCodeResult(403);
+                    }
                 }
-                else {
-                    // Invalid token, => 403
-                    return new HttpStatusCodeResult(403);          
-                }
+            } catch {
+                return Redirect("~/");      // 2.2.0 (2021-9-28)
             }
+           
 
             ViewBag.Title = Resource.lbl_RAPIDLogin;
             ViewBag.BaseUrl = Request.Url.GetLeftPart(UriPartial.Authority);            // 2.0.3.0 (2018-11-26)
