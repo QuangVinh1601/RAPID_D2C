@@ -20745,15 +20745,6 @@ namespace RAPID_Angular.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Entity: {0}; URL: {1}.
-        /// </summary>
-        public static string str_AccessDenied_ProcDesc1 {
-            get {
-                return ResourceManager.GetString("str_AccessDenied_ProcDesc1", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to You have no permission right to access .
         /// </summary>
         public static string str_AccessDeniedDetails {
@@ -20777,15 +20768,6 @@ namespace RAPID_Angular.Resources {
         public static string str_AccountAlreadyLoggedIn {
             get {
                 return ResourceManager.GetString("str_AccountAlreadyLoggedIn", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to This Account is already Logged in..
-        /// </summary>
-        public static string str_AccountAlreadyLoggedIn1 {
-            get {
-                return ResourceManager.GetString("str_AccountAlreadyLoggedIn1", resourceCulture);
             }
         }
         
@@ -20903,15 +20885,6 @@ namespace RAPID_Angular.Resources {
         public static string str_AttemptDuplicateLogin {
             get {
                 return ResourceManager.GetString("str_AttemptDuplicateLogin", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Attempt Duplicate Login.
-        /// </summary>
-        public static string str_AttemptDuplicateLogin1 {
-            get {
-                return ResourceManager.GetString("str_AttemptDuplicateLogin1", resourceCulture);
             }
         }
         
@@ -22073,24 +22046,6 @@ namespace RAPID_Angular.Resources {
         public static string str_ValidationError_ProcDesc {
             get {
                 return ResourceManager.GetString("str_ValidationError_ProcDesc", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Entity: {0}; Method: {1}; Index: {2}; Error: {3}.
-        /// </summary>
-        public static string str_ValidationError_ProcDesc1 {
-            get {
-                return ResourceManager.GetString("str_ValidationError_ProcDesc1", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Validation Error.
-        /// </summary>
-        public static string str_ValidationError1 {
-            get {
-                return ResourceManager.GetString("str_ValidationError1", resourceCulture);
             }
         }
         

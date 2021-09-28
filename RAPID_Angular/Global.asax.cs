@@ -237,7 +237,14 @@ namespace RAPID_Angular
                 if (redirectUrl.ToLower().Contains("/account/login")) {
                     var sessionSection = (SessionStateSection)WebConfigurationManager.GetSection("system.web/sessionState");
                     if (sessionSection != null) {
-                        string aspnet_sessionid = request.Cookies[sessionSection.CookieName].Value;         // Copy Request.Cookies
+
+                        // 2.2.0.0 (2021-9-28)  Fix Bug
+                        string aspnet_sessionid = null;
+                        try {
+                            aspnet_sessionid = request.Cookies[sessionSection.CookieName].Value;         // Copy Request.Cookies
+                        } catch  {
+                        }
+                       
                         if (!string.IsNullOrEmpty(aspnet_sessionid)) {
                             string token = PathToken.Generate(aspnet_sessionid, "/account/login", null, AccountController.GeneratePassPharse(0, 1));  
                             response.RedirectLocation = UrlAddTokenQueryString(redirectUrl, token);

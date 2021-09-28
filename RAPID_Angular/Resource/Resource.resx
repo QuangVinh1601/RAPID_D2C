@@ -8771,26 +8771,6 @@ If you want to view PDF file, please logout RaPID from IE and open it by other M
     <value>ID Image Verification</value>
     <comment>2.1.4.0</comment>
   </data>
-  <data name="str_AccessDenied_ProcDesc1" xml:space="preserve">
-    <value>Entity: {0}; URL: {1}</value>
-    <comment>2.1.4.0</comment>
-  </data>
-  <data name="str_AccountAlreadyLoggedIn1" xml:space="preserve">
-    <value>This Account is already Logged in.</value>
-    <comment>2.1.4.0</comment>
-  </data>
-  <data name="str_AttemptDuplicateLogin1" xml:space="preserve">
-    <value>Attempt Duplicate Login</value>
-    <comment>2.1.4.0</comment>
-  </data>
-  <data name="str_ValidationError1" xml:space="preserve">
-    <value>Validation Error</value>
-    <comment>2.1.4.0</comment>
-  </data>
-  <data name="str_ValidationError_ProcDesc1" xml:space="preserve">
-    <value>Entity: {0}; Method: {1}; Index: {2}; Error: {3}</value>
-    <comment>2.1.4.0</comment>
-  </data>
   <data name="msg_msg_InvalidRequest" xml:space="preserve">
     <value>Invalid Request.</value>
     <comment>2.1.5.0</comment>
