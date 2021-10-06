@@ -170,6 +170,10 @@ namespace RAPID_Angular.Controllers
             return View();
         }
 
+        public ActionResult Error()
+        {
+            return new HttpStatusCodeResult(HttpStatusCode.BadRequest);
+        }
 
         // 2.1.2.0 (2021-3-25)
         // Convert input to value from Resource File 
@@ -177,7 +181,11 @@ namespace RAPID_Angular.Controllers
         [ValidateFormToken]
         public ActionResult ConvertString(DialogModel d)
         {
+
+
             try {
+
+
                 string[] name_lst = { "Title", "Content", "Button1", "Button2" };
                 foreach (string name in name_lst) {
                     try {
@@ -407,6 +415,10 @@ namespace RAPID_Angular.Controllers
         public ActionResult LoadPartialView(LoadPartialViewModel model)
         {
             try {
+
+                if (string.IsNullOrEmpty(model.form)) throw new ArgumentOutOfRangeException();  // 2.1.5.0 (2021-8-25)  Fix Pen Test: APPLICATION ERROR
+
+
                 if (string.IsNullOrWhiteSpace(model.controller)) {
                     model.controller = ControllerContext.RouteData.Values["controller"].ToString();
                 }

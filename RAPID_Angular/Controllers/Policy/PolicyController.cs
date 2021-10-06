@@ -33,6 +33,7 @@ namespace RAPID_Angular.Controllers
         public ActionResult Index(PolicyModel model)
         {
 
+
             // 1.9.5.0 (2018-6-12)  Handle Customize Task (if exists) before loading index page.
             dynamic reminder = null;
             Customize_Initialize(model, ref reminder);
@@ -953,54 +954,61 @@ namespace RAPID_Angular.Controllers
         [SchudulerJobRunning]
         public ActionResult ReCalculatePremium(ValidateModel<Scr_Policy, IEnumerable<Options>> data)
         {
-            bool isOK = true;
-            string err_msg = string.Empty;
+
+            try {
+
+                bool isOK = true;
+                string err_msg = string.Empty;
+
+                DoDecryptTextField(data.rec1);   // 2.1.5.0 (2021-9-8)    AppScan Fix: Unencrypted Connection
+
+                // Changed Value from Policy
+                dynamic new_values = null;
+
+                // Do ReCalculatePremium
+                IEnumerable<PolicyRerateIndvCalculateResult> lst_prem = null;
+                var pol_rerate = ReCalculatePremium(data.rec1, ref err_msg);
+                if (pol_rerate != null) {
+                    lst_prem = pol_rerate.lst_insured;
+                    new_values = new {
+                        changed = pol_rerate.prems,
+                        eff = ReCalcEffective(data.rec1)                  // 2.1.3.0 (2021-4-20)
+                    };
+                }
+                else {
+                    isOK = false;           // Fail
+                }
 
 
-            // Changed Value from Policy
-            dynamic new_values = null;
-
-            // Do ReCalculatePremium
-            IEnumerable<PolicyRerateIndvCalculateResult> lst_prem = null;
-            var pol_rerate = ReCalculatePremium(data.rec1, ref err_msg);
-            if (pol_rerate != null) {
-                lst_prem = pol_rerate.lst_insured;
-                new_values = new
-                {
-                    changed = pol_rerate.prems,
-                    eff = ReCalcEffective(data.rec1)                  // 2.1.3.0 (2021-4-20)
+                // Output Result 
+                dynamic result = new {
+                    isOK = isOK
                 };
+                if (isOK) {
+                    result = TypeMerger.Merger.Merge(result, new_values);
+                    dynamic lst = new { lst_prem = lst_prem };
+                    result = TypeMerger.Merger.Merge(result, lst);
+                }
+                else {
+
+                    // 2.1.4.0 (2021-6-7) Validation Error Log
+                    LogFile_WriteValidationError(Permission.Policy, GetMethodName(), data.rec1.PolicyId, err_msg);
+
+
+                    dynamic fail_result = new {
+                        title = Resource.msg_title_InvalidPremiumCalc,
+                        icon = "error",
+                        content = TextToHtml(err_msg),
+                        button1 = Resource.btn_OK
+                    };
+                    result = TypeMerger.Merger.Merge(result, fail_result);
+                }
+                return new ContentResult { Content = JsonSerialization(result), ContentType = "application/json" };
+
             }
-            else {
-                isOK = false;           // Fail
+            catch (Exception ex) {
+                return new HttpStatusCodeResult(HttpStatusCode.BadRequest);  // 2.1.5.0 (2021-8-25)  Fix Pen Test: APPLICATION ERROR
             }
-
-
-            // Output Result 
-            dynamic result = new
-            {
-                isOK = isOK
-            };
-            if (isOK) {
-                result = TypeMerger.Merger.Merge(result, new_values);
-                dynamic lst = new { lst_prem = lst_prem };
-                result = TypeMerger.Merger.Merge(result, lst);
-            }
-            else {
-
-                // 2.1.4.0 (2021-6-7) Validation Error Log
-                LogFile_WriteValidationError(Permission.Policy, GetMethodName(), data.rec1.PolicyId, err_msg);
-
-
-                dynamic fail_result = new {
-                    title = Resource.msg_title_InvalidPremiumCalc,
-                    icon = "error",
-                    content = TextToHtml(err_msg),
-                    button1 = Resource.btn_OK
-                };
-                result = TypeMerger.Merger.Merge(result, fail_result);
-            }
-            return new ContentResult { Content = JsonSerialization(result), ContentType = "application/json" };
         }
 
 
@@ -1140,7 +1148,11 @@ namespace RAPID_Angular.Controllers
         [SchudulerJobRunning]
         public ActionResult ChangeBenefitLevel(ValidateModel<Scr_Policy, IEnumerable<Options>> data)
         {
+
+
             try {
+
+                DoDecryptTextField(data.rec1);   // 2.1.5.0 (2021-9-8)    AppScan Fix: Unencrypted Connection
 
                 var val = ValidateBenefitLevel(data.rec1);
 
@@ -1229,143 +1241,147 @@ namespace RAPID_Angular.Controllers
         [SchudulerJobRunning]
         public ActionResult ChangePolicyStatus(ValidateModel<Scr_Policy, IEnumerable<Options>> data)
         {
-            bool isOK = true;
-            var lv = new LOV_Entities();
 
-            string str_title = string.Empty;
-            string str_msg = string.Empty;
+            try {
 
-            // Changed Value from Policy
-            dynamic new_values = null;
-
-            // ValueChanged Reminder
-            dynamic valuechanged_reminder = null;
+                DoDecryptTextField(data.rec1);   // 2.1.5.0 (2021-9-8)    AppScan Fix: Unencrypted Connection
 
 
-            // Premium Waived
-            bool isPremWaived = false;
+                bool isOK = true;
+                var lv = new LOV_Entities();
 
-            // Cancel Refund
-            bool isRefund = false;
+                string str_title = string.Empty;
+                string str_msg = string.Empty;
 
+                // Changed Value from Policy
+                dynamic new_values = null;
 
-            // Previous Status and LookupKey
-            string prev_status = data.rec2.Where(c => c.key == "status_prev").Select(c => c.value).FirstOrDefault();
-            string prev_status_lk = data.rec2.Where(c => c.key == "status_lk_prev").Select(c => c.value).FirstOrDefault();
-
-            // Current Status
-            string curr_status = data.rec1.Status;
-
-
-            var psm = (from t1 in lv.LOV_PolicyStatusMovement
-                       join t2 in lv.LOV_PolicyStatus
-                       on t1.Prev_Status equals t2.LookupKey
-                       join t3 in lv.LOV_PolicyStatus
-                       on t1.Cur_Status equals t3.LookupKey
-                       where t2.LookupKey == prev_status_lk && t2.LookupValue == prev_status && t3.LookupValue == curr_status
-                       select t1).FirstOrDefault();
-
-            if (psm != null) {
-
-                // Title and Message
-                try {
-                    str_title = Resource.ResourceManager.GetString(psm.Msg_Title);
-                    str_msg = Resource.ResourceManager.GetString(psm.Msg_Msg);
-
-                }
-                catch {
-
-                }
-
-                // --------------------------------------------------------------------------
-                // New Value Changed
-
-                // Cancel Reason
-                Parse_CancelReason(lv, psm, ref new_values);
-
-                // Cancel Date
-                Parse_CancelDate(data.rec1, psm, ref new_values);
-
-                // Cancel Notification Date
-                Parse_CancelNotificationDate(data.rec1, psm, ref new_values);
-
-                // Correspondence Type
-                Parse_CorrespondenceType(lv, psm, ref new_values);
+                // ValueChanged Reminder
+                dynamic valuechanged_reminder = null;
 
 
                 // Premium Waived
-                isPremWaived = Parse_PremiumWaived(data.rec1, psm, ref new_values);
+                bool isPremWaived = false;
 
-
-                // ---------------------------------------------------------------------------
-                // Reminder Message (If necessary)
-                Parse_ReminderMessage(psm, ref valuechanged_reminder);
-
-                // ---------------------------------------------------------------------------
                 // Cancel Refund
-                isRefund = Parse_CancelRefund(psm);
+                bool isRefund = false;
 
 
-            }
+                // Previous Status and LookupKey
+                string prev_status = data.rec2.Where(c => c.key == "status_prev").Select(c => c.value).FirstOrDefault();
+                string prev_status_lk = data.rec2.Where(c => c.key == "status_lk_prev").Select(c => c.value).FirstOrDefault();
+
+                // Current Status
+                string curr_status = data.rec1.Status;
 
 
+                var psm = (from t1 in lv.LOV_PolicyStatusMovement
+                           join t2 in lv.LOV_PolicyStatus
+                           on t1.Prev_Status equals t2.LookupKey
+                           join t3 in lv.LOV_PolicyStatus
+                           on t1.Cur_Status equals t3.LookupKey
+                           where t2.LookupKey == prev_status_lk && t2.LookupValue == prev_status && t3.LookupValue == curr_status
+                           select t1).FirstOrDefault();
+
+                if (psm != null) {
+
+                    // Title and Message
+                    try {
+                        str_title = Resource.ResourceManager.GetString(psm.Msg_Title);
+                        str_msg = Resource.ResourceManager.GetString(psm.Msg_Msg);
+
+                    }
+                    catch {
+
+                    }
+
+                    // --------------------------------------------------------------------------
+                    // New Value Changed
+
+                    // Cancel Reason
+                    Parse_CancelReason(lv, psm, ref new_values);
+
+                    // Cancel Date
+                    Parse_CancelDate(data.rec1, psm, ref new_values);
+
+                    // Cancel Notification Date
+                    Parse_CancelNotificationDate(data.rec1, psm, ref new_values);
+
+                    // Correspondence Type
+                    Parse_CorrespondenceType(lv, psm, ref new_values);
 
 
+                    // Premium Waived
+                    isPremWaived = Parse_PremiumWaived(data.rec1, psm, ref new_values);
 
-            // Output Result 
-            dynamic result = new
-            {
-                isOK = isOK
-            };
 
-            // Change New Values
-            if (new_values != null) {
-                dynamic changed = new
-                {
-                    changed = new_values
+                    // ---------------------------------------------------------------------------
+                    // Reminder Message (If necessary)
+                    Parse_ReminderMessage(psm, ref valuechanged_reminder);
+
+                    // ---------------------------------------------------------------------------
+                    // Cancel Refund
+                    isRefund = Parse_CancelRefund(psm);
+
+
+                }
+
+                // Output Result 
+                dynamic result = new {
+                    isOK = isOK
                 };
-                result = TypeMerger.Merger.Merge(result, changed);
+
+                // Change New Values
+                if (new_values != null) {
+                    dynamic changed = new {
+                        changed = new_values
+                    };
+                    result = TypeMerger.Merger.Merge(result, changed);
+                }
+                // Reminder after confirmation
+                if (valuechanged_reminder != null) {
+                    dynamic reminder = new {
+                        reminder = valuechanged_reminder
+                    };
+                    result = TypeMerger.Merger.Merge(result, reminder);
+                }
+
+                // Cancel Refund
+                if (isRefund) {
+                    dynamic is_refund = new {
+                        isRefundValidate = true
+                    };
+                    result = TypeMerger.Merger.Merge(result, is_refund);
+                }
+
+                // Premium Waived
+                if (isPremWaived) {
+                    dynamic prem_waived = new { isPremWaived = true };
+                    result = TypeMerger.Merger.Merge(result, prem_waived);
+                }
+
+
+                // Prompt Message Box 
+                if (!string.IsNullOrWhiteSpace(str_title) && !string.IsNullOrWhiteSpace(str_msg)) {
+                    dynamic dlg = new {
+                        isPrompt = true,
+                        icon = "warning",
+                        title = str_title,
+                        content = TextToHtml(str_msg),
+                        button1 = Resource.btn_Yes,
+                        button2 = Resource.btn_No
+                    };
+                    result = TypeMerger.Merger.Merge(result, dlg);
+                }
+
+                return new ContentResult { Content = JsonSerialization(result), ContentType = "application/json" };
             }
-            // Reminder after confirmation
-            if (valuechanged_reminder != null) {
-                dynamic reminder = new
-                {
-                    reminder = valuechanged_reminder
-                };
-                result = TypeMerger.Merger.Merge(result, reminder);
+            catch (Exception ex) {
+                return new HttpStatusCodeResult(HttpStatusCode.BadRequest);  // 2.1.5.0 (2021-8-25)  Fix Pen Test: APPLICATION ERROR
             }
 
-            // Cancel Refund
-            if (isRefund) {
-                dynamic is_refund = new
-                {
-                    isRefundValidate = true
-                };
-                result = TypeMerger.Merger.Merge(result, is_refund);
-            }
 
-            // Premium Waived
-            if (isPremWaived) {
-                dynamic prem_waived = new { isPremWaived = true };
-                result = TypeMerger.Merger.Merge(result, prem_waived);
-            }
-
-
-            // Prompt Message Box 
-            if (!string.IsNullOrWhiteSpace(str_title) && !string.IsNullOrWhiteSpace(str_msg)) {
-                dynamic dlg = new
-                {
-                    isPrompt = true,
-                    icon = "warning",
-                    title = str_title,
-                    content = TextToHtml(str_msg),
-                    button1 = Resource.btn_Yes,
-                    button2 = Resource.btn_No
-                };
-                result = TypeMerger.Merger.Merge(result, dlg);
-            }
-
-            return new ContentResult { Content = JsonSerialization(result), ContentType = "application/json" };
+           
         }
 
         private void Parse_CancelReason(LOV_Entities lv, LOV_PolicyStatusMovement psm, ref dynamic new_values)
@@ -2214,27 +2230,68 @@ namespace RAPID_Angular.Controllers
         }
         #endregion
 
+        // 2.2.0.0 (2021-9-29)    Change to PolicyId
         #region "CheckCorrespondence"
         [ValidateFormToken]
-        public ActionResult CheckCorrespondence(Scr_Policy rec)
+        public ActionResult CheckCorrespondence(int? policyId)
         {
-            bool isOK = true;
-            string msg = string.Empty;
-            IndvCorrespondenceModel indv_corr = null;
 
             try {
 
+                if (!policyId.HasValue || policyId.Value < 0) throw new ArgumentOutOfRangeException();  // 2.1.5.0 (2021-8-25)  Fix Pen Test: APPLICATION ERROR
 
-                var sv = new StoredProcedure_SV();
+                // 2.2.0.0 (2021-9-29)
+                var db = new RL2_Entities();
+                var pol = db.Scr_Policy.Where(c => c.PolicyId == policyId).FirstOrDefault();
+                var ret = FindDocByPolicyId(pol, db);
+
+
+                // Output Result 
+                dynamic result = new {
+                    isOK = ret.isOK,
+                    indv_corr = ret.indv_corr
+                };
+
+                if (!ret.isOK) {
+                    dynamic dlg = new {
+                        title = Resource.msg_title_PrintCorrespondence,
+                        icon = "error",
+                        content = TextToHtml(ret.msg),
+                        button1 = Resource.btn_OK
+                    };
+                    result = TypeMerger.Merger.Merge(result, dlg);
+                }
+                return Json(result, JsonRequestBehavior.AllowGet);
+
+            }
+            catch (Exception ex) {
+                return new HttpStatusCodeResult(HttpStatusCode.BadRequest);  // 2.1.5.0 (2021-8-25)  Fix Pen Test: APPLICATION ERROR
+            }
+
+          
+
+        }
+
+        static public FindDocByPolicyIdModel FindDocByPolicyId(Scr_Policy pol, RL2_Entities db) 
+        {
+            var ret = new FindDocByPolicyIdModel();
+
+            try {
+
                 var rs = SessionManager.Get<RapidSession>("rapid_session");
-                var docs = sv.WS_FindDoc_ByPolicyId(rec.PolicyId).ToList();
-                if (docs != null) {
 
+                var tp = new FindDocByPolicyIdParam {
+                    PolicyId = pol.PolicyId
+                };
+
+                var docs = EfSqlQuery<FindDocByPolicyIdParam, FindDocByPolicyIdResult>(db, "r2_WFC_WS_FindDoc_ByPolicyId", tp).ToList();
+
+                if (docs != null) {
 
                     if (docs.Count == 0) {
                         // No Document Setup
-                        isOK = false;
-                        msg = string.Format(Resource.msg_msg_Correspondence_NoIndividualPrinting_Setup, rec.PolicyNumber, rec.CorrespondenceType);
+                        ret.isOK = false;
+                        ret.msg = string.Format(Resource.msg_msg_Correspondence_NoIndividualPrinting_Setup, pol.PolicyNumber, pol.CorrespondenceType);
                     }
                     else {
                         var doc = docs.FirstOrDefault();
@@ -2242,100 +2299,89 @@ namespace RAPID_Angular.Controllers
 
                             // Validate whenever the user has permission for access specified doc
                             if (rs._RoleBased) {
-                                var db = new RL2_Entities();
-                                if(!db.Scr_User_Correspondence.Any(c => c.UserId == rs._UserId.Value && c.CorrespondenceType == doc.CorrType && c.ProductType == doc.ProdType )) {
-                                    isOK = false;
-                                    msg = string.Format(Resource.msg_msg_Correspondence_NoPermission, doc.CorrType, doc.ProdType);
+                                if (!db.Scr_User_Correspondence.Any(c => c.UserId == rs._UserId.Value && c.CorrespondenceType == doc.CorrType && c.ProductType == doc.ProdType)) {
+                                    ret.isOK = false;
+                                    ret.msg = string.Format(Resource.msg_msg_Correspondence_NoPermission, doc.CorrType, doc.ProdType);
                                 }
                             }
 
+                            // 2.2.0.0 (2021-9-29)
                             // Finally, fill Individual Correspondence Information
-                            if (isOK) {
-                                indv_corr = new IndvCorrespondenceModel
-                                {
-                                    id = rec.PolicyId,
-                                    policy = rec.PolicyNumber,
+                            if (ret.isOK) {
+                                ret.indv_corr = new IndvCorrespondenceModel {
+                                    id = pol.PolicyId,
+                                    policy = pol.PolicyNumber,
                                     corr = doc.CorrType,
                                     prod = doc.ProdType
                                 };
                             }
 
-
-
-                        } else {
+                        }
+                        else {
                             // No Document Setup
-                            isOK = false;
-                            msg = string.Format(Resource.msg_msg_Correspondence_NoIndividualPrinting_Setup, rec.PolicyNumber, rec.CorrespondenceType);
+                            ret.isOK = false;
+                            ret.msg = string.Format(Resource.msg_msg_Correspondence_NoIndividualPrinting_Setup, pol.PolicyNumber, pol.CorrespondenceType);
                         }
                     }
 
                 }
 
-            } catch (InvalidOperationException ex) {
+            }
+            catch (InvalidOperationException ex) {
                 Debug.WriteLine("CheckCorrespondence: {0}.", ParseException(ex, GetMethodName()));
 
                 // If this is InvalidOperationException => no document setup
-                isOK = false;
-                msg = string.Format(Resource.msg_msg_Correspondence_NoIndividualPrinting_Setup, rec.PolicyNumber, rec.CorrespondenceType);      
+                ret.isOK = false;
+                ret.msg = string.Format(Resource.msg_msg_Correspondence_NoIndividualPrinting_Setup, pol.PolicyNumber, pol.CorrespondenceType);
             }
-
             catch (Exception ex) {
-                isOK = false;
-                msg = ParseException(ex, GetMethodName());       // 2.1.4.0 (2021-8-4)
+                ret.isOK = false;
+                ret.msg = ParseException(ex, GetMethodName());       // 2.1.4.0 (2021-8-4)
             }
 
-
-
-
-            // Output Result 
-            dynamic result = new
-            {
-                isOK = isOK,
-                indv_corr = indv_corr
-            };
-
-            if (!isOK) {
-                dynamic dlg = new
-                {
-                    title = Resource.msg_title_PrintCorrespondence,
-                    icon = "error",
-                    content = TextToHtml(msg),
-                    button1 = Resource.btn_OK
-                };
-                result = TypeMerger.Merger.Merge(result, dlg);
-            }
-            return Json(result, JsonRequestBehavior.AllowGet);
-
+            return ret;
         }
         #endregion
-        
+
         // 2.0.7.0 (2019-6-3)   Add Customize Version of ReinstatementCalc
         #region "Reinstatement"
         [ValidateFormToken]
         public ActionResult ReinstatememtCalc(ReinstatementModel data)
         {
-            var rs = SessionManager.Get<RapidSession>("rapid_session");
-            string[] cstm_client = { "bpi-pl", "bplac_citi"};
 
-            if (!cstm_client.Any(c => rs._OperatingClient.ToLower().Contains(c))) {
-                if (!data.premium_waived.Value) {
-                    var sv = new StoredProcedure_SV();
-                    var res = sv.ReinstatementPrecalculation(data.policy_id.Value, data.reinstatement_date.Value, rs._UserId.Value).FirstOrDefault();
-                    if (res != null) {
-                        data.total_outstanding_amt = res.TotalReinstatedAmount;
+            try {
+
+
+                var rs = SessionManager.Get<RapidSession>("rapid_session");
+                string[] cstm_client = { "bpi-pl", "bplac_citi" };
+
+                if (!cstm_client.Any(c => rs._OperatingClient.ToLower().Contains(c))) {
+                    if (!data.premium_waived.Value) {
+                        var sv = new StoredProcedure_SV();
+                        var res = sv.ReinstatementPrecalculation(data.policy_id.Value, data.reinstatement_date.Value, rs._UserId.Value).FirstOrDefault();
+                        if (res != null) {
+                            data.total_outstanding_amt = res.TotalReinstatedAmount;
+                        }
+                    }
+                    else {
+                        // If Premium Waived, Total OutStanding Amount = Gross Premium
+                        var db = new RL2_Entities();
+                        data.total_outstanding_amt = db.Scr_Policy.Where(c => c.PolicyId == data.policy_id).Select(c => c.GrossPremium).FirstOrDefault();
                     }
                 }
                 else {
-                    // If Premium Waived, Total OutStanding Amount = Gross Premium
-                    var db = new RL2_Entities();
-                    data.total_outstanding_amt = db.Scr_Policy.Where(c => c.PolicyId == data.policy_id).Select(c => c.GrossPremium).FirstOrDefault();
+                    // Customize_Client
+                    Customize_ReinstatementCalc(data, rs);
                 }
-            } else {
-                // Customize_Client
-                Customize_ReinstatementCalc(data, rs);
+
+                return new ContentResult { Content = JsonSerialization(data), ContentType = "application/json" };
+
             }
-           
-            return new ContentResult { Content = JsonSerialization(data), ContentType = "application/json" };
+            catch (Exception ex) {
+                return new HttpStatusCodeResult(HttpStatusCode.BadRequest);  // 2.1.5.0 (2021-8-25)  Fix Pen Test: APPLICATION ERROR
+            }
+
+
         }
 
         partial void Customize_ReinstatementCalc(ReinstatementModel data, RapidSession rs);
@@ -2603,71 +2649,82 @@ namespace RAPID_Angular.Controllers
         public ActionResult CancelChangePlan(Scr_PolicyServiceRequest data)
         {
 
-            bool isOK = true;
-            string msg = string.Empty;
+            try {
 
-            using (var db = new RL2_Entities()) {
-                using (var tx = db.Database.BeginTransaction()) {
-                    try {
+                // DoDecryptTextField(data.rec1);   // 2.1.5.0 (2021-9-8)    AppScan Fix: Unencrypted Connection
 
-                        var rs = SessionManager.Get<RapidSession>("rapid_session");
+                bool isOK = true;
+                string msg = string.Empty;
 
-                        //int? newSRId = null;
+                using (var db = new RL2_Entities()) {
+                    using (var tx = db.Database.BeginTransaction()) {
+                        try {
 
+                            var rs = SessionManager.Get<RapidSession>("rapid_session");
 
-                        // 1) Save Service Request (if exists)
-                        db.Scr_PolicyServiceRequest.Add(data);
-                        db.SaveChanges();
-
-                        // In some version of RaPID, after inserting Service Request, it will return new Service Request
-                        // But  SLM version will not return.
-                        //if (data.ServiceRequestId != 0) {
-                        //    newSRId = data.ServiceRequestId;
-                        //}
-
-                        // 2) Cancel Change Plan
-                        var tp = new CancelChangePlanParameter {
-                            PolicyId = data.PolicyId,
-                            UserId = rs._UserId
-                        };
-                        EfSqlCommand(db, "r2_Policy_ChangePlan_Cancel", tp);
+                            //int? newSRId = null;
 
 
+                            // 1) Save Service Request (if exists)
+                            db.Scr_PolicyServiceRequest.Add(data);
+                            db.SaveChanges();
 
-                        // Commit all Transactions
-                        tx.Commit();
+                            // In some version of RaPID, after inserting Service Request, it will return new Service Request
+                            // But  SLM version will not return.
+                            //if (data.ServiceRequestId != 0) {
+                            //    newSRId = data.ServiceRequestId;
+                            //}
 
-                    }
-                    catch (Exception ex) {
-                        isOK = false;
-                        msg = ParseException(ex, GetMethodName());
+                            // 2) Cancel Change Plan
+                            var tp = new CancelChangePlanParameter {
+                                PolicyId = data.PolicyId,
+                                UserId = rs._UserId
+                            };
+                            EfSqlCommand(db, "r2_Policy_ChangePlan_Cancel", tp);
 
-                        // Rollback all transactions
-                        tx.Rollback();
+
+
+                            // Commit all Transactions
+                            tx.Commit();
+
+                        }
+                        catch (Exception ex) {
+                            isOK = false;
+                            msg = ParseException(ex, GetMethodName());
+
+                            // Rollback all transactions
+                            tx.Rollback();
+                        }
                     }
                 }
-            }
 
-            // Output Result 
-            dynamic result = new {
-                isOK = isOK
-            };
-
-            if (!isOK) {
-
-                // 2.1.4.0 (2021-6-7) Validation Error Log
-                LogFile_WriteValidationError(Permission.Policy, GetMethodName(), data.PolicyId.Value, msg);
-
-
-                dynamic dlg = new {
-                    title = Resource.msg_title_Update_Policy,
-                    icon = "error",
-                    content = TextToHtml(msg),
-                    button1 = Resource.btn_OK
+                // Output Result 
+                dynamic result = new {
+                    isOK = isOK
                 };
-                result = TypeMerger.Merger.Merge(result, dlg);
+
+                if (!isOK) {
+
+                    // 2.1.4.0 (2021-6-7) Validation Error Log
+                    LogFile_WriteValidationError(Permission.Policy, GetMethodName(), data.PolicyId.Value, msg);
+
+
+                    dynamic dlg = new {
+                        title = Resource.msg_title_Update_Policy,
+                        icon = "error",
+                        content = TextToHtml(msg),
+                        button1 = Resource.btn_OK
+                    };
+                    result = TypeMerger.Merger.Merge(result, dlg);
+                }
+                return new ContentResult { Content = JsonSerialization(result), ContentType = "application/json" };
+
             }
-            return new ContentResult { Content = JsonSerialization(result), ContentType = "application/json" };
+            catch (Exception ex) {
+                return new HttpStatusCodeResult(HttpStatusCode.BadRequest);  // 2.1.5.0 (2021-8-25)  Fix Pen Test: APPLICATION ERROR
+            }
+
+           
         }
 
         public partial class CancelChangePlanParameter

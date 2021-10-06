@@ -293,7 +293,7 @@ namespace RAPID_Angular.Controllers
             };
 
             // Fields that may use Hyperlink
-            if (SessionManager.CheckPermission(Permission.Product))
+            if (SessionManager.CheckPermission(Permission.Policy))      // 2.2.0.0 (2021-10-4)     Bug fix
             {
                 var col = dgci.Where(c => c.binding == "ProductCode").FirstOrDefault();
                 if (col != null)

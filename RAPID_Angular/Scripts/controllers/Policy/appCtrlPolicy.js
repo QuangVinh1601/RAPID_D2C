@@ -176,7 +176,10 @@ app.controller('appCtrlPolicy', ['$interval', '$filter', '$controller', '$rootSc
                 }
 
                 // 2.0.12.0 (2020-5-27)
-                var data = { rec1: $scope.Selected, rec2: $scope.editItem.options };
+                var data = {
+                    rec1: _service.encryptRecordFields($scope.Selected),   // 2.1.5.0 (2021-9-8)    AppScan Fix: Unencrypted Connection
+                    rec2: $scope.editItem.options
+                };
                 if ($scope.changePolicyStatusIsAllow(data) == true) {
                     $http({
                         method: 'POST',
@@ -372,11 +375,17 @@ app.controller('appCtrlPolicy', ['$interval', '$filter', '$controller', '$rootSc
         // ------------------------------------------------------------------------------------------------------------------
         // Benefit Level Changed
         function ChangeBenefitLevel() {
+
+            var data = {
+                rec1: _service.encryptRecordFields($scope.Selected),   // 2.1.5.0 (2021-9-8)    AppScan Fix: Unencrypted Connection
+                rec2: $scope.editItem.options
+            };
+
             $http({
                 method: 'POST',
                 url: 'Policy/ChangeBenefitLevel',
                 headers: $scope.tokenHeader,
-                data: { rec1: $scope.Selected, rec2: $scope.editItem.options }
+                data: data
             }).then(function (response) {
                 if (response.data) {
                     var data = response.data;
@@ -404,11 +413,17 @@ app.controller('appCtrlPolicy', ['$interval', '$filter', '$controller', '$rootSc
         // ------------------------------------------------------------------------------------------------------------------
         // ReCalculate Premium
         function ReCalculatePremium() {
+
+            var data = {
+                rec1: _service.encryptRecordFields($scope.Selected),   // 2.1.5.0 (2021-9-8)    AppScan Fix: Unencrypted Connection
+                rec2: $scope.editItem.options
+            };
+
             $http({
                 method: 'POST',
                 url: $scope.urlReCalcPrem,
                 headers: $scope.tokenHeader,
-                data: { rec1: $scope.Selected, rec2: $scope.editItem.options }
+                data: data
             }).then(function (response) {
                 if (response.data) {
                     var data = _service.parseDateFormat(response.data);
@@ -718,12 +733,16 @@ app.controller('appCtrlPolicy', ['$interval', '$filter', '$controller', '$rootSc
         // Individual Correspondence Print
         $scope.onIndvCorrespondence = function () {
             // 2.0.3.0 (2018-11-30)  Printing only allow at Read mode
+            // 2.2.0.0 (2021-9-29)   Parameter change to policyId 
             if (angular.equals($scope.operMode, _enum.CRUD.Read)) {
+                var data = {
+                    policyId: $scope.Selected.PolicyId
+                };
                 $http({
                     method: 'POST',
                     url: 'Policy/CheckCorrespondence',
                     headers: $scope.tokenHeader,
-                    data: { rec: $scope.Selected }
+                    data: data
                 }).then(function (response) {
                     var data = _service.parseDateFormat(response.data);
                     if (!data.isOK) {

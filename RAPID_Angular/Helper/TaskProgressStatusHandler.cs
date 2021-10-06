@@ -6,6 +6,7 @@ using System.Collections.Generic;
 using System.Diagnostics;
 using System.Linq;
 using System.Text;
+using System.Text.RegularExpressions;
 using System.Web;
 
 namespace RAPID_Angular.Helper
@@ -132,7 +133,7 @@ namespace RAPID_Angular.Helper
                     // Message Box Prompt
                     tps.title = Resource.msg_title_Insert_Billing;
                     tps.icon = "error";
-                    tps.content = RapidBaseController.TextToHtml(wi.proc_result);
+                    tps.content = RapidBaseController.TextToHtml(FilterDescrition(wi.proc_result));    // 2.2.0.0 (2021-9-29)
                     tps.button1 = Resource.btn_OK;
                 }
                 else {
@@ -205,7 +206,7 @@ namespace RAPID_Angular.Helper
                                     tps.isOK = false;
                                     tps.title = Resource.msg_title_SalesFileUploadError;
                                     tps.icon = "error";
-                                    tps.content = RapidBaseController.TextToHtml(wi.proc_result);
+                                    tps.content = RapidBaseController.TextToHtml(FilterDescrition(wi.proc_result));    // 2.2.0.0 (2021-9-29)
                                     tps.button1 = Resource.btn_OK;
                                 }
 
@@ -769,7 +770,7 @@ namespace RAPID_Angular.Helper
                             tps.isOK = false;
                             tps.icon = "error";
                             tps.title = Resource.msg_title_GenerateReport;          // Change
-                            tps.content = RapidBaseController.TextToHtml(wi.proc_result);
+                            tps.content = RapidBaseController.TextToHtml(FilterDescrition(wi.proc_result));    // 2.2.0.0 (2021-9-29)
                             tps.button1 = Resource.btn_OK;
 #if !DEBUG
                                 WS_RemoveWorkInformation(wi.proc_id);
@@ -814,7 +815,7 @@ namespace RAPID_Angular.Helper
                             tps.isOK = false;
                             tps.icon = "error";
                             tps.title = Resource.msg_title_Correspondence;          // Change
-                            tps.content = RapidBaseController.TextToHtml(wi.proc_result);
+                            tps.content = RapidBaseController.TextToHtml(FilterDescrition(wi.proc_result));    // 2.2.0.0 (2021-9-29)
                             tps.button1 = Resource.btn_OK;
 #if !DEBUG
                                 WS_RemoveWorkInformation(wi.proc_id);
@@ -856,7 +857,7 @@ namespace RAPID_Angular.Helper
                             tps.isOK = false;
                             tps.icon = "error";
                             tps.title = Resource.msg_title_Correspondence;          // Change
-                            tps.content = RapidBaseController.TextToHtml(wi.proc_result);
+                            tps.content = RapidBaseController.TextToHtml(FilterDescrition(wi.proc_result));    // 2.2.0.0 (2021-9-29)
                             tps.button1 = Resource.btn_OK;
                             break;
                         default:
@@ -875,118 +876,136 @@ namespace RAPID_Angular.Helper
 
         #region "Utilities"
         private bool WS_RemoveWorkInformation(Guid proc_id)
-                {
-                    var sv = new StoredProcedure_SV();
-                    return sv.WS_RemoveWorkInformation(proc_id.ToString());
+        {
+            var sv = new StoredProcedure_SV();
+            return sv.WS_RemoveWorkInformation(proc_id.ToString());
+        }
+
+
+        private void DeleteServerFile(string srvPathArg, string srvFile)
+        {
+            try {
+                var db = new RL2_Entities();
+                string srvPath = db.Scr_SystemSetting.Where(c => c.Argument == srvPathArg).Select(c => c.ControlValue).FirstOrDefault();
+                if (!srvPath.EndsWith("\\")) {
+                    srvPath = srvPath + "\\";
                 }
+                FileUtilities.Delete(srvPath + srvFile);
+
+            }
+            catch (Exception ex) {
+
+            }
+
+        }
+
+        private string TimeSpanWithNow(System.DateTime pdate)
+        {
+            TimeSpan ts = System.DateTime.Now.Subtract(pdate);
+            return string.Format(Resource.status_ProcessingTime_hr_min_sec, ts.Hours, ts.Minutes, ts.Seconds);
+        }
 
 
-                private void DeleteServerFile(string srvPathArg, string srvFile)
-                {
-                    try {
-                        var db = new RL2_Entities();
-                        string srvPath = db.Scr_SystemSetting.Where(c => c.Argument == srvPathArg).Select(c => c.ControlValue).FirstOrDefault();
-                        if (!srvPath.EndsWith("\\")) {
-                            srvPath = srvPath + "\\";
-                        }
-                        FileUtilities.Delete(srvPath + srvFile);
+        private void UpdateCompleteStatusWithError(ref TaskProgressStatus tps,
+                                                   WorkInformation wi,
+                                                   string process_type_key,
+                                                   string title_err,
+                                                   string msg_err_1st = "",
+                                                   string proc_path = "",
+                                                   string errmsg = "",
+                                                   bool isUpdateLog = true)
+        {
 
-                    }
-                    catch (Exception ex) {
+            // Error Handle 
+            var sb = new StringBuilder();
+            string str = string.Empty;
 
-                    }
+            if (!string.IsNullOrEmpty(msg_err_1st)) {
+                sb.AppendLine(msg_err_1st);     // Change
 
+                var lst = ParseIDXErrorMsgList(wi.proc_result);
+                ParseIDXToFields(lst, ref sb, ref str);
+            }
+
+            if (!string.IsNullOrEmpty(errmsg)) {
+                sb.AppendLine(errmsg);
+            }
+
+
+
+            // Update ProcessLog
+            if (isUpdateLog && wi.db_proc_logs.ProcessLogId.HasValue) {
+                // Process Type
+                var lv = new LOV_Entities();
+                string process_type = lv.LOV_ProcessType.Where(c => c.LookupKey == process_type_key).Select(c => c.LookupValue).FirstOrDefault();
+                process_type = (!string.IsNullOrEmpty(process_type)) ? process_type : string.Empty;
+
+                // Update ProcessLog
+                var sv = new StoredProcedure_SV();
+                var par = new StoredProcedure_SV.ProcessLogUpdate_Parameter();
+                par.proc_id = wi.db_proc_logs.ProcessLogId.Value;
+                par.status_arg = "IDX_PROCESSSTATUS_COMPLETEDWITHERROR";
+                par.proc_path = proc_path;
+                par.proc_desc = process_type + ": " + str;
+                par.totalsize = 0;
+                sv.ProcessLogUpdate(par);
+
+            }
+
+
+
+
+            // Prompt Error Message
+            tps.isOK = false;
+            tps.icon = "error";
+            tps.title = title_err;          // Change
+            tps.content = RapidBaseController.TextToHtml(FilterDescrition(sb.ToString()));          // 2.2.0.0 (2021-10-1)  
+            tps.button1 = Resource.btn_OK;
+
+        }
+
+        private List<string> ParseIDXErrorMsgList(string err)
+        {
+            List<string> lst = new List<string>();
+            var lv = new LOV_Entities();
+            string[] det = { "\r\n" };
+            string[] erridx = err.Split(det, StringSplitOptions.None);
+            foreach (string s in erridx) {
+                string key = s.ToString().Trim();
+                string msg = lv.LOV_SystemMessagingTable.Where(c => c.MsgKey == key).Select(c => c.DisplayMsg).FirstOrDefault();
+                lst.Add(!string.IsNullOrEmpty(msg) ? msg : key);
+            }
+            return lst;
+        }
+
+        private void ParseIDXToFields(List<string> err_lst, ref StringBuilder sb_ret, ref string str_ret)
+        {
+            foreach (string s in err_lst) {
+                str_ret = str_ret + s + "; ";
+                sb_ret.AppendLine("- " + s);
+            }
+            if (str_ret.Length > 2) {
+                str_ret = str_ret.Substring(0, str_ret.Length - 2);
+            }
+        }
+
+        // 2.2.0.0 (2021-9-29)
+        private string FilterDescrition(string text) 
+        {
+            string msg = text;
+            try {
+                var db = new RL2_Entities();
+                var filter_lst = RapidBaseController.GetFiterPatterns(db, false);
+                foreach (var f in filter_lst) {
+                    msg = Regex.Replace(msg, f.Pattern, f.Replacement);
                 }
+            }
+            catch {
 
-                private string TimeSpanWithNow(System.DateTime pdate)
-                {
-                    TimeSpan ts = System.DateTime.Now.Subtract(pdate);
-                    return string.Format(Resource.status_ProcessingTime_hr_min_sec, ts.Hours, ts.Minutes, ts.Seconds);
-                }
-
-
-                private void UpdateCompleteStatusWithError(ref TaskProgressStatus tps,
-                                                           WorkInformation wi,
-                                                           string process_type_key,
-                                                           string title_err,
-                                                           string msg_err_1st = "",
-                                                           string proc_path = "",
-                                                           string errmsg = "",
-                                                           bool isUpdateLog = true)
-                {
-
-                    // Error Handle 
-                    var sb = new StringBuilder();
-                    string str = string.Empty;
-
-                    if (!string.IsNullOrEmpty(msg_err_1st)) {
-                        sb.AppendLine(msg_err_1st);     // Change
-
-                        var lst = ParseIDXErrorMsgList(wi.proc_result);
-                        ParseIDXToFields(lst, ref sb, ref str);
-                    } 
-
-                    if (!string.IsNullOrEmpty(errmsg)) {
-                        sb.AppendLine(errmsg);
-                    }
-                    
-
-
-                    // Update ProcessLog
-                    if (isUpdateLog && wi.db_proc_logs.ProcessLogId.HasValue) {
-                        // Process Type
-                        var lv = new LOV_Entities();
-                        string process_type = lv.LOV_ProcessType.Where(c => c.LookupKey == process_type_key).Select(c => c.LookupValue).FirstOrDefault();
-                        process_type = (!string.IsNullOrEmpty(process_type)) ? process_type : string.Empty;
-
-                        // Update ProcessLog
-                        var sv = new StoredProcedure_SV();
-                        var par = new StoredProcedure_SV.ProcessLogUpdate_Parameter();
-                        par.proc_id = wi.db_proc_logs.ProcessLogId.Value;
-                        par.status_arg = "IDX_PROCESSSTATUS_COMPLETEDWITHERROR";
-                        par.proc_path = proc_path;
-                        par.proc_desc = process_type + ": " + str;
-                        par.totalsize = 0;
-                        sv.ProcessLogUpdate(par);
-
-                    }
-           
-
-
-
-                    // Prompt Error Message
-                    tps.isOK = false;
-                    tps.icon = "error";
-                    tps.title = title_err;          // Change
-                    tps.content = RapidBaseController.TextToHtml(sb.ToString());
-                    tps.button1 = Resource.btn_OK;
-
-                }
-
-                private List<string> ParseIDXErrorMsgList(string err)
-                {
-                    List<string> lst = new List<string>();
-                    var lv = new LOV_Entities();
-                    string[] det = { "\r\n" };
-                    string[] erridx = err.Split(det, StringSplitOptions.None);
-                    foreach (string s in erridx) {
-                        string key = s.ToString().Trim();
-                        string msg = lv.LOV_SystemMessagingTable.Where(c => c.MsgKey == key).Select(c => c.DisplayMsg).FirstOrDefault();
-                        lst.Add(!string.IsNullOrEmpty(msg) ? msg : key);
-                    }
-                    return lst;
-                }
-
-                private void ParseIDXToFields(List<string> err_lst, ref StringBuilder sb_ret, ref string str_ret)
-                {
-                    foreach (string s in err_lst) {
-                        str_ret = str_ret + s + "; ";
-                        sb_ret.AppendLine("- " + s);
-                    }
-                    if (str_ret.Length > 2) {
-                        str_ret = str_ret.Substring(0, str_ret.Length - 2);
-                    }
-                }
+            }
+            return msg;
+        
+        }
 
         #endregion
 

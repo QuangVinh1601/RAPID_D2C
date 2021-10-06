@@ -62,6 +62,8 @@ namespace RAPID_Angular.Controllers
 
             ViewBag.PartialViews = partial_views;
 
+            // 2.2.0.0 (2021-9-30)  Load data from UploadFileExtension Table and then set value to ViewBag.AcceptFileType
+            LoadUploadFileExtension("USER");
 
 
             if (model.id.HasValue)

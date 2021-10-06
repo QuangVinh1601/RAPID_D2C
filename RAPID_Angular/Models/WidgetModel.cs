@@ -466,4 +466,33 @@ namespace RAPID_Angular.Models
         }
     }
 
+    // 2.2.0.0 (2021-9-29)
+    public partial class FindDocByPolicyIdModel
+    {
+        public bool isOK { get; set; } = true;
+        public string msg { get; set; } = string.Empty;
+        public IndvCorrespondenceModel indv_corr { get; set; }
+    }
+
+    // 2.2.0.0 (2021-9-29)
+    public partial class FindDocByPolicyIdParam 
+    { 
+        public int? PolicyId { get; set; }
+    }
+
+    // 2.2.0.0 (2021-9-29)
+    public partial class FindDocByPolicyIdResult 
+    { 
+        public int? DocId { get; set; }
+        public string ProdType { get; set; }
+        public string CorrType { get; set; }
+        public string DocPath { get; set; }
+        public string DocSQL { get; set; }
+        public bool? SaveAsPDF { get; set; }
+        public bool? IsPrintDoc { get; set; }
+        public string PDF_Password { get; set; }
+    
+    }
+
+
 }

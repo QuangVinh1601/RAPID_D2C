@@ -374,12 +374,15 @@ namespace RAPID_Angular.Controllers
         public ActionResult CheckAuthTicket(CheckAuthTicketModel data)
         {
             try {
+
+                if (!data.c.HasValue) throw new ArgumentOutOfRangeException();  // 2.1.5.0 (2021-8-25)  Fix Pen Test: APPLICATION ERROR
+
                 Debug.WriteLine("CheckAuthTicket: at " + DateTime.Now.ToString());
 
                 FormsIdentity id = (FormsIdentity)System.Web.HttpContext.Current.User.Identity;
 
                 // 2.0.1.0 (2018-8-16)  If model.c = true => Ask for renew token
-                if (id != null && data.c) {
+                if (id != null && data.c.Value) {
                     RapidCookie.RenewAuthTicket();
                 }
 
@@ -398,7 +401,7 @@ namespace RAPID_Angular.Controllers
         // 2.0.1.0 (2018-8-16)
         public partial class CheckAuthTicketModel
         {
-            public bool c { get; set; } = false;
+            public bool? c { get; set; }           // 2.2.0.0 (2021-10-5)
 
         }
         #endregion

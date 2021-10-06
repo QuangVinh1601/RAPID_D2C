@@ -110,69 +110,99 @@ namespace RAPID_Angular.Controllers
            
         }
 
+        // 2.2.0.0 (2021-10-4)
         #region "GetParams"
         [ValidateFormToken]
-        public ActionResult GetParams(string token = "", string ts = "")
+        public ActionResult GetParams(GetParamsModel data)
         {
-            // Verify Timestamp
-            if (string.IsNullOrEmpty(ts)) {
-                return new HttpStatusCodeResult(403, Resource.msg_msg_invalid_ts);  // Forbidden
-            }
 
-            if (string.IsNullOrEmpty(token)) {
-                return new HttpStatusCodeResult(HttpStatusCode.BadRequest);  // 2.1.5.0 (2021-8-25)  Fix Pen Test: APPLICATION ERROR
-            }
-
-            // Verify Token
-            string password = "";
-            int? id = null;
-            string perm_name = string.Empty;
-            string err_msg = string.Empty;
             try {
 
-                // -------------------------------------------------------------------
-                // Decode JWT
-                var jwt = VerifyJWT(token);
+                if (string.IsNullOrEmpty(data.token)) throw new ArgumentOutOfRangeException();  // 2.1.5.0 (2021-8-25)  Fix Pen Test: APPLICATION ERROR
+                if (string.IsNullOrEmpty(data.ts)) throw new ArgumentOutOfRangeException();  // 2.1.5.0 (2021-8-25)  Fix Pen Test: APPLICATION ERROR
 
-                if (jwt.is_ok) {
-                    id = Int32.Parse(jwt.payload["att_id"].ToString());
-                    perm_name = jwt.payload["perm"].ToString();
+
+
+                //// Verify Timestamp
+                //if (string.IsNullOrEmpty(data.ts)) {
+                //    return new HttpStatusCodeResult(403, Resource.msg_msg_invalid_ts);  // Forbidden
+                //}
+
+                //if (string.IsNullOrEmpty(data.token)) {
+                //    return new HttpStatusCodeResult(HttpStatusCode.BadRequest);  // 2.1.5.0 (2021-8-25)  Fix Pen Test: APPLICATION ERROR
+                //}
+
+                // Verify Token
+                string password = "";
+                int? id = null;
+                string perm_name = string.Empty;
+                string err_msg = string.Empty;
+                try {
+
+                    // -------------------------------------------------------------------
+                    // Decode JWT
+                    var jwt = VerifyJWT(data.token);
+
+                    if (jwt.is_ok) {
+                        id = Int32.Parse(jwt.payload["att_id"].ToString());
+                        perm_name = jwt.payload["perm"].ToString();
+                    }
+                    else {
+                        err_msg = jwt.err_msg;
+                    }
+
+                }
+                catch (Exception ex) {
+                    err_msg = ParseException(ex, GetMethodName());   // 2.1.5.0 (2021-9-14)  Pen Test Fix: Application Error
+                }
+
+                if (!string.IsNullOrEmpty(err_msg)) {
+                    return new HttpStatusCodeResult(403, err_msg);  // Forbidden
                 }
                 else {
-                    err_msg = jwt.err_msg;
+                    // 2.1.1.0 (2020-10-14)
+                    if (id.HasValue) {
+                        password = GetAttachmentPassword(perm_name, id.Value);
+                    }
                 }
 
+                var cjs = new CryptoJS();
+                var result = new {
+                    p = !string.IsNullOrEmpty(password) ? cjs.OpenSSLEncrypt(password, data.ts) : null,
+                    id = id,
+                    perm = perm_name
+                };
+                return new ContentResult { Content = JsonSerialization(result), ContentType = "application/json" };
             }
             catch (Exception ex) {
-                err_msg = ParseException(ex, GetMethodName());   // 2.1.5.0 (2021-9-14)  Pen Test Fix: Application Error
+                return new HttpStatusCodeResult(HttpStatusCode.BadRequest);
             }
 
-            if (!string.IsNullOrEmpty(err_msg)) {
-                return new HttpStatusCodeResult(403, err_msg);  // Forbidden
-            }
-            else {
-                // 2.1.1.0 (2020-10-14)
-                if (id.HasValue) {
-                    password = GetAttachmentPassword(perm_name, id.Value);
-                }
-            }
-
-            var cjs = new CryptoJS();
-            var result = new {
-                p = !string.IsNullOrEmpty(password) ?  cjs.OpenSSLEncrypt(password, ts) : null,
-                id = id,
-                perm = perm_name
-            };
-            return new ContentResult { Content = JsonSerialization(result), ContentType = "application/json" };
         }
+
+        public partial class GetParamsModel 
+        {
+            public string token { get; set; } = "";
+            public string ts { get; set; } = "";
+        }
+
         #endregion
 
+        // 2.2.0.0 (2021-10-4)
         #region "LogPrint"
         [ValidateFormToken]
         public ActionResult LogPrint(LogPrintParams data)
         {
+
             // Insert Activity Log
             try {
+
+                if (!data.id.HasValue || data.id.Value < 0) throw new ArgumentOutOfRangeException();  // 2.1.5.0 (2021-8-25)  Fix Pen Test: APPLICATION ERROR
+                if (string.IsNullOrEmpty(data.perm)) throw new ArgumentOutOfRangeException();  // 2.1.5.0 (2021-8-25)  Fix Pen Test: APPLICATION ERROR
+
+                // 2.2.0.0 (2021-10-4)   Missing Function Level Access Control
+                if (!SessionManager.CheckPermission(Permission.Policy_Attachment_Print, CRUD.Update)) throw new ArgumentOutOfRangeException();  // 2.1.5.0 (2021-8-25)  Fix Pen Test: APPLICATION ERROR
+
                 if (data != null) {
                     if (data.id.HasValue) {
                         switch (data.perm) {

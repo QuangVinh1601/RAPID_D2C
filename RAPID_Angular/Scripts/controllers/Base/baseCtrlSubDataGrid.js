@@ -812,7 +812,7 @@ app.controller('searchContactInsertMode', ['$scope', '$rootScope', '$http', '$co
                         return x.indexOf('lov_') > -1;
                     });
                     var len_l = lst_lov.length;
-                    for (j = 0; j < len_l; ++j) {
+                    for (var j = 0; j < len_l; ++j) {
                         name = lst_lov[j];
                         $scope[name] = data[name];
                     }

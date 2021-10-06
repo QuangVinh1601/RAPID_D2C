@@ -479,7 +479,9 @@
         };
 
         $scope.callback_UploadFile_Fail = function (response) {
-            var err = "msg_msg_Api_UploadFile_Error" + "|" + response.status + "|" + response.statusText + "|" + response.data.message;
+            //var err = "msg_msg_Api_UploadFile_Error" + "|" + response.status + "|" + response.statusText + "|" + response.data.message;
+            var err = response.data.message;        // 2.2.0.0 (2021-9-17)
+
             _service.promptMessageBox({
                 clickAction1: '',
                 clickOption1: null,                          // row id 

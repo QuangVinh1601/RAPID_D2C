@@ -321,7 +321,7 @@ namespace RAPID_Angular.Controllers
             }
             catch (Exception ex) {
                 isOK = false;
-                errmsg = ex.Message;
+                errmsg = ParseException(ex, GetMethodName());  // 2.1.5.0 (2021-9-14)  Pen Test Fix: Application Error
             }
 
             dynamic result = new

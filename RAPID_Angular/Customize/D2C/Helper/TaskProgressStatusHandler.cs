@@ -51,7 +51,7 @@ namespace RAPID_Angular.Helper
                         tps.isOK = false;
                         tps.title = title;
                         tps.icon = "error";
-                        tps.content = RapidBaseController.TextToHtml(wi.proc_result);
+                        tps.content = RapidBaseController.TextToHtml(FilterDescrition(wi.proc_result));    // 2.2.0.0 (2021-9-29)
                         tps.button1 = Resource.btn_OK;
                         break;
                     default:

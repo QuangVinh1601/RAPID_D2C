@@ -68,11 +68,6 @@ catch (Exception ex) {
         <script src="~/Scripts/angular-sanitize.min.js"></script>
     }
 
-
-
-
-
-
     @Scripts.Render("~/Scripts/signalr")
     @Scripts.Render("~/Scripts/misc")
     @Scripts.Render("~/Scripts/wijmo")
@@ -84,13 +79,6 @@ catch (Exception ex) {
 
     @*~signlar/hub cannot bundle but may consider minify to remove comment*@
     @*<script src="~/Scripts/signalr_hub.js"></script>*@
-
-
-
-
-
-
-
 
     @*Loading Widget Config*@
     @*Loading Init Reminder*@
@@ -106,14 +94,15 @@ catch (Exception ex) {
         app.value('_reminder', reminder);
 
     </script>
-    @*Loading Font Async*@
 
-
+    @*2.2.0.0 (2021-10-2)*@ 
     @try {
-        foreach (string view in ViewBag.PartialViews) {
-            <script type="text/ng-template" id="@view">
-                @Html.Partial(view)
-            </script>
+        if (ViewBag.PartialViews != null) {
+            foreach (string view in ViewBag.PartialViews) {
+                <script type="text/ng-template" id="@view">
+                    @Html.Partial(view)
+                </script>
+            }
         }
     }
     catch (Exception ex) {

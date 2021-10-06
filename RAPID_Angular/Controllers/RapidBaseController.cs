@@ -701,9 +701,10 @@ namespace RAPID_Angular.Controllers
         {
             string[] field_names = { 
                 "OldValue", "NewValue", "Description", "ControlValue",
-                "EmailAddress", "email_address", 
+                "Email", "EmailAddress", "email_address", 
                 "AccountNum", "AccountNumPrev", "AccountNumber", "AccountNo" ,
-                "BeneficiaryAccountNum"                                       // 2.2.0.0 (2021-9-17)  
+                "BeneficiaryAccountNum",                                    // 2.2.0.0 (2021-9-17)  
+                "CTAAccountNumber", "CTAAccountNumber_",                    // 2.2.0.0 (2021-9-28)
             };
           //  string[] field_names = {  };
             return field_names;
@@ -726,20 +727,24 @@ namespace RAPID_Angular.Controllers
 
         public static void DoEncryptTextField<T>(T rec)
         {
-            string[] field_names = LoadEncryptFields();
-            foreach (PropertyInfo pi in rec.GetType().GetProperties()) {
-                if (field_names.Any(c => c == pi.Name) && GetTypeName(pi.PropertyType) == "String") {
-                    var value = pi.GetValue(rec, null);
-                    if (value != null && pi.CanWrite) {
-                        try {
-                            pi.SetValue(rec, EncryptText(value.ToString()));
-                        }
-                        catch {
+            // 2.2.0 (2021-9-28)    Bugfix
+            if(rec != null) {
+                string[] field_names = LoadEncryptFields();
+                foreach (PropertyInfo pi in rec.GetType().GetProperties()) {
+                    if (field_names.Any(c => c == pi.Name) && GetTypeName(pi.PropertyType) == "String") {
+                        var value = pi.GetValue(rec, null);
+                        if (value != null && pi.CanWrite) {
+                            try {
+                                pi.SetValue(rec, EncryptText(value.ToString()));
+                            }
+                            catch {
 
+                            }
                         }
                     }
                 }
             }
+           
         }
 
         public static void DoEncryptTextFieldList<T>(IEnumerable<T> lst) 
@@ -1153,6 +1158,9 @@ namespace RAPID_Angular.Controllers
         public ActionResult LoadPartialView(LoadPartialViewModel model)
         {
             try {
+
+                if (string.IsNullOrEmpty(model.form)) throw new ArgumentOutOfRangeException();  // 2.1.5.0 (2021-8-25)  Fix Pen Test: APPLICATION ERROR
+
                 LoadPartialView_AcceptFileType(model.form, model.controller);     // 2.1.5.0 (2021-8-19)
 
                 if (string.IsNullOrWhiteSpace(model.controller)) {
@@ -1552,7 +1560,7 @@ namespace RAPID_Angular.Controllers
                 if (!isOK) {
                     // --------------------------------------------------------------------
                     dynamic dlg = new {
-                        title = Resource.ResourceManager.GetString(msgTitle),
+                        title = GetMsgTitle(msgTitle),          // 2.2.0.0 (2021-10-1)
                         icon = "error",
                         content = TextToHtml(errmsg),
                         button1 = Resource.btn_OK
@@ -1638,7 +1646,7 @@ namespace RAPID_Angular.Controllers
                 if (!isOK) {
                     // --------------------------------------------------------------------
                     dynamic dlg = new {
-                        title = Resource.ResourceManager.GetString(msgTitle),
+                        title = GetMsgTitle(msgTitle),          // 2.2.0.0 (2021-10-1)
                         icon = "error",
                         content = TextToHtml(strErr.ToString()),
                         button1 = Resource.btn_OK
@@ -1663,6 +1671,40 @@ namespace RAPID_Angular.Controllers
             }
 
            
+        }
+
+        // 2.2.0.0 (2021-10-1)
+        private string GetMsgTitle(string msg_title) 
+        {
+            string ret = msg_title;
+
+            string[] values = msg_title.ToString().Split('|');
+            
+            if (values.Length > 0) {
+                ret = Resource.ResourceManager.GetString(values[0]);
+                if (!string.IsNullOrWhiteSpace(ret)) {
+                    if (values.Length > 1) {
+                        // If there are additional parameters besides resource string
+                        object[] param = new object[values.Length - 1];
+                        for (int x = 1; x < values.Length; x++) {
+                            // parse data type
+                            int num;
+                            if (int.TryParse(values[x], out num)) {
+                                // integer
+                                param[x - 1] = num;
+                            }
+                            else {
+                                // string
+                                param[x - 1] = values[x];
+                            }
+                        }
+                        ret = string.Format(ret, param);
+                    }
+                  
+                }
+            }
+
+            return ret;
         }
 
         public partial class ValidateFileModel

@@ -1398,14 +1398,22 @@ namespace RAPID_Angular.Controllers
         [ValidateFormToken]
         public ActionResult NewRecordSearch()
         {
-            var data = new {
-                data = NewContact()
-            };
 
-            dynamic lov = Load_LOV();
-            dynamic result = TypeMerger.Merger.Merge(data, lov);
+            try {
+                var data = new {
+                    data = NewContact()
+                };
 
-            return new ContentResult { Content = JsonSerialization(result), ContentType = "application/json" };
+                dynamic lov = Load_LOV();
+                dynamic result = TypeMerger.Merger.Merge(data, lov);
+
+                return new ContentResult { Content = JsonSerialization(result), ContentType = "application/json" };
+
+            }
+            catch (Exception ex) {
+                return new HttpStatusCodeResult(HttpStatusCode.BadRequest);  // 2.1.5.0 (2021-8-25)  Fix Pen Test: APPLICATION ERROR
+            }
+
 
         }
         #endregion
@@ -1415,18 +1423,29 @@ namespace RAPID_Angular.Controllers
         [ValidateFormToken]
         public ActionResult CalculateAge(DateTime? birth_date)
         {
-            int? age = null;
 
-            if (birth_date.HasValue) {
-                var sv = new StoredProcedure_SV();
-                age = sv.CalculateAge(birth_date.Value, DateTime.Today);
+            try {
+
+                if (!birth_date.HasValue) throw new ArgumentOutOfRangeException();  // 2.1.5.0 (2021-8-25)  Fix Pen Test: APPLICATION ERROR
+
+                int? age = null;
+
+                if (birth_date.HasValue) {
+                    var sv = new StoredProcedure_SV();
+                    age = sv.CalculateAge(birth_date.Value, DateTime.Today);
+                }
+
+                var result = new {
+                    age = age
+                };
+
+                return new ContentResult { Content = JsonSerialization(result), ContentType = "application/json" };
+            }
+            catch (Exception ex) {
+                return new HttpStatusCodeResult(HttpStatusCode.BadRequest);  // 2.1.5.0 (2021-8-25)  Fix Pen Test: APPLICATION ERROR
             }
 
-            var result = new {
-                age = age
-            };
-
-            return new ContentResult { Content = JsonSerialization(result), ContentType = "application/json" };
+          
 
         }
         #endregion

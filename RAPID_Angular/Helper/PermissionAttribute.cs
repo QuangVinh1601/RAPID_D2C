@@ -27,7 +27,21 @@ namespace RAPID_Angular.Helper
         // 2.1.5.0 (2021-8-31)  AppScan Fix:  CHECK REFERER
         public override void OnActionExecuting(ActionExecutingContext filterContext)
         {
-            
+
+            // 2.2.0.0 (2021-10-5)
+            // 2.1.5.0 (2021-8-31)   AppScan Fix:  Hidden Directory Detected
+            if (filterContext.HttpContext.Request != null) {
+                string path = filterContext.HttpContext.Request.Path;
+                //Debug.WriteLine("PATH:" + path);
+                if (path.EndsWith("/")) {
+                    filterContext.HttpContext.Response.StatusCode = 404;
+                    filterContext.Result = new HttpStatusCodeResult(HttpStatusCode.NotFound);
+                    return;
+                }
+            }
+
+
+
             // CHECK REFERER 
             // If Referer URL is null, OK ? (No referer which is input URL from Address bar of browser directly)
             // If Referer URL is not null, then validate URL whenever is RaPID URL
@@ -156,6 +170,12 @@ namespace RAPID_Angular.Helper
             else {
                 Debug.WriteLine("PermissionAttribute Missing form_name2 for Controller: {0}, url: {1}", controllerName, exe_url);
             }
+
+            // 2.2.0.0 (2021-10-4) from SubContollers
+            if(exe_url.ToLower().Contains("getdata") && !ret) {
+                ret = SessionManager.CheckPermission(form_name, CRUD.Read);     // Check MainController READ right
+            }
+
 
             return ret;
 
