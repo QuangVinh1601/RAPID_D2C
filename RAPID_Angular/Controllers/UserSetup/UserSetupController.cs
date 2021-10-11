@@ -108,6 +108,13 @@ namespace RAPID_Angular.Controllers
             // Permission
             var perm = SessionManager.LoadPermission(Permission.UserSetup);
 
+            //// TEST
+            //perm.c = true;
+            //perm.d = true;
+            //perm.r = true;
+            //perm.u = true;
+
+
 
             var rs = SessionManager.Get<RapidSession>("rapid_session");
             var exclude_lst = new List<string>();

@@ -16739,6 +16739,15 @@ namespace RAPID_Angular.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Invalid Upload File &quot;{0}&quot;..
+        /// </summary>
+        public static string msg_msg_UploadFile_Invalid_File {
+            get {
+                return ResourceManager.GetString("msg_msg_UploadFile_Invalid_File", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to The following file(s) are not allowed to upload:
         ///{0}.
         /// </summary>

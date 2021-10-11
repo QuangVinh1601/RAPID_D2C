@@ -65,6 +65,17 @@ namespace RAPID_Angular
                 //new PermissionData( Permission.PasswordReset, "changepassword", CRUD.Update ),
 
                 // User Module
+                new PermissionData( Permission.UserSetup, "newrecord", CRUD.Create ),
+                new PermissionData( Permission.UserSetup, "newrole", CRUD.Create ),
+                new PermissionData( Permission.UserSetup, "newmember", CRUD.Create ),
+                new PermissionData( Permission.UserSetup, "addnew_member", CRUD.Create ),
+                new PermissionData( Permission.UserSetup, "validateaddnew_member", CRUD.Create ),
+                new PermissionData( Permission.UserSetup, "getpermissionsfromrole", CRUD.Create ),
+
+                new PermissionData( Permission.UserSetup, "delete_member", CRUD.Delete ),
+
+                new PermissionData( Permission.UserSetup, "updatecorrespondencesreports", CRUD.Create ),
+
                 new PermissionData( Permission.UserSetup, "unlockaccount", CRUD.Update ),
                 new PermissionData( Permission.UserSetup, "resetdefaultpassword", CRUD.Update ),
                 new PermissionData( Permission.UserSetup, "queryemailaddress", CRUD.Update ),

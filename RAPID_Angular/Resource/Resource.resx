@@ -8816,4 +8816,8 @@ If you want to view PDF file, please logout RaPID from IE and open it by other M
 (Check with system administrator SupportID: {0}).</value>
     <comment>2.1.5.0</comment>
   </data>
+  <data name="msg_msg_UploadFile_Invalid_File" xml:space="preserve">
+    <value>Invalid Upload File "{0}".</value>
+    <comment>2.2.0.0</comment>
+  </data>
 </root>

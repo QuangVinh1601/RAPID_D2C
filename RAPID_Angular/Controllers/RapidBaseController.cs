@@ -1543,6 +1543,16 @@ namespace RAPID_Angular.Controllers
                     }
                 }
 
+                // 2.2.0.0 (2021-10-8)
+                // Validate File Name (Make sure not full path)
+                if (isOK) {
+                    if (System.IO.Path.IsPathRooted(fileName)) {
+                        errmsg = string.Format(Resource.msg_msg_UploadFile_Invalid_File, fileName);
+                        isOK = false;
+                    }
+                }
+
+
                 // Cannot Support single quotation mark (1.2.2.85 2012-7-17)
                 if (isOK) {
                     if (fileName.Contains("'")) {
@@ -2883,6 +2893,30 @@ namespace RAPID_Angular.Controllers
         public class ExtensionResult
         {
             public string Extension { get; set; }
+        }
+        #endregion
+
+        // 2.2.0.0 (2021-10-8)
+        #region "ValidateUploadFileExtension"
+        static public bool ValidateUploadFileExtension(string fileName, string module) 
+        {
+            bool ret = false;
+            try {
+             
+                string ext = Path.GetExtension(fileName);
+                if (!string.IsNullOrEmpty(ext)) {
+
+                    string sql = string.Format("select distinct Extension from UploadFileExtension where Module = '{0}'", module);
+                    var db = new RL2_Entities();
+                    var exts = db.Database.SqlQuery<ExtensionResult>(sql).ToList();
+                    ret = exts.Any(c => c.Extension.ToLower() == ext.ToLower());
+                }
+
+            }
+            catch {
+
+            }
+            return ret;
         }
         #endregion
 

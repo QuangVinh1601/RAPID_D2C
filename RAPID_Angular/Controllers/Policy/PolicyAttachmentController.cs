@@ -189,6 +189,13 @@ namespace RAPID_Angular.Controllers
                 
                 foreach (string file in upload_files) {
 
+                    // 2.2.0.0 (2021-10-8)
+                    // Validate File Name (Make sure not full path) and Extension
+                    if (System.IO.Path.IsPathRooted(file) || !ValidateUploadFileExtension(file, "ATT")) {
+                        throw new Exception(string.Format(Resource.msg_msg_UploadFile_Invalid_File, file));
+                    }
+
+
                     pol_att_id = null;
 
                     // Clone Record and upload related FileName

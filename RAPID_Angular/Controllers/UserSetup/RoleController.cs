@@ -85,7 +85,18 @@ namespace RAPID_Angular.Controllers
                 partial_member = partial_member
             };
 
+            var perm = SessionManager.LoadPermission(Permission.UserSetup, "Role");
+            var cxtMnu = LoadCxtMenu();
 
+            // TEST
+            foreach (var x in cxtMnu) {
+                x.isAllow = true;
+            }
+            // TEST
+            perm.c = true;
+            perm.d = true;
+            perm.r = true;
+            perm.u = true;
 
             var result = new
             {
@@ -93,8 +104,8 @@ namespace RAPID_Angular.Controllers
                 dgc = LoadDgcInfo(),
                 search = search,
                 tab = LoadTab(),
-                cxtMnu = LoadCxtMenu(),
-                perm = SessionManager.LoadPermission(Permission.UserSetup, "Role"),
+                cxtMnu = cxtMnu,
+                perm = perm,
                 children = children
 
             };

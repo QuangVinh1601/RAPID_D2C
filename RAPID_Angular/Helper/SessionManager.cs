@@ -84,12 +84,13 @@ namespace RAPID_Angular.Helper
         static partial void Customize_CheckPermission(string form_name, CRUD crud, ref bool ret);
         #endregion
 
+        // 2.2.0.0 (2021-10-7)
         #region "LoadPermission"
-        public static dynamic LoadPermission(string form_name, string form_name_alt = null)
+        public static LoadPermissionResult LoadPermission(string form_name, string form_name_alt = null)
         {
             LOV_EditFormPermission p = LoadLOVPermission(form_name);
 
-            var ret = new {
+            var ret = new  LoadPermissionResult {
                 form = (string.IsNullOrWhiteSpace(form_name_alt)) ? form_name : form_name_alt,
                 c = (p != null) ? p.Add.Value : false,
                 r = (p != null) ? p.View.Value : false,
@@ -97,7 +98,18 @@ namespace RAPID_Angular.Helper
                 d = (p != null) ? p.Delete.Value : false
             };
 
-           return ret;
+            return ret;
+        }
+
+        // 2.2.0.0 (2021-10-7)
+        public class LoadPermissionResult 
+        { 
+            public string form { get; set; }
+            public bool c { get; set; }
+            public bool r { get; set; }
+            public bool u { get; set; }
+            public bool d { get; set; }
+        
         }
         #endregion
 

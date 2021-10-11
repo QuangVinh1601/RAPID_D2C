@@ -10,6 +10,8 @@ using System.Net;
 using System.Net.Http;
 using System.Security.Authentication;
 using System.Data.Entity.Core.Objects;
+using System.Web.Configuration;
+using System.Web.Security;
 
 namespace RAPID_Angular.Helper
 {
@@ -40,8 +42,6 @@ namespace RAPID_Angular.Helper
                 }
             }
 
-
-
             // CHECK REFERER 
             // If Referer URL is null, OK ? (No referer which is input URL from Address bar of browser directly)
             // If Referer URL is not null, then validate URL whenever is RaPID URL
@@ -63,6 +63,61 @@ namespace RAPID_Angular.Helper
                 return;
             }
 
+
+            // 2.2.0.0 (2021-10-11)
+            // Check Session Id 
+            string session_id = GetSessionId(filterContext.HttpContext.Request);
+            if (string.IsNullOrEmpty(session_id)) {
+                filterContext.HttpContext.Response.StatusCode = 400;
+                filterContext.Result = new HttpStatusCodeResult(HttpStatusCode.BadRequest);
+                return;
+            } else {
+                // If Existing SessionId, check whenever is LogOut 
+                if (MvcApplication.checkSameUserLogin) {
+                    var users = MvcApplication.concurrentUsers.GetActiveUsers();
+                    if(users.Any(c => c.SessionId == session_id && c.IsLogOut)) {
+                        filterContext.HttpContext.Response.StatusCode = 400;
+                        filterContext.Result = new HttpStatusCodeResult(HttpStatusCode.BadRequest);
+                        return;
+                    }
+                }
+            }
+
+            // 2.2.0.0 (2021-10-11)
+            // Check FormsAuthentication Ticket
+            var authCookie = GetFormAuthCookie(filterContext.HttpContext.Request);
+            if(authCookie == null) {
+                filterContext.HttpContext.Response.StatusCode = 400;
+                filterContext.Result = new HttpStatusCodeResult(HttpStatusCode.BadRequest);
+                return;
+            } else {
+                bool isValidTicket = true;
+                FormsAuthenticationTicket ticket = null; 
+                try {
+                    ticket = FormsAuthentication.Decrypt(authCookie.Value);
+                } catch(Exception ex) {
+                    isValidTicket = false;
+                }
+
+                // If Expired...
+                isValidTicket = !ticket.Expired;
+                
+                // Check username whenever logout
+                if (MvcApplication.checkSameUserLogin && isValidTicket) {
+                    var users = MvcApplication.concurrentUsers.GetActiveUsers();
+                    isValidTicket = !users.Any(c => c.UserName == ticket.Name  && c.IsLogOut);
+                }
+
+                if (!isValidTicket) {
+                    filterContext.HttpContext.Response.StatusCode = 400;
+                    filterContext.Result = new HttpStatusCodeResult(HttpStatusCode.BadRequest);
+                    return;
+                }
+            }
+
+
+
+
             // Check whenever the user has Rapid Session
             RapidSession rs = SessionManager.Get<RapidSession>("rapid_session");
             if (rs == null) {
@@ -70,8 +125,9 @@ namespace RAPID_Angular.Helper
                 var url1 = new UrlHelper(filterContext.RequestContext);
                 string returnUrl = "?ReturnUrl=" + HttpUtility.UrlEncode(filterContext.HttpContext.Request.RawUrl);
                 var loginUrl = url1.Content("~/account/login" + returnUrl);
-                SetResponseCache(filterContext.HttpContext.Response);                                                   // 2.2.0.0 (2021-9-24)
+                SetResponseCache(filterContext.HttpContext.Response);                                                       // 2.2.0.0 (2021-9-24)
                 filterContext.HttpContext.Response.Redirect(loginUrl, true);
+                return;                                                                                                     // 2.2.0.0 (2021-10-8)
             }
             else {
 
@@ -81,14 +137,20 @@ namespace RAPID_Angular.Helper
                     var cjs = new CryptoJS();                                                                               // 2.1.5.0 (2021-8-19)  
                     string param = cjs.OpenSSLEncrypt(filterContext.HttpContext.Request.Path, CJS.pass_code);
                     var url2 = new UrlHelper(filterContext.RequestContext);
-                    var internalAccessUrl = url2.Content("~/internalaccess?param=" + HttpUtility.UrlEncode(param));             // 2.1.5.0 (2021-8-19)
+                    var internalAccessUrl = url2.Content("~/internalaccess?param=" + HttpUtility.UrlEncode(param));         // 2.1.5.0 (2021-8-19)
                     SetResponseCache(filterContext.HttpContext.Response);                                                   // 2.2.0.0 (2021-9-24)
                     filterContext.HttpContext.Response.Redirect(internalAccessUrl, true);
-                   
+                    return;                                                                                                 // 2.2.0.0 (2021-10-8)
                 }
 
 
-                if (!SessionManager.CheckPermission(form_name)) {
+                // 2.2.0.0 (2021-10-8)
+                // If index view, ~/usersetup       => Length = 2  
+                // If Web API, ~/usersetup/update   => Length = 3
+                string[] str = filterContext.HttpContext.Request.AppRelativeCurrentExecutionFilePath.Split('/');
+
+
+                if (!SessionManager.CheckPermission(form_name) && str.Length <= 2) {
                     // send them to access denied page
                     var cjs = new CryptoJS();                                                                               // 2.1.5.0 (2021-8-19)  
                     string param = cjs.OpenSSLEncrypt(filterContext.HttpContext.Request.Path, CJS.pass_code);        
@@ -96,7 +158,7 @@ namespace RAPID_Angular.Helper
                     var accessDeniedUrl = url3.Content("~/accessdenied?param=" + HttpUtility.UrlEncode(param));             // 2.1.5.0 (2021-8-19)
                     SetResponseCache(filterContext.HttpContext.Response);                                                   // 2.2.0.0 (2021-9-24)
                     filterContext.HttpContext.Response.Redirect(accessDeniedUrl, true);
-                    
+                    return;                                                                                                 // 2.2.0.0 (2021-10-8)
                    
                 }
                 else {
@@ -114,6 +176,38 @@ namespace RAPID_Angular.Helper
 
         }
 
+        // 2.2.0.0 (2021-10-11)
+        private HttpCookie GetFormAuthCookie(HttpRequestBase request) 
+        {
+            HttpCookie cookie = null;
+            try {
+                cookie = request.Cookies[FormsAuthentication.FormsCookieName];
+            } catch (Exception ex) {
+                Debug.WriteLine("PermissionAttribute::GetFormAuthCookie: " + ex.Message);
+            }
+            return cookie;
+        }
+
+
+        // 2.2.0.0 (2021-10-11)
+        private string GetSessionId(HttpRequestBase request) 
+        {
+            // ASP.NET Session ID from Cookie
+            string cookie_session_id = "";
+            try {
+                var sessionSection = (SessionStateSection)WebConfigurationManager.GetSection("system.web/sessionState");
+                if (sessionSection != null) {
+                    cookie_session_id = request.Cookies[sessionSection.CookieName].Value;
+                }
+            }
+            catch (Exception ex) {
+                Debug.WriteLine("PermissionAttribute::GetSessionId: " + ex.Message);
+            }
+
+            return cookie_session_id;
+        }
+
+
         private void SetResponseCache(HttpResponseBase response)
         {
             response.Cache.SetCacheability(HttpCacheability.NoCache);
@@ -125,7 +219,7 @@ namespace RAPID_Angular.Helper
         // 2.1.4.0 (2021-7-21)   Pen Test:  Missing Function Level Access Control (MFLAC)
         private bool CheckPermission(ActionExecutingContext filterContext) 
         {
-            bool ret = true;
+            bool ret = false;   // 2.2.0.0 (2021-10-8)
 
             string exe_url = filterContext.HttpContext.Request.CurrentExecutionFilePath;
             var descriptor = filterContext.ActionDescriptor;
@@ -134,10 +228,29 @@ namespace RAPID_Angular.Helper
 
             if (!string.IsNullOrWhiteSpace(form_name2)) {
 
-                string[] edit_urls = { "update", "validateupdate", "validateaddneworupdate", "validateuploadfile", 
-                                       "insertprocesslog", "download", "exportfile", "importfile" };  // "gettoken"
-                string[] add_urls = { "addnew", "copy", "validateaddnew",  "validatecopy", "validateuploadfile" };  // "newrecord",
-                string[] del_urls = { "delete", "validatedelete" };
+                string[] edit_urls = { 
+                    "update", 
+                    "validateupdate", 
+                    "validateaddneworupdate", 
+                    "validateuploadfile", 
+                    "insertprocesslog", 
+                    "download", 
+                    "exportfile", 
+                    "importfile" 
+                };  // "gettoken"
+                
+                string[] add_urls = { 
+                    "addnew", 
+                    "copy",
+                    "validateaddnew",  
+                    "validatecopy", 
+                    "validateuploadfile" 
+                };  // "newrecord",
+                
+                string[] del_urls = { 
+                    "delete", 
+                    "validatedelete" 
+                };
 
                 if (!string.IsNullOrWhiteSpace(exe_url)) {
                     if (MvcApplication.perm_lst.Any(c => c.form_name == form_name2 && exe_url.ToLower().Contains(c.path))) {
@@ -175,7 +288,6 @@ namespace RAPID_Angular.Helper
             if(exe_url.ToLower().Contains("getdata") && !ret) {
                 ret = SessionManager.CheckPermission(form_name, CRUD.Read);     // Check MainController READ right
             }
-
 
             return ret;
 

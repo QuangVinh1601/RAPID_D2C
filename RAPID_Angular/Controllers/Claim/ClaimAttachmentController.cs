@@ -182,11 +182,17 @@ namespace RAPID_Angular.Controllers
 
                     using (var db = new RL2_Entities()) {
 
-
                         string srv_folder = db.Scr_SystemSetting.Where(c => c.Argument == "ServerAttFilePath").Select(c => c.ControlValue).FirstOrDefault();
 
                         // 2.1.3.0 (2021-7-8)
                         foreach (string file in upload_files) {
+
+                            // 2.2.0.0 (2021-10-8)
+                            // Validate File Name (Make sure not full path) and Extension
+                            if (System.IO.Path.IsPathRooted(file) || !ValidateUploadFileExtension(file, "ATT")) {
+                                throw new Exception(string.Format(Resource.msg_msg_UploadFile_Invalid_File, file));
+                            }
+
 
                             // Clone Record and upload related FileName
                             var rec = (Scr_ClaimAttachment)data.rec1.Clone();

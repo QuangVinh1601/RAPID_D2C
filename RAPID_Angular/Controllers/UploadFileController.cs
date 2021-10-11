@@ -15,6 +15,7 @@ using WFC_wcf_ClientLib;
 using System.Threading;
 using RAPID_Angular.Models;
 using System.Text.RegularExpressions;
+using RAPID_Angular.Resources;
 
 namespace RAPID_Angular.Controllers
 {
@@ -25,6 +26,7 @@ namespace RAPID_Angular.Controllers
         // 2.1.3.0 (2021-7-8)       Pen Test fix: File Path Traversal
         // 2.1.4.0 (2021-8-3)       Pen Test fix: Malicious File Upload
         // 2.1.4.0 (2021-8-9)       Pen Test Fix: ARBITRARY HOST HEADER ACCEPTED
+        // 2.2.0.0 (2021-9-30)      Add Customize_Post_CheckPermission()
         public async Task<HttpResponseMessage> Post()
         {
             string err = "";
@@ -83,7 +85,7 @@ namespace RAPID_Angular.Controllers
 
             // --------------------------------------------------------------------------------------------
             // Validate JWT
-            
+            string module = "";    // 2.2.0.0 (2021-10-8)
             try {
                 if (Request.Headers != null) {
                     bool perm = false;
@@ -93,7 +95,8 @@ namespace RAPID_Angular.Controllers
                         if (jwt_vr.payload != null) {
                             object value;
                             if(jwt_vr.payload.TryGetValue("controller", out value)) {
-                                switch (((string)value).ToLower()) {
+                                module = ((string)value).ToLower();
+                                switch (module) {
                                     case "policyattachment":
                                         perm = SessionManager.CheckPermission(Permission.Policy_Attachment, CRUD.Create);
                                         break;
@@ -113,12 +116,13 @@ namespace RAPID_Angular.Controllers
                                         perm = SessionManager.CheckPermission(Permission.DDProcess, CRUD.Update);
                                         break;
                                 }
+
+                                // 2.2.0.0 (2021-9-30)
+                                Customize_Post_CheckPermission(module, ref perm);
                             }
 
                             if (!perm) {
-#if DEBUG
                                 err = "No Access to upload.";
-#endif
                             }
 
                             //Debug.WriteLine(perm);
@@ -143,7 +147,8 @@ namespace RAPID_Angular.Controllers
             }
 
             // --------------------------------------------------------------------------------------------------------- 
-            string _localFileName = string.Empty;
+            string localFileName = string.Empty;
+            string fileName = string.Empty;
             bool isOK = true;
             string uploadPath = HttpContext.Current.Server.MapPath("~/Uploads");      // For Rapid2, there is only one folder "Uploads" for storing temparory uploaded files
 
@@ -160,8 +165,15 @@ namespace RAPID_Angular.Controllers
                 // Read the MIME multipart asynchronously 
                 await Request.Content.ReadAsMultipartAsync(multipartFormDataStreamProvider);
 
-                 _localFileName = multipartFormDataStreamProvider
+                 localFileName = multipartFormDataStreamProvider
                     .FileData.Select(multiPartData => multiPartData.LocalFileName).FirstOrDefault();
+                 fileName = FileUtilities.GetFileName(localFileName);            // 2.1.3.0 (2021-7-8)
+
+                // 2.2.0.0 (2021-10-8)  Validate Extension
+                if (!ValidateExtension(localFileName, module)) {
+                    throw new Exception(string.Format(Resource.msg_msg_UploadFile_Invalid_File, fileName));
+                }
+
             }
             catch (Exception ex) {
                   isOK = false;
@@ -171,7 +183,6 @@ namespace RAPID_Angular.Controllers
             }
 
             // Request Scan
-            string fileName = FileUtilities.GetFileName(_localFileName);            // 2.1.3.0 (2021-7-8)
             isOK = RequestVirusScan(uploadPath, fileName);                          // 2.1.4.0 (2021-8-6)
 
 
@@ -186,6 +197,10 @@ namespace RAPID_Angular.Controllers
             return this.Request.CreateResponse(HttpStatusCode.OK, result);
 
         }
+
+        // 2.2.0.0 (2021-9-30)
+        partial void Customize_Post_CheckPermission(string module, ref bool perm);
+
 
 
         // 2.1.4.0 (2021-8-4)   Request Virus Scan on related web server local path by Command line 
@@ -267,6 +282,41 @@ namespace RAPID_Angular.Controllers
             return ret;
 
         }
+        #endregion
+
+        // 2.2.0.0 (2021-10-8)
+        #region "ValidateExtension"
+        public bool ValidateExtension(string fileName, string module) 
+        {
+            bool ret = false;
+
+            switch (module) {
+                case "policyattachment":
+                    ret = RapidBaseController.ValidateUploadFileExtension(fileName, "ATT");
+                    break;
+                case "contactattachment":
+                    ret = RapidBaseController.ValidateUploadFileExtension(fileName, "ATT");
+                    break;
+                case "claimattachment":
+                    ret = RapidBaseController.ValidateUploadFileExtension(fileName, "ATT");
+                    break;
+                case "salesfileuploaduploadevents":
+                    ret = RapidBaseController.ValidateUploadFileExtension(fileName, "SFU");
+                    break;
+                case "importreconfile":
+                    ret = RapidBaseController.ValidateUploadFileExtension(fileName, "RECON");
+                    break;
+                case "ddprocess":
+                    ret = RapidBaseController.ValidateUploadFileExtension(fileName, "DDA");
+                    break;
+            }
+
+            Customize_ValidateExtension(fileName, module, ref ret);
+
+            return ret;
+        }
+
+        partial void Customize_ValidateExtension(string fileName, string module, ref bool ret);
         #endregion
     }
 }
