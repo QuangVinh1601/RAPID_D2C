@@ -16,6 +16,7 @@ using System.Threading;
 using RAPID_Angular.Models;
 using System.Text.RegularExpressions;
 using RAPID_Angular.Resources;
+using System.Text;
 
 namespace RAPID_Angular.Controllers
 {
@@ -152,12 +153,14 @@ namespace RAPID_Angular.Controllers
             bool isOK = true;
             string uploadPath = HttpContext.Current.Server.MapPath("~/Uploads");      // For Rapid2, there is only one folder "Uploads" for storing temparory uploaded files
 
+            
 
 
             if (!Request.Content.IsMimeMultipartContent("form-data")) {
                 return Request.CreateErrorResponse(HttpStatusCode.UnsupportedMediaType, "Unsupported media type");
             }
 
+            // 2.2.0.0 (2021-10-11)  For File Upload size is depending on <httpRuntime targetFramework="4.8" maxRequestLength="16384" enableVersionHeader="false" />
             try {
 
                 var multipartFormDataStreamProvider = new UploadMultipartFormProvider(uploadPath);
@@ -174,6 +177,8 @@ namespace RAPID_Angular.Controllers
                     throw new Exception(string.Format(Resource.msg_msg_UploadFile_Invalid_File, fileName));
                 }
 
+              
+
             }
             catch (Exception ex) {
                   isOK = false;
@@ -184,6 +189,26 @@ namespace RAPID_Angular.Controllers
 
             // Request Scan
             isOK = RequestVirusScan(uploadPath, fileName);                          // 2.1.4.0 (2021-8-6)
+
+            // Safe File After Virus Scanning and check whenever this is executable file.
+            if (isOK) {
+                try {
+                    // 2.2.0.0 (2021-10-11)  Is Execuatable
+                    string fullPath = FileUtilities.Combine(uploadPath, fileName);
+                    if (CheckIfFileIsExecutable(fullPath) && CheckIfFileIsBinary(fullPath)) {
+                        DeleteFile(fullPath);
+                        throw new RapidException(string.Format(Resource.msg_msg_UploadFile_IsExecutable, fileName));
+                    }
+
+                } catch(Exception ex) {
+                    isOK = false;
+                    return Request.CreateErrorResponse(
+                             HttpStatusCode.BadRequest,
+                             RapidBaseController.ParseException(ex, RapidBaseController.GetMethodName()));       // 2.2.0.0 (2021-9-17)
+
+                }
+
+            }
 
 
 
@@ -318,5 +343,74 @@ namespace RAPID_Angular.Controllers
 
         partial void Customize_ValidateExtension(string fileName, string module, ref bool ret);
         #endregion
+
+
+        #region "DeleteFile"
+        private void DeleteFile(string file) 
+        {
+            try {
+                FileUtilities.Delete(file);
+            }
+            catch {
+
+            }
+        }
+        #endregion
+
+
+        // 2.2.0.0 (2021-10-12)
+        #region "CheckIfFileIsExecutable"
+        private bool CheckIfFileIsExecutable(string file)
+        {
+            try {
+                var firstTwoBytes = new byte[2];
+
+                using (var fileStream = File.Open(file, FileMode.Open)) {
+                    fileStream.Read(firstTwoBytes, 0, 2);
+                }
+                return Encoding.UTF8.GetString(firstTwoBytes) == "MZ";
+            }
+            catch (Exception ex) {
+                //handle the exception your way
+            }
+            return false;
+        }
+        #endregion
+
+        // 2.2.0.0 (2021-10-12)
+        #region "CheckIfFileIsBinary"
+        private bool CheckIfFileIsBinary(string file, int requiredConsecutiveNul = 1)
+        {
+            const int charsToCheck = 8000;
+            const char nulChar = '\0';
+
+            int nulCount = 0;
+            try {
+                using (var streamReader = new StreamReader(file)) {
+                    for (var i = 0; i < charsToCheck; i++) {
+                        if (streamReader.EndOfStream)
+                            return false;
+
+                        if ((char)streamReader.Read() == nulChar) {
+                            nulCount++;
+
+                            if (nulCount >= requiredConsecutiveNul)
+                                return true;
+                        }
+                        else {
+                            nulCount = 0;
+                        }
+                    }
+                }
+            }
+            catch {
+
+            }
+
+
+            return false;
+        }
+        #endregion
+
     }
 }

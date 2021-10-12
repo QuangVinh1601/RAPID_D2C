@@ -16748,6 +16748,15 @@ namespace RAPID_Angular.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to &quot;{0}&quot; cannot be uploaded because it is detected as an Executable File..
+        /// </summary>
+        public static string msg_msg_UploadFile_IsExecutable {
+            get {
+                return ResourceManager.GetString("msg_msg_UploadFile_IsExecutable", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to The following file(s) are not allowed to upload:
         ///{0}.
         /// </summary>

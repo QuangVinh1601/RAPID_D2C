@@ -8820,4 +8820,8 @@ If you want to view PDF file, please logout RaPID from IE and open it by other M
     <value>Invalid Upload File "{0}".</value>
     <comment>2.2.0.0</comment>
   </data>
+  <data name="msg_msg_UploadFile_IsExecutable" xml:space="preserve">
+    <value>"{0}" cannot be uploaded because it is detected as an Executable File.</value>
+    <comment>2.2.0.0</comment>
+  </data>
 </root>
