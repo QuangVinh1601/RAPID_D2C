@@ -23,5 +23,6 @@ namespace RAPID_Angular.Models
         public int SysConfId { get; set; }
         public Nullable<System.DateTime> Updated { get; set; }
         public string UpdatedBy { get; set; }
+        public Nullable<bool> isMasking { get; set; }
     }
 }

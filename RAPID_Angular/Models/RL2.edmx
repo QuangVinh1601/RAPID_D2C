@@ -35,6 +35,7 @@ warning 6002: The table/view 'RAPID_D2C.dbo.PaymentExpressLog' does not have a p
           <Property Name="Created" Type="datetime" />
           <Property Name="UpdatedBy" Type="int" />
           <Property Name="Updated" Type="datetime" />
+          <Property Name="IsMasking" Type="bit" />
         </EntityType>
         <!--Errors Found During Generation:
 warning 6002: The table/view 'RAPID_D2C.dbo.QuickFind_Users' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
@@ -2295,6 +2296,7 @@ warning 6002: The table/view 'RAPID_D2C.dbo.r2_Scr_SystemSetting' does not have 
           <Property Name="ControlValue" Type="nvarchar" MaxLength="255" />
           <Property Name="Description" Type="ntext" />
           <Property Name="AllowEdit" Type="bit" />
+          <Property Name="isMasking" Type="bit" />
           <Property Name="Created" Type="datetime" />
           <Property Name="CreatedBy" Type="nvarchar" MaxLength="50" />
           <Property Name="Updated" Type="datetime" />
@@ -6087,6 +6089,7 @@ FROM [dbo].[r2_Scr_ScheduledTask] AS [r2_Scr_ScheduledTask]</DefiningQuery>
 [r2_Scr_SystemSetting].[ControlValue] AS [ControlValue], 
 [r2_Scr_SystemSetting].[Description] AS [Description], 
 [r2_Scr_SystemSetting].[AllowEdit] AS [AllowEdit], 
+[r2_Scr_SystemSetting].[isMasking] AS [isMasking], 
 [r2_Scr_SystemSetting].[Created] AS [Created], 
 [r2_Scr_SystemSetting].[CreatedBy] AS [CreatedBy], 
 [r2_Scr_SystemSetting].[Updated] AS [Updated], 
@@ -7680,7 +7683,8 @@ FROM [dbo].[r2_Scr_Users] AS [r2_Scr_Users]</DefiningQuery>
           <Property Name="Description" Type="String" Nullable="true" MaxLength="Max" Unicode="true" FixedLength="false" />
           <Property Name="SysConfId" Type="Int32" Nullable="false" />
           <Property Name="Updated" Type="DateTime" Nullable="true" Precision="3" />
-          <Property Name="UpdatedBy" Type="String" Nullable="true" MaxLength="50" Unicode="true" FixedLength="false" /></EntityType>
+          <Property Name="UpdatedBy" Type="String" Nullable="true" MaxLength="50" Unicode="true" FixedLength="false" />
+          <Property Name="isMasking" Type="Boolean" /></EntityType>
         <EntityType Name="Scr_PolicyTakafulAllocation">
           <Key>
             <PropertyRef Name="TakafulAllocationId" /></Key>
@@ -10949,6 +10953,7 @@ FROM [dbo].[r2_Scr_Users] AS [r2_Scr_Users]</DefiningQuery>
           <EntitySetMapping Name="Scr_SystemSetting">
             <EntityTypeMapping TypeName="IsTypeOf(RL2Model.Scr_SystemSetting)">
               <MappingFragment StoreEntitySet="r2_Scr_SystemSetting">
+                <ScalarProperty Name="isMasking" ColumnName="isMasking" />
                 <ScalarProperty Name="UpdatedBy" ColumnName="UpdatedBy" />
                 <ScalarProperty Name="Updated" ColumnName="Updated" />
                 <ScalarProperty Name="SysConfId" ColumnName="SysConfId" />

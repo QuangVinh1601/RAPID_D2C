@@ -12,6 +12,7 @@ using System.Security.Authentication;
 using System.Data.Entity.Core.Objects;
 using System.Web.Configuration;
 using System.Web.Security;
+using RAPID_Angular.Resources;
 
 namespace RAPID_Angular.Helper
 {
@@ -64,10 +65,12 @@ namespace RAPID_Angular.Helper
             }
 
 
-            // 2.2.0.0 (2021-10-11)
+            // 2.2.0.0 (2021-10-16)
             // Check Session Id 
             string session_id = GetSessionId(filterContext.HttpContext.Request);
             if (string.IsNullOrEmpty(session_id)) {
+                LogFile.WriteSearchQuery(null, null, Resource.str_Invalid_ASPNET_SessionId, 
+                                         string.Format(Resource.str_PermissionAttribute_Null_SessionId, GetProcDesc_V2()));
                 filterContext.HttpContext.Response.StatusCode = 400;
                 filterContext.Result = new HttpStatusCodeResult(HttpStatusCode.BadRequest);
                 return;
@@ -75,7 +78,9 @@ namespace RAPID_Angular.Helper
                 // If Existing SessionId, check whenever is LogOut 
                 if (MvcApplication.checkSameUserLogin) {
                     var users = MvcApplication.concurrentUsers.GetActiveUsers();
-                    if(users.Any(c => c.SessionId == session_id && c.IsLogOut)) {
+                    if(!users.Any(c => c.SessionId == session_id && !c.IsLogOut)) {
+                        LogFile.WriteSearchQuery(null, null, Resource.str_Invalid_ASPNET_SessionId,
+                                                string.Format(Resource.str_PermissionAttribute_Logout_SessionId, session_id, GetProcDesc_V2()));
                         filterContext.HttpContext.Response.StatusCode = 400;
                         filterContext.Result = new HttpStatusCodeResult(HttpStatusCode.BadRequest);
                         return;
@@ -83,37 +88,40 @@ namespace RAPID_Angular.Helper
                 }
             }
 
-            // 2.2.0.0 (2021-10-11)
-            // Check FormsAuthentication Ticket
-            var authCookie = GetFormAuthCookie(filterContext.HttpContext.Request);
-            if(authCookie == null) {
-                filterContext.HttpContext.Response.StatusCode = 400;
-                filterContext.Result = new HttpStatusCodeResult(HttpStatusCode.BadRequest);
-                return;
-            } else {
-                bool isValidTicket = true;
-                FormsAuthenticationTicket ticket = null; 
-                try {
-                    ticket = FormsAuthentication.Decrypt(authCookie.Value);
-                } catch(Exception ex) {
-                    isValidTicket = false;
-                }
+            //// 2.2.0.0 (2021-10-16)  Not Check FormAuthenication Ticket due to some technical issue
+            //// 2.2.0.0 (2021-10-11)
+            //// Check FormsAuthentication Ticket
+            //var authCookie = GetFormAuthCookie(filterContext.HttpContext.Request);
+            //if (authCookie == null) {
+            //    filterContext.HttpContext.Response.StatusCode = 400;
+            //    filterContext.Result = new HttpStatusCodeResult(HttpStatusCode.BadRequest);
+            //    return;
+            //}
+            //else {
+            //    bool isValidTicket = true;
+            //    FormsAuthenticationTicket ticket = null;
+            //    try {
+            //        ticket = FormsAuthentication.Decrypt(authCookie.Value);
+            //    }
+            //    catch (Exception ex) {
+            //        isValidTicket = false;
+            //    }
 
-                // If Expired...
-                isValidTicket = !ticket.Expired;
-                
-                // Check username whenever logout
-                if (MvcApplication.checkSameUserLogin && isValidTicket) {
-                    var users = MvcApplication.concurrentUsers.GetActiveUsers();
-                    isValidTicket = !users.Any(c => c.UserName == ticket.Name  && c.IsLogOut);
-                }
+            //    // If Expired...
+            //    isValidTicket = !ticket.Expired;
 
-                if (!isValidTicket) {
-                    filterContext.HttpContext.Response.StatusCode = 400;
-                    filterContext.Result = new HttpStatusCodeResult(HttpStatusCode.BadRequest);
-                    return;
-                }
-            }
+            //    // Check username whenever logout
+            //    if (MvcApplication.checkSameUserLogin && isValidTicket) {
+            //        var users = MvcApplication.concurrentUsers.GetActiveUsers();
+            //        isValidTicket = users.Any(c => c.UserName == ticket.Name && !c.IsLogOut);
+            //    }
+
+            //    if (!isValidTicket) {
+            //        filterContext.HttpContext.Response.StatusCode = 400;
+            //        filterContext.Result = new HttpStatusCodeResult(HttpStatusCode.BadRequest);
+            //        return;
+            //    }
+            //}
 
 
 
@@ -175,6 +183,22 @@ namespace RAPID_Angular.Helper
             }
 
         }
+
+        // 2.2.0.0 (2021-10-15)
+        private string GetProcDesc_V2() 
+        {
+            var info = Authentication.GetRapidVersion();
+            return string.Format(Resource.str_CommenceSession_ProcDesc_V2,
+                                                                    "",
+                                                                    string.IsNullOrEmpty(info.ip_address) ? "" : info.ip_address,
+                                                                    string.IsNullOrEmpty(info.browser_name) ? "" : info.browser_name,
+                                                                    string.IsNullOrEmpty(info.browser_ver) ? "" : info.browser_ver,
+                                                                    string.IsNullOrEmpty(info.os_name) ? "" : info.os_name,
+                                                                    string.IsNullOrEmpty(info.rapid_ver) ? "" : info.rapid_ver,
+                                                                    string.IsNullOrEmpty(info.device_name) ? "" : info.device_name);
+
+        }
+
 
         // 2.2.0.0 (2021-10-11)
         private HttpCookie GetFormAuthCookie(HttpRequestBase request) 

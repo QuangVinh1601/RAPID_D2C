@@ -21537,6 +21537,15 @@ namespace RAPID_Angular.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Invalid ASP.NET SessionId.
+        /// </summary>
+        public static string str_Invalid_ASPNET_SessionId {
+            get {
+                return ResourceManager.GetString("str_Invalid_ASPNET_SessionId", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Email Address is either blank or invalid format..
         /// </summary>
         public static string str_invalid_email_address {
@@ -21767,6 +21776,24 @@ namespace RAPID_Angular.Resources {
         public static string str_PendingFor {
             get {
                 return ResourceManager.GetString("str_PendingFor", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to PermissionAttribute: Logout Session Id &quot;{0}&quot; detected; ({1}).
+        /// </summary>
+        public static string str_PermissionAttribute_Logout_SessionId {
+            get {
+                return ResourceManager.GetString("str_PermissionAttribute_Logout_SessionId", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to PermissionAttribute: Null Session Id detected; ({0}).
+        /// </summary>
+        public static string str_PermissionAttribute_Null_SessionId {
+            get {
+                return ResourceManager.GetString("str_PermissionAttribute_Null_SessionId", resourceCulture);
             }
         }
         

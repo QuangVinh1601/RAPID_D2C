@@ -764,7 +764,8 @@ namespace RAPID_Angular.Helper
         #endregion
 
         // For Rapid 2.0, add optional input parameter bAltProvider
-        //   2.1.4.0 (2021-6-7)   Check Concurrent Users
+        //   2.1.4.0 (2021-6-7)      Check Concurrent Users
+        //   2.2.0.0 (2021-10-21)    Bug fix: check Concurrent Users
         #region "UserLogin"
         public static LoginResultModel UserLogin(HttpRequestBase request, string username, string password, bool? bAltProvider = null) 
         {
@@ -811,10 +812,10 @@ namespace RAPID_Angular.Helper
                                 button1 = Resource.btn_OK
                             };
                         } else {
-                            // Add user into concurrentUsers
-                            var sessionSection = (SessionStateSection)WebConfigurationManager.GetSection("system.web/sessionState");
-                            string aspnet_sessionid = request.Cookies[sessionSection.CookieName].Value;         // Copy Request.Cookies
-                            MvcApplication.concurrentUsers.AddOrUpdate(aspnet_sessionid, username.ToLower().Trim());
+                            //// Add user into concurrentUsers
+                            //var sessionSection = (SessionStateSection)WebConfigurationManager.GetSection("system.web/sessionState");
+                            //string aspnet_sessionid = request.Cookies[sessionSection.CookieName].Value;         // Copy Request.Cookies
+                            //MvcApplication.concurrentUsers.AddOrUpdate(aspnet_sessionid, username.ToLower().Trim());
                         }
                     }
                 }
@@ -840,7 +841,18 @@ namespace RAPID_Angular.Helper
                 // Login Succeed , Set Auth Cookie
                 if (result.isOK) {
                     FormsAuthentication.SetAuthCookie(username, false);
+
+                    // 2.2.0.0 (2021-10-21)   Bug fix
+                    if (MvcApplication.checkSameUserLogin) {
+                        // Add user into concurrentUsers
+                        var sessionSection = (SessionStateSection)WebConfigurationManager.GetSection("system.web/sessionState");
+                        string aspnet_sessionid = request.Cookies[sessionSection.CookieName].Value;         // Copy Request.Cookies
+                        MvcApplication.concurrentUsers.AddOrUpdate(aspnet_sessionid, username.ToLower().Trim());
+                    }
                 }
+
+
+
 
             } catch (Exception ex) {
                 Debug.WriteLine("UserLogin : " + ex.Message);                // 1.3.3.246 (2015-7-31)

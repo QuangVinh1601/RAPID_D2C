@@ -42,10 +42,36 @@ app.controller('appCtrlSystemSetting', ['$filter', '$controller', '$rootScope', 
 
         // -----------------------------------------------------------------------------------------------------
         // DataGrid ItemFormatter
+        // 2.2.0.0 (2021-10-16)     Masking ControlValue
         $scope.dgItemFormatter = function (panel, r, c, cell) {
             if (panel.cellType == wijmo.grid.CellType.Cell) {
                 var col = panel.columns[c];
                 if (col._binding._path == 'ControlValue') {
+
+                    var row = panel.rows[r];
+                    if (row) {
+                        var data = row._data;
+                        if (data) {
+                            if (typeof data.isMasking != "undefined") {
+                              
+                                if (data.isMasking && cell.innerHTML) {
+                                    if (!cell.innerHTML.match("<.*input.*type.*text.+?>")) {        // mask text if this not is input type=text
+                                        var len = data.ControlValue.length;
+                                        if (len > 0) {
+                                            var mask_str = "";
+                                            for (var i = 0; i < len; ++i) {
+                                                mask_str += "*";
+                                            }
+                                            cell.innerHTML = mask_str;
+                                            $compile(cell)($scope);
+                                        }
+                                    }
+                                   
+                                }
+                            }
+                        }
+                    }
+
                     $(cell).addClass("grid-col-edit");
                 } 
             } else if (panel.cellType == wijmo.grid.CellType.ColumnHeader) {            // Handler Later

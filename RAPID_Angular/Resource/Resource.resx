@@ -8824,4 +8824,16 @@ If you want to view PDF file, please logout RaPID from IE and open it by other M
     <value>"{0}" cannot be uploaded because it is detected as an Executable File.</value>
     <comment>2.2.0.0</comment>
   </data>
+  <data name="str_Invalid_ASPNET_SessionId" xml:space="preserve">
+    <value>Invalid ASP.NET SessionId</value>
+    <comment>2.2.0.0 (2021-10-15)</comment>
+  </data>
+  <data name="str_PermissionAttribute_Logout_SessionId" xml:space="preserve">
+    <value>PermissionAttribute: Logout Session Id "{0}" detected; ({1})</value>
+    <comment>2.2.0.0 (2021-10-15)</comment>
+  </data>
+  <data name="str_PermissionAttribute_Null_SessionId" xml:space="preserve">
+    <value>PermissionAttribute: Null Session Id detected; ({0})</value>
+    <comment>2.2.0.0 (2021-10-15)</comment>
+  </data>
 </root>
