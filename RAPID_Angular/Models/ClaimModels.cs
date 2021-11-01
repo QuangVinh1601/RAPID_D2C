@@ -27,6 +27,7 @@ namespace RAPID_Angular.Models
     #endregion
 
     // 2.0.12.0 (2020-1-8)      Add has_subtype
+    // 2.1.3.0  (2021-10-29)    Add incident_date and claimbenefit
     #region "ClaimNatureBenefit"
     public partial class ClaimNatureBenefit
     {
@@ -40,6 +41,8 @@ namespace RAPID_Angular.Models
         public string claim_desc { get; set; }
         public bool? allow_furthercase { get; set; }
         public bool? has_subtype { get; set; }
+        public DateTime? incident_date { get; set; }
+        public string claimbenefit { get; set; }
     }
     #endregion
 

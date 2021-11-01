@@ -269,6 +269,7 @@ namespace RAPID_Angular.Controllers
                                                            claim_desc = z.Key.ClaimDesc,
                                                            allow_furthercase = z.Key.AllowFurtherClaim,
                                                            has_subtype = z.Key.HasSubType,
+                                                           claimbenefit = z.Key.ClaimBenefit,                   // 2.1.3.0 (2021-10-29)
                                                            value = FormatClaimDesc(z.Key.ClaimNature, z.Key.ClaimBenefit, z.Key.ClaimDesc)
 
                                                        })
@@ -300,7 +301,7 @@ namespace RAPID_Angular.Controllers
 
                     lov_clm_insured = lov_clm_insured,
                     lov_clm_claimant = lov_clm_claimant,
-                    lov_clm_claimnaturebenefit = lov_clm_claimnaturebenefit
+                    lov_clm_claimnaturebenefit = lov_clm_claimnaturebenefit.OrderBy(c => c.value)           // 2.1.3.0 (2021-10-29)
                 };
                 return new ContentResult { Content = JsonSerialization(result), ContentType = "application/json" };
 

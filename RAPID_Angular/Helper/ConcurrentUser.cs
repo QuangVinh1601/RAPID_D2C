@@ -27,12 +27,13 @@ namespace RAPID_Angular.Helper
             return result;
         }
 
+        // 2.2.0.0 (2021-11-1)    Bugfix
         private void CleanCache()
         {
             lastCleanedAt = DateTime.Now;
             var cutoffTime = DateTime.Now - TimeSpan.FromMinutes(ActivePeriodInMinutes);
             lock (padlock) {
-                var sessionIds = cache.Where(c => c.Value.LastActive < cutoffTime).Select(au => au.Key).ToList();
+                var sessionIds = cache.Where(c => c.Value.LastActive < cutoffTime && c.Value.IsLogOut).Select(au => au.Key).ToList();
                 foreach (var sessionId in sessionIds) {
                     cache.Remove(sessionId);
                 }
@@ -42,7 +43,7 @@ namespace RAPID_Angular.Helper
         public void Remove(string session_id)
         {
             lock (padlock) {
-              //  Debug.WriteLine("++++Remove: {0}; {1}" , session_id, DateTime.Now);
+                Debug.WriteLine("++++Remove: {0}; {1}" , session_id, DateTime.Now);
                 var users = cache.Where(c => c.Value.SessionId == session_id).Select(au => au.Value).ToList();
                 foreach(var user in users) {
                     user.IsLogOut = true;
@@ -55,7 +56,7 @@ namespace RAPID_Angular.Helper
         {
             lock (padlock) {
                 DateTime t = DateTime.Now;
-           //     Debug.WriteLine("++++AddOrUpdate: {0}; {1}" , session_id, t);
+                Debug.WriteLine("++++AddOrUpdate: {0}; {1}" , session_id, t);
                 cache[session_id] = new ConcurrentUser {
                     SessionId = session_id,
                     UserName = user_name,

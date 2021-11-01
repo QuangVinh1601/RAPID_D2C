@@ -529,6 +529,7 @@
 
         // -----------------------------------------------------------------------------------------------------------------------
         // Claim Nature/Claim Benefit Changed
+        // 2.1.3.0 (2021-10-29)   Add IncidentDate
         $scope.onClaimNatureBenefitChanged = function () {
 
 
@@ -552,6 +553,14 @@
 
                     // Has SubType
                     $scope.claim.hasSubType = rec.has_subtype;          // 2.0.12.0 (2020-1-8)
+
+                    // 2.1.3.0 (2021-10-29)
+                    // Incident Date
+                    if (rec) {
+                        if (typeof rec.incident_date !== 'undefined') {
+                            rec.incident_date = $scope.SubSelected.IncidentDate;
+                        }
+                    }
 
                     $http({
                         url: "PolicyClaim/GetBenefitCode",
