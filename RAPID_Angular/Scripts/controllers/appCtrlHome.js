@@ -48,9 +48,11 @@ app.controller('appCtrlHome', ['$scope', '$http', '$interval',  function ($scope
         $scope.tokenHeader = headers;
     }
 
+    // 2.2.1.0 (2021-11-4)
     $scope.Selected = {
         LoginName: null,
-        Password: null
+        Password: null,
+        AltProvider: false      
     };
 
     $scope.InValid = false;
@@ -67,10 +69,15 @@ app.controller('appCtrlHome', ['$scope', '$http', '$interval',  function ($scope
 
     // 2.1.3.0 (2021-6-25)
     // 2.1.3.0 (2021-6-30)
+    // 2.2.1.0 (2021-11-4)    Bugfix ?provider=alt
     $scope.submitLogin = function () {
 
         if (!$scope.isNullOrWhitespace($scope.Selected.LoginName) &&
             !$scope.isNullOrWhitespace($scope.Selected.Password)) {
+
+            var query_string = window.location.search;
+            $scope.Selected.AltProvider = (query_string.toLowerCase().indexOf('provider=alt') > -1);
+
             var par = "";
             var p1 = document.querySelector("input[name=__Rapid_Par1]");
             var p2 = document.querySelector("input[name=__Rapid_Par2]");

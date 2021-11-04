@@ -213,11 +213,12 @@ namespace RAPID_Angular.Models
         public int? id { get; set; } = null;
     }
 
+    // 2.2.1.0 (2021-11-4)     BugFix AltProvider
     public class LoginModel
     {
         public string LoginName { get; set; }
         public string Password { get; set; }
-
+        public bool AltProvider { get; set; } = false;
     }
 
     // 2.1.3.0 (2021-6-25)

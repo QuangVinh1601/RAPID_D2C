@@ -148,6 +148,7 @@ namespace RAPID_Angular.Controllers
         // 2.1.3.0 (2021-6-2)   Check Concurrent Users
         // 2.1.3.0 (2021-6-25)
         // 2.1.5.0 (2021-9-1)   Check referer
+        // 2.2.1.0 (2021-11-4)  BugFix  AltProvider
         // POST: Login
         #region "POST: Login"
         [HttpPost]
@@ -164,20 +165,20 @@ namespace RAPID_Angular.Controllers
                 
                 if (login != null) {
                     // Before Login, it has to check parameter url ?provider=alt
-                    bool bAltProvider = Authentication.GetAltProviderMembership();
+                   // bool bAltProvider = Authentication.GetAltProviderMembership();
 
                     // Check UrlReferrer must from Rapid itself.
                     var uri = Request.UrlReferrer;
                     if (!string.IsNullOrEmpty(uri.Host) && IPAddressHelper.CheckIPAddress(uri.Host)) {
                         // Return Result
-                        result = Authentication.UserLogin(HttpContext.Request, login.LoginName, login.Password, bAltProvider);       // 2.1.5.0 (2021-9-14)
+                        result = Authentication.UserLogin(HttpContext.Request, login.LoginName, login.Password, login.AltProvider);       // 2.2.1.0 (2021-11-4)
                         if (result.isOK) {
 
                             // -------------------------------------------------------------------
                             // Init User Information, for example: User EditForm Permission, UserProfiles....
                             // Handle Exception later.
                             try {
-                                SessionManager.InitUserSession(login.LoginName, bAltProvider);
+                                SessionManager.InitUserSession(login.LoginName, login.AltProvider);     // 2.2.1.0 (2021-11-4)
                             }
                             catch (Exception ex) {
                                 Authentication.UserLogout();            // login out
