@@ -230,10 +230,23 @@ namespace RAPID_Angular
             response.Headers.Remove("X-AspNetMvc-Version");
         }
 
+        // 2.2.1.0 (2021-11-9)      AppScan Fix:  Hidden Directory Detected ..home/
         private void RedirectLoginUrl_AddToken(HttpRequest request, HttpResponse response)
         {
             string redirectUrl = response.RedirectLocation;
             if (!string.IsNullOrEmpty(redirectUrl)) {
+
+                // 2.2.1.0 (2021-11-9)      AppScan Fix:  Hidden Directory Detected ..home/
+                if (!string.IsNullOrEmpty(request.AppRelativeCurrentExecutionFilePath)) {
+                    if (request.AppRelativeCurrentExecutionFilePath.ToLower().EndsWith("/home/")) {
+                        response.RedirectLocation = null;
+                        response.StatusCode = 404;
+                        response.ClearContent();
+                        return;
+                    }
+                }
+
+
                 if (redirectUrl.ToLower().Contains("/account/login")) {
                     var sessionSection = (SessionStateSection)WebConfigurationManager.GetSection("system.web/sessionState");
                     if (sessionSection != null) {

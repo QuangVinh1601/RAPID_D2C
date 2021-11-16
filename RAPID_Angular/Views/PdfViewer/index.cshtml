@@ -1,4 +1,6 @@
 ﻿<!DOCTYPE html>
+
+@using RAPID_Angular.Helper
 @if (ViewBag.PrintButtonDisable == "1") {
     <style type="text/css">
         @@media print {
@@ -25,10 +27,19 @@
 
 
 
-    @Scripts.Render("~/Scripts/aes")
+    @*2.2.1.0 (2021-10-20) AppScan Fix*@
+    @if (@RapidHelper.IsDebug()) {
+        @Scripts.Render("~/Scripts/aes.js")
+    }
+    else {
+        <script src="~/scripts/aes.js"></script>
+    }
 
-    <script src="~/Scripts/pdfviewer/build/pdf.js?v=@ViewBag.Version"></script>
-    <script src="~/Scripts/pdfviewer/viewer.min.js?v=@ViewBag.Version"></script>
+    <script src="~/Scripts/pdfviewer/build/pdf.js"></script>
+    <script src="~/Scripts/pdfviewer/viewer.min.js"></script>
+
+    @*<script src="~/Scripts/pdfviewer/build/pdf.js?v=@ViewBag.Version"></script>
+        <script src="~/Scripts/pdfviewer/viewer.min.js?v=@ViewBag.Version"></script>*@
     @*@Scripts.Render("~/Scripts/pdfviewer")*@
 
 
@@ -66,7 +77,7 @@
                 </div>
             </div>
             <div id="sidebarResizer" class="hidden"></div>
-        </div>   @*sidebarContainer*@ 
+        </div>   @*sidebarContainer*@
         <div id="mainContainer">
             <div class="findbar hidden doorHanger" id="findbar">
                 <div id="findbarInputContainer">
@@ -95,21 +106,21 @@
                 <div id="findbarMessageContainer">
                     <span id="findMsg" class="toolbarLabel"></span>
                 </div>
-            </div>   @*findbar*@ 
+            </div>   @*findbar*@
             <div id="secondaryToolbar" class="secondaryToolbar hidden doorHangerRight">
                 <div id="secondaryToolbarButtonContainer">
                     <button id="secondaryPresentationMode" class="secondaryToolbarButton presentationMode visibleLargeView" title="Switch to Presentation Mode" tabindex="51" data-l10n-id="presentation_mode">
                         <span data-l10n-id="presentation_mode_label">Presentation Mode</span>
                     </button>
-                    @*Show/Hide Open File button*@ 
-                    <button id="secondaryOpenFile" class="secondaryToolbarButton openFile visibleLargeView" title="Open File" tabindex="52" data-l10n-id="open_file" @ViewBag.OpenButtonHidden >
+                    @*Show/Hide Open File button*@
+                    <button id="secondaryOpenFile" class="secondaryToolbarButton openFile visibleLargeView" title="Open File" tabindex="52" data-l10n-id="open_file" @ViewBag.OpenButtonHidden>
                         <span data-l10n-id="open_file_label">Open</span>
                     </button>
-                    @*Show/Hide Print button*@ 
+                    @*Show/Hide Print button*@
                     <button id="secondaryPrint" class="secondaryToolbarButton print visibleMediumView" title="Print" tabindex="53" data-l10n-id="print" @ViewBag.PrintButtonHidden>
                         <span data-l10n-id="print_label">Print</span>
                     </button>
-                    @*Show/Hide Download button*@ 
+                    @*Show/Hide Download button*@
                     <button id="secondaryDownload" class="secondaryToolbarButton download visibleMediumView" title="Download" tabindex="54" data-l10n-id="download" @ViewBag.DownloadButtonHidden>
                         <span data-l10n-id="download_label">Download</span>
                     </button>
@@ -162,7 +173,7 @@
                         <span data-l10n-id="document_properties_label">Document Properties…</span>
                     </button>
                 </div>
-            </div>   @*secondaryToolbar*@ 
+            </div>   @*secondaryToolbar*@
             <div class="toolbar">
                 <div id="toolbarContainer">
                     <div id="toolbarViewer">
@@ -190,15 +201,15 @@
                             <button id="presentationMode" class="toolbarButton presentationMode hiddenLargeView" title="Switch to Presentation Mode" tabindex="31" data-l10n-id="presentation_mode">
                                 <span data-l10n-id="presentation_mode_label">Presentation Mode</span>
                             </button>
-                             @*Show/Hide Open File Button*@ 
+                            @*Show/Hide Open File Button*@
                             <button id="openFile" class="toolbarButton openFile hiddenLargeView" title="Open File" tabindex="32" data-l10n-id="open_file" @ViewBag.OpenButtonHidden>
                                 <span data-l10n-id="open_file_label">Open</span>
                             </button>
-                             @*Show/Hide Print Button*@ 
+                            @*Show/Hide Print Button*@
                             <button id="print" class="toolbarButton print hiddenMediumView" title="Print" tabindex="33" data-l10n-id="print" @ViewBag.PrintButtonHidden>
                                 <span data-l10n-id="print_label">Print</span>
                             </button>
-                             @*Show/Hide Download Button*@ 
+                            @*Show/Hide Download Button*@
                             <button id="download" class="toolbarButton download hiddenMediumView" title="Download" tabindex="34" data-l10n-id="download" @ViewBag.DownloadButtonHidden>
                                 <span data-l10n-id="download_label">Download</span>
                             </button>
@@ -278,7 +289,7 @@
                 <div class="clearBoth"></div>
                 <textarea id="errorMoreInfo" hidden='true' readonly="readonly"></textarea>
             </div>
-        </div>  @*mainContainer*@ 
+        </div>  @*mainContainer*@
         <div id="overlayContainer" class="hidden">
             <div id="passwordOverlay" class="container hidden">
                 <div class="dialog">
@@ -360,8 +371,8 @@
                     </div>
                 </div>
             </div>
-        </div>   @*overlayContainer*@ 
-    </div>  @*outerContainer*@ 
+        </div>   @*overlayContainer*@
+    </div>  @*outerContainer*@
     <div id="printContainer"></div>
 </body>
 </html>

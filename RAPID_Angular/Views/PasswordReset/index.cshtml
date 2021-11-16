@@ -163,8 +163,16 @@
         <p class="login-information">{{reset.loginInfo}}</p>
     </div>
 
-    @Scripts.Render("~/Scripts/aes")
-    @Scripts.Render("~/Scripts/angularjs_passwordreset")
+    @*2.2.1.0 (2021-10-20) AppScan Fix*@
+    @if (@RapidHelper.IsDebug()) {
+        @Scripts.Render("~/Scripts/aes.js")
+        @Scripts.Render("~/Scripts/angularjs_passwordreset.js")
+    }
+    else {
+        <script src="~/scripts/aes.js"></script>
+        <script src="~/scripts/angularjs_passwordreset.js"></script>
+    }
+
 
     @Html.Hidden("__Rapid_Par1", (object)ViewBag.Parameter1)
     @Html.Hidden("__Rapid_Par2", (object)ViewBag.Parameter2)

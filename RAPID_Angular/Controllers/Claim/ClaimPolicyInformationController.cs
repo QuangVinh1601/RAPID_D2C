@@ -16,8 +16,9 @@ using System.Net;
 namespace RAPID_Angular.Controllers
 {
 
+    // 2.2.0.0 (2021-11-11)  Change public partial class
     [Permission(form_name = Permission.Claim, form_name2 = Permission.Claim_Assessment)]
-    public class ClaimPolicyInformationController : RapidBaseController
+    public partial class ClaimPolicyInformationController : RapidBaseController
     {
         // 2.1.5.0 (2021-8-25)  Fix Pen Test: APPLICATION ERROR
         #region "GetData"

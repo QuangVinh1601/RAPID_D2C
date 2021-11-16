@@ -1,4 +1,6 @@
-﻿@{
+﻿@using RAPID_Angular.Resources
+@using RAPID_Angular.Helper
+@{
     Layout = "~/Views/Shared/__Layout.cshtml";
 }
 
@@ -7,8 +9,8 @@
         outline-style: dashed;
         outline-width: 1px;
         outline-offset: 1px;
-        outline-color: rgb(96,96,96); 
-   }
+        outline-color: rgb(96,96,96);
+    }
 </style>
 <script type="text/ng-template" id="tooltip_goto_appco_rec_id.html">
     <div style="text-align:left">
@@ -18,7 +20,7 @@
     </div>
 </script>
 
-<div ng-app="app" ng-controller="appCtrlChangeRequest" >
+<div ng-app="app" ng-controller="appCtrlChangeRequest">
     <div style="font-size:12px" ng-keydown="keyDownChangeRequest($event)">
 
         @Html.Partial("partial_maingrid")
@@ -34,10 +36,13 @@
                 </nav-pane>
             </div>
         </div>
-
-        @*app scripts and styles*@
-        @Scripts.Render("~/Scripts/angularjs_changerequest")
-        @*<script src=@Url.Content("~/Scripts/controllers/Customize/D2C/ChangeRequest/appCtrlChangeRequest.js")></script>*@
+        @*2.2.1.0 (2021-10-20) AppScan Fix*@
+        @if (@RapidHelper.IsDebug()) {
+            @Scripts.Render("~/Scripts/angularjs_changerequest.js")
+        }
+        else {
+            <script src="~/scripts/angularjs_changerequest.js"></script>
+        }
 
     </div>
 

@@ -24,7 +24,7 @@
         padding-left: 15px;
     }
 </style>
-<!-- tooltip template for uib-tooltip -->
+ @*tooltip template for uib-tooltip*@ 
 <script type="text/ng-template" id="tooltip_schtask_refresh.html">
     <div style="text-align:left;">
         @Resource.tooltip_ClickToRefresh
@@ -32,11 +32,11 @@
 </script>
 <div ng-app="app" ng-controller="appCtrlScheduledTaskLog">
     <br />
- 
+
 
     <div class="row" style="font-size:14px;">
         <div class="col-sm-9">
-            <a class="scheduled-task-link" 
+            <a class="scheduled-task-link"
                uib-tooltip-template="'tooltip_schtask_refresh.html'"
                tooltip-trigger="focus"
                tooltip-placement="right"
@@ -46,11 +46,11 @@
         </div>
 
         <div class="col-sm-3">
-           
+
         </div>
     </div>
 
-    <!-- MainGrid -->
+    @*MainGrid*@
     <grid-wrapper time-zone="@ValueFormat.TimeZone"
                   items="cvPaging"
                   ctrl-name="mainGrid"
@@ -62,8 +62,13 @@
                   resized-column="resizedColumn(s,e)">
     </grid-wrapper>
 
+    @*2.2.1.0 (2021-10-20) AppScan Fix*@
+    @if (@RapidHelper.IsDebug()) {
+        @Scripts.Render("~/Scripts/angularjs_scheduledtasklog.js")
+    }
+    else {
+        <script src="~/scripts/angularjs_scheduledtasklog.js"></script>
+    }
 
 
-    <!-- app scripts and styles -->
-    @Scripts.Render("~/Scripts/angularjs_scheduledtasklog")
 </div>

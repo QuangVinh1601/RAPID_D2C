@@ -1,4 +1,6 @@
 ﻿@using RAPID_Angular.Resources
+@using RAPID_Angular.Helper
+@using RAPID_Angular.Models
 @{
     ViewBag.Title = "test";
     Layout = "~/Views/Shared/__Layout.cshtml";
@@ -14,13 +16,13 @@
 </script>
 <style>
 
-        /* Move CSS to rapid.css */
+    /* Move CSS to rapid.css */
 
-  
+
 </style>
 
 <div ng-app="app" ng-controller="appCtrlContact_D2C">
-    <div style="font-size:12px" >
+    <div style="font-size:12px">
 
         @Html.Partial("partial_maingrid")
         @*<hr />*@
@@ -40,10 +42,15 @@
 
 
 
+        @*app scripts and styles*@
+        @*2.2.1.0 (2021-10-20) AppScan Fix*@
+        @if (@RapidHelper.IsDebug()) {
+            @Scripts.Render("~/Scripts/angularjs_contact.js")
 
-        <!-- app scripts and styles -->
-        @Scripts.Render("~/Scripts/angularjs_contact")
-
+        }
+        else {
+            <script src="~/scripts/angularjs_contact.js"></script>
+        }
 
     </div>
 

@@ -8,21 +8,26 @@
     <br />
     <br />
     <div class="row" id="processtype_and_status">
-        <!-- Process Type Panel -->
+        @*Process Type Panel*@
         <div class="col-sm-6 task-panel-left" style="padding-left:0px;padding-right:5px;">
             @Html.Partial("partial_task_select")
         </div>
-        <!-- Status Panel-->
+        @*Status Panel*@
         <div class="col-sm-6 task-panel-right">
             @Html.Partial("../Shared/__partial_task_status")
         </div>
     </div>
-    <!-- Event Log -->
+    @*Event Log*@
     <div class="row">
         @Html.Partial("../Shared/__partial_task_event")
     </div>
 
-   
-    <!-- app scripts and styles -->
-    @Scripts.Render("~/Scripts/angularjs_importreconfile")
+    @*2.2.1.0 (2021-10-20) AppScan Fix*@
+    @if (@RapidHelper.IsDebug()) {
+        @Scripts.Render("~/Scripts/angularjs_importreconfile.js")
+    }
+    else {
+        <script src="~/scripts/angularjs_importreconfile.js"></script>
+    }
+
 </div>

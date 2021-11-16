@@ -121,7 +121,6 @@ namespace RAPID_Angular.Models
         public virtual DbSet<LOV_District> LOV_District { get; set; }
         public virtual DbSet<LOV_ZipCode> LOV_ZipCode { get; set; }
         public virtual DbSet<LOV_PolicyStatus_CCValidate> LOV_PolicyStatus_CCValidate { get; set; }
-        public virtual DbSet<LOV_ADUserName> LOV_ADUserName { get; set; }
         public virtual DbSet<LOV_ClaimCondition> LOV_ClaimCondition { get; set; }
         public virtual DbSet<LOV_ClaimOfficeBranch> LOV_ClaimOfficeBranch { get; set; }
         public virtual DbSet<LOV_DMCPhoneType> LOV_DMCPhoneType { get; set; }
@@ -147,5 +146,8 @@ namespace RAPID_Angular.Models
         public virtual DbSet<LOV_ChangeRequestSubType> LOV_ChangeRequestSubType { get; set; }
         public virtual DbSet<LOV_ChangeRequestType> LOV_ChangeRequestType { get; set; }
         public virtual DbSet<LOV_ChangePlanRule> LOV_ChangePlanRule { get; set; }
+        public virtual DbSet<LOV_DescriptionFilter> LOV_DescriptionFilter { get; set; }
+        public virtual DbSet<LOV_UploadFileExtension> LOV_UploadFileExtension { get; set; }
+        public virtual DbSet<LOV_ADUserName> LOV_ADUserName { get; set; }
     }
 }

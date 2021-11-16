@@ -1,4 +1,6 @@
-﻿
+﻿@using RAPID_Angular.Resources
+@using RAPID_Angular.Helper
+@using RAPID_Angular.Models
 @{
     //ViewBag.Title = "test";
     Layout = "~/Views/Shared/__Layout.cshtml";
@@ -8,11 +10,11 @@
 
     /* Move CSS to rapid.css */
 
-   
+
 </style>
 
 <div ng-app="app" ng-controller="appCtrlPolicy_D2C">
-    <div style="font-size:12px" >
+    <div style="font-size:12px">
 
         @Html.Partial("partial_maingrid")
 
@@ -23,13 +25,20 @@
                 </nav-tab>
             </ul>
             <div class="tab-content">
-                <nav-pane ng-repeat="x in tabItems" >
+                <nav-pane ng-repeat="x in tabItems">
                 </nav-pane>
             </div>
         </div>
 
-        <!-- app scripts and styles -->
-        @Scripts.Render("~/Scripts/angularjs_policy")
+
+        @*2.2.1.0 (2021-10-20) AppScan Fix*@
+        @if (@RapidHelper.IsDebug()) {
+            @Scripts.Render("~/Scripts/angularjs_policy.js")
+        }
+        else {
+            <script src="~/scripts/angularjs_policy.js"></script>
+        }
+
 
     </div>
 

@@ -11,6 +11,7 @@ using System.Web.Mvc;
 using RAPID_Angular.Resources;
 using System.Net;
 using System.Text;
+using System.Diagnostics;
 
 namespace RAPID_Angular.Controllers
 {
@@ -230,6 +231,7 @@ namespace RAPID_Angular.Controllers
         }
 
         // 2.1.1.0 (2020-10-21)
+        // 2.2.1.0 (2021-11-6)   VeraCode Fix: SQL Injection  (Remove EfSqlCommand)
         private void PolicyActivityInsertPrintLog(int id)
         {
             try {
@@ -239,8 +241,8 @@ namespace RAPID_Angular.Controllers
                     var att = db.Scr_PolicyAttachment.Where(c => c.PolicyAttachmentId == id).FirstOrDefault();
                     if (att != null) {
                         var pol = db.Scr_Policy.Where(c => c.PolicyId == att.PolicyId).FirstOrDefault();
-                        string sql = "select top 1 LookupId from LookupList where LookupKey = 'IDX_ACTIVITYTYPE_CORRESPONDENCE'";
-                        int? activity_type = db.Database.SqlQuery<int?>(sql).FirstOrDefault();
+                        const string sql1 = "select top 1 LookupId from LookupList where LookupKey = 'IDX_ACTIVITYTYPE_CORRESPONDENCE'";
+                        int? activity_type = db.Database.SqlQuery<int?>(sql1).FirstOrDefault();
                         var par = new PolicyActivityInsertParams {
                             PolicyId = pol.PolicyId,
                             ContactId = pol.PolicyHolderId,
@@ -249,17 +251,20 @@ namespace RAPID_Angular.Controllers
                             TransEffDate = DateTime.Today,
                             Description = string.Format(Resource.str_Activity_Desc_PrintingPrintPreview, att.FileName, att.Comments)
                         };
-                        EfSqlCommand(db, "r2_PolicyActivity_Insert", par);
+                        const string sql2 = "[r2_PolicyActivity_Insert] @PolicyId = @PolicyId_P, @ContactId = @ContactId_P, @ActivityType = @ActivityType_P, @Field = @Field_P, @OldValue = @OldValue_P, @NewValue = @NewValue_P, @CreatedBy = @CreatedBy_P, @TransEffDate = @TransEffDate_P, @CurrentPremium = @CurrentPremium_P, @ServiceRequestId = @ServiceRequestId_P, @Description = @Description_P";
+                        db.Database.ExecuteSqlCommand(sql2, ConvertSQLParams(par).ToArray());
+                        //EfSqlCommand(db, "r2_PolicyActivity_Insert", par);
                     }
                 }
             }
             catch (Exception ex){
-
+                Debug.WriteLine(ex.Message);
             }
 
         }
 
         // 2.1.1.0 (2020-10-21)
+        // 2.2.1.0 (2021-11-6)   VeraCode Fix: SQL Injection  (Remove EfSqlCommand)
         private void PolicyActivityInsertOpenFileLog(int id, RL2_Entities db = null)
         {
             try {
@@ -270,8 +275,8 @@ namespace RAPID_Angular.Controllers
                 var att = db.Scr_PolicyAttachment.Where(c => c.PolicyAttachmentId == id).FirstOrDefault();
                 if (att != null) {
                     var pol = db.Scr_Policy.Where(c => c.PolicyId == att.PolicyId).FirstOrDefault();
-                    string sql = "select top 1 LookupId from LookupList where LookupKey = 'IDX_ACTIVITYTYPE_CORRESPONDENCE'";
-                    int? activity_type = db.Database.SqlQuery<int?>(sql).FirstOrDefault();
+                    const string sql1 = "select top 1 LookupId from LookupList where LookupKey = 'IDX_ACTIVITYTYPE_CORRESPONDENCE'";
+                    int? activity_type = db.Database.SqlQuery<int?>(sql1).FirstOrDefault();
                     var par = new PolicyActivityInsertParams {
                         PolicyId = pol.PolicyId,
                         ContactId = pol.PolicyHolderId,
@@ -280,10 +285,13 @@ namespace RAPID_Angular.Controllers
                         TransEffDate = DateTime.Today,
                         Description = string.Format(Resource.str_Activity_Desc_OpenFileFromPDFViewer, att.FileName, att.Comments)
                     };
-                    EfSqlCommand(db, "r2_PolicyActivity_Insert", par);
+                    const string sql2 = "[r2_PolicyActivity_Insert] @PolicyId = @PolicyId_P, @ContactId = @ContactId_P, @ActivityType = @ActivityType_P, @Field = @Field_P, @OldValue = @OldValue_P, @NewValue = @NewValue_P, @CreatedBy = @CreatedBy_P, @TransEffDate = @TransEffDate_P, @CurrentPremium = @CurrentPremium_P, @ServiceRequestId = @ServiceRequestId_P, @Description = @Description_P";
+                    db.Database.ExecuteSqlCommand(sql2, ConvertSQLParams(par).ToArray());
+
+                    //EfSqlCommand(db, "r2_PolicyActivity_Insert", par);
                 }
             } catch (Exception ex) {
-
+                Debug.WriteLine(ex.Message);
             }
             
         }

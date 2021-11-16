@@ -12,6 +12,7 @@ namespace RAPID_Angular
     public partial class BundleConfig
     {
         // 2.1.3.0 (2021-7-13)
+        // 2.2.1.0 (2021-10-20)    AppScan Fix
         // For more information on bundling, visit http://go.microsoft.com/fwlink/?LinkId=301862
         public static void RegisterBundles(BundleCollection bundles)
         {
@@ -37,7 +38,7 @@ namespace RAPID_Angular
             //                .Include("~/Content/pretty-checkbox.min.css", new CssRewriteUrlTransform()));
 
             // Misc
-            bundles.Add(new ScriptBundle("~/Scripts/misc")
+            bundles.Add(new ScriptBundle("~/Scripts/misc.js")
                                .Include("~/Scripts/ng-file-upload.min.js")
                                .Include("~/Scripts/angular-ui/ui-bootstrap-tpls.min.js")
                                .Include("~/Scripts/mg/packages/angular-ui/mask.min.js")
@@ -48,7 +49,7 @@ namespace RAPID_Angular
             );
 
             // Wijmo 5
-            bundles.Add(new ScriptBundle("~/Scripts/wijmo")
+            bundles.Add(new ScriptBundle("~/Scripts/wijmo.js")
                                 .Include("~/scripts/vendor/wijmo.js")
                                 .Include("~/scripts/vendor/wijmo.grid.min.js")
                                 .Include("~/scripts/vendor/wijmo.input.min.js")
@@ -63,36 +64,36 @@ namespace RAPID_Angular
             //        .Include("~/Scripts/angular-sanitize.js"));
 
             // aes
-            bundles.Add(new ScriptBundle("~/Scripts/aes")
+            bundles.Add(new ScriptBundle("~/Scripts/aes.js")
                   .Include("~/Scripts/aes.js"));
 
             // pdfviewer
-            bundles.Add(new ScriptBundle("~/Scripts/pdfviewer")
+            bundles.Add(new ScriptBundle("~/Scripts/pdfviewer.js")
                 .Include("~/Scripts/pdfviewer/viewer.js")
              );
 
             // JQUERY
-            bundles.Add(new ScriptBundle("~/Scripts/jquery")
+            bundles.Add(new ScriptBundle("~/Scripts/jquery.js")
                   .Include("~/Scripts/jquery-3.6.0.js"));
 
             // Bootstrap
-            bundles.Add(new ScriptBundle("~/Scripts/bootstrap")
+            bundles.Add(new ScriptBundle("~/Scripts/bootstrap.js")
                  .Include("~/Scripts/bootstrap.js"));
 
             // SignalR
-            bundles.Add(new ScriptBundle("~/Scripts/signalr")
+            bundles.Add(new ScriptBundle("~/Scripts/signalr.js")
                 .Include("~/Scripts/jquery.signalR-2.4.2.js")
                 .Include("~/Scripts/signalr_hub.js")
             );
 
             // AngularJS Custom Directive
-            bundles.Add(new ScriptBundle("~/Scripts/angularjs_dctv").Include("~/Scripts/directives/*.js"));
+            bundles.Add(new ScriptBundle("~/Scripts/angularjs_dctv.js").Include("~/Scripts/directives/*.js"));
 
             // AngularJS Services
-            bundles.Add(new ScriptBundle("~/Scripts/angularjs_services").Include("~/Scripts/services/*.js"));
+            bundles.Add(new ScriptBundle("~/Scripts/angularjs_services.js").Include("~/Scripts/services/*.js"));
 
             // AngularJS appCtrlHome Controller
-            bundles.Add(new ScriptBundle("~/Scripts/angularjs_home").Include("~/Scripts/controllers/appCtrlHome.js"));
+            bundles.Add(new ScriptBundle("~/Scripts/angularjs_home.js").Include("~/Scripts/controllers/appCtrlHome.js"));
 
 
             // AngularJS Controller Bundle per subfolder
@@ -104,7 +105,7 @@ namespace RAPID_Angular
                 var dir = new DirectoryInfo(f);
                 ctrl_folders.Add(dir.Name);         // 2.1.5.0 (2021-9-15)
                 string include_js = string.Format("~/Scripts/controllers/{0}/*.js", dir.Name);
-                string bundle_path = string.Format("~/Scripts/angularjs_{0}", dir.Name.ToLower());
+                string bundle_path = string.Format("~/Scripts/angularjs_{0}.js", dir.Name.ToLower());
                 var script_bundle = new ScriptBundle(bundle_path).Include(include_js);
 
                 // Include Script from ~/Scripts/controllers/Customize/{0}/{1}
@@ -134,7 +135,7 @@ namespace RAPID_Angular
                     if (dir != null) {
                         if (!ctrl_folders.Contains(dir.Name)) {
                             string include_js = string.Format("~/Scripts/controllers/Customize/{0}/{1}/*.js", angularJS_subfolder, dir.Name);
-                            string bundle_path = string.Format("~/Scripts/angularjs_{0}", dir.Name.ToLower());
+                            string bundle_path = string.Format("~/Scripts/angularjs_{0}.js", dir.Name.ToLower());
                             var script_bundle = new ScriptBundle(bundle_path).Include(include_js);
                             bundles.Add(script_bundle);
                         }

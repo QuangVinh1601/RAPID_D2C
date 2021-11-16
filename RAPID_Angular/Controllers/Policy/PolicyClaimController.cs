@@ -453,6 +453,7 @@ namespace RAPID_Angular.Controllers
         // 2.0.12.0 (2020-1-8)      Add Claim SubType
         // 2.1.3.0  (2021-5-5)
         // 2.1.5.0 (2021-8-25)      Fix Pen Test: APPLICATION ERROR
+        // 2.2.1.0 (2021-11-6)      VeraCode Fix: SQL Injection  (Remove EfSqlQuery)
         #region "GetBenefitCode"
         [ValidateFormToken]
         public ActionResult GetBenefitCode(ClaimNatureBenefit rec)
@@ -513,6 +514,7 @@ namespace RAPID_Angular.Controllers
 
                 // ----------------------------------------------------------------------------------------------------
                 // 2.0.12.0 (2020-1-8)
+                // 2.2.1.0 (2021-11-6)   VeraCode Fix: SQL Injection  (Remove EfSqlQuery)
                 // Claim Sub Type
                 List<LOVResult> lov_claimsubtype = null;
                 if (rec.has_subtype.HasValue && benefitcode.Count > 0) {
@@ -520,13 +522,14 @@ namespace RAPID_Angular.Controllers
                         var tp = new ClaimSubTypeParameter {
                             BenefitCodeId = benefitcode.FirstOrDefault().BenefitCodeId         // Trick: Get First Benefit Code
                         };
-                        lov_claimsubtype = EfSqlQuery<ClaimSubTypeParameter, ClaimSubTypeResult>(db, "r2_Claim_Get_ClaimSubType", tp)
-                                            .OrderBy(c => c.ClaimBenefit)
-                                            .Select(c => new LOVResult {
+                        const string sql = "[r2_Claim_Get_ClaimSubType] @BenefitCodeId = @BenefitCodeId_P";
+                        lov_claimsubtype = db.Database.SqlQuery<ClaimSubTypeResult>(sql, ConvertSQLParams(tp).ToArray())
+                                             .OrderBy(c => c.ClaimBenefit)
+                                             .Select(c => new LOVResult {
                                                 id = c.SubTypeId.Value,
                                                 value = FormatClaimSubTypeDesc(c.ClaimBenefit, c.Description)
-                                            })
-                                            .ToList();
+                                             })
+                                             .ToList();
                     }
                 }
 

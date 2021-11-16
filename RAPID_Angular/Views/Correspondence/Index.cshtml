@@ -56,9 +56,9 @@
 
     <div id="CorrespondenceContainer" class="panel-container-vertical">
 
-        <!-- Correpondence Generate -->
+        @*Correpondence Generate*@
         <div id="CorrespondencePanelTop" class="panel-top">
-            <div class="row" id="correspondence_select" >
+            <div class="row" id="correspondence_select">
                 <div class="col-sm-3" style="width:30.0%">
                     <span>@Resource.lbl_CorrespondenceType</span>
                     &nbsp;&nbsp;
@@ -79,7 +79,7 @@
                             ng-options="x as x for x in lov_correspondence"></select>
                 </div>
                 <div class="col-sm-3" style="width:25.0%">
-                    <!-- Bug fix for Chrome -->
+                    @*Bug fix for Chrome*@
                     <input type="checkbox"
                            style="margin-top:2px;"
                            ng-disabled="!perm.u || isRunning"
@@ -94,7 +94,7 @@
                     @Html.Partial("partial_maingrid")
                 </div>
                 <div class="col-sm-3 bottom">
-                     @*2.0.2 (2018-10-10)  Fix Bug*@  
+                    @*2.0.2 (2018-10-10)  Fix Bug*@
                     <button type="button"
                             style="font-size: 14px"
                             class="btn btn-xs generate-btn"
@@ -117,12 +117,12 @@
             </div>
         </div>
 
-        <!-- splitter -->
+        @*splitter*@
         <div class="splitter-horizontal">
         </div>
 
 
-        <!-- Correspondence History -->
+        @*Correspondence History*@
         <div id="CorrespondencePanelBottom" class="panel-bottom">
             <div class="row">
                 <div class="col-sm-3">
@@ -163,7 +163,7 @@
                 </div>
             </div>
 
-            <!-- History -->
+            @*History*@
             <div class="row">
                 <div class="col-sm-12">
                     @Html.Partial("partial_history")
@@ -173,6 +173,13 @@
 
     </div>
 
-    <!-- app scripts and styles -->
-    @Scripts.Render("~/Scripts/angularjs_correspondence")
+    @*2.2.1.0 (2021-10-20) AppScan Fix*@
+    @if (@RapidHelper.IsDebug()) {
+        @Scripts.Render("~/Scripts/angularjs_correspondence.js")
+    }
+    else {
+        <script src="~/scripts/angularjs_correspondence.js"></script>
+
+    }
+
 </div>

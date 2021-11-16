@@ -21,27 +21,39 @@
 
     <link href="~/Content/rapid_bundle.css" rel="stylesheet" />
 
-    @Scripts.Render("~/Scripts/jquery")
-    @Scripts.Render("~/Scripts/bootstrap")
 
-
+    @*2.2.1.0 (2021-10-20) AppScan Fix*@ 
     @*angulajs script should be loaded after jquery*@
     @if (@RapidHelper.IsDebug()) {
+        @Scripts.Render("~/Scripts/jquery.js")
+        @Scripts.Render("~/Scripts/bootstrap.js")
+
         <script src="~/scripts/angular.js"></script>
         <script src="~/Scripts/angular-animate.js"></script>
         <script src="~/Scripts/angular-sanitize.js"></script>
+
+        @Scripts.Render("~/Scripts/wijmo.js")
+        @Scripts.Render("~/Scripts/angularjs_home.js")
+        @Scripts.Render("~/Scripts/angularjs_services.js")
+
+        @Scripts.Render("~/Scripts/aes.js")
+
     }
     else {
+        <script src="~/scripts/jquery.js"></script>
+        <script src="~/scripts/bootstrap.js"></script>
+
         <script src="~/scripts/angular.min.js"></script>
         <script src="~/Scripts/angular-animate.min.js"></script>
         <script src="~/Scripts/angular-sanitize.min.js"></script>
+
+        <script src="~/scripts/wijmo.js"></script>
+        <script src="~/scripts/angularjs_home.js"></script>
+        <script src="~/scripts/angularjs_services.js"></script>
+
+        <script src="~/scripts/aes.js"></script>
     }
 
-    @Scripts.Render("~/Scripts/wijmo")
-    @Scripts.Render("~/Scripts/angularjs_home")
-    @Scripts.Render("~/Scripts/angularjs_services")
-
-    @Scripts.Render("~/Scripts/aes")
 
     <style>
 

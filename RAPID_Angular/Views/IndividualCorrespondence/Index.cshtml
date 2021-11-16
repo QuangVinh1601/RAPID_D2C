@@ -37,17 +37,17 @@
     <br />
     <br />
 
-    <div >
+    <div>
 
-        <!-- Individual Correspondence Generate -->
+        @*Individual Correspondence Generate*@
         <div id="IndvCorrespondence">
 
-            <!--Return to Policy -->
+            @*Return to Policy*@
             <div class="row">
                 <div class="col-sm-3">
                     @*<span>
-                        <a ng-click="onReturnToPolicy()"><span class="glyphicon glyphicon-triangle-left"></span>&nbsp;@ViewBag.returnToPolicy</a>
-                    </span>*@
+                            <a ng-click="onReturnToPolicy()"><span class="glyphicon glyphicon-triangle-left"></span>&nbsp;@ViewBag.returnToPolicy</a>
+                        </span>*@
                     <button id="return-to-policy" type="button" class="btn btn-default btn-xs" ng-click="onReturnToPolicy()">
                         <span class="glyphicon glyphicon-triangle-left" aria-hidden="true"></span>&nbsp;@ViewBag.returnToPolicy&nbsp;
                     </button>
@@ -60,7 +60,7 @@
                 </div>
             </div>
 
-            <!--Product Type-->
+            @*Product Type*@
             <div class="row">
                 <div class="col-sm-3">
                     <span class="form-caption">@Resource.lbl_ProductType</span>
@@ -73,7 +73,7 @@
                 </div>
             </div>
 
-            <!-- Correspondence Type -->
+            @*Correspondence Type*@
             <div class="row">
                 <div class="col-sm-3">
                     <span class="form-caption">@Resource.lbl_CorrespondenceType </span>
@@ -86,11 +86,10 @@
                 </div>
             </div>
 
-              @*2.0.5.0 (2019-3-11)  BSOMPO: Change Caption - Policy No. => Cover Note No.*@ 
-            <!-- Policy Number-->
+            @*Policy Number*@
             <div class="row">
                 <div class="col-sm-3">
-                    <span class="form-caption">{{ client === "BSOMPO" ? "@Resource.lbl_CoverNoteNumber" : "@Resource.lbl_PolicyNumber" }}</span>
+                    <span class="form-caption">@Resource.lbl_PolicyNumber</span>
                 </div>
                 <div class="col-sm-3">
                     @ViewBag.policyNumber
@@ -124,7 +123,7 @@
             </div>
         </div>
 
-        <!-- Correspondence History -->
+        @*Correspondence History*@
         <div id="CorrHistory">
             <div class="row">
                 <div class="col-sm-3">
@@ -165,7 +164,7 @@
                 </div>
             </div>
 
-            <!-- History -->
+            @*History*@
             <div class="row">
                 <div class="col-sm-12">
                     @Html.Partial("partial_history")
@@ -175,6 +174,12 @@
 
     </div>
 
-    <!-- app scripts and styles -->
-    @Scripts.Render("~/Scripts/angularjs_individualcorrespondence")
+    @*2.2.1.0 (2021-10-20) AppScan Fix*@
+    @if (@RapidHelper.IsDebug()) {
+        @Scripts.Render("~/Scripts/angularjs_individualcorrespondence.js")
+    }
+    else {
+        <script src="~/scripts/angularjs_individualcorrespondence.js"></script>
+    }
+
 </div>

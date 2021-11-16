@@ -376,9 +376,9 @@ app.controller('appCtrlPolicy', ['$interval', '$filter', '$controller', '$rootSc
         // Benefit Level Changed
         function ChangeBenefitLevel() {
 
+            // 2.1.1.0 (2021-10-27)    AppScan Fix: Blind Xpath Injection
             var data = {
-                rec1: _service.encryptRecordFields($scope.Selected),   // 2.1.5.0 (2021-9-8)    AppScan Fix: Unencrypted Connection
-                rec2: $scope.editItem.options
+                rec: CryptoJS.AES.encrypt(JSON.stringify(_service.encryptRecordFields($scope.Selected)), $scope.secret).toString()
             };
 
             $http({

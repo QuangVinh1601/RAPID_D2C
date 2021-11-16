@@ -1,4 +1,5 @@
 ﻿@using RAPID_Angular.Resources
+@using RAPID_Angular.Helper
 @{
     Layout = "~/Views/Shared/__Layout.cshtml";
 }
@@ -6,14 +7,14 @@
 
 <style>
 
-        /* Move CSS to rapid.css */
+    /* Move CSS to rapid.css */
 
-  
+
 </style>
 
-<!-- SLM Customization -->
+@*SLM Customization*@
 <div ng-app="app" ng-controller="appCtrlLookupValue">
-    <div style="font-size:12px" >
+    <div style="font-size:12px">
 
         @Html.Partial("partial_maingrid")
 
@@ -29,12 +30,18 @@
             </div>
         </div>
 
-        <!-- app scripts and styles -->
-        @Scripts.Render("~/Scripts/angularjs_lookupvalue")
+        @*2.2.1.0 (2021-10-20) AppScan Fix*@
+        @if (@RapidHelper.IsDebug()) {
+            @Scripts.Render("~/Scripts/angularjs_lookupvalue.js")
+        }
+        else {
+            <script src="~/scripts/angularjs_lookupvalue.js"></script>
+        }
+
 
     </div>
 
-    <!-- Context Menu -->
+    @*Context Menu*@
     <wj-menu id="mnu_lov"
              ng-show="false"
              display-member-path="header"

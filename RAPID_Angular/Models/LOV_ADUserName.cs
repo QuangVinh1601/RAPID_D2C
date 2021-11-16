@@ -14,8 +14,8 @@ namespace RAPID_Angular.Models
     
     public partial class LOV_ADUserName
     {
-        public string FullName { get; set; }
-        public int id { get; set; }
         public string UserName { get; set; }
+        public string FullName { get; set; }
+        public string EmailAddress { get; set; }
     }
 }

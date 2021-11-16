@@ -41,6 +41,9 @@ using WFC_wcf_ClientLib;
 using System.Threading;
 using System.Web.Configuration;
 using AuthenticationMode = RAPID_Angular.Helper.AuthenticationMode;
+using System.Linq.Expressions;
+using System.Data.Linq.SqlClient;
+using System.Data.Entity.SqlServer;
 
 // This Rapid Base Controller to wrap up some common functions here.
 namespace RAPID_Angular.Controllers
@@ -74,6 +77,8 @@ namespace RAPID_Angular.Controllers
         // 2.0.9.0   (2019-10-23)   Fix Issue for searching text with single quotation
         // 2.0.12.0  (2020-4-10)    Add new querytype "Include" and "IsNull"
         // 2.0.12.0  (2020-5-28)    parameter trim space
+        // 2.2.1.0   (2021-10-13)   VeraCode Fix:  SQL Injection
+        // 2.2.1.0   (2021-11-6)    Fix Like Operator
         #region "Dynamic LINQ to Entities (For Simple Search)"
         static public ObjectQuery<T> Entity_SimpleSearchQuery<T>(ObjectQuery<T> en, string field = null, string parameter = null, string querytype = null)
         {
@@ -97,59 +102,167 @@ namespace RAPID_Angular.Controllers
             }
 
 
-            ObjectParameter op1 = null;
-            ObjectParameter op2 = null;
+            //ObjectParameter op1 = null;
+            //ObjectParameter op2 = null;
             ObjectQuery<T> result = null;
 
-            string strWhere = "";
+            //string strWhere = "";
             if (field == null) {
                 result = en;
             }
             else {
+
+                string field_type;
+                var param = Expression.Parameter(typeof(T));
+                Expression property = Expression.Property(param, field);
+                Expression value = null;
+                Type type = typeof(T);
+                var fi = type.GetProperty(field, BindingFlags.Public | BindingFlags.Instance);
                 switch (querytype) {
                     case "DoubleOrInt32":
-                        strWhere = string.Format("it.{0} = {1}", field, parameter);
-                        result = en.Where(strWhere);
+                        if (fi != null) {
+                            field_type = GetTypeName(fi.PropertyType);
+                            switch (field_type) {
+                                case "Int32":
+                                    value = Expression.Constant(Int32.Parse(parameter), fi.PropertyType);
+                                    break;
+                                case "Double":
+                                    value = Expression.Constant(Double.Parse(parameter), fi.PropertyType);
+                                    break;
+                                case "Decimal":
+                                    value = Expression.Constant(Decimal.Parse(parameter), fi.PropertyType);
+                                    break;
+                            }
+                        }
+                        //if (exp_right == null) throw new ArgumentException();
+                       
+                        var condition1 = Expression.Lambda<Func<T, bool>>(
+                            Expression.Equal(property, value),
+                                param
+                            );
+                        result = (ObjectQuery<T>)en.Where(condition1);
+
                         break;
                     case "String":
-                        // strWhere = String.Format("it.{0} LIKE N""%{1}%""", field, parameter)
-                        strWhere = string.Format("it.{0} = N\"{1}\"", field, parameter);
-                        result = en.Where(strWhere);
+                        value = Expression.Constant(parameter, fi.PropertyType);
+                        var condition2 = Expression.Lambda<Func<T, bool>>(
+                            Expression.Equal(property, value),
+                                param
+                            );
+                        result = (ObjectQuery<T>)en.Where(condition2);
                         break;
                     case "StringLike":
+
                         parameter = parameter.Replace("[", "[[]");                        // 1.2.3.108 (2013-1-28) Wildcard Char as Literals
                         parameter = parameter.Replace("_", "[_]");                        // 1.2.3.108 (2013-1-28) Wildcard Char as Literals
                         parameter = parameter.Replace("%", "[%]");                        // 1.2.3.108 (2013-1-28) Wildcard Char as Literals
                         parameter = parameter.Replace("*", "%");
-                        strWhere = string.Format("it.{0} LIKE N\"{1}\"", field, parameter);
-                        result = en.Where(strWhere);
+
+                        var refmethod3 = typeof(SqlFunctions).GetMethod(
+                                                "PatIndex",
+                                                BindingFlags.Public | BindingFlags.Static | BindingFlags.IgnoreCase,
+                                                null,
+                                                new Type[] { typeof(string), typeof(string) },
+                                                null);
+
+                        var exp3 = Expression.Call(refmethod3, Expression.Constant(parameter, fi.PropertyType), property);
+
+                        var condition3 = Expression.Lambda<Func<T, bool>>(
+                           Expression.GreaterThan(exp3, Expression.Constant(0, typeof(int?))),
+                                param
+                            );
+                        result = (ObjectQuery<T>)en.Where(condition3);
+
                         break;
                     case "DateTime":
-                        CultureInfo cult = new CultureInfo("en-US");                        //Input string in en-US culture info
-                        DateTime d1 = DateTime.Parse(parameter, cult);
-                        op1 = new ObjectParameter("Date1", d1);
-                        DateTime d2 = d1.AddDays(1.0);
-                        op2 = new ObjectParameter("Date2", d2);
-                        strWhere = string.Format("it.{0} >= @Date1 and it.{1} < @Date2", field, field);
-                        result = en.Where(strWhere, op1, op2);
+                        var cult = new CultureInfo("en-US");                        //Input string in en-US culture info
+                        var d1 = DateTime.Parse(parameter, cult);
+                        var d2 = d1.AddDays(1.0);
+
+                        var exp1 = Expression.GreaterThanOrEqual(property, Expression.Constant(d1, fi.PropertyType));
+                        var exp2 = Expression.LessThan(property, Expression.Constant(d2, fi.PropertyType));
+
+                        var condition4 = Expression.Lambda<Func<T, bool>>(
+                            Expression.And(exp1, exp2),
+                             param
+                         );
+
+                        result = (ObjectQuery<T>)en.Where(condition4);
                         break;
                     case "Boolean":
-                        strWhere = string.Format("it.{0} = {1}", field, parameter);
-                        result = en.Where(strWhere);
+                        value = Expression.Constant((parameter == "True"), fi.PropertyType);
+                        var condition5 = Expression.Lambda<Func<T, bool>>(
+                           Expression.Equal(property, value),
+                               param
+                           );
+                        result = (ObjectQuery<T>)en.Where(condition5);
                         break;
                     // 2.0.12.0 (2020-4-10)
                     case "Include":
-                        strWhere = string.Format("it.{0} IN {{{1}}}", field, parameter);
-                        result = en.Where(strWhere);
+
+                        //string strWhere = string.Format("it.{0} IN {{{1}}}", field, parameter);
+                        //result = en.Where(strWhere);
+
+                        // Only BPLAC use this at this moment for Product.ProductId
+                        if (field == "ProductId") {
+                            // ProductId List
+                            var lst_prod_id = new List<int>();
+                            int prod_id;
+                            foreach(var r in parameter.Split(',')) {
+                                if (Int32.TryParse(r, out prod_id)) {
+                                    lst_prod_id.Add(prod_id);
+                                }
+                            }
+                            if(lst_prod_id.Count > 0) {
+
+                                // List of ProductId to call .Contains() against.
+                                //var instance6 = Expression.Variable(typeof(List<int>), "lst_prod_id");
+                                var instance6 = Expression.Constant(lst_prod_id);
+
+                                // Method info for List<int>.Contains(ProductId).
+                                var refmethod6 = typeof(List<int>).GetMethod("Contains", new[] { typeof(int) });
+
+                                var condition6 = Expression.Lambda<Func<T, bool>>(
+                                  Expression.Call(instance6, refmethod6, property),
+                                       param
+                                );
+                                result = (ObjectQuery<T>)en.Where(condition6);
+
+
+                            }
+                        }
+                       
                         break;
                     case "IsNull":
-                        strWhere = string.Format("it.{0} is NULL", field);
-                        result = en.Where(strWhere);
+                        //strWhere = string.Format("it.{0} is NULL", field);
+                        //result = en.Where(strWhere);
+
+                        // Only BPLAC use this at this moment for Product.ProductId
+                        // Track to ProductId < 0 => IsNull
+                        if (field == "ProductId") {
+                            value = Expression.Constant(0);
+                            var condition7 = Expression.Lambda<Func<T, bool>>(
+                               Expression.LessThan(property, value),
+                                    param
+                                );
+                            result = (ObjectQuery<T>)en.Where(condition7);
+                        }
                         break;
                 }
+               
             }
+
             return result;
         }
+
+        static public PropertyInfo GetFieldInfo<T>(string field) 
+        {
+            Type type = typeof(T);
+            var fi = type.GetProperty(field, BindingFlags.Public | BindingFlags.Instance);
+
+            return fi;
+        }
+
         #endregion
 
         #region "Dynamic LINQ to Entities (For Advanced Search)"
@@ -206,257 +319,422 @@ namespace RAPID_Angular.Controllers
                     oq = QueryDateTimeUTCType(en, field, oper, parameter);
                     break;
                 case "Include":
-                    string strWhere1 = string.Format("it.{0} IN {{{1}}}", field, parameter);
-                    oq = en.Where(strWhere1);
+                    oq = QueryInclude(en, field, parameter);                    // 2.2.1.0 (2021-10-13)
                     break;
                 case "IsNull":
-                    string strWhere2 = string.Format("it.{0} is NULL", field);
-                    oq = en.Where(strWhere2);
+                    oq = QueryIsNull(en, field);                                // 2.2.1.0 (2021-10-13)
                     break;
 
             }
             return oq;
         }
 
+
+        // 2.2.1.0 (2021-10-13)   VeraCode Fix: SQL Injection
+        static public ObjectQuery<T> QueryIsNull<T>(ObjectQuery<T> en, string field)
+        {
+            // 2.2.1.0 (2021-10-14)  Validate field is property of the class.
+            var fi = GetFieldInfo<T>(field);
+            if (fi == null) throw new ArgumentException("Invalid field name.");
+
+            // Only BPLAC use this at this moment for Product.ProductId
+            // Track to ProductId < 0 => IsNull
+            if (field == "ProductId") {
+                var param = Expression.Parameter(typeof(T));
+                var property = Expression.Property(param, field);
+                var value = Expression.Constant(0);
+                var condition = Expression.Lambda<Func<T, bool>>(
+                   Expression.LessThan(property, value),
+                        param
+                    );
+                return (ObjectQuery<T>)en.Where(condition);
+            }
+
+            return en;
+        }
+
+        // 2.2.1.0 (2021-10-13)   VeraCode Fix: SQL Injection
+        static public ObjectQuery<T> QueryInclude<T>(ObjectQuery<T> en, string field, string parameter)
+        {
+
+            // 2.2.1.0 (2021-10-14)  Validate field is property of the class.
+            var fi = GetFieldInfo<T>(field);
+            if (fi == null) throw new ArgumentException("Invalid field name.");
+
+            // Only BPLAC use this at this moment for Product.ProductId
+            if (field == "ProductId") {
+
+                var param = Expression.Parameter(typeof(T));
+                var property = Expression.Property(param, field);
+
+                // ProductId List
+                var lst_prod_id = new List<int>();
+                int prod_id;
+                foreach (var r in parameter.Split(',')) {
+                    if (Int32.TryParse(r, out prod_id)) {
+                        lst_prod_id.Add(prod_id);
+                    }
+                }
+                if (lst_prod_id.Count > 0) {
+
+                    // List of ProductId to call .Contains() against.
+                    //var instance = Expression.Variable(typeof(List<int>), "lst_prod_id");
+                    var instance = Expression.Constant(lst_prod_id);
+
+                    // Method info for List<int>.Contains(ProductId).
+                    var refmethod = typeof(List<int>).GetMethod("Contains", new[] { typeof(int) });
+
+                    var condition = Expression.Lambda<Func<T, bool>>(
+                      Expression.Call(instance, refmethod, property),
+                           param
+                   );
+                    return (ObjectQuery<T>)en.Where(condition);
+
+                }
+            }
+
+            return en;
+        }
+
+        // 2.2.1.0 (2021-10-12)   VeraCode Fix: SQL Injection
+        // 2.2.1.0 (2021-11-6)    Fix LIKE Operator
         static public ObjectQuery<T> QueryStringType<T>(ObjectQuery<T> en, string field, string oper, string parameter)
         {
+
+            // 2.2.1.0 (2021-10-14)  Validate field is property of the class.
+            var fi = GetFieldInfo<T>(field);
+            if (fi == null) throw new ArgumentException("Invalid field name.");
+
+            var param = Expression.Parameter(typeof(T));
+            Expression property = Expression.Property(param, field);
+            Expression value = null;
+            Type type = typeof(T);
+            //string method_name = "";
+
             string strWhere = string.Empty;
             switch (oper) {
                 case "lk":
                     // Like
-                    parameter = parameter.Replace("[", "[[]");
-                    // 1.2.3.108 (2013-1-28) Wildcard Card Char as Literals
-                    parameter = parameter.Replace("_", "[_]");
-                    // 1.2.3.108 (2013-1-28) Wildcard Card Char as Literals
-                    parameter = parameter.Replace("%", "[%]");
-                    // 1.2.3.108 (2013-1-28) Wildcard Card Char as Literals
+                    parameter = parameter.Replace("[", "[[]");                        // 1.2.3.108 (2013-1-28) Wildcard Char as Literals
+                    parameter = parameter.Replace("_", "[_]");                        // 1.2.3.108 (2013-1-28) Wildcard Char as Literals
+                    parameter = parameter.Replace("%", "[%]");                        // 1.2.3.108 (2013-1-28) Wildcard Char as Literals
                     parameter = parameter.Replace("*", "%");
-                    strWhere = string.Format("it.{0} LIKE N\"{1}\"", field, parameter);
-                    break;
+
+                    var refmethod1 = typeof(SqlFunctions).GetMethod(
+                                            "PatIndex",
+                                            BindingFlags.Public | BindingFlags.Static | BindingFlags.IgnoreCase,
+                                            null,
+                                            new Type[] { typeof(string), typeof(string) },
+                                            null);
+
+                    var exp1 = Expression.Call(refmethod1, Expression.Constant(parameter, fi.PropertyType), property);
+
+                    var condition1 = Expression.Lambda<Func<T, bool>>(
+                       Expression.GreaterThan(exp1, Expression.Constant(0, typeof(int?))),
+                            param
+                        );
+                    return (ObjectQuery<T>)en.Where(condition1);
                 case "bw":
                     // Begins With
-                    parameter = parameter.Replace("[", "[[]");
-                    // 1.2.3.108 (2013-1-28) Wildcard Card Char as Literals
-                    parameter = parameter.Replace("_", "[_]");
-                    // 1.2.3.108 (2013-1-28) Wildcard Card Char as Literals
-                    parameter = parameter.Replace("%", "[%]");
-                    // 1.2.3.108 (2013-1-28) Wildcard Card Char as Literals
-                    strWhere = string.Format("it.{0} LIKE N\"{1}%\"", field, parameter);
-                    break;
+                    value = Expression.Constant(parameter, fi.PropertyType);
+                    var refmethod2 = typeof(string).GetMethod("StartsWith", new[] { typeof(string) });
+                    var condition2 = Expression.Lambda<Func<T, bool>>(
+                      Expression.Call(property, refmethod2, value),
+                          param
+                      );
+                    return (ObjectQuery<T>)en.Where(condition2);
                 case "eq":
                     // Equal To
-                    strWhere = string.Format("it.{0} = N\"{1}\"", field, parameter);
-                    break;
+                    value = Expression.Constant(parameter, fi.PropertyType);
+                    var condition3 = Expression.Lambda<Func<T, bool>>(
+                        Expression.Equal(property, value),
+                            param
+                        );
+                    return (ObjectQuery<T>)en.Where(condition3);
+
                 case "ne":
                     // Not Equal To 
-                    strWhere = string.Format("it.{0} <> N\"{1}\"", field, parameter);
-                    break;
+                    value = Expression.Constant(parameter, fi.PropertyType);
+                    var condition4 = Expression.Lambda<Func<T, bool>>(
+                        Expression.NotEqual(property, value),
+                            param
+                        );
+                    return (ObjectQuery<T>)en.Where(condition4);
                 case "ew":
                     // Ends With
-                    parameter = parameter.Replace("[", "[[]");
-                    // 1.2.3.108 (2013-1-28) Wildcard Card Char as Literals
-                    parameter = parameter.Replace("_", "[_]");
-                    // 1.2.3.108 (2013-1-28) Wildcard Card Char as Literals
-                    parameter = parameter.Replace("%", "[%]");
-                    // 1.2.3.108 (2013-1-28) Wildcard Card Char as Literals
-                    strWhere = string.Format("it.{0} LIKE N\"%{1}\"", field, parameter);
-                    break;
+                    value = Expression.Constant(parameter, fi.PropertyType);
+                    var refmethod5 = typeof(string).GetMethod("EndsWith", new[] { typeof(string) });
+                    var condition5 = Expression.Lambda<Func<T, bool>>(
+                      Expression.Call(property, refmethod5, value),
+                          param
+                      );
+                    return (ObjectQuery<T>)en.Where(condition5);
                 case "ct":
                     // Contains
-                    parameter = parameter.Replace("[", "[[]");
-                    // 1.2.3.108 (2013-1-28) Wildcard Card Char as Literals
-                    parameter = parameter.Replace("_", "[_]");
-                    // 1.2.3.108 (2013-1-28) Wildcard Card Char as Literals
-                    parameter = parameter.Replace("%", "[%]");
-                    // 1.2.3.108 (2013-1-28) Wildcard Card Char as Literals
-                    strWhere = string.Format("it.{0} LIKE N\"%{1}%\"", field, parameter);
-                    break;
+                    value = Expression.Constant(parameter, fi.PropertyType);
+                    var refmethod6 = typeof(string).GetMethod("Contains", new[] { typeof(string) });
+                    var condition6 = Expression.Lambda<Func<T, bool>>(
+                      Expression.Call(property, refmethod6, value),
+                          param
+                      );
+                    return (ObjectQuery<T>)en.Where(condition6);
                 case "sn":
                     // is NULL
-                    strWhere = string.Format("it.{0} is NULL", field);
-                    break;
+                    var condition7 = Expression.Lambda<Func<T, bool>>(
+                      Expression.Call(typeof(string), nameof(string.IsNullOrEmpty), null, property),
+                          param
+                      );
+                    return (ObjectQuery<T>)en.Where(condition7);
                 case "nn":
-                    // is NOT NULL
-                    strWhere = string.Format("it.{0} is NOT NULL", field);
-                    break;
+                    var refmethod8 = Expression.Call(typeof(string), nameof(string.IsNullOrEmpty), null, property);
+                    var condition8 = Expression.Lambda<Func<T, bool>>(
+                      Expression.Not(refmethod8),
+                          param
+                      );
+                    return (ObjectQuery<T>)en.Where(condition8);
+                default:
+                    return en;
             }
-            return en.Where(strWhere);
+
+           
         }
 
+        // 2.2.1.0 (2021-10-12)   VeraCode Fix: SQL Injection
         static public ObjectQuery<T> QueryDoubleOrInt32Type<T>(ObjectQuery<T> en, string field, string oper, string parameter)
         {
-            string strWhere = string.Empty;
+
+            // 2.2.1.0 (2021-10-14)  Validate field is property of the class.
+            var fi = GetFieldInfo<T>(field);
+            if (fi == null) throw new ArgumentException("Invalid field name.");
+
+            var param = Expression.Parameter(typeof(T));
+            Expression property = Expression.Property(param, field);
+            Expression value = null;
+
+            string field_type = GetTypeName(fi.PropertyType);
+            switch (field_type) {
+                case "Int32":
+                    value = Expression.Constant(Int32.Parse(parameter), fi.PropertyType);
+                    break;
+                case "Double":
+                    value = Expression.Constant(Double.Parse(parameter), fi.PropertyType);
+                    break;
+                case "Decimal":
+                    value = Expression.Constant(Decimal.Parse(parameter), fi.PropertyType);
+                    break;
+            }
+            if (value == null) throw new ArgumentException("Invalid parameter.");
+
             switch (oper) {
                 case "=":
                     // =
-                    strWhere = string.Format("it.{0} = {1}", field, parameter);
-                    break;
+                    var condition1 = Expression.Lambda<Func<T, bool>>(
+                           Expression.Equal(property, value),
+                               param
+                           );
+                    return (ObjectQuery<T>)en.Where(condition1);
                 case "<>":
                     // <>
-                    strWhere = string.Format("it.{0} <> {1}", field, parameter);
-                    break;
+                    var condition2 = Expression.Lambda<Func<T, bool>>(
+                           Expression.NotEqual(property, value),
+                               param
+                           );
+                    return (ObjectQuery<T>)en.Where(condition2);
                 case ">":
                     // >
-                    strWhere = string.Format("it.{0} > {1}", field, parameter);
-                    break;
+                    var condition3 = Expression.Lambda<Func<T, bool>>(
+                           Expression.GreaterThan(property, value),
+                               param
+                           );
+                    return (ObjectQuery<T>)en.Where(condition3);
                 case ">=":
                     // >=
-                    strWhere = string.Format("it.{0} >= {1}", field, parameter);
-                    break;
+                    var condition4 = Expression.Lambda<Func<T, bool>>(
+                          Expression.GreaterThanOrEqual(property, value),
+                              param
+                          );
+                    return (ObjectQuery<T>)en.Where(condition4);
                 case "<":
                     // <
-                    strWhere = string.Format("it.{0} < {1}", field, parameter);
-                    break;
+                    var condition5 = Expression.Lambda<Func<T, bool>>(
+                          Expression.LessThan(property, value),
+                              param
+                          );
+                    return (ObjectQuery<T>)en.Where(condition5);
                 case "<=":
                     // <=
-                    strWhere = string.Format("it.{0} <= {1}", field, parameter);
-                    break;
+                    var condition6 = Expression.Lambda<Func<T, bool>>(
+                          Expression.LessThanOrEqual(property, value),
+                              param
+                          );
+                    return (ObjectQuery<T>)en.Where(condition6);
+                default:
+                    return en;
             }
-            return en.Where(strWhere);
+
+           
         }
 
+        // 2.2.1.0 (2021-10-12)   VeraCode Fix: SQL Injection
         static public ObjectQuery<T> QueryBooleanType<T>(ObjectQuery<T> en, string field, string oper, string parameter)
         {
-            string strWhere = string.Empty;
+
+            // 2.2.1.0 (2021-10-14)  Validate field is property of the class.
+            var fi = GetFieldInfo<T>(field);
+            if (fi == null) throw new ArgumentException("Invalid field name.");
+
+            var param = Expression.Parameter(typeof(T));
+            Expression property = Expression.Property(param, field);
+            Expression value = Expression.Constant((parameter == "True"), fi.PropertyType);
+            
             switch (oper) {
                 case "=":
                     // =
-                    strWhere = string.Format("it.{0} = {1}", field, parameter);
-                    break;
+                    var condition1 = Expression.Lambda<Func<T, bool>>(
+                           Expression.Equal(property, value),
+                               param
+                           );
+                    return (ObjectQuery<T>)en.Where(condition1);
                 case "<>":
                     // <>
-                    strWhere = string.Format("it.{0} <> {1}", field, parameter);
-                    break;
+                    var condition2 = Expression.Lambda<Func<T, bool>>(
+                           Expression.NotEqual(property, value),
+                               param
+                           );
+                    return (ObjectQuery<T>)en.Where(condition2);
+                default:
+                    return en;
             }
-            return en.Where(strWhere);
+
         }
 
         // 1.3.3.247 (2015-10-30)
+        // 2.2.1.0   (2021-10-12)   VeraCode Fix: SQL Injection
         public static ObjectQuery<T> QueryDateTimeType<T>(ObjectQuery<T> en, string field, string oper, string parameter)
         {
-            CultureInfo cult = new CultureInfo("en-US");
-            //Input string in en-US culture info
-            string strWhere = string.Empty;
-            DateTime d1 = default(DateTime);
-            ObjectParameter op1 = null;
-            DateTime d2 = default(DateTime);
-            ObjectParameter op2 = null;
-            ObjectQuery<T> oq = null;
-            int dtpr_count = 0;
-            try {
-                dtpr_count = (from c in en.Parameters where c.Name.StartsWith("DtPr_") select c.Name).Count();
-            }
-            catch (Exception ex) {
-                Debug.WriteLine("QueryDateTimeType Error: " + ParseException(ex, GetMethodName()));
-            }
 
-            string par1 = string.Format("DtPr_{0}", dtpr_count + 1);
-            string par2 = string.Format("DtPr_{0}", dtpr_count + 2);
+            // 2.2.1.0 (2021-10-14)  Validate field is property of the class.
+            var fi = GetFieldInfo<T>(field);
+            if (fi == null) throw new ArgumentException("Invalid field name.");
+
+            CultureInfo cult = new CultureInfo("en-US");            //Input string in en-US culture info
+            var param = Expression.Parameter(typeof(T));
+            Expression property = Expression.Property(param, field);
+            Expression value = null;
+            DateTime d1;
+            DateTime d2;
+            Expression exp1 = null;
+            Expression exp2 = null;
+
             switch (oper) {
                 case "=":
                     // On
-                    strWhere = string.Format("it.{0} >= @{1} and it.{2} < @{3}", field, par1, field, par2);
                     d1 = DateTime.Parse(parameter, cult);
-                    op1 = new ObjectParameter(par1, d1);
                     d2 = d1.AddDays(1.0);
-                    op2 = new ObjectParameter(par2, d2);
-                    oq = en.Where(strWhere, op1, op2);
-                    break;
+                    exp1 = Expression.GreaterThanOrEqual(property, Expression.Constant(d1, fi.PropertyType));
+                    exp2 = Expression.LessThan(property, Expression.Constant(d2, fi.PropertyType));
+                    var condition1 = Expression.Lambda<Func<T, bool>>(
+                        Expression.And(exp1, exp2),
+                         param
+                     );
+                    return (ObjectQuery<T>)en.Where(condition1);
                 case ">":
                     // After"
-                    strWhere = string.Format("it.{0} >= @{1}", field, par1);
-                    d1 = DateTime.Parse(parameter, cult);
-                    op1 = new ObjectParameter(par1, d1);
-                    oq = en.Where(strWhere, op1);
-                    break;
+                    value = Expression.Constant(DateTime.Parse(parameter, cult), fi.PropertyType);
+                    var condition2 = Expression.Lambda<Func<T, bool>>(
+                       Expression.GreaterThanOrEqual(property, value),
+                        param
+                    );
+                    return (ObjectQuery<T>)en.Where(condition2);
                 case "<":
                     // Before
-                    strWhere = string.Format("it.{0} <= @{1}", field, par1);
-                    d1 = DateTime.Parse(parameter, cult);
-                    op1 = new ObjectParameter(par1, d1);
-                    oq = en.Where(strWhere, op1);
-                    break;
+                    value = Expression.Constant(DateTime.Parse(parameter, cult), fi.PropertyType);
+                    var condition3 = Expression.Lambda<Func<T, bool>>(
+                       Expression.LessThanOrEqual(property, value),
+                        param
+                    );
+                    return (ObjectQuery<T>)en.Where(condition3);
                 case "?":
                     // Between
-                    strWhere = string.Format("it.{0} >= @{1} and it.{2} <= @{3}", field, par1, field, par2);	// 1.3.3.230 (2013-11-14) Bug Fix!
-                    int len = parameter.IndexOf(" And ");       // 1.4.0.300 (2016-3-23)
+                    int len = parameter.IndexOf(" And ");
                     string parameter1 = parameter.Substring(0, len);
                     string parameter2 = parameter.Substring(len + 5, parameter.Length - len - 5);
                     d1 = DateTime.Parse(parameter1, cult);
-                    op1 = new ObjectParameter(par1, d1);
-                    d2 = DateTime.Parse(parameter2, cult);
-                    op2 = new ObjectParameter(par2, d2);
-                    oq = en.Where(strWhere, op1, op2);
-                    break;
+                    d2 = DateTime.Parse(parameter2, cult).AddDays(1);
+                    exp1 = Expression.GreaterThanOrEqual(property, Expression.Constant(d1, fi.PropertyType));
+                    exp2 = Expression.LessThan(property, Expression.Constant(d2, fi.PropertyType));
+                    var condition4 = Expression.Lambda<Func<T, bool>>(
+                        Expression.And(exp1, exp2),
+                         param
+                     );
+                    return (ObjectQuery<T>)en.Where(condition4);
+                default:
+                    return en;
             }
-            return oq;
         }
 
-
-        // 1.5.0.0 (2018-4-4)
+        // 2.2.1.0   (2021-10-12)   VeraCode Fix: SQL Injection
         public static ObjectQuery<T> QueryDateTimeUTCType<T>(ObjectQuery<T> en, string field, string oper, string parameter)
         {
-            CultureInfo cult = new CultureInfo("en-US");
-            //Input string in en-US culture info
-            string strWhere = string.Empty;
-            DateTime d1 = default(DateTime);
-            ObjectParameter op1 = null;
-            DateTime d2 = default(DateTime);
-            ObjectParameter op2 = null;
-            ObjectQuery<T> oq = null;
-            int dtpr_count = 0;
-            try {
-                dtpr_count = (from c in en.Parameters where c.Name.StartsWith("DtPr_") select c.Name).Count();
-            }
-            catch (Exception ex) {
-                Debug.WriteLine("QueryDateTimeType Error: " + ParseException(ex, GetMethodName()));
-            }
 
-            string par1 = string.Format("DtPr_{0}", dtpr_count + 1);
-            string par2 = string.Format("DtPr_{0}", dtpr_count + 2);
+            // 2.2.1.0 (2021-10-14)  Validate field is property of the class.
+            var fi = GetFieldInfo<T>(field);
+            if (fi == null) throw new ArgumentException("Invalid field name.");
+
+            CultureInfo cult = new CultureInfo("en-US");            //Input string in en-US culture info
+            var param = Expression.Parameter(typeof(T));
+            Expression property = Expression.Property(param, field);
+            Expression value = null;
+            DateTime d1;
+            DateTime d2;
+            Expression exp1 = null;
+            Expression exp2 = null;
+
             switch (oper) {
                 case "=":
                     // On
-                    strWhere = string.Format("it.{0} >= @{1} and it.{2} < @{3}", field, par1, field, par2);
-                    d1 = DateTime.Parse(parameter, cult);
-                    d1 = d1.ToUniversalTime();                  // UTC Time
-                    op1 = new ObjectParameter(par1, d1);
+                    d1 = DateTime.Parse(parameter, cult).ToUniversalTime();
                     d2 = d1.AddDays(1.0);
-                    op2 = new ObjectParameter(par2, d2);
-                    oq = en.Where(strWhere, op1, op2);
-                    break;
+                    exp1 = Expression.GreaterThanOrEqual(property, Expression.Constant(d1, fi.PropertyType));
+                    exp2 = Expression.LessThan(property, Expression.Constant(d2, fi.PropertyType));
+                    var condition1 = Expression.Lambda<Func<T, bool>>(
+                        Expression.And(exp1, exp2),
+                         param
+                     );
+                    return (ObjectQuery<T>)en.Where(condition1);
                 case ">":
                     // After"
-                    strWhere = string.Format("it.{0} >= @{1}", field, par1);
-                    d1 = DateTime.Parse(parameter, cult);
-                    d1 = d1.ToUniversalTime();                  // UTC Time
-                    op1 = new ObjectParameter(par1, d1);
-                    oq = en.Where(strWhere, op1);
-                    break;
+                    value = Expression.Constant(DateTime.Parse(parameter, cult).ToUniversalTime(), fi.PropertyType);
+                    var condition2 = Expression.Lambda<Func<T, bool>>(
+                       Expression.GreaterThanOrEqual(property, value),
+                        param
+                    );
+                    return (ObjectQuery<T>)en.Where(condition2);
                 case "<":
                     // Before
-                    strWhere = string.Format("it.{0} <= @{1}", field, par1);
-                    d1 = DateTime.Parse(parameter, cult);
-                    d1 = d1.ToUniversalTime();                  // UTC Time
-                    op1 = new ObjectParameter(par1, d1);
-                    oq = en.Where(strWhere, op1);
-                    break;
+                    value = Expression.Constant(DateTime.Parse(parameter, cult).ToUniversalTime(), fi.PropertyType);
+                    var condition3 = Expression.Lambda<Func<T, bool>>(
+                       Expression.LessThanOrEqual(property, value),
+                        param
+                    );
+                    return (ObjectQuery<T>)en.Where(condition3);
                 case "?":
                     // Between
-                    strWhere = string.Format("it.{0} >= @{1} and it.{2} <= @{3}", field, par1, field, par2);	// 1.3.3.230 (2013-11-14) Bug Fix!
-                    int len = parameter.IndexOf(" And ");       // 1.4.0.300 (2016-3-23)
+                    int len = parameter.IndexOf(" And ");
                     string parameter1 = parameter.Substring(0, len);
                     string parameter2 = parameter.Substring(len + 5, parameter.Length - len - 5);
-                    d1 = DateTime.Parse(parameter1, cult);
-                    d1 = d1.ToUniversalTime();                  // UTC Time
-                    op1 = new ObjectParameter(par1, d1);
-                    d2 = DateTime.Parse(parameter2, cult);
-                    d2 = d1.ToUniversalTime();                  // UTC Time
-                    op2 = new ObjectParameter(par2, d2);
-                    oq = en.Where(strWhere, op1, op2);
-                    break;
+                    d1 = DateTime.Parse(parameter1, cult).ToUniversalTime();
+                    d2 = DateTime.Parse(parameter2, cult).ToUniversalTime().AddDays(1);
+                    exp1 = Expression.GreaterThanOrEqual(property, Expression.Constant(d1, fi.PropertyType));
+                    exp2 = Expression.LessThan(property, Expression.Constant(d2, fi.PropertyType));
+                    var condition4 = Expression.Lambda<Func<T, bool>>(
+                        Expression.And(exp1, exp2),
+                         param
+                     );
+                    return (ObjectQuery<T>)en.Where(condition4);
+                default:
+                    return en;
             }
-            return oq;
         }
 
         #endregion
@@ -706,7 +984,6 @@ namespace RAPID_Angular.Controllers
                 "BeneficiaryAccountNum",                                    // 2.2.0.0 (2021-9-17)  
                 "CTAAccountNumber", "CTAAccountNumber_",                    // 2.2.0.0 (2021-9-28)
             };
-          //  string[] field_names = {  };
             return field_names;
         }
 
@@ -1285,6 +1562,7 @@ namespace RAPID_Angular.Controllers
         // Parse Exception
         // 2.1.4.0 (2021-8-2)
         // 2.1.5.0 (2021-8-28)      Pen Test Fix: Application Error
+        // 2.2.1.0 (2021-11-6)      VeraCode Fix: SQL Injection  (Remove EfSqlCommand)
         #region "ParseException"
         public static string ParseException(Exception ex, string method = "")
         {
@@ -1323,8 +1601,8 @@ namespace RAPID_Angular.Controllers
 
                         // Change Detected Check
                         bool is_match = false;
-                        string sql = "select top 1 DisplayMsg from dbo.SystemMessagingTable where MsgKey = 'IDX_MSG_CHANGEDETECTED_NO_SAVE_DATA'";
-                        string sys_msg = db.Database.SqlQuery<string>(sql).FirstOrDefault();
+                        const string sql1 = "select top 1 DisplayMsg from dbo.SystemMessagingTable where MsgKey = 'IDX_MSG_CHANGEDETECTED_NO_SAVE_DATA'";
+                        string sys_msg = db.Database.SqlQuery<string>(sql1).FirstOrDefault();
                         if (!string.IsNullOrEmpty(sys_msg)) {
                             sys_msg = sys_msg.Replace("<<UpdatedBy>>", ".*").Replace("<<Updated>>", ".*");
                             is_match = Regex.IsMatch(sql_ex.Message, sys_msg);
@@ -1399,7 +1677,12 @@ namespace RAPID_Angular.Controllers
                     ExceptionMessage = exception_msg,
                     ExceptionDetails = ex.ToString()
                 };
-                EfSqlCommand(db, "r2_ErrorLog_Insert", param);
+
+                // 2.2.1.0 (2021-11-6)   VeraCode Fix: SQL Injection  (Remove EfSqlCommand)
+                const string sql2 = "[r2_ErrorLog_Insert] @SupportId = @SupportId_P, @SessionId = @SessionId_P, @UserId = @UserId_P, @Controller = @Controller_P, @Method = @Method_P, @ExceptionType = @ExceptionType_P, @DisplayMessage = @DisplayMessage_P, @ExceptionMessage = @ExceptionMessage_P, @ExceptionDetails = @ExceptionDetails_P";
+                db.Database.ExecuteSqlCommand(sql2, ConvertSQLParams(param).ToArray());
+
+                //EfSqlCommand(db, "r2_ErrorLog_Insert", param);
 
             }
             catch (Exception ex1) {
@@ -1954,83 +2237,45 @@ namespace RAPID_Angular.Controllers
         }
         #endregion
 
-        // 2.0.5.0 (2019-1-30)
-        // 2.0.9.0 (2019-9-11)   EfSqlQuery with no TParameter
-        #region "EfSqlQuery"
-        static public DbRawSqlQuery<TResult> EfSqlQuery<TParameter, TResult>(RL2_Entities db, string stored_proc, TParameter tp)
+        #region "EfSqlHelper"
+
+        // 2.2.1.0 (2021-10-28)  Tainted Text for SQL
+        static public string[] tainted_lst = { "drop ", "delete ", "select ", "grant ", "control ", "xp_", "sp_", " or ", " and " };    // 
+
+        // 2.2.1.0 (2021-10-28)   Stored Proc Name accept a-z A-Z 0-9 and underscore only
+        #region "VerifyStoredProcNameBefore"
+        static public bool VerifyStoredProcNameBefore(string stored_proc)
         {
-            string sql = "[" + stored_proc + "] ";
-            var parameters = new List<SqlParameter>();
-
-            // Note: Parameter Name of Stored Prod is same as member name on TParameter(Input Parameter Class)
-            var props = tp.GetType().GetRuntimeProperties();
-            if (props.Count() > 0) {
-                foreach (PropertyInfo pi in props) {
-
-                    // Parameter
-                    var efp = GetEfParameter(pi, tp);
-                    parameters.Add(efp.Parameter);
-
-                    // SQL
-                    sql = sql + "@" + pi.Name + " = @" + efp.Name + ", ";
-
-                }
-                sql = sql.Substring(0, sql.Length - 2);
-            }
-
-            return db.Database.SqlQuery<TResult>(sql, parameters.ToArray());
-
-        }
-
-        static public DbRawSqlQuery<TResult> EfSqlQuery<TResult>(RL2_Entities db, string stored_proc)
-        {
-            string sql = "[" + stored_proc + "] ";
-            return db.Database.SqlQuery<TResult>(sql);
+            return Regex.IsMatch(stored_proc, "^[a-zA-Z0-9_]+$") && !tainted_lst.Any(c => stored_proc.ToLower().Contains(c));
         }
         #endregion
 
-        // 2.0.5.0 (2019-1-30)
-        // 2.0.9.0 (2019-9-11)   EfSqlCommand with no TParameter
-        #region "EfSqlCommand"
-        static public void EfSqlCommand<TParameter>(RL2_Entities db, string stored_proc, TParameter tp)
+        // 2.2.1.0 (2021-10-28)   Parameter Name accept a-z A-Z 0-9 and underscore only
+        #region "VerifyParamName"
+        static public bool VerifyParamName(string param)
         {
-            string sql = "[" + stored_proc + "] ";
-            var parameters = new List<SqlParameter>();
-
-            // Note: Parameter Name of Stored Prod is same as member name on TParameter(Input Parameter Class)
-            var props = tp.GetType().GetRuntimeProperties();
-            if (props.Count() > 0) {
-                foreach (PropertyInfo pi in props) {
-
-                    // Parameter
-                    var efp = GetEfParameter(pi, tp);
-                    parameters.Add(efp.Parameter);
-
-                    // SQL
-                    sql = sql + "@" + pi.Name + " = @" + efp.Name + ", ";
-
-                }
-                sql = sql.Substring(0, sql.Length - 2);
-            }
-
-            // Exec Sql Command 
-            db.Database.ExecuteSqlCommand(sql, parameters.ToArray());
-
+            return Regex.IsMatch(param, "^[a-zA-Z0-9_]+$");
         }
+        #endregion
 
-        static public void EfSqlCommand(RL2_Entities db, string stored_proc)
+        #region "VerifyStoredProcNameAfter"
+        static public bool VerifyStoredProcNameAfter(string stored_proc)
         {
-            string sql = "[" + stored_proc + "] ";
-            db.Database.ExecuteSqlCommand(sql);
+            return Regex.IsMatch(stored_proc, @"^[a-zA-Z0-9\[\]=,_@ ]+$") && !tainted_lst.Any(c => stored_proc.ToLower().Contains(c));
         }
+        #endregion
 
+        // 2.1.1.0 (2021-10-28)  Verify Parameter Name
+        #region "GetEfParameter"
         static public EfParameter GetEfParameter<TParameter>(PropertyInfo pi, TParameter tp)
         {
 
             var value = pi.GetValue(tp, null);
             string name = pi.Name + "_P";
-            return new EfParameter
-            {
+
+            if (!VerifyParamName(name)) throw new ArgumentException("Invalid Parameter Name.");
+
+            return new EfParameter {
                 Name = name,
                 Parameter = new SqlParameter(name, (value == null) ? DBNull.Value : value)
             };
@@ -2042,8 +2287,130 @@ namespace RAPID_Angular.Controllers
             public string Name { get; set; }
             public SqlParameter Parameter { get; set; }
         }
+        #endregion
+
+        // 2.2.1.0 (2021-11-6)
+        #region "ConvertSQLParams"
+        static public List<SqlParameter> ConvertSQLParams<TParameter>(TParameter tp) 
+        {
+            var parameters = new List<SqlParameter>();
+            var props = tp.GetType().GetRuntimeProperties();
+            if (props.Count() > 0) {
+                foreach (PropertyInfo pi in props) {
+
+                    // Parameter
+                    var efp = GetEfParameter(pi, tp);
+                    parameters.Add(efp.Parameter);
+
+                }
+            }
+            return parameters;
+        }
+        #endregion
 
         #endregion
+
+        // 2.2.1.0 (2021-11-5)  Veracode Fix: SQL Injection
+        //                      EfSqlQuery(), EfSqlCommand() cannot pass VeraCode Static Scan and hence remove from BPLAC Version
+        //                      For other project, please add EFSQL in Build => General => Conditional Compilation Symbols
+        //                      Reference: https://stackoverflow.com/questions/52900607/custom-conditional-compilation-symbols
+#if EFSQL
+
+        // 2.0.5.0 (2019-1-30)
+        // 2.0.9.0 (2019-9-11)      EfSqlQuery with no TParameter
+        // 2.1.1.0 (2021-10-28)     VeraCode Fix: SQL Injection
+        #region "EfSqlQuery"
+        static public DbRawSqlQuery<TResult> EfSqlQuery<TParameter, TResult>(RL2_Entities db, string stored_proc, TParameter tp)
+        {
+            // 2.1.1.0 (2021-10-28)
+            if (!VerifyStoredProcNameBefore(stored_proc)) throw new ArgumentException("Invalid Stored Procedure Name (Before).");
+
+            string sql = string.Format(SQLStatement.StoredProc, stored_proc);           // 2.2.1.0 (2021-10-19)
+            var parameters = new List<SqlParameter>();
+
+            // Note: Parameter Name of Stored Prod is same as member name on TParameter(Input Parameter Class)
+            var props = tp.GetType().GetRuntimeProperties();
+            if (props.Count() > 0) {
+                foreach (PropertyInfo pi in props) {
+
+                    // Parameter
+                    var efp = GetEfParameter(pi, tp);
+                    parameters.Add(efp.Parameter);
+
+                    // SQL
+                    sql += string.Format(SQLStatement.StoredProc_P, pi.Name, efp.Name);    // 2.2.1.0 (2021-10-28)
+
+                }
+                sql = sql.Substring(0, sql.Length - 2);
+            }
+
+            if (!VerifyStoredProcNameAfter(sql)) throw new ArgumentException("Invalid Stored Procedure Name (After).");
+
+            return db.Database.SqlQuery<TResult>(sql, parameters.ToArray());
+
+        }
+
+        static public DbRawSqlQuery<TResult> EfSqlQuery<TResult>(RL2_Entities db, string stored_proc)
+        {
+            string sql = string.Format(SQLStatement.StoredProc, stored_proc);           // 2.2.1.0 (2021-10-19)
+            return db.Database.SqlQuery<TResult>(sql);
+        }
+        #endregion
+
+        // 2.0.5.0 (2019-1-30)
+        // 2.0.9.0 (2019-9-11)      EfSqlCommand with no TParameter
+        // 2.1.1.0 (2021-10-28)     VeraCode Fix: SQL Injection
+        #region "EfSqlCommand"
+        static public void EfSqlCommand<TParameter>(RL2_Entities db, string stored_proc, TParameter tp)
+        {
+            // 2.1.1.0 (2021-10-28)
+            if (!VerifyStoredProcNameBefore(stored_proc)) throw new ArgumentException("Invalid Stored Procedure Name (Before).");
+
+            string sql = string.Format(SQLStatement.StoredProc, stored_proc);           // 2.2.1.0 (2021-10-19)
+            var parameters = new List<SqlParameter>();
+
+            // Note: Parameter Name of Stored Prod is same as member name on TParameter(Input Parameter Class)
+            var props = tp.GetType().GetRuntimeProperties();
+            if (props.Count() > 0) {
+                foreach (PropertyInfo pi in props) {
+
+                    // Parameter
+                    var efp = GetEfParameter(pi, tp);
+                    parameters.Add(efp.Parameter);
+
+                    // SQL
+                    sql += string.Format(SQLStatement.StoredProc_P, pi.Name, efp.Name);    // 2.2.1.0 (2021-10-28)
+
+                }
+                sql = sql.Substring(0, sql.Length - 2);
+
+                Debug.WriteLine(sql);
+            }
+
+            if (!VerifyStoredProcNameAfter(sql)) throw new ArgumentException("Invalid Stored Procedure Name (After).");
+
+
+            // Exec Sql Command 
+            db.Database.ExecuteSqlCommand(sql, parameters.ToArray());
+
+        }
+
+        static public void EfSqlCommand(RL2_Entities db, string stored_proc)
+        {
+            // 2.1.1.0 (2021-10-28)
+            if (!VerifyStoredProcNameBefore(stored_proc)) throw new ArgumentException("Invalid Stored Procedure Name (Before).");
+
+            string sql = string.Format(SQLStatement.StoredProc, stored_proc);           // 2.2.1.0 (2021-10-19)
+
+            if (!VerifyStoredProcNameAfter(sql)) throw new ArgumentException("Invalid Stored Procedure Name (After).");
+
+            db.Database.ExecuteSqlCommand(sql);
+        }
+
+        #endregion
+      
+#endif
+
 
         // 2.0.9.0 (2019-11-27)
         #region "TextEllipsis"
@@ -2426,7 +2793,8 @@ namespace RAPID_Angular.Controllers
         }
         #endregion
 
-        // 2.1.1.0 (2020-10-14)  Actually Only Policy Attachment Password 
+        // 2.1.1.0 (2020-10-14)  Actually Only Policy Attachment Password
+        // 2.2.1.0 (2021-11-6)   VeraCode Fix: SQL Injection  (Remove EfSqlQuery)
         #region "GetAttachmentPassword"
         public string GetAttachmentPassword(string perm_name, int id, RL2_Entities db = null)
         {
@@ -2439,11 +2807,11 @@ namespace RAPID_Angular.Controllers
 
                 switch (perm_name) {
                     case Permission.Policy_Attachment:
-
                         var tp = new PolAttPwdParameter {
                             PolicyAttachmentId = id
                         };
-                        var result = EfSqlQuery<PolAttPwdParameter, PolAttPwdResult>(db, "r2_PolicyAttachment_Decrypt_Pwd", tp);
+                        const string sql = "[r2_PolicyAttachment_Decrypt_Pwd] @PolicyAttachmentId = @PolicyAttachmentId_P";
+                        var result = db.Database.SqlQuery<PolAttPwdResult>(sql, ConvertSQLParams(tp).ToArray());
                         password = result.Select(c => c.Password).FirstOrDefault();
                         if (string.IsNullOrEmpty(password))
                             password = string.Empty;
@@ -2765,6 +3133,7 @@ namespace RAPID_Angular.Controllers
 
         }
 
+        // 2.2.1.0 (2021-10-13)  VeraCode Fix: SQL Injection
         static public List<FilterPattern> GetFiterPatterns(RL2_Entities db, bool include_lfcr_filter = true) 
         {
            
@@ -2780,8 +3149,13 @@ namespace RAPID_Angular.Controllers
 
             // Loading other filter pattern from Table
             try {
-                string sql = "select Pattern, Replacement from DescriptionFilter order by [Proirity] desc, id";
-                var ex_lst = db.Database.SqlQuery<FilterPattern>(sql).ToList();
+                var lv = new LOV_Entities();
+                var ex_lst = lv.LOV_DescriptionFilter
+                               .OrderByDescending(c => c.Proirity).ThenBy(c => c.id)
+                               .Select(c => new FilterPattern { 
+                                     Pattern = c.Pattern,
+                                     Replacement = c.Replacement
+                               }).ToList();
                 if (ex_lst.Count > 0) {
                     filter_lst.AddRange(ex_lst);
                 }
@@ -2865,22 +3239,23 @@ namespace RAPID_Angular.Controllers
         //        }
         #endregion
 
-        // 2.1.5.0 (2021-8-19)  Load data from UploadFileExtension Table and then set value to ViewBag.AcceptFileType
+        // 2.1.5.0 (2021-8-19)   Load data from UploadFileExtension Table and then set value to ViewBag.AcceptFileType
+        // 2.2.1.0 (2021-10-13)  VeraCode Fix: SQL Injection
         #region "LoadUploadFileExtension"
         public void LoadUploadFileExtension(string module)
         {
             string accept_file_type = "";
             try {
-                string sql = string.Format("select distinct Extension from UploadFileExtension where Module = '{0}'", module);
-                var db = new RL2_Entities();
-                var exts = db.Database.SqlQuery<ExtensionResult>(sql).ToList();
-                foreach (var r in exts) {
-                    accept_file_type = accept_file_type + r.Extension + ",";
+                if (!string.IsNullOrEmpty(module)) {
+                    var lv = new LOV_Entities();
+                    var exts = lv.LOV_UploadFileExtension.Where(c => c.Module == module);
+                    foreach (var r in exts) {
+                        accept_file_type = accept_file_type + r.Extension + ",";
+                    }
+                    if (accept_file_type.Length > 0) {
+                        accept_file_type = accept_file_type.Substring(0, accept_file_type.Length - 1);
+                    }
                 }
-                if (accept_file_type.Length > 0) {
-                    accept_file_type = accept_file_type.Substring(0, accept_file_type.Length - 1);
-                }
-
             }
             catch {
 
@@ -2890,13 +3265,14 @@ namespace RAPID_Angular.Controllers
 
         }
 
-        public class ExtensionResult
-        {
-            public string Extension { get; set; }
-        }
+        //public class ExtensionResult
+        //{
+        //    public string Extension { get; set; }
+        //}
         #endregion
 
         // 2.2.0.0 (2021-10-8)
+        // 2.2.1.0 (2021-10-13)  VeraCode Fix: SQL Injection
         #region "ValidateUploadFileExtension"
         static public bool ValidateUploadFileExtension(string fileName, string module) 
         {
@@ -2904,12 +3280,9 @@ namespace RAPID_Angular.Controllers
             try {
              
                 string ext = Path.GetExtension(fileName);
-                if (!string.IsNullOrEmpty(ext)) {
-
-                    string sql = string.Format("select distinct Extension from UploadFileExtension where Module = '{0}'", module);
-                    var db = new RL2_Entities();
-                    var exts = db.Database.SqlQuery<ExtensionResult>(sql).ToList();
-                    ret = exts.Any(c => c.Extension.ToLower() == ext.ToLower());
+                if (!string.IsNullOrEmpty(ext) && !string.IsNullOrEmpty(module)) {
+                    var lv = new LOV_Entities();
+                    ret = lv.LOV_UploadFileExtension.Any(c => c.Extension.ToLower() == ext.ToLower() && c.Module == module);
                 }
 
             }
@@ -2943,7 +3316,6 @@ namespace RAPID_Angular.Controllers
         }
 
         #endregion
-
 
         #region "GetUniqueKey"
         static public string GetUniqueKey(int size = 6, string chars = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ1234567890")
@@ -2986,5 +3358,7 @@ namespace RAPID_Angular.Controllers
             }
         }
         #endregion
+
+
     }
 }

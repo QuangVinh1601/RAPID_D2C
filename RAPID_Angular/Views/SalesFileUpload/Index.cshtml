@@ -7,7 +7,7 @@
 <style>
    
 </style>
-<!-- tooltip template for uib-tooltip -->
+@*tooltip template for uib-tooltip*@
 <script type="text/ng-template" id="tooltip_delete_sfu_rec.html">
     <div style="text-align:left;">
         @Resource.tooltip_DeleteSFURecords
@@ -28,9 +28,15 @@
         </div>
 
 
-      </div>
+    </div>
+
+    @*2.2.1.0 (2021-10-20) AppScan Fix*@
+    @if (@RapidHelper.IsDebug()) {
+        @Scripts.Render("~/Scripts/angularjs_salesfileupload.js")
+    }
+    else {
+        <script src="~/scripts/angularjs_salesfileupload.js"></script>
+    }
 
 
-    <!-- app scripts and styles -->
-    @Scripts.Render("~/Scripts/angularjs_salesfileupload")
 </div>

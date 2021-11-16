@@ -4,12 +4,12 @@
 @{
     Layout = "~/Views/Shared/__Layout.cshtml";
 }
-<div style="font-size:12px" ng-app="app" ng-controller="appCtrlUserSetup" >
+<div style="font-size:12px" ng-app="app" ng-controller="appCtrlUserSetup">
     <div style="height:27px;"><br /></div>
 
-    <div class="container" style="width:100%;padding-left:0px; padding-right:0px"  >
+    <div class="container" style="width:100%;padding-left:0px; padding-right:0px">
 
-        <ul class="nav nav-tabs"  id="userTab"
+        <ul class="nav nav-tabs" id="userTab"
             ng-class="{ 'pointer-disabled': lockScreen, 'pointer-enabled': !lockScreen }">
             <nav-tab ng-repeat="x in tabItemsMaster">
             </nav-tab>
@@ -21,8 +21,8 @@
 
 
 
-      
-            @*<ul class="nav nav-tabs" id="userTab" ng-class="{ 'pointer-disabled': lockScreen, 'pointer-enabled': !lockScreen }">
+
+        @*<ul class="nav nav-tabs" id="userTab" ng-class="{ 'pointer-disabled': lockScreen, 'pointer-enabled': !lockScreen }">
                 <li class="active"><a data-toggle="tab" href="#tab_user" ng-click="onClickTab('tab_user')">@Resource.tab_User</a></li>
                 <li><a data-toggle="tab" href="#tab_template" ng-click="onClickTab('tab_template')">@Resource.tab_Template</a></li>
             </ul>
@@ -42,6 +42,11 @@
             </div>*@
     </div>
 
-   
-    @Scripts.Render("~/Scripts/angularjs_usersetup")
+    @*2.2.1.0 (2021-10-20) AppScan Fix*@
+    @if (@RapidHelper.IsDebug()) {
+        @Scripts.Render("~/Scripts/angularjs_usersetup.js")
+    }
+    else {
+        <script src="~/scripts/angularjs_usersetup.js"></script>
+    }
 </div>

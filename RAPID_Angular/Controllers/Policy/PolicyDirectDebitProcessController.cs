@@ -584,6 +584,7 @@ namespace RAPID_Angular.Controllers
             public bool? bUpdatePolicy { get; set; } = true;
         }
 
+        // 2.2.1.0 (2021-11-6)   VeraCode Fix: SQL Injection  (Remove EfSqlCommand)
         private void UpdateVoid(RL2_Entities db, string policy_num, int? user_id)
         {
             var tp = new UpdateVoidParameter
@@ -591,8 +592,10 @@ namespace RAPID_Angular.Controllers
                 PolicyNo = policy_num,
                 pUserId = user_id
             };
-
-            EfSqlCommand(db, "r2_DDProcess_Update_Void", tp);
+            // 2.2.1.0 (2021-11-6)   VeraCode Fix: SQL Injection  (Remove EfSqlCommand)
+            const string sql = "[r2_DDProcess_Update_Void] @PolicyNo = @PolicyNo_P, @pUserId = @pUserId_P, @bUpdatePolicy = @bUpdatePolicy_P";
+            db.Database.ExecuteSqlCommand(sql, ConvertSQLParams(tp).ToArray());
+            //EfSqlCommand(db, "r2_DDProcess_Update_Void", tp);
         }
 
         #endregion

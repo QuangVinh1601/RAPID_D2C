@@ -428,12 +428,15 @@
 
     // 2.0.4.0 (2019-1-10)
     // 2.1.5.0 (2021-9-7)
+    // 2.2.1.0 (2021-10-19)
     #region "SQLStatement"
     public partial class SQLStatement
     {
         public const string OpenSymKeyPAN = "OPEN SYMMETRIC KEY SymKey_RaPID_PAN DECRYPTION BY CERTIFICATE cert_RaPID_SAPwd;";
         public const string CloseSymKeyPAN = "close SYMMETRIC KEY SymKey_RaPID_PAN;";
         public const string ProcesssLog_top250 = "select top 250 * from r2_Scr_ProcessLog where [LookupKey] in ({0}) order by Created desc";
+        public const string StoredProc = "[{0}] ";
+        public const string StoredProc_P = "@{0} = @{1}, ";
         //public const string ProcesssLog_top250 = "select top 250 * from r2_Scr_ProcessLog where [LookupKey] in ({0}) and [ProcessStatus] <> 'Completed'  order by Created desc";
 
 

@@ -16,15 +16,13 @@ warning 6002: The table/view 'RAPID_D2C.dbo.AccountNum_Mask' does not have a pri
           <Property Name="Mask" Type="nvarchar" MaxLength="255" />
           <Property Name="Length" Type="int" />
         </EntityType>
-        <!--Errors Found During Generation:
-warning 6002: The table/view 'RAPID_D2C.dbo.ADUserName' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
         <EntityType Name="ADUserName">
           <Key>
-            <PropertyRef Name="id" />
+            <PropertyRef Name="UserName" />
           </Key>
-          <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
-          <Property Name="UserName" Type="nvarchar" MaxLength="20" />
+          <Property Name="UserName" Type="nvarchar" MaxLength="50" Nullable="false" />
           <Property Name="FullName" Type="nvarchar" MaxLength="255" />
+          <Property Name="EmailAddress" Type="nvarchar" MaxLength="255" />
         </EntityType>
         <!--Errors Found During Generation:
 warning 6002: The table/view 'RAPID_D2C.dbo.ClaimMappingForms' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
@@ -45,6 +43,16 @@ warning 6002: The table/view 'RAPID_D2C.dbo.DefaultEditForms' does not have a pr
           </Key>
           <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
           <Property Name="EditForm" Type="nvarchar" MaxLength="50" />
+        </EntityType>
+        <EntityType Name="DescriptionFilter">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Pattern" Type="nvarchar" MaxLength="1000" />
+          <Property Name="Replacement" Type="nvarchar" MaxLength="1000" />
+          <Property Name="Remarks" Type="nvarchar" MaxLength="1000" />
+          <Property Name="Proirity" Type="int" />
         </EntityType>
         <!--Errors Found During Generation:
 warning 6002: The table/view 'RAPID_D2C.dbo.PolicyStatus_CCValidate' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
@@ -137,6 +145,16 @@ warning 6002: The table/view 'RAPID_D2C.dbo.PolicyStatusManualUW' does not have 
           <Property Name="Created" Type="datetime" />
           <Property Name="UpdatedBy" Type="int" />
           <Property Name="Updated" Type="datetime" />
+          <Property Name="IsMasking" Type="bit" />
+        </EntityType>
+        <EntityType Name="UploadFileExtension">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Extension" Type="nvarchar" MaxLength="50" />
+          <Property Name="Module" Type="nvarchar" MaxLength="50" />
+          <Property Name="Description" Type="nvarchar" MaxLength="255" />
         </EntityType>
         <!--Errors Found During Generation:
 warning 6002: The table/view 'RAPID_D2C.dbo.r2_LOV_AccountHolderRelationship' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
@@ -1419,9 +1437,12 @@ warning 6002: The table/view 'RAPID_D2C.dbo.r2_LOV_ZipCode' does not have a prim
           <Parameter Name="ProfileData" Type="varbinary(max)" Mode="In" />
         </Function>
         <EntityContainer Name="LOV2ModelStoreContainer">
+          <EntitySet Name="ADUserName" EntityType="Self.ADUserName" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="DescriptionFilter" EntityType="Self.DescriptionFilter" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="PolicyStatusMovement" EntityType="Self.PolicyStatusMovement" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="SalesFileUpload_RecordStructure" EntityType="Self.SalesFileUpload_RecordStructure" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="SystemConfiguration" EntityType="Self.SystemConfiguration" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="UploadFileExtension" EntityType="Self.UploadFileExtension" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="AccountNum_Mask" EntityType="Self.AccountNum_Mask" store:Type="Tables" store:Schema="dbo">
             <DefiningQuery>SELECT 
 [AccountNum_Mask].[ANMaskId] AS [ANMaskId], 
@@ -1429,13 +1450,6 @@ warning 6002: The table/view 'RAPID_D2C.dbo.r2_LOV_ZipCode' does not have a prim
 [AccountNum_Mask].[Mask] AS [Mask], 
 [AccountNum_Mask].[Length] AS [Length]
 FROM [dbo].[AccountNum_Mask] AS [AccountNum_Mask]</DefiningQuery>
-          </EntitySet>
-          <EntitySet Name="ADUserName" EntityType="Self.ADUserName" store:Type="Tables" store:Schema="dbo">
-            <DefiningQuery>SELECT 
-[ADUserName].[id] AS [id], 
-[ADUserName].[UserName] AS [UserName], 
-[ADUserName].[FullName] AS [FullName]
-FROM [dbo].[ADUserName] AS [ADUserName]</DefiningQuery>
           </EntitySet>
           <EntitySet Name="ClaimMappingForms" EntityType="Self.ClaimMappingForms" store:Type="Tables" store:Schema="dbo">
             <DefiningQuery>SELECT 
@@ -2490,7 +2504,6 @@ FROM [dbo].[r2_LOV_ZipCode] AS [r2_LOV_ZipCode]</DefiningQuery>
           <EntitySet Name="LOV_District" EntityType="LOV2Model.LOV_District" />
           <EntitySet Name="LOV_ZipCode" EntityType="LOV2Model.LOV_ZipCode" />
           <EntitySet Name="LOV_PolicyStatus_CCValidate" EntityType="LOV2Model.LOV_PolicyStatus_CCValidate" />
-          <EntitySet Name="LOV_ADUserName" EntityType="LOV2Model.LOV_ADUserName" />
           <EntitySet Name="LOV_ClaimCondition" EntityType="LOV2Model.LOV_ClaimCondition" />
           <EntitySet Name="LOV_ClaimOfficeBranch" EntityType="LOV2Model.LOV_ClaimOfficeBranch" />
           <EntitySet Name="LOV_DMCPhoneType" EntityType="LOV2Model.LOV_DMCPhoneType" />
@@ -2515,7 +2528,10 @@ FROM [dbo].[r2_LOV_ZipCode] AS [r2_LOV_ZipCode]</DefiningQuery>
           <EntitySet Name="LOV_ChangeRequestStatus" EntityType="LOV2Model.LOV_ChangeRequestStatus" />
           <EntitySet Name="LOV_ChangeRequestSubType" EntityType="LOV2Model.LOV_ChangeRequestSubType" />
           <EntitySet Name="LOV_ChangeRequestType" EntityType="LOV2Model.LOV_ChangeRequestType" />
-          <EntitySet Name="LOV_ChangePlanRule" EntityType="LOV2Model.LOV_ChangePlanRule" /></EntityContainer>
+          <EntitySet Name="LOV_ChangePlanRule" EntityType="LOV2Model.LOV_ChangePlanRule" />
+          <EntitySet Name="LOV_DescriptionFilter" EntityType="LOV2Model.LOV_DescriptionFilter" />
+          <EntitySet Name="LOV_UploadFileExtension" EntityType="LOV2Model.LOV_UploadFileExtension" />
+          <EntitySet Name="LOV_ADUserName" EntityType="LOV2Model.LOV_ADUserName" /></EntityContainer>
         <EntityType Name="LOV_AccountType">
           <Key>
             <PropertyRef Name="PaymentMethodId" />
@@ -2850,7 +2866,8 @@ FROM [dbo].[r2_LOV_ZipCode] AS [r2_LOV_ZipCode]</DefiningQuery>
           <Property Name="CreatedBy" Type="Int32" Nullable="true" />
           <Property Name="SysConfId" Type="Int32" Nullable="false" />
           <Property Name="Updated" Type="DateTime" Nullable="true" Precision="3" />
-          <Property Name="UpdatedBy" Type="Int32" Nullable="true" /></EntityType>
+          <Property Name="UpdatedBy" Type="Int32" Nullable="true" />
+          <Property Name="IsMasking" Type="Boolean" /></EntityType>
         <EntityType Name="LOV_PaymentStatus">
           <Key>
             <PropertyRef Name="LookupId" /></Key>
@@ -3250,12 +3267,6 @@ FROM [dbo].[r2_LOV_ZipCode] AS [r2_LOV_ZipCode]</DefiningQuery>
             <PropertyRef Name="Id" /></Key>
           <Property Name="Id" Type="Int32" Nullable="false" />
           <Property Name="Status_LookupKey" Type="String" Nullable="true" MaxLength="128" Unicode="true" FixedLength="false" /></EntityType>
-        <EntityType Name="LOV_ADUserName">
-          <Key>
-            <PropertyRef Name="id" /></Key>
-          <Property Name="FullName" Type="String" Nullable="true" MaxLength="255" Unicode="true" FixedLength="false" />
-          <Property Name="id" Type="Int32" Nullable="false" />
-          <Property Name="UserName" Type="String" Nullable="true" MaxLength="20" Unicode="true" FixedLength="false" /></EntityType>
         <EntityType Name="LOV_ClaimCondition">
           <Key>
             <PropertyRef Name="LookupId" /></Key>
@@ -3440,6 +3451,33 @@ FROM [dbo].[r2_LOV_ZipCode] AS [r2_LOV_ZipCode]</DefiningQuery>
           <Property Name="ProductCode" Type="String" MaxLength="30" FixedLength="false" Unicode="true" />
           <Property Name="BL_Prev" Type="String" MaxLength="30" FixedLength="false" Unicode="true" />
           <Property Name="BL_Curr" Type="String" MaxLength="30" FixedLength="false" Unicode="true" />
+        </EntityType>
+        <EntityType Name="LOV_DescriptionFilter">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Pattern" Type="String" MaxLength="1000" FixedLength="false" Unicode="true" />
+          <Property Name="Replacement" Type="String" MaxLength="1000" FixedLength="false" Unicode="true" />
+          <Property Name="Remarks" Type="String" MaxLength="1000" FixedLength="false" Unicode="true" />
+          <Property Name="Proirity" Type="Int32" />
+        </EntityType>
+        <EntityType Name="LOV_UploadFileExtension">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Extension" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Module" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Description" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+        </EntityType>
+        <EntityType Name="LOV_ADUserName">
+          <Key>
+            <PropertyRef Name="UserName" />
+          </Key>
+          <Property Name="UserName" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="FullName" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="EmailAddress" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
         </EntityType></Schema>
     </edmx:ConceptualModels>
     <!-- C-S mapping content -->
@@ -3771,6 +3809,7 @@ FROM [dbo].[r2_LOV_ZipCode] AS [r2_LOV_ZipCode]</DefiningQuery>
           <EntitySetMapping Name="LOV_SystemConfiguration">
             <EntityTypeMapping TypeName="IsTypeOf(LOV2Model.LOV_SystemConfiguration)">
               <MappingFragment StoreEntitySet="SystemConfiguration">
+                <ScalarProperty Name="IsMasking" ColumnName="IsMasking" />
                 <ScalarProperty Name="UpdatedBy" ColumnName="UpdatedBy" />
                 <ScalarProperty Name="Updated" ColumnName="Updated" />
                 <ScalarProperty Name="SysConfId" ColumnName="SysConfId" />
@@ -4191,12 +4230,6 @@ FROM [dbo].[r2_LOV_ZipCode] AS [r2_LOV_ZipCode]</DefiningQuery>
               <MappingFragment StoreEntitySet="PolicyStatus_CCValidate">
                 <ScalarProperty Name="Status_LookupKey" ColumnName="Status_LookupKey" />
                 <ScalarProperty Name="Id" ColumnName="Id" /></MappingFragment></EntityTypeMapping></EntitySetMapping>
-          <EntitySetMapping Name="LOV_ADUserName">
-            <EntityTypeMapping TypeName="IsTypeOf(LOV2Model.LOV_ADUserName)">
-              <MappingFragment StoreEntitySet="ADUserName">
-                <ScalarProperty Name="UserName" ColumnName="UserName" />
-                <ScalarProperty Name="id" ColumnName="id" />
-                <ScalarProperty Name="FullName" ColumnName="FullName" /></MappingFragment></EntityTypeMapping></EntitySetMapping>
           <EntitySetMapping Name="LOV_ClaimCondition">
             <EntityTypeMapping TypeName="IsTypeOf(LOV2Model.LOV_ClaimCondition)">
               <MappingFragment StoreEntitySet="r2_LOV_ClaimCondition">
@@ -4387,6 +4420,36 @@ FROM [dbo].[r2_LOV_ZipCode] AS [r2_LOV_ZipCode]</DefiningQuery>
                 <ScalarProperty Name="id" ColumnName="id" />
               </MappingFragment>
             </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="LOV_DescriptionFilter">
+            <EntityTypeMapping TypeName="LOV2Model.LOV_DescriptionFilter">
+              <MappingFragment StoreEntitySet="DescriptionFilter">
+                <ScalarProperty Name="Proirity" ColumnName="Proirity" />
+                <ScalarProperty Name="Remarks" ColumnName="Remarks" />
+                <ScalarProperty Name="Replacement" ColumnName="Replacement" />
+                <ScalarProperty Name="Pattern" ColumnName="Pattern" />
+                <ScalarProperty Name="id" ColumnName="id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="LOV_UploadFileExtension">
+            <EntityTypeMapping TypeName="LOV2Model.LOV_UploadFileExtension">
+              <MappingFragment StoreEntitySet="UploadFileExtension">
+                <ScalarProperty Name="Description" ColumnName="Description" />
+                <ScalarProperty Name="Module" ColumnName="Module" />
+                <ScalarProperty Name="Extension" ColumnName="Extension" />
+                <ScalarProperty Name="id" ColumnName="id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="LOV_ADUserName">
+            <EntityTypeMapping TypeName="LOV2Model.LOV_ADUserName">
+              <MappingFragment StoreEntitySet="ADUserName">
+                <ScalarProperty Name="EmailAddress" ColumnName="EmailAddress" />
+                <ScalarProperty Name="FullName" ColumnName="FullName" />
+                <ScalarProperty Name="UserName" ColumnName="UserName" />
+              </MappingFragment>
+            </EntityTypeMapping>
           </EntitySetMapping></EntityContainerMapping>
       </Mapping>
     </edmx:Mappings>
@@ -4409,7 +4472,7 @@ FROM [dbo].[r2_LOV_ZipCode] AS [r2_LOV_ZipCode]</DefiningQuery>
     </edmx:Options>
     <!-- Diagram content (shape and connector positions) -->
     <edmx:Diagrams>
-      <edmx:Diagram Name="LOV" ZoomLevel="34">
+      <edmx:Diagram Name="LOV" ZoomLevel="74">
         <edmx:EntityTypeShape EntityType="LOV2Model.LOV_AccountType" Width="2.375" PointX="0.75" PointY="0.75" Height="1.9210009765625" IsExpanded="true" />
         <edmx:EntityTypeShape EntityType="LOV2Model.LOV_AnnualIncome" Width="1.5" PointX="3.75" PointY="0.75" Height="1.5923063151041665" />
         <edmx:EntityTypeShape EntityType="LOV2Model.LOV_BeneficiaryRelationship" Width="1.5" PointX="0.75" PointY="3.75" Height="1.592306315104167" />
@@ -4506,7 +4569,6 @@ FROM [dbo].[r2_LOV_ZipCode] AS [r2_LOV_ZipCode]</DefiningQuery>
         <edmx:EntityTypeShape EntityType="LOV2Model.LOV_District" Width="1.5" PointX="24.375" PointY="6.75" Height="1.5923063151041674" />
         <edmx:EntityTypeShape EntityType="LOV2Model.LOV_ZipCode" Width="1.5" PointX="24.375" PointY="9.75" Height="1.5923063151041674" />
         <edmx:EntityTypeShape EntityType="LOV2Model.LOV_PolicyStatus_CCValidate" Width="1.5" PointX="11.375" PointY="24.75" Height="1.2636116536458317" />
-        <edmx:EntityTypeShape EntityType="LOV2Model.LOV_ADUserName" Width="1.5" PointX="24.375" PointY="12.75" Height="1.4279589843749996" />
         <edmx:EntityTypeShape EntityType="LOV2Model.LOV_ClaimCondition" Width="1.5" PointX="13.375" PointY="24.75" Height="1.5923063151041674" />
         <edmx:EntityTypeShape EntityType="LOV2Model.LOV_ClaimOfficeBranch" Width="1.5" PointX="17.375" PointY="24.75" Height="1.5923063151041674" />
         <edmx:EntityTypeShape EntityType="LOV2Model.LOV_DMCPhoneType" Width="1.5" PointX="19.375" PointY="24.75" Height="1.5923063151041674" />
@@ -4531,6 +4593,9 @@ FROM [dbo].[r2_LOV_ZipCode] AS [r2_LOV_ZipCode]</DefiningQuery>
         <edmx:EntityTypeShape EntityType="LOV2Model.LOV_ChangeRequestStatus" Width="1.5" PointX="15.375" PointY="27.75" />
         <edmx:EntityTypeShape EntityType="LOV2Model.LOV_ChangeRequestSubType" Width="1.5" PointX="17.375" PointY="27.75" />
         <edmx:EntityTypeShape EntityType="LOV2Model.LOV_ChangeRequestType" Width="1.5" PointX="19.375" PointY="27.75" />
-        <edmx:EntityTypeShape EntityType="LOV2Model.LOV_ChangePlanRule" Width="1.5" PointX="21.375" PointY="27.75" /></edmx:Diagram></edmx:Diagrams>
+        <edmx:EntityTypeShape EntityType="LOV2Model.LOV_ChangePlanRule" Width="1.5" PointX="21.375" PointY="27.75" />
+        <edmx:EntityTypeShape EntityType="LOV2Model.LOV_DescriptionFilter" Width="1.5" PointX="23.375" PointY="27.75" />
+        <edmx:EntityTypeShape EntityType="LOV2Model.LOV_UploadFileExtension" Width="1.5" PointX="27.375" PointY="24.75" />
+        <edmx:EntityTypeShape EntityType="LOV2Model.LOV_ADUserName" Width="1.5" PointX="25.375" PointY="27.75" /></edmx:Diagram></edmx:Diagrams>
   </edmx:Designer>
 </edmx:Edmx>

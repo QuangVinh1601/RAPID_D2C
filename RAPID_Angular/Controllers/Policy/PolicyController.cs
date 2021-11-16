@@ -20,13 +20,15 @@ using System.Text.RegularExpressions;
 using System.Reflection;
 using System.Data.Entity;
 using System.Diagnostics;
- 
+using System.Data.SqlClient;
+
 namespace RAPID_Angular.Controllers
 {
     // Devired by RapidBaseController
     [Permission(form_name = Permission.Policy, form_name2 = Permission.Policy)]     // 2.1.4.0 (2021-7-21)
     public partial class PolicyController : RapidBaseController
     {
+        static public string[] bplac_clients = { "bpi-pl", "bplac_citi", "philam" };        // 2.2.1.0 (2021-11-6)
 
         // 1.9.5.0 (2018-6-12)  Use PolicyModel as input parameter
         [IndexView]
@@ -1012,8 +1014,11 @@ namespace RAPID_Angular.Controllers
         }
 
 
-        // 2.0.5.0 (2019-1-31)  Support Commit/Rollback
+
         // Shared with PolicyInsuredController
+        // 2.0.5.0 (2019-1-31)      Support Commit/Rollback
+        // 2.2.1.0 (2021-10-13)     VeraCode Fix:  SQL Injection
+        // 2.2.1.0 (2021-11-6)      VeraCode Fix: SQL Injection  (Remove EfSqlQuery)
         static public PolicyRerateResult ReCalculatePremium(Scr_Policy pol, ref string strErr, RL2_Entities db = null)
         {
             PolicyRerateResult result = null;
@@ -1022,43 +1027,44 @@ namespace RAPID_Angular.Controllers
                 db = new RL2_Entities();
             }
 
+            // 2.2.1.0 (2021-10-13)     VeraCode Fix:  SQL Injection
             // Calculate Individual Premium
+            var lv = new LOV_Entities();
 
-            
             // Product
-            string sql_prod = string.Format("select ProductId from Product where ProductCode = N'{0}'", pol.ProductCode);
+            int product_id = db.Scr_Product.Where(c => c.ProductCode == pol.ProductCode).Select(c => c.ProductId).FirstOrDefault();
 
             // Coverage
-            string sql_cvg = string.Format("select LookupId from r2_LOV_CoverCode where LookupValue = N'{0}'", pol.Coverage);
+            int coverage_id = lv.LOV_CoverCode.Where(c => c.LookupValue == pol.Coverage).Select(c => c.LookupId).FirstOrDefault();
 
             // Payment Freq
-            string sql_pf = string.Format("select LookupId from r2_LOV_CoverDuration where LookupValue = N'{0}'", pol.PaymentFrequency);
+            int paymentfreq_id = lv.LOV_CoverDuration.Where(c => c.LookupValue == pol.PaymentFrequency).Select(c => c.LookupId).FirstOrDefault();
 
             // Benefit Level
-            string sql_bl = string.Format("select BenefitLevelId from r2_LOV_BenefitLevel where BenefitLevel = N'{0}' and ProductCode = N'{1}'", 
-                                            pol.BenefitLevel, pol.ProductCode);
-
+            int benefitlevel_id = lv.LOV_BenefitLevel.Where(c => c.BenefitLevel == pol.BenefitLevel && c.ProductCode == pol.ProductCode).Select(c => c.BenefitLevelId).FirstOrDefault();
 
             var tp = new PolicyRerateIndvCalculateParameter
             {
                 PolicyId = pol.PolicyId,
-                ProductId = db.Database.SqlQuery<int?>(sql_prod).FirstOrDefault(),
-                Coverage = db.Database.SqlQuery<int?>(sql_cvg).FirstOrDefault(),
-                PaymentFreq = db.Database.SqlQuery<int?>(sql_pf).FirstOrDefault(),
-                BenefitLevel = db.Database.SqlQuery<int?>(sql_bl).FirstOrDefault()
+                ProductId = product_id,
+                Coverage = coverage_id,
+                PaymentFreq = paymentfreq_id,
+                BenefitLevel = benefitlevel_id
             };
-            var prems = EfSqlQuery<PolicyRerateIndvCalculateParameter, PolicyRerateIndvCalculateResult>(db, "r2_PolicyRerate_Indv_Calculate", tp);
+            const string sql = "[r2_PolicyRerate_Indv_Calculate] @PolicyId = @PolicyId_P, @ProductId = @ProductId_P, @Coverage = @Coverage_P, @PaymentFreq = @PaymentFreq_P, @BenefitLevel = @BenefitLevel_P";
+            var prems = db.Database.SqlQuery<PolicyRerateIndvCalculateResult>(sql, ConvertSQLParams(tp).ToArray());
             List<PolicyRerateIndvCalculateResult> lst_prem = null;
             if (prems != null) {
                 lst_prem = prems.Where(c => c.NetPremium.HasValue && !c.TerminationDate.HasValue && c.PolicyContactsId > 0).ToList();
                 if (lst_prem.Any(r => Convert.ToDouble(r.NetPremium.Value) < 0.0)) {
-                    
+
+                    // 2.2.1.0 (2021-10-13)     VeraCode Fix:  SQL Injection
                     // Error
                     var rec = lst_prem.Where(r => Convert.ToDouble(r.NetPremium.Value) < 0.0).FirstOrDefault();
-                    string sql_rel_type = string.Format("select InsuredType from r2_LOV_InsuredType where InsuredTypeId = {0}", rec.RelationType.Value);
                     int err = Convert.ToInt32(rec.NetPremium.Value);
-                    strErr = string.Format(Resource.msg_msg_PolicyRerate_ErrorMsg, 
-                                            db.Database.SqlQuery<string>(sql_rel_type).FirstOrDefault(), 
+                    string insure_type = lv.LOV_InsuredType.Where(c => c.InsuredTypeId == rec.RelationType.Value).Select(c => c.InsuredType).FirstOrDefault();
+                    strErr = string.Format(Resource.msg_msg_PolicyRerate_ErrorMsg,
+                                            insure_type, 
                                             RerateErrorMessage(err));
                 }
                 else {
@@ -1141,20 +1147,32 @@ namespace RAPID_Angular.Controllers
         #endregion
 
         // 2.0.5.0 (2019-1-30)
-        // 2.1.5.0 (2021-8-25)  Fix Pen Test: APPLICATION ERROR
+        // 2.1.5.0 (2021-8-25)      Fix Pen Test: APPLICATION ERROR
+        // 2.2.1.0 (2021-10-27)     Fix App Scan: Blind XPath Injection
         #region "ChangeBenefitLevel"
 
         [ValidateFormToken]
         [SchudulerJobRunning]
-        public ActionResult ChangeBenefitLevel(ValidateModel<Scr_Policy, IEnumerable<Options>> data)
+        public ActionResult ChangeBenefitLevel(string rec)
         {
 
 
             try {
 
-                DoDecryptTextField(data.rec1);   // 2.1.5.0 (2021-9-8)    AppScan Fix: Unencrypted Connection
+                //
+                // 2.2.1.0 (2021-10-27)   
+                //
+                // Note: DateTime Field may not parse correct by JsonConvert.DeserializeObject but we don't use datetime field here.
+                //
+                var cjs = new CryptoJS();
+                var rs = SessionManager.Get<RapidSession>("rapid_session");
+                var json_text = cjs.OpenSSLDecrypt(rec, rs._JWT_Secret);
+                var pol = JsonConvert.DeserializeObject<Scr_Policy>(json_text);
+                
 
-                var val = ValidateBenefitLevel(data.rec1);
+                DoDecryptTextField(pol);   // 2.1.5.0 (2021-9-8)    AppScan Fix: Unencrypted Connection
+
+                var val = ValidateBenefitLevel(pol);
 
                 bool isOK = val.is_ok;
                 bool isBack = val.is_back;
@@ -1167,7 +1185,7 @@ namespace RAPID_Angular.Controllers
                 if (!isOK) {
 
                     // 2.1.4.0 (2021-6-7) Validation Error Log
-                    LogFile_WriteValidationError(Permission.Policy, GetMethodName(), data.rec1.PolicyId, err_msg);
+                    //LogFile_WriteValidationError(Permission.Policy, GetMethodName(), pol.PolicyId, err_msg);
 
 
                     dynamic fail_result = new {
@@ -2272,6 +2290,7 @@ namespace RAPID_Angular.Controllers
 
         }
 
+        // 2.2.1.0 (2021-11-6)   VeraCode Fix: SQL Injection  (Remove EfSqlQuery)
         static public FindDocByPolicyIdModel FindDocByPolicyId(Scr_Policy pol, RL2_Entities db) 
         {
             var ret = new FindDocByPolicyIdModel();
@@ -2283,8 +2302,8 @@ namespace RAPID_Angular.Controllers
                 var tp = new FindDocByPolicyIdParam {
                     PolicyId = pol.PolicyId
                 };
-
-                var docs = EfSqlQuery<FindDocByPolicyIdParam, FindDocByPolicyIdResult>(db, "r2_WFC_WS_FindDoc_ByPolicyId", tp).ToList();
+                const string sql = "[r2_WFC_WS_FindDoc_ByPolicyId] @PolicyId = @PolicyId_P";
+                var docs = db.Database.SqlQuery<FindDocByPolicyIdResult>(sql, ConvertSQLParams(tp).ToArray()).ToList();
 
                 if (docs != null) {
 
@@ -2343,7 +2362,8 @@ namespace RAPID_Angular.Controllers
         }
         #endregion
 
-        // 2.0.7.0 (2019-6-3)   Add Customize Version of ReinstatementCalc
+        // 2.0.7.0 (2019-6-3)    Add Customize Version of ReinstatementCalc
+        // 2.2.1.0 (2021-11-6)   VeraCode Fix: SQL Injection  (Remove EfSqlQuery)
         #region "Reinstatement"
         [ValidateFormToken]
         public ActionResult ReinstatememtCalc(ReinstatementModel data)
@@ -2351,11 +2371,8 @@ namespace RAPID_Angular.Controllers
 
             try {
 
-
                 var rs = SessionManager.Get<RapidSession>("rapid_session");
-                string[] cstm_client = { "bpi-pl", "bplac_citi" };
-
-                if (!cstm_client.Any(c => rs._OperatingClient.ToLower().Contains(c))) {
+                if (!bplac_clients.Any(c => rs._OperatingClient.ToLower().Contains(c))) {
                     if (!data.premium_waived.Value) {
                         var sv = new StoredProcedure_SV();
                         var res = sv.ReinstatementPrecalculation(data.policy_id.Value, data.reinstatement_date.Value, rs._UserId.Value).FirstOrDefault();
@@ -2477,6 +2494,7 @@ namespace RAPID_Angular.Controllers
             public int? UpdatedById { get; set; }
         }
 
+        // 2.2.1.0 (2021-11-6)   VeraCode Fix: SQL Injection  (Remove EfSqlCommand)
         static public void UpdateIndvPolicyRerate(RL2_Entities db, IEnumerable<PolicyRerateIndvCalculateResult> lst_prem, int user_id)
         {
             string stored_proc = "r2_PolicyRerate_Indv_Update";
@@ -2497,7 +2515,22 @@ namespace RAPID_Angular.Controllers
 
                 Customize_UpdateIndvPolicyRerate(ref stored_proc, r, prems, tp);      // Update Stored Proc name or Input Param
 
-                EfSqlCommand(db, stored_proc, tp);
+
+                // 2.2.1.0 (2021-11-6)   VeraCode Fix: SQL Injection  (Remove EfSqlCommand)
+                // For Non-BPLAC Version, call [r2_PolicyRerate_Indv_Update_SLM] and @TaxablePremiumAmount 
+                var rs = SessionManager.Get<RapidSession>("rapid_session");
+                
+
+                const string sql1 = "[r2_PolicyRerate_Indv_Update] @PolicyContactsId = @PolicyContactsId_P, @ProductRateId = @ProductRateId_P, @GrossPremium = @GrossPremium_P, @TaxAmount = @TaxAmount_P, @NetPremium = @NetPremium_P, @UpdatedById = @UpdatedById_P";
+                const string sql2 = "[r2_PolicyRerate_Indv_Update_SLM] @PolicyContactsId = @PolicyContactsId_P, @ProductRateId = @ProductRateId_P, @GrossPremium = @GrossPremium_P, @TaxAmount = @TaxAmount_P, @NetPremium = @NetPremium_P, @UpdatedById = @UpdatedById_P, @TaxablePremiumAmount = @TaxablePremiumAmount_P";
+                
+                if(bplac_clients.Any(c => rs._OperatingClient.ToLower().Contains(c))) {
+                    db.Database.ExecuteSqlCommand(sql1, ConvertSQLParams(tp).ToArray());
+                } else {
+                    db.Database.ExecuteSqlCommand(sql2, ConvertSQLParams(tp).ToArray());
+                }
+  
+               // EfSqlCommand(db, stored_proc, tp);
             }
         }
 
@@ -2533,9 +2566,23 @@ namespace RAPID_Angular.Controllers
             public int? UpdatedById { get; set; }
         }
 
+        // 2.2.1.0 (2021-11-6)   VeraCode Fix: SQL Injection  (Remove EfSqlCommand)
+        // 2.2.1.0 (2021-11-16)  Fix bug: call wrong stored proc
         static public void UpdateLastEndorsementDate(RL2_Entities db,  UpdateLastEndorsementDateParameter tp)
         {
-            EfSqlCommand(db, "r2_Policy_LastEndorsementDate_Update", tp);
+            try {
+
+                // 2.2.1.0 (2021-11-6)   VeraCode Fix: SQL Injection  (Remove EfSqlCommand)
+                // 2.2.1.0 (2021-11-16)  Fix bug: Call wrong stored proc
+                const string sql = "[r2_Policy_LastEndorsementDate_Update] @PolicyId = @PolicyId_P, @EndorsementDate = @EndorsementDate_P, @UpdatedById = @UpdatedById_P";
+                db.Database.ExecuteSqlCommand(sql, RapidBaseController.ConvertSQLParams(tp).ToArray());
+
+            } catch(Exception ex) {
+
+            }
+
+        
+
         }
         #endregion
 
@@ -2544,6 +2591,7 @@ namespace RAPID_Angular.Controllers
         // 2.1.3.0 (2021-4-1)
         // 2.1.3.0 (2021-5-6)
         // 2.1.5.0 (2021-8-25)  Fix Pen Test: APPLICATION ERROR
+        // 2.2.1.0 (2021-10-13) VeraCode Fix: SQL Injection
         #region "ChangePlanDetails"
         [ValidateFormToken]
         public ActionResult ChangePlanDetails(int? policyId)
@@ -2556,8 +2604,8 @@ namespace RAPID_Angular.Controllers
                 var db = new RL2_Entities();
                 var pol = db.Scr_Policy.Where(c => c.PolicyId == policyId).FirstOrDefault();
                 if (pol != null) {
-                    string sql1 = string.Format("select PendingChangeBenefitLevelEffectiveDate, PendingChangeBenefitLevelId, PendingChangeCoverageId, BenefitLevelId, CoverageId from [Policy] where PolicyId = {0}", policyId);
-                    PendingBenefitLevelResult pblr = db.Database.SqlQuery<PendingBenefitLevelResult>(sql1).FirstOrDefault();
+                    string sql1 = "select PendingChangeBenefitLevelEffectiveDate, PendingChangeBenefitLevelId, PendingChangeCoverageId, BenefitLevelId, CoverageId from [Policy] where PolicyId = @PolicyId";
+                    var pblr = db.Database.SqlQuery<PendingBenefitLevelResult>(sql1, new SqlParameter("@PolicyId", policyId)).FirstOrDefault();
                     if (pblr.PendingChangeBenefitLevelEffectiveDate.HasValue &&
                        pblr.PendingChangeBenefitLevelId.HasValue &&
                        pblr.PendingChangeCoverageId.HasValue &&
@@ -2570,18 +2618,17 @@ namespace RAPID_Angular.Controllers
                         int? bl_id_new = pblr.PendingChangeBenefitLevelId;
 
                         // Benefit Amount
-                        string sql2 = string.Format("select ItemSize from BenefitLevel where ProductId = {0} and BenefitLevelId = {1}", prod_id.Value, bl_id_old.Value);
-                        var si_2 = db.Database.SqlQuery<double?>(sql2).FirstOrDefault();
-                        string sql3 = string.Format("select ItemSize from BenefitLevel where ProductId = {0} and BenefitLevelId = {1}", prod_id.Value, bl_id_new.Value);
-                        var si_3 = db.Database.SqlQuery<double?>(sql3).FirstOrDefault();
+                        string sql2 = "select ItemSize from BenefitLevel where ProductId = @ProductId and BenefitLevelId = @BenefitLevelId";
+                        var si_2 = db.Database.SqlQuery<double?>(sql2, new SqlParameter("@ProductId", prod_id.Value), new SqlParameter("@BenefitLevelId", bl_id_old.Value)).FirstOrDefault();
+                        string sql3 = "select ItemSize from BenefitLevel where ProductId = @ProductId and BenefitLevelId = @BenefitLevelId";
+                        var si_3 = db.Database.SqlQuery<double?>(sql3, new SqlParameter("@ProductId", prod_id.Value), new SqlParameter("@BenefitLevelId", bl_id_new.Value)).FirstOrDefault();
                         if (si_2.HasValue && si_3.HasValue) {
                             sum_assured = (si_2.Value != si_3.Value) ?
                                             string.Format(Resource.str_Change_Plan_Details4, si_2, si_3) :
                                             string.Format("{0:#,##0.00;-#,##0.00;0.00}", si_3);
                         }
-
-                        string sql4 = string.Format("select top 1 LookupValue from LookupList where LookupId = {0}", pblr.PendingChangeCoverageId.Value);
-                        string coverage_new = db.Database.SqlQuery<string>(sql4).FirstOrDefault();
+                        string sql4 = "select top 1 LookupValue from LookupList where LookupId = @LookupId";
+                        string coverage_new = db.Database.SqlQuery<string>(sql4, new SqlParameter("@LookupId", pblr.PendingChangeCoverageId.Value)).FirstOrDefault();
 
                         string coverage_desc = (!pol.Coverage.Equals(coverage_new)) ?
                                                string.Format(Resource.str_Change_Plan_Details3, pol.Coverage, coverage_new) :
@@ -2642,7 +2689,8 @@ namespace RAPID_Angular.Controllers
 
         #endregion
 
-        // 2.1.3.0 (2021-4-19) 
+        // 2.1.3.0 (2021-4-19)
+        // 2.2.1.0 (2021-11-6)   VeraCode Fix: SQL Injection  (Remove EfSqlCommand)
         #region "CancelChangePlan"
         [ValidateFormToken]
         [SchudulerJobRunning]
@@ -2680,7 +2728,12 @@ namespace RAPID_Angular.Controllers
                                 PolicyId = data.PolicyId,
                                 UserId = rs._UserId
                             };
-                            EfSqlCommand(db, "r2_Policy_ChangePlan_Cancel", tp);
+
+                            // 2.2.1.0 (2021-11-6)   VeraCode Fix: SQL Injection  (Remove EfSqlCommand)
+                            const string sql = "[r2_Policy_ChangePlan_Cancel] @PolicyId = @PolicyId_P, @UserId = @UserId_P";
+                            db.Database.ExecuteSqlCommand(sql, RapidBaseController.ConvertSQLParams(tp).ToArray());
+
+                            //EfSqlCommand(db, "r2_Policy_ChangePlan_Cancel", tp);
 
 
 

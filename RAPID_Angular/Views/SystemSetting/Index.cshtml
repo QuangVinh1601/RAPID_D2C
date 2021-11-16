@@ -17,34 +17,34 @@
             <span>@Resource.info_SystemSetting - </span>
             <span ng-bind="Selected.Argument"> </span>
         </div>
-       <div class="col-sm-3" >
-           <span style="font-size:14px;">@Resource.lbl_infobar_count &nbsp; {{ getCount() | number}}</span>
+        <div class="col-sm-3">
+            <span style="font-size:14px;">@Resource.lbl_infobar_count &nbsp; {{ getCount() | number}}</span>
 
-           <div class="pull-right btn-group-width">
-               <div class="btn-group-justified" role="group" id="cc_btn_grp">
-                   <div id="btn_confirm" class="btn-group" role="group">
-                       <button type="button" class="btn btn-xs" ng-click="onClickConfirm()" ng-disabled="!isEnabled.confirm">
-                           @Resource.btn_Confirm
-                       </button>
-                   </div>
-                   <div id="btn_cancel" class="btn-group" role="group">
-                       <button type="button" class="btn btn-xs" ng-click="onClickCancel()" ng-disabled="!isEnabled.cancel">
-                           @Resource.btn_Cancel
-                       </button>
-                   </div>
-               </div>
-           </div>
-       </div>
+            <div class="pull-right btn-group-width">
+                <div class="btn-group-justified" role="group" id="cc_btn_grp">
+                    <div id="btn_confirm" class="btn-group" role="group">
+                        <button type="button" class="btn btn-xs" ng-click="onClickConfirm()" ng-disabled="!isEnabled.confirm">
+                            @Resource.btn_Confirm
+                        </button>
+                    </div>
+                    <div id="btn_cancel" class="btn-group" role="group">
+                        <button type="button" class="btn btn-xs" ng-click="onClickCancel()" ng-disabled="!isEnabled.cancel">
+                            @Resource.btn_Cancel
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
 
 
         @*<div class="col-sm-3" style="font-size:14px;">
-            <div style="float:right;">
-                <span>@Resource.lbl_infobar_count {{ getCount() | number}}</span>
-            </div>
-        </div>*@
+                <div style="float:right;">
+                    <span>@Resource.lbl_infobar_count {{ getCount() | number}}</span>
+                </div>
+            </div>*@
     </div>
 
-     @*MainGrid*@ 
+    @*MainGrid*@
     <grid-wrapper time-zone="@ValueFormat.TimeZone"
                   items="cvPaging"
                   ctrl-name="mainGrid"
@@ -58,8 +58,12 @@
                   itm-fmt="dgItemFormatter(panel, r, c, cell)">
     </grid-wrapper>
 
+    @*2.2.1.0 (2021-10-20) AppScan Fix*@
+    @if (@RapidHelper.IsDebug()) {
+        @Scripts.Render("~/Scripts/angularjs_systemsetting.js")
+    }
+    else {
+        <script src="~/scripts/angularjs_systemsetting.js"></script>
+    }
 
-
-     @*app scripts and styles*@ 
-    @Scripts.Render("~/Scripts/angularjs_systemsetting")
 </div>

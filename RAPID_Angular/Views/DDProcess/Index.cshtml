@@ -8,21 +8,21 @@
     <br />
     <br />
     <div class="row" id="processtype_and_status">
-        <!-- Process Type Panel -->
+        @*Process Type Panel*@
         <div class="col-sm-6 task-panel-left" style="padding-left:0px;padding-right:5px;">
             @Html.Partial("partial_task_select")
         </div>
-        <!-- Status Panel-->
+        @*Status Panel*@
         <div class="col-sm-6 task-panel-right">
             @Html.Partial("../Shared/__partial_task_status")
         </div>
     </div>
-    <!-- Event Log -->
+    @*Event Log*@
     <div class="row">
         @Html.Partial("../Shared/__partial_task_event")
     </div>
 
-    <!-- Export File Dialog -->
+    @*Export File Dialog*@
     <wj-popup show-trigger="None"
               control="export_dlg"
               hide-trigger="None"
@@ -31,6 +31,13 @@
         <ng-include src="'@Url.Content("~/Home/exportDialog")'"></ng-include>
     </wj-popup>
 
-    <!-- app scripts and styles -->
-    @Scripts.Render("~/Scripts/angularjs_ddprocess")
+    @*2.2.1.0 (2021-10-20) AppScan Fix*@
+    @if (@RapidHelper.IsDebug()) {
+        @Scripts.Render("~/Scripts/angularjs_ddprocess.js")
+    }
+    else {
+        <script src="~/scripts/angularjs_ddprocess.js"></script>
+
+    }
+
 </div>
