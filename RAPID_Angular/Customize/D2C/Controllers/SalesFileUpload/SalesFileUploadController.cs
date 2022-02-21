@@ -34,7 +34,7 @@ namespace RAPID_Angular.Controllers
                     exclude_lst.Add("BusinessMarketCode");
 
 
-                    if (rs._OperatingClient != "D2C") {
+                    if (rs._OperatingClient != "D2C" || rs._OperatingClient != "EII") {
                         exclude_lst.Add("AddressType2");
                         exclude_lst.Add("Address1Type2");
                         exclude_lst.Add("Address2Type2");
@@ -76,8 +76,8 @@ namespace RAPID_Angular.Controllers
                     rename_lst.Add(new RenameDisplayNameModel { field = "DecQ04Comments", new_display_field = SearchField.StringRemoveColon(Resource.lbl_Comments) + " #4" });
 
 
-
-                    if (rs._OperatingClient == "D2C") {
+                    // 2.2.1.0 (2021-01-11)  EII
+                    if (rs._OperatingClient == "D2C" || rs._OperatingClient == "EII") {
                         rename_lst.Add(new RenameDisplayNameModel { field = "AddressType2", new_display_field = Resource.lbl_PropertyType });
                         rename_lst.Add(new RenameDisplayNameModel { field = "Address1Type2", new_display_field = SearchField.StringRemoveColon(Resource.lbl_Address1) + " (" + Resource.txt_HomeContent + ")" });
                         rename_lst.Add(new RenameDisplayNameModel { field = "Address2Type2", new_display_field = SearchField.StringRemoveColon(Resource.lbl_Address2) + " (" + Resource.txt_HomeContent + ")" });

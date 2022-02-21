@@ -786,6 +786,7 @@ app.controller('appCtrlSalesFileUpload_StagingTable', ['$interval', '$filter', '
         $scope.iOS = _service.detect_iOS();
 
         // 2.0.9.0 (2019-11-6)  Bug fix  scrollIntoView not move Column
+        // 2.2.1.0 (2021-12-7)  Bug fix
         $scope.mainGridScrollIntoView = function (e) {
             if ($scope.isMainGridScrollIntoView) {
                 if ($scope.mainGrid && $scope.Selected && $scope.cvPaging) {
@@ -809,11 +810,11 @@ app.controller('appCtrlSalesFileUpload_StagingTable', ['$interval', '$filter', '
 
                                 if (!$scope.iOS) {
                                     setTimeout(function () {
-                                        $scope.mainGrid.focus();
+                                       // $scope.mainGrid.focus();          // 2.2.1.0 (2021-12-7)
                                         $scope.mainGrid.scrollIntoView(pos, -1, true);  // "pos" value includes main insured and other types count
                                     }, 250);
                                 } else {
-                                    $scope.mainGrid.focus();
+                                   // $scope.mainGrid.focus();
                                 }
 
                                 //$scope.mainGrid.scrollIntoView(pos, 0);     // "pos" value includes main insured and other types count
@@ -821,11 +822,11 @@ app.controller('appCtrlSalesFileUpload_StagingTable', ['$interval', '$filter', '
 
                                 if (!$scope.iOS) {
                                     setTimeout(function () {
-                                        $scope.mainGrid.focus();
+                                      //  $scope.mainGrid.focus();
                                         $scope.mainGrid.scrollIntoView(index, -1, true);  // "index" value includes main insured only
                                     }, 250);
                                 } else {
-                                    $scope.mainGrid.focus();
+                                 //   $scope.mainGrid.focus();
                                 }
 
                                // $scope.mainGrid.scrollIntoView(index, 0);   // "index" value includes main insured only

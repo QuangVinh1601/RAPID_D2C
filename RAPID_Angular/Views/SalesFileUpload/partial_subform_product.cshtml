@@ -115,7 +115,7 @@
 
   
     @*row 9*@
-    <div class="row" ng-if="client == 'D2C'">
+    <div class="row" ng-if="client == 'D2C' || client == 'EII'">
         <div class="col-sm-3"><span class="form-caption">@Resource.lbl_DiscountedPremium</span></div>
         <div class="col-sm-2" style="width:12.5%">
             <input class="form-control2" ng-model="Selected.DiscountedPremium" ng-disabled="!perm.u || $root.isConfirmShowAllUsers" />
@@ -134,7 +134,7 @@
     </div>
 
     @*row 10*@
-    <div class="row" ng-if="client == 'D2C'">
+    <div class="row" ng-if="client == 'D2C' || client == 'EII'">
         <div class="col-sm-3"><span class="form-caption">@Resource.lbl_FirstPremiumAmount</span></div>
         <div class="col-sm-2" style="width:12.5%">
             <input class="form-control2" ng-model="Selected.FirstPremiumAmount" ng-disabled="!perm.u || $root.isConfirmShowAllUsers" />

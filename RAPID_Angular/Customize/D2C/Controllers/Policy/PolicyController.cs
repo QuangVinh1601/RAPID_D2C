@@ -115,7 +115,7 @@ namespace RAPID_Angular.Controllers
                     if (rs._OperatingClient != "STMB") {
                         exclude_lst.Add("AccountHolderRelationToPH");
                     }
-                    if (rs._OperatingClient != "D2C") {
+                    if (rs._OperatingClient != "D2C" || rs._OperatingClient == "EII") {
                         exclude_lst.Add("DiscountedPremium");
                         exclude_lst.Add("DiscountValidFor");
                     }
@@ -615,18 +615,26 @@ namespace RAPID_Angular.Controllers
 
         // 1.9.8.0 (2018-7-30)  Send ePolicy in Policy Attachment
         // 2.0.2.0 (2018-10-29) Add Development Mode
+        // 2.2.1.0 (2022-2-18)  SMS and eCorrespondence
         #region "Customize_LoadConfig_SysCfg"
         partial void Customize_LoadConfig_SysCfg(ref object syscfg)
         {
             var lv = new LOV_Entities();
+            var rs = SessionManager.Get<RapidSession>("rapid_session");
 
             bool epolicy_send = (ConfigurationManager.AppSettings["in_development"] == "true") ?
                                 true :
                                 lv.LOV_SystemConfiguration.Any(c => c.Argument == "PolicyAttachment_ePolicySend" && c.ControlValue == "1");
 
+            bool regen_ecorr = true;
+            bool send_sms = (rs._OperatingClient.ToLower() == "bsompo") ? true : false;
+
+
             dynamic syscfg_d2c = new
             {
-                epolicy_send = epolicy_send
+                epolicy_send = epolicy_send,
+                regen_ecorr = regen_ecorr,                       // 2.2.1.0 (2022-2-18)
+                send_sms = send_sms                              // 2.2.1.0 (2022-2-18)
             };
 
             syscfg = TypeMerger.Merger.Merge(syscfg, syscfg_d2c);
@@ -637,6 +645,7 @@ namespace RAPID_Angular.Controllers
         // 2.0.6.0 (2019-2-26)  Support eCorrespondence
         // 2.0.9.0 (2019-11-14) BSOMPO: Send SMS
         // 2.1.1.0 (2020-11-3)
+        // 2.2.1.0 (2022-2-18)  Generate Correspondece
         #region "Customize_LoadRsx"
         partial void Customize_LoadRsx(ref dynamic rsx)
         {
@@ -649,6 +658,7 @@ namespace RAPID_Angular.Controllers
                 msg_msg_Send_ePolicy_Details = TextToHtml(Resource.msg_msg_Send_ePolicy_Details),
                 msg_msg_Send_eCorrespondence_Details = TextToHtml(Resource.msg_msg_Send_eCorrespondence_Details),
                 str_SendSMS_InProgress = Resource.str_SendSMS_InProgress,
+                str_Regen_eCorr_InProgress = Resource.str_Regen_eCorr_InProgress,
                 str_NominationForm = Resource.str_NominationForm
             };
             rsx = TypeMerger.Merger.Merge(rsx, d2c);

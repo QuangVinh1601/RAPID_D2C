@@ -8836,4 +8836,90 @@ If you want to view PDF file, please logout RaPID from IE and open it by other M
     <value>PermissionAttribute: Null Session Id detected; ({0})</value>
     <comment>2.2.0.0 (2021-10-15)</comment>
   </data>
+  <data name="dgc_PaymentChannel" xml:space="preserve">
+    <value>Payment Channel</value>
+    <comment>2.2.1.0 (EII)</comment>
+  </data>
+  <data name="dgc_PaymentExpiryDate" xml:space="preserve">
+    <value>Payment Expiry Date</value>
+    <comment>2.2.1.0 (EII)</comment>
+  </data>
+  <data name="dgc_PaymentMethod" xml:space="preserve">
+    <value>Payment Method</value>
+    <comment>2.2.1.0 (EII)</comment>
+  </data>
+  <data name="dgc_ReferenceID" xml:space="preserve">
+    <value>Reference ID</value>
+    <comment>2.2.1.0 (EII)</comment>
+  </data>
+  <data name="dgc_XenditInvoiceId" xml:space="preserve">
+    <value>Xendit Invoice ID</value>
+    <comment>2.2.1.0 (EII)</comment>
+  </data>
+  <data name="dgc_PaymentDestination" xml:space="preserve">
+    <value>Payment Destination/Token</value>
+    <comment>2.2.1.0 (EII)</comment>
+  </data>
+  <data name="lbl_ActualAmount" xml:space="preserve">
+    <value>Actual Amount:</value>
+    <comment>2.2.1.0 (EII)</comment>
+  </data>
+  <data name="lbl_EndorsementFee" xml:space="preserve">
+    <value>Endorsement Fee:</value>
+    <comment>2.2.1.0 (EII)</comment>
+  </data>
+  <data name="lbl_RefundPremium" xml:space="preserve">
+    <value>Refund Premium:</value>
+    <comment>2.2.1.0 (EII)</comment>
+  </data>
+  <data name="dgc_PolicyCost" xml:space="preserve">
+    <value>Policy Cost</value>
+    <comment>2.2.1.0 (EII)</comment>
+  </data>
+  <data name="btn_SendEmail" xml:space="preserve">
+    <value>Send Email</value>
+    <comment>2.0.10.0 (ETIQA)</comment>
+  </data>
+  <data name="lbl_Regenerate_Correspondence_Details" xml:space="preserve">
+    <value>Generate ePolicy or eCorrespondence</value>
+    <comment>2.0.10.0 (ETIQA)</comment>
+  </data>
+  <data name="msg_msg_Confirm_Regen_eCorr" xml:space="preserve">
+    <value>Are you sure to regenerate "{0}" ?</value>
+    <comment>2.0.10.0 (ETIQA)</comment>
+  </data>
+  <data name="msg_msg_DDtoCC_Change_toSuspend" xml:space="preserve">
+    <value>As Account Type is changed to "{0}", are you sure to turn Policy Status as "Suspend" in order to start to bill this policy?
+Click "Confirm" Button: Proceed with All Changes. 
+Click "Cancel" Button: Cancel Operation and Undo All Changes.</value>
+    <comment>2.0.10.0 (ETIQA)</comment>
+  </data>
+  <data name="msg_msg_Regenerate_eCorrespondence_Success" xml:space="preserve">
+    <value>eCorrespondence is already generated and you can go Attachment Tab for checking and send out the new eCorrespondence via Email.</value>
+    <comment>2.0.10.0 (ETIQA)</comment>
+  </data>
+  <data name="msg_msg_Regenerate_ePolicy_Success" xml:space="preserve">
+    <value>ePolicy is already generated and you can go Attachment Tab for checking and send out the new ePolicy via Email.</value>
+    <comment>2.0.10.0 (ETIQA)</comment>
+  </data>
+  <data name="msg_title_Send_Email" xml:space="preserve">
+    <value>Send Email</value>
+    <comment>2.0.10.0 (ETIQA)</comment>
+  </data>
+  <data name="str_Regenerate_eCorrespondence_Details" xml:space="preserve">
+    <value>Note: Re-generate ePolicy or eCorrespondence and Insert this at Attachment Tab for Send via Email.</value>
+    <comment>2.0.10.0 (ETIQA)</comment>
+  </data>
+  <data name="str_Regen_eCorr_InProgress" xml:space="preserve">
+    <value>Generating "{0}" Correspondence, please wait.....</value>
+    <comment>2.0.10.0 (ETIQA)</comment>
+  </data>
+  <data name="tab_SMS_eCorrespondence" xml:space="preserve">
+    <value>SMS and eCorrespondence</value>
+    <comment>2.0.10.0 (ETIQA)</comment>
+  </data>
+  <data name="tab_eCorrespondence" xml:space="preserve">
+    <value>eCorrespondence</value>
+    <comment>2.0.10.0 (ETIQA)</comment>
+  </data>
 </root>

@@ -127,9 +127,12 @@ namespace RAPID_Angular.Helper
 
         // 2.0.9.0 (2019-11-14)     BSOMPO: Send SMS
         // 2.1.3.0 (2021-4-23)      BSOMPO: Change Plan Rule
+        // 2.2.1.0 (2022-2-8)       EII:  Xendit
+        // 2.2.1.0 (2022-2-18)      Correspondence Type (Regenerate)
         #region "Policy"
         partial void Customize_LOV_Policy(ref object lovs, IEnumerable<string> prod_codes, IEnumerable<string> pbs)
         {
+            string sql_cmd;
             var lv = new LOV_Entities();
 
             var lov_accountholder_relationship = lv.LOV_AccountHolderRelationship.OrderBy(c => c.LookupValue)
@@ -175,26 +178,74 @@ namespace RAPID_Angular.Helper
                     }
                 }
             }
-          var lovs_d2c = new
+
+            // ------------------------------------------------------------------------------------------------------------------------------
+            // 2.2.1.0 (2022-2-18)      Correspondence Type (Regenerate)
+            var lov_corr_type_regen = new List<LOVResult>();
+            //lov_corr_type_regen.AddRange(
+            //        lv.LOV_CorrespondenceType
+            //          .Where(c => c.LookupKey == "IDX_POLICYCORRESPONDENCE_FULFILLMENTPACK")
+            //          .Select(c => new LOVResult { id = c.LookupId, value = c.LookupValue, key = c.LookupKey, order = c.SortOrder })
+            //          .ToList()
+            //    );
+
+            //string[] excl_corrs = { "IDX_POLICYCORRESPONDENCE_FULFILLMENTPACK" , "IDX_POLICYCORRESPONDENCE_NULL" };
+            //lov_corr_type_regen.AddRange(
+            //        lv.LOV_CorrespondenceType
+            //          .Where(c => !excl_corrs.Contains(c.LookupKey))
+            //          .Select(c => new LOVResult { id = c.LookupId, value = c.LookupValue, key = c.LookupKey, order = c.SortOrder })
+            //          .ToList()
+            //    );
+
+            string[] epolicy_lst = {
+                    "IDX_POLICYCORRESPONDENCE_FULFILLMENTPACK" ,
+                    //"IDX_POLICYCORRESPONDENCE_FULFILLMENTPACK_FAILED_UPLOAD",
+                    //"IDX_POLICYCORRESPONDENCE_FULFILLMENTPACK_ENGLISH"
+                };
+            lov_corr_type_regen.AddRange(
+                    lv.LOV_CorrespondenceType
+                      .Where(c => epolicy_lst.Contains(c.LookupKey))
+                      .Select(c => new LOVResult { id = c.LookupId, value = c.LookupValue, key = c.LookupKey, order = c.SortOrder })
+                      .ToList()
+                );
+
+            int i = 1;
+            foreach (var r in lov_corr_type_regen) {
+                r.order = i;
+                i = i + 1;
+            }
+
+            // ------------------------------------------------------------------------------------------------------------------------------
+            // 2.2.1.0 (2022-2-18)   SMS
+            sql_cmd = "select * from r2_LOV_SMSType order by SortOrder";
+            var lov_smstype = lv.Database.SqlQuery<LOV_Result>(sql_cmd).ToList();
+
+            var lovs_d2c = new
             {
                 lov_billingtype_all = lov_billingtype_all,
                 lov_billingtype = lov_billingtype,
 
                 lov_accountholder_relationship = lov_accountholder_relationship,
-                lov_productcode = lov_productcode                                       // 2.0.2.0 (2018-8-29)
+                lov_productcode = lov_productcode,                                       // 2.0.2.0 (2018-8-29)
+
+                lov_smstype = lov_smstype.Select(c => new {
+                    id = c.LookupId,
+                    value = c.LookupValue,
+                    key = c.LookupKey,
+                    order = c.SortOrder
+                }),                                                                      // 2.2.1.0 (2022-2-18)
+
+                lov_corr_type_regen = lov_corr_type_regen                                // 2.2.1.0 (2022-2-18)
             };
 
             lovs = TypeMerger.Merger.Merge(lovs, lovs_d2c);
 
             // 2.0.9.0 (2019-11-14)     BSOMPO: Send SMS
+            // 2.2.1.0 (2022-2-8)       EII:  Xendit
             var rs = SessionManager.Get<RapidSession>("rapid_session");
             if (rs != null) {
+
                 if (rs._OperatingClient.ToLower() == "bsompo") {
-
-
-                    // 2.0.9.0 (2019-11-14)     BSOMPO: Send SMS
-                    string sql_cmd = "select * from r2_LOV_SMSType order by SortOrder";
-                    var lov_smstype = lv.Database.SqlQuery<LOV_Result>(sql_cmd).ToList();
 
                     // 2.1.3.0 (2021-4-23)      BSOMPO: Change Plan Rule      
                     var lov_chgplan_rule = lv.LOV_ChangePlanRule
@@ -209,12 +260,7 @@ namespace RAPID_Angular.Helper
                     var lov_chgplan_rule_prod = lv.LOV_ChangePlanRule.Select(c => c.ProductCode).Distinct();
 
                     var lovs_bsompo = new {
-                        lov_smstype = lov_smstype.Select(c => new {
-                            id = c.LookupId,
-                            value = c.LookupValue,
-                            key = c.LookupKey,
-                            order = c.SortOrder
-                        }),
+                       
                         lov_chgplan_rule = lov_chgplan_rule,
                         lov_chgplan_rule_prod = lov_chgplan_rule_prod               // 2.1.3.0 (2021-5-7)
                     };
@@ -237,10 +283,31 @@ namespace RAPID_Angular.Helper
 
 
                 }
+                else if (rs._OperatingClient.ToLower() == "eii") {
+                    // EII
+                    sql_cmd = "SELECT * FROM [dbo].[Xendit_AvailbleBanks] order by BankCode";
+                    var lov_available_banks = lv.Database.SqlQuery<XenditAvailbleBank>(sql_cmd).ToList();
+                    foreach(var r in lov_available_banks) {
+                        r.value = string.Format("{0} ({1})", r.BankCode , r.BankName);
+                    }
+                    var lovs_eii = new {
+                        lov_available_banks = lov_available_banks
+                    };
+                    lovs = TypeMerger.Merger.Merge(lovs, lovs_eii);
+                }
+
+
             }
-            
 
         }
+
+        public class XenditAvailbleBank
+        { 
+            public string value { get; set; }
+            public string BankCode { get; set; }
+            public string BankName { get; set; }
+        }
+
         #endregion
 
         #region "Claim"

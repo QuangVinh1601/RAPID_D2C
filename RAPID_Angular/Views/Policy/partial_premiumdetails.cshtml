@@ -24,12 +24,12 @@
         <span>
             @Resource.lbl_InitialModalPremium {{Selected.InitialModalPremium || 0.00 | currency : @ValueFormat.AngularCurrency}}
         </span>
-        <br ng-if="client == 'D2C'" />
-        <span ng-if="client == 'D2C'">
+        <br ng-if="client == 'D2C' || client == 'EII'" />
+        <span ng-if="client == 'D2C' || client == 'EII'">
             @Resource.lbl_DiscountedPremium {{Selected.DiscountedPremium || 0.00 | currency : @ValueFormat.AngularCurrency}}
         </span>
-        <br ng-if="client == 'D2C'" />
-        <span ng-if="client == 'D2C'">
+        <br ng-if="client == 'D2C' || client == 'EII'" />
+        <span ng-if="client == 'D2C' || client == 'EII'">
             @Resource.lbl_DiscountValidFor {{Selected.DiscountValidFor}} @Resource.lbl_Month
         </span>
     </div>
@@ -112,9 +112,9 @@
                 </td>
             </tr>
 
-            <tr ng-if="client == 'D2C'"><td colspan="3" style="padding:0 3px 0 3px"> <hr style="margin:0px" /></td></tr>
+            <tr ng-if="client == 'D2C' || client == 'EII'"><td colspan="3" style="padding:0 3px 0 3px"> <hr style="margin:0px" /></td></tr>
 
-            <tr ng-if="client == 'D2C'">
+            <tr ng-if="client == 'D2C' || client == 'EII'">
                 <td><span class="form-control2 expander-control">@Resource.lbl_DiscountedPremium</span></td>
                 <td></td>
                 <td>
@@ -122,7 +122,7 @@
                           ng-bind="Selected.DiscountedPremium  || 0.00 | currency : @ValueFormat.AngularCurrency"></span>
                 </td>
             </tr>
-            <tr ng-if="client == 'D2C'">
+            <tr ng-if="client == 'D2C' || client == 'EII'">
                 <td><span class="form-control2 expander-control">@Resource.lbl_DiscountValidFor</span></td>
                 <td></td>
                 <td>

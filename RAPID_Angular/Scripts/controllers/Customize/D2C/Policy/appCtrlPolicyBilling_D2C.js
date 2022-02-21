@@ -72,6 +72,7 @@
             $scope.onClickResetAll(false);                   // Unselect All in Paid Debit Refund datagrid
         };
 
+        // 2.2.1.0 (2022-2-11)      EII
         // Reset Premiums and Date From and Date To
         function ResetPremiumsZero() {
             $scope.SubSelected.Amount = 0.0;
@@ -80,6 +81,10 @@
             $scope.SubSelected.PremiumDateFrom = $scope.today;
             $scope.SubSelected.PremiumDateTo = $scope.today;
 
+            // 2.2.1.0 (2022-2-11)      EII
+            if ($scope.client.toLowerCase() == "eii") {
+                $scope.SubSelected.OriginalAmount = 0.0;
+            }
         };
 
         // -------------------------------------------------------------------------------------------------
@@ -133,6 +138,7 @@
             UpdateRefundPremiums();
         };
 
+        // 2.2.1.0 (2022-2-11)      EII
         // Update SubSelected fields : Amount, TaxablePremiumAmount, TaxAmount, PremiumDateFrom and PremiumDateTo
         function UpdateRefundPremiums() {
 
@@ -172,12 +178,21 @@
                         }
                     }
                 }
+                // 2.2.1.0 (2022-2-11)      EII
+                if ($scope.client.toLowerCase() == "eii") {
+                    $scope.SubSelected.OriginalAmount = amount;
+                    $scope.SubSelected.Amount = $scope.SubSelected.OriginalAmount - $scope.SubSelected.EndorsementFee;
+                    if ($scope.SubSelected.Amount < 0)
+                        $scope.SubSelected.Amount = 0;
+                } else {
+                    $scope.SubSelected.Amount = amount;
+                    $scope.SubSelected.TaxablePremiumAmount = taxable_premium;
+                    $scope.SubSelected.TaxAmount = tax;
+                }
 
-                $scope.SubSelected.Amount = amount;
-                $scope.SubSelected.TaxablePremiumAmount = taxable_premium;
-                $scope.SubSelected.TaxAmount = tax;
                 $scope.SubSelected.PremiumDateFrom = (date_from == null) ? $scope.today : date_from;
                 $scope.SubSelected.PremiumDateTo = (date_to == null) ? $scope.today : date_to;
+                
             }
 
         };
@@ -240,6 +255,27 @@
                         ResetPremiumsZero();                             // Reset Premiums
                         $scope.onClickResetAll(false);                   // Unselect All in Paid Debit Refund datagrid
                     }
+                }
+            }
+        };
+
+        // --------------------------------------------------------------------------------------------------
+        // 2.2.1.0 (2022-2-16)      EII
+        $scope.onChangeBankCode = function () {
+            if ($scope.SubSelected && $scope.lov_available_banks) {
+                var value = $scope.SubSelected.BankCodeValue;
+                var lst = $filter('filter')($scope.lov_available_banks, function (x) {         // case insensitive
+                    var ret = false;
+                    if (x && value) {
+                        if (x.value) {
+                            ret = (x.value.toLowerCase() == value.toLowerCase());
+                        }
+                    }
+                    return ret;
+                });
+                if (lst.length > 0) {
+                    $scope.SubSelected.BankCode = lst[0].BankCode;
+                    $scope.SubSelected.BranchCode = lst[0].BankName;
                 }
             }
         };

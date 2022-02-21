@@ -1425,6 +1425,7 @@
     <Content Include="Scripts\controllers\Customize\D2C\Policy\appCtrlPolicyLoanInfo.js" />
     <Content Include="Scripts\controllers\Customize\D2C\Policy\appCtrlPolicyHomeContentAddr.js" />
     <Content Include="Scripts\controllers\Customize\D2C\Policy\appCtrlPolicySMS.js" />
+    <Content Include="Scripts\controllers\Customize\D2C\Policy\appCtrlPolicyTransaction_D2C.js" />
     <Content Include="Scripts\controllers\Customize\D2C\Policy\appCtrlPolicy_D2C.js" />
     <Content Include="Scripts\controllers\Customize\D2C\Policy\applCtrlPolicyInsured_D2C.js" />
     <Content Include="Scripts\controllers\Customize\D2C\Policy\baseCtrlClaimInsert_D2C.js" />

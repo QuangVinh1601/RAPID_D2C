@@ -11,6 +11,8 @@ using System.Runtime.Serialization;
 using System.Threading;
 using System.Data.Linq;
 using RAPID_Angular.Resources;
+using static RAPID_Angular.Controllers.PolicyBillingController;
+using RAPID_Angular.Controllers;
 
 namespace RAPID_Angular.Helper
 {
@@ -479,7 +481,6 @@ namespace RAPID_Angular.Helper
         //}
         #endregion
 
-
         // 1.2.4.133 (2013-3-13)
         // 1.3.3.247 (2016-2-5)   Move to Customize
         // 2.0.4.0   (2019-1-22)  Not Use
@@ -504,8 +505,6 @@ namespace RAPID_Angular.Helper
         //    return db.r2_Policy_BenefitInfo_GetPostBenefit(PolicyId);
         //}
         #endregion
-
-
 
         // 1.3.3.247 (2015-11-14)   Use collection as input parameter
         //                          Use Thread for long operation function
@@ -609,7 +608,6 @@ namespace RAPID_Angular.Helper
 
         #endregion
 
-
         // AIAIND Customize Stored Proc
         // 1.2.3.97 (2012-9-28)
         // 2.0.4.0  (2019-1-22)   Not Use
@@ -621,7 +619,6 @@ namespace RAPID_Angular.Helper
         //    return db.r2_AIAIND_PolicyHistory_Query(PolicyId);
         //}
         #endregion
-
 
         // 1.3.0.203 (2013-7-12)
         // 1.3.3.247 (2015-10-30)
@@ -636,7 +633,6 @@ namespace RAPID_Angular.Helper
         //}
         #endregion
 
-
         // ----------------------------------------------------------------------------------------------------
         //
         // 1.3.3.240 (2015-9-7) (1.0.4.32 (2015-1-2))
@@ -648,8 +644,6 @@ namespace RAPID_Angular.Helper
             return db.r2_PolicyRerate_Indv_Update_SLM(PolicyContactsId, ProductRateId, GrossPremium, TaxAmount, NetPremium, UpdatedById, TaxablePremiumAmount);
         }
         #endregion
-
-
 
         // 1.3.3.242 (2014-9-19)
         // 1.3.3.247 (2015-11-27)  Change to input collection
@@ -731,8 +725,6 @@ namespace RAPID_Angular.Helper
         //    return strRet;
         //}
         #endregion
-
-
 
         // PolicyBilling_Insert_Update_Refund_PaidDebit
         // 1.3.3.247 (2015-12-4)
@@ -1018,7 +1010,6 @@ namespace RAPID_Angular.Helper
 
         #endregion
 
-
         // 1.4.0.301 (2016-4-12)
         #region "Query Policy Home Content Address"
         //[OperationContract()]
@@ -1047,7 +1038,6 @@ namespace RAPID_Angular.Helper
             return ret;
         }
         #endregion
-
 
         // 1.5.0.0   (2017-9-15)
         // 2.0.4.0   (2019-1-19)    Not Use here
@@ -1131,6 +1121,150 @@ namespace RAPID_Angular.Helper
         }
         #endregion
 
+        // 2.0.10.0 (2019-12-3)
+        #region "Regenrate eCorrespondence (ePolicy)"
+
+        #region "RegenECorr_InputParameters"
+        public class RegenECorr_InputParameters
+        {
+            public int? PolicyId { get; set; }
+            public int? UserId { get; set; }
+            public int? CorrespondenceType { get; set; }
+            public bool? IsEPolicy { get; set; } = false;
+        }
+        #endregion
+
+        // 2.1.0.0  (2020-8-17)  Keep Original Correspondence Type Value after generating
+        // 2.2.1.0 (2021-11-6)   VeraCode Fix: SQL Injection  (Remove EfSqlCommand)
+        #region "RegenECorr_Work"
+        public class RegenECorr_Work
+        {
+            public void DoRegenECorr(object data)
+            {
+                if (data != null) {
+                    var wp = (WorkParameters<RegenECorr_InputParameters>)data;
+                    if (wp != null) {
+                        // find my work session
+                        var ws = _worksessions.Where(x => x.proc_id == wp.procid).FirstOrDefault();
+                        if (ws != null) {
+
+                            var db = new RL2_Entities();
+                            db.Database.CommandTimeout = 300;
+
+                            try {
+
+                                // declare in progress
+                                ws.wi.proc_status = PROC_STATUS.InProgress;
+
+                                // 2.2.1.0 (2021-11-6)   VeraCode Fix: SQL Injection  (Remove EfSqlCommand)
+                                const string sql = "[r2_eCorrespondence_Regenerate] @PolicyId = @PolicyId_P, @UserId = @UserId_P, @CorrespondenceType = @CorrespondenceType_P, @IsEPolicy = @IsEPolicy_P";
+                                db.Database.ExecuteSqlCommand(sql, RapidBaseController.ConvertSQLParams(wp.par).ToArray());
+
+                                //RapidBaseController.EfSqlCommand(db, "r2_eCorrespondence_Regenerate", wp.par);
+
+                                ResumeCorrespondenceType(ws.wi.proc_parameters, db);
+
+                                // declare complete
+                                ws.wi.proc_status = PROC_STATUS.Completed;
+
+                            }
+                            catch (Exception ex) {
+                                Debug.WriteLine("DoRegenECorr: " + ex.Message.ToString());
+
+                                // declare complete (with error) and set error message
+                                ws.wi.proc_status = PROC_STATUS.CompletedWithError;
+                                ws.wi.proc_result = ex.Message.ToString();
+
+                                ResumeCorrespondenceType(ws.wi.proc_parameters, db);
+                            }
+
+                        }
+
+                    }
+
+                }
+
+            }
+
+            private void ResumeCorrespondenceType(string parameters, RL2_Entities db)
+            {
+
+
+                string[] par = parameters.Split('|');
+                if (par.Count() >= 4) {
+
+                    int? corr_id = null;
+                    int policy_id = -1, user_id = -1;
+                    bool is_policy_id = false, is_user_id = false;
+
+                    string tmp = par[2];
+                    var lv = new LOV_Entities();
+
+
+                    corr_id = lv.LOV_CorrespondenceType.Where(c => c.LookupValue == tmp).Select(c => c.LookupId).FirstOrDefault();
+                    is_policy_id = Int32.TryParse(par[0], out policy_id);
+                    is_user_id = Int32.TryParse(par[3], out user_id);
+
+                    string corr_type = (corr_id.HasValue) ? corr_id.ToString() : "NULL";
+                    string sql = string.Format("update Policy set CorrespondenceType = {0}, Updated = getdate(), UpdatedBy = {1}, Modification_Num = ISNULL(Modification_Num, 1 ) + 1 from Policy where PolicyId = {2}",
+                                                   corr_type, user_id, policy_id);
+
+                    db.Database.ExecuteSqlCommand(sql);
+
+                }
+
+
+            }
+        }
+
+
+        #endregion
+
+        // 2.1.0.0  (2020-8-17)  Keep Original Correspondence Type Value after generating
+        public Nullable<Guid> RegenECorr(RegenECorr_InputParameters par, string org_corr_type = "")
+        {
+            Nullable<Guid> procid = null;
+            string task_name = "RegenECorr";
+
+            // Check whenever the task is not running.
+            if (WorkSession_TaskCount(task_name, par.UserId.Value) == 0) {                  // 1.5.0.0 (2018-1-17)
+                try {
+                    procid = Guid.NewGuid();
+
+                    var wi = new WorkInformation(procid.Value, -1, par.UserId.Value);       // 1.5.0.0 (2018-1-17)
+
+                    var wp = new WorkParameters<RegenECorr_InputParameters>();
+                    wp.procid = procid.Value;
+                    wp.par = par;
+
+                    // Put PolicyId , IsEPolicy, Original Correspondence Type, UserId into proc_parameters
+                    wi.proc_parameters = par.PolicyId.ToString()
+                                            + "|" + (par.IsEPolicy.Value ? "1" : "0")
+                                            + "|" + (!string.IsNullOrWhiteSpace(org_corr_type) ? org_corr_type : "")
+                                            + "|" + par.UserId.Value.ToString();
+
+
+                    //Debug.WriteLine("proc_par: " + wi.proc_parameters);
+
+                    var w = new RegenECorr_Work();
+                    var wt = new Thread(w.DoRegenECorr);
+                    wt.Name = task_name;
+
+                    var ws = new WorkSession(procid.Value, wt, wi);
+                    _worksessions.Add(ws);
+
+                    wt.Start(wp);
+
+                }
+                catch (Exception ex) {
+                    Debug.WriteLine(task_name + ": " + ex.Message.ToString());
+                    procid = null;
+                }
+            }
+
+            return procid;
+        }
+        #endregion
 
         // 1.9.8.0 (2018-7-30)
         // 2.0.6.0 (2019-3-26)   Support eCorrespondence
@@ -1232,7 +1366,6 @@ namespace RAPID_Angular.Helper
         }
         #endregion
 
-
         // 2.0.2.0 (2018-9-5)
         #region "ChangeRequestGetPendingItems"
         public IEnumerable<r2_ChangeRequest_GetPendingItemsResult> ChangeRequestGetPendingItems(int id)
@@ -1300,7 +1433,6 @@ namespace RAPID_Angular.Helper
         }
         #endregion
 
-
         // 2.0.3.0 (2018-12-17)
         #region "ChangeRequestInsertItem"
 
@@ -1336,7 +1468,175 @@ namespace RAPID_Angular.Helper
         }
         #endregion
 
+        // 2.2.1.0 (2022-2-15)  EII
+        #region "Single Transaction EII"
+        #region "PolicyBilling_Insert_EII_Execute_Work"
+        public class PolicyBilling_Insert_EII_Execute_Work
+        {
+            public void DoPolicyBilling_Insert_EII_Execute(object data)
+            {
+                if (data != null) {
+                    var wp = (WorkParameters<MultiAddNewModel>)data;
+                    if (wp != null) {
+                        // find my work session
+                        var ws = _worksessions.Where(x => x.proc_id == wp.procid).FirstOrDefault();
+                        if (ws != null) {
+                            try {
+                                // declare in progress
+                                ws.wi.proc_status = PROC_STATUS.InProgress;
+                               
+                                var db = new RL2_Entities();
+                                var cr = wp.par.cr;
 
+                                // Update Status here...
+                                ws.wi.proc_result = string.Format(Resource.str_InsertingBillingRecord,
+                                                                    cr.BillingType, cr.PremiumDateFrom, cr.PremiumDateTo, cr.Amount);
+
+                                var tp = new PolicyBillingInsert_EII_Param { 
+                                    PolicyId = cr.PolicyId.Value,
+                                    PremiumDateFrom = cr.PremiumDateFrom.Value,
+                                    PremiumDateTo = cr.PremiumDateTo.Value,
+                                    Rebillflag = cr.RebillFlag.Value,
+                                    Amount = cr.Amount.Value,
+                                    Paymentfreq = cr.PaymentFrequency,
+                                    BillMethod = cr.BillMethod,
+                                    BillingType = cr.BillingType,
+                                    AdjReason = cr.AdjustmentReason,
+                                    Notes = cr.Notes,
+                                    CreatedBy = cr.CreatedBy,
+                                    UpdatedBy = cr.UpdatedBy,
+                                    BranchCode = cr.BranchCode,
+                                    BankCode = cr.BankCode,
+                                    AccountNumber = cr.AccountNumber,
+                                    AccountHolder = cr.AccountHolder,
+                                    BankAddress = cr.BankAddress,
+                                    PaymentMedia = cr.PaymentMedia,
+                                    PartialPremium = cr.PartialPremium.Value,
+                                    TaxAmount = cr.TaxAmount.Value,
+                                    TaxablePremiumAmount = cr.TaxablePremiumAmount.Value,
+                                    OriginalAmount = cr.OriginalAmount.Value,
+                                    EndorsementFee = cr.EndorsementFee.Value
+                                };
+
+                                // Insert CR Billing Records
+                                var result = RapidBaseController.EfSqlQuery<PolicyBillingInsert_EII_Param, PolicyBillingInsert_EII_Result>(db, "r2_PolicyBilling_Insert", tp).FirstOrDefault();
+                                if(result != null) {
+
+                                    int? refund_billing_id = result.RefundBillingId;
+                                    double? refund_amount = cr.Amount;
+
+                                    // Update Refund Paid Debit
+                                    foreach(var r in wp.par.items) {
+                                        var tp3 = new PolicyBillingUpdateRefundPaidDebit_Param { 
+                                             BillingId = r.BillingId,
+                                             RefundAmount = refund_amount,
+                                             RefundBillingId = refund_billing_id,
+                                             UpdatedBy = ws.wi.db_user_id
+                                        };
+                                        RapidBaseController.EfSqlCommand<PolicyBillingUpdateRefundPaidDebit_Param>(db, "r2_PolicyBilling_Update_Refund_PaidDebit", tp3);
+                                    }
+
+                                }
+
+                                // declare complete
+                                ws.wi.proc_status = PROC_STATUS.Completed;
+                            }
+                            catch (Exception ex) {
+                                Debug.WriteLine("DoPolicyBilling_Insert_EII_Execute: " + ex.Message.ToString());
+
+                                // declare complete (with error) and set error message
+                                ws.wi.proc_status = PROC_STATUS.CompletedWithError;
+                                ws.wi.proc_result = ex.Message.ToString();          // 1.4.0.302 (2016-5-20)  Rename to proc_result
+
+                            }
+
+                        }
+
+                    }
+
+                }
+
+            }
+
+        }
+
+        public class PolicyBillingInsert_EII_Param
+        {
+            public int PolicyId { get; set; }
+            public DateTime PremiumDateFrom { get; set; }
+            public DateTime PremiumDateTo { get; set; }
+            public bool Rebillflag { get; set; }
+            public double Amount { get; set; }
+            public string Paymentfreq { get; set; }
+            public string BillMethod { get; set; }
+            public string BillingType { get; set; }
+            public string AdjReason { get; set; }
+            public string Notes { get; set; }
+            public string CreatedBy { get; set; }
+            public string UpdatedBy { get; set; }
+            public string BranchCode { get; set; }
+            public string BankCode { get; set; }
+            public string AccountNumber { get; set; }
+            public string AccountHolder { get; set; }
+            public string BankAddress { get; set; }
+            public string PaymentMedia { get; set; }
+            public bool PartialPremium { get; set; }
+            public double TaxAmount { get; set; }
+            public double TaxablePremiumAmount { get; set; }
+            public double OriginalAmount { get; set; }
+            public double EndorsementFee { get; set; }
+        }
+
+        public partial class PolicyBillingInsert_EII_Result 
+        {
+            public int? RefundBillingId { get; set; }
+        }
+
+        public partial class PolicyBillingUpdateRefundPaidDebit_Param 
+        {
+            public int? BillingId { get; set; }
+            public int? RefundBillingId { get; set; }
+            public double? RefundAmount { get; set; }
+            public int? UpdatedBy { get; set; }
+        }
+
+        #endregion
+
+        public Nullable<Guid> PolicyBilling_Insert_EII_Execute(MultiAddNewModel par, int? user_id)
+        {
+            Nullable<Guid> procid = null;
+            string task_name = "PolicyBilling_Insert_Update_Refund_PaidDebit_Execute";
+
+            // Check whenever the task is not running.
+            if (WorkSession_TaskCount(task_name, user_id.Value) == 0) {
+                try {
+                    procid = Guid.NewGuid();
+
+                    var wi = new WorkInformation(procid.Value, -1, user_id.Value);
+
+                    var wp = new WorkParameters<MultiAddNewModel>();
+                    wp.procid = procid.Value;
+                    wp.par = par;
+
+                    var w = new PolicyBilling_Insert_EII_Execute_Work();
+                    var wt = new Thread(w.DoPolicyBilling_Insert_EII_Execute);
+                    wt.Name = task_name;
+
+                    var ws = new WorkSession(procid.Value, wt, wi);
+                    _worksessions.Add(ws);
+
+                    wt.Start(wp);
+
+                }
+                catch (Exception ex) {
+                    Debug.WriteLine(task_name + ": " + ex.Message.ToString());
+                    procid = null;
+                }
+            }
+
+            return procid;
+        }
+        #endregion
 
         #endregion
     }

@@ -1630,7 +1630,7 @@ namespace RAPID_Angular.Controllers
 
 
                 var result = new {
-                    correspondences = correspondences.OrderBy(c => c.ProductType).ThenBy(c => c.CorrespondenceType).ToList(),
+                    correspondences = correspondences.OrderBy(c => c.CorrespondenceType).ThenBy(c => c.ProductType).ToList(),       // 2.2.1.0 (2021-12-15)
                     reports = reports.OrderBy(c => c.ReportName).ToList()
                 };
                 return new ContentResult { Content = JsonSerialization(result), ContentType = "application/json" };

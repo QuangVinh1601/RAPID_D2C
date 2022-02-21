@@ -100,7 +100,7 @@
 
 
     @*row 8*@
-    <div class="row" ng-if="client == 'D2C'">
+    <div class="row" ng-if="client == 'D2C' || client == 'EII'">
         <div class="col-sm-3"><span class="form-caption">@Resource.lbl_Init_Payment_Settled</span></div>
         <div class="col-sm-6">
             <span class="form-control2" ng-bind="Selected.Init_Payment_Settled"> </span>
@@ -108,7 +108,7 @@
     </div>
 
     @*row 9*@
-    <div class="row" ng-if="client == 'D2C'">
+    <div class="row" ng-if="client == 'D2C' || client == 'EII'">
         <div class="col-sm-3"><span class="form-caption">@Resource.lbl_Init_Payment_Settled_Date</span></div>
         <div class="col-sm-6">
             <span class="form-control2" ng-bind="Selected.Init_Payment_Settled_Date | date: '@ValueFormat.AngularShortDate'  : '@ValueFormat.TimeZone'"> </span>
@@ -116,7 +116,7 @@
     </div>
 
     @*row 10*@
-    <div class="row" ng-if="client == 'D2C'">
+    <div class="row" ng-if="client == 'D2C' || client == 'EII'">
         <div class="col-sm-3"><span class="form-caption">@Resource.lbl_Init_ApprovalCode</span></div>
         <div class="col-sm-6">
             <span class="form-control2" ng-bind="Selected.Init_ApprovalCode"> </span>

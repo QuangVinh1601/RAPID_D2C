@@ -29,6 +29,24 @@ namespace RAPID_Angular.Models
     }
     #endregion
 
+    // 2.2.1.0 (2022-2-9)  EII
+    #region "Scr_PolicyBilling"
+    public partial class Scr_PolicyBilling 
+    { 
+        public double? OriginalAmount { get; set; }
+        public double? EndorsementFee { get; set; }
+        public string BankCodeValue { get; set; }
+    }
+    #endregion
 
+    #region "Scr_PolicyBilling_PaidDebit"
+    public partial class Scr_PolicyBilling_PaidDebit
+    {
+        public double? OriginalAmount { get; set; }
+        public double? EndorsementFee { get; set; }
+        public double? PolicyCost { get; set; }
+        public bool? InitialBillFlag { get; set; }
+    }
+    #endregion
 
 }

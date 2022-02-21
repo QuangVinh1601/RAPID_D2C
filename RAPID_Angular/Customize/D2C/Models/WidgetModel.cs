@@ -98,7 +98,7 @@ namespace RAPID_Angular.Models
 
                     // ----------------------------------------------------------------------------------------
                     // Home Content Address  (for D2C)
-                    if (rs._OperatingClient == "D2C") {
+                    if (rs._OperatingClient == "D2C" ) {
                         int i1 = lst.FindIndex(c => c.id == "tab_benefit");
                         if (i1 > -1) {
                             var tab_home_content_addr = new tabInfo {
@@ -140,20 +140,22 @@ namespace RAPID_Angular.Models
                         lst.Add(tab_loan_info);
                     }
 
-
                     // ------------------------------------------------------------------------------------------
                     // 2.0.9.0 (2019-11-14)    BSOMPO: Send SMS
+                    // 2.2.1.0 (2022-2-18)     SMS and eCorrespondence for All Environments now
+                    var tab_sms = new tabInfo {
+                        order = 0,
+                        id = "tab_sms",
+                        name = (rs._OperatingClient.ToLower() == "bsompo") ? Resource.tab_SMS_eCorrespondence : Resource.tab_eCorrespondence,
+                        pane = "partial_sms",
+                        evnts = new List<string> { "policysms:getdata" }
+                    };
+                    lst.Add(tab_sms);
+
+
+                    // ------------------------------------------------------------------------------------------
                     // 2.1.3.0 (2021-4-14)     BSOMPO
                     if (rs._OperatingClient.ToLower() == "bsompo") {
-                        var tab_sms = new tabInfo {
-                            order = 0,
-                            id = "tab_sms",
-                            name = Resource.tab_SMS,
-                            pane = "partial_sms",
-                            evnts = new List<string> { "policysms:getdata" }
-                        };
-                        lst.Add(tab_sms);
-
                         var tab_changeplandetails = new tabInfo {
                             order = 0,
                             id = "tab_change_plan_details",
@@ -210,7 +212,7 @@ namespace RAPID_Angular.Models
                 // Home Content Address (For D2C)
                 var rs = SessionManager.Get<RapidSession>("rapid_session");
                 if (rs != null) {
-                    if (rs._OperatingClient == "D2C") {
+                    if (rs._OperatingClient == "D2C" ) {
                         int i = lst.FindIndex(c => c.id == "tab_details");
                         if (i > -1) {
                             var tab_home_content_addr = new tabInfo {

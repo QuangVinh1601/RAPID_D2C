@@ -423,20 +423,28 @@ namespace RAPID_Angular.Controllers
         }
 
        
-
+        // 2.2.1.0 (2022-2-11)      
         private Guid? MultiAddNew(MultiAddNewModel data)
         {
-            var db = new RL2_Entities();
-            var sv = new StoredProcedure_SV();
+            Guid? guid = null;
             var rs = SessionManager.Get<RapidSession>("rapid_session");
-            var pars = new List<StoredProcedure_SV.PolicyBilling_Insert_Update_Refund_PaidDebit_Execute_InputParameters>();
-            foreach (var r in data.items.OrderBy(x => x.PremiumDateFrom)) {
-                var dr = db.Scr_PolicyBilling.Where(c => c.BillingId == r.BillingId).FirstOrDefault();
-                pars.Add(PrepareData(new PrepareDataModel {cr= data.cr, options= data.options, dr= dr, pd= r }));
+            if (rs._OperatingClient.ToLower() != "eii") {
+                var db = new RL2_Entities();
+                var sv = new StoredProcedure_SV();
+                var pars = new List<StoredProcedure_SV.PolicyBilling_Insert_Update_Refund_PaidDebit_Execute_InputParameters>();
+                foreach (var r in data.items.OrderBy(x => x.PremiumDateFrom)) {
+                    var dr = db.Scr_PolicyBilling.Where(c => c.BillingId == r.BillingId).FirstOrDefault();
+                    pars.Add(PrepareData(new PrepareDataModel { cr = data.cr, options = data.options, dr = dr, pd = r }));
+                }
+                guid = sv.PolicyBilling_Insert_Update_Refund_PaidDebit_Execute_Multi(pars, rs._UserId);
             }
-            return sv.PolicyBilling_Insert_Update_Refund_PaidDebit_Execute_Multi(pars, rs._UserId);
+            else {
+                Customize_MultiAddNew(data, ref guid);
+            }
+            return guid;
         }
 
+        partial void Customize_MultiAddNew(MultiAddNewModel data, ref Guid? guid);
         #endregion
 
         #endregion

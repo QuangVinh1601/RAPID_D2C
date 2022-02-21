@@ -26,10 +26,10 @@
                     {{ isCreateMode() ? "@Resource.lbl_AddNewRecord" : "@Resource.lbl_EditRecord" }}
                 </div>
 
-                <!--Paid Debit Refund Datagrid-->
-                <div  ng-if="isCreateMode()  && !SubSelected.PartialPremium && isBillingType(SubSelected.BillingType, 'IDX_INVOICETYPE_CREDIT-ADJUSTMENT')">
-                    
-                    <div class="row" >@Resource.msg_msg_RefundPaidTransaction_SLM</div>
+                @*Paid Debit Refund Datagrid*@
+                <div ng-if="isCreateMode()  && !SubSelected.PartialPremium && isBillingType(SubSelected.BillingType, 'IDX_INVOICETYPE_CREDIT-ADJUSTMENT')">
+
+                    <div class="row">@Resource.msg_msg_RefundPaidTransaction_SLM</div>
 
                     <div class="row">
                         <grid-wrapper time-zone="@ValueFormat.TimeZone"
@@ -47,11 +47,11 @@
                         </grid-wrapper>
                     </div>
 
-                    <div class="row" >                       
+                    <div class="row">
                         <div class="col-sm-2">
-                            <!--For SLM, Confirm Button Enable only for Create Mode-->
+                            @*For SLM, Confirm Button Enable only for Create Mode*@
                             <div class="btn-group-justified" role="group" id="ss_btn_grp">
-                                <div  class="btn-group" role="group">
+                                <div class="btn-group" role="group">
                                     <button class="btn btn-xs" ng-click="onClickSelectAll()">
                                         @Resource.btn_SelectAll
                                     </button>
@@ -67,13 +67,21 @@
                             <span class="pull-right" style="font-weight:bold;">@Resource.lbl_TotalRefundAmount&nbsp;{{totalRefundAmount() | currency : @ValueFormat.AngularCurrency}}</span>
                         </div>
                     </div>
-                    
+
+                    <div class="row" ng-if="isCreateMode() && client === 'EII' && (totalRefundAmount() > 0) && !SubSelected.PartialPremium && isBillingType(SubSelected.BillingType, 'IDX_INVOICETYPE_CREDIT-ADJUSTMENT')">
+                        <div class="col-sm-12">
+                            <span class="pull-right" style="font-weight:bold;">
+                                @Resource.lbl_EndorsementFee&nbsp;{{SubSelected.EndorsementFee | currency : @ValueFormat.AngularCurrency}}
+                            </span>
+                        </div>
+                    </div>
+
                     <div class="row"><hr style="margin:5px 0px" /></div>
-                    
+
 
                 </div>
 
-                <!-- row 1-->
+                @*row 1*@
                 <div class="row">
                     <div class="col-sm-2">
                         <span class="form-caption">@Resource.lbl_BillingType</span>
@@ -94,8 +102,7 @@
                         <span class="form-caption">@Resource.lbl_BillingDateFrom</span>
                     </div>
                     <div class="col-sm-2">
-                        <date-input-popup 
-                                          show="isCreateMode()"
+                        <date-input-popup show="isCreateMode()"
                                           model="SubSelected.PremiumDateFrom"
                                           date-format="@ValueFormat.ShortDate"
                                           time-zone="@ValueFormat.TimeZone"
@@ -107,7 +114,7 @@
                                           current-text="@Resource.btn_Today">
                         </date-input-popup>
 
-                        <span class="form-control2" 
+                        <span class="form-control2"
                               ng-if="!isCreateMode()"
                               ng-bind="SubSelected.PremiumDateFrom | date: '@ValueFormat.AngularShortDate'  : '@ValueFormat.TimeZone'"></span>
                     </div>
@@ -116,8 +123,7 @@
                         <span class="form-caption">@Resource.lbl_BillingDateTo</span>
                     </div>
                     <div class="col-sm-2">
-                        <date-input-popup 
-                                          show="isCreateMode()"
+                        <date-input-popup show="isCreateMode()"
                                           model="SubSelected.PremiumDateTo"
                                           date-format="@ValueFormat.ShortDate"
                                           time-zone="@ValueFormat.TimeZone"
@@ -135,20 +141,20 @@
                     </div>
                 </div>
 
-                <!-- row 2-->
+                @*row 2*@
                 <div class="row">
                     <div class="col-sm-2">
                         <span class="form-caption">@Resource.lbl_Amount</span>
                     </div>
                     <div class="col-sm-2">
-                        <input class="form-control2" 
+                        <input class="form-control2"
                                autocomplete="off"
                                ng-if="isCreateMode()"
-                               ng-model="SubSelected.Amount" 
-                               ng-model-options="{debounce: 200}" 
-                               ng-disabled="!partial_billing.perm.u || !SubSelected.PartialPremium" 
+                               ng-model="SubSelected.Amount"
+                               ng-model-options="{debounce: 200}"
+                               ng-disabled="!partial_billing.perm.u || !SubSelected.PartialPremium"
                                currency-symbol=""
-                               ng-currency 
+                               ng-currency
                                fraction="2" />
                         <span class="form-control2"
                               ng-if="!isCreateMode()"
@@ -158,14 +164,14 @@
                         <span class="form-caption">@Resource.lbl_TaxablePremiumAmount</span>
                     </div>
                     <div class="col-sm-2">
-                        <input class="form-control2" 
+                        <input class="form-control2"
                                autocomplete="off"
                                ng-if="isCreateMode()"
-                               ng-model="SubSelected.TaxablePremiumAmount" 
-                               ng-model-options="{debounce: 200}" 
+                               ng-model="SubSelected.TaxablePremiumAmount"
+                               ng-model-options="{debounce: 200}"
                                ng-disabled="!partial_billing.perm.u || !SubSelected.PartialPremium"
                                currency-symbol=""
-                               ng-currency 
+                               ng-currency
                                fraction="2" />
                         <span class="form-control2"
                               ng-if="!isCreateMode()"
@@ -178,12 +184,12 @@
                     <div class="col-sm-2">
                         <input class="form-control2"
                                autocomplete="off"
-                               ng-if="isCreateMode()" 
-                               ng-model="SubSelected.TaxAmount" 
-                               ng-model-options="{debounce: 200}" 
-                               ng-disabled="!partial_billing.perm.u || !SubSelected.PartialPremium" 
+                               ng-if="isCreateMode()"
+                               ng-model="SubSelected.TaxAmount"
+                               ng-model-options="{debounce: 200}"
+                               ng-disabled="!partial_billing.perm.u || !SubSelected.PartialPremium"
                                currency-symbol=""
-                               ng-currency 
+                               ng-currency
                                fraction="2" />
                         <span class="form-control2"
                               ng-if="!isCreateMode()"
@@ -192,7 +198,7 @@
                     </div>
                 </div>
 
-                <!-- row 3-->
+                @*row 3*@
                 <div class="row">
                     <div class="col-sm-2">
                         <span class="form-caption">@Resource.lbl_RebillFlag</span>
@@ -206,20 +212,20 @@
 
                     <div class="col-sm-2">
                         <input type="checkbox"
-                               ng-change="onPartialPremiumChanged()" 
-                               ng-model="SubSelected.PartialPremium" 
+                               ng-change="onPartialPremiumChanged()"
+                               ng-model="SubSelected.PartialPremium"
                                ng-disabled="!partial_billing.perm.u || !isCreateMode() || !isEnabledPartialPremium " />
                     </div>
 
                     <div class="col-sm-2">
-                        
+
                     </div>
                     <div class="col-sm-2">
-                        
+
                     </div>
                 </div>
 
-                <!-- row 4-->
+                @*row 4*@
                 <div class="row">
                     <div class="col-sm-2">
                         <span class="form-caption">@Resource.lbl_PaymentFrequency</span>
@@ -256,22 +262,91 @@
                     </div>
                 </div>
 
-                <!-- row 5 -->
-                <div class="row">
+                @*row 5*@
+                <div class="row" ng-if="client !== 'EII'">
                     <div class="col-sm-2">
                         <span class="form-caption">@Resource.lbl_Notes</span>
                     </div>
                     <div class="col-sm-10" style="padding-right: 0px">
-                        <textarea rows="2" class="form-control2"  ng-if="isCreateMode()" ng-model="SubSelected.Notes" ng-model-options="{debounce: 200}" ng-disabled="!partial_billing.perm.u"></textarea>
+                        <textarea rows="2" class="form-control2" ng-if="isCreateMode()" ng-model="SubSelected.Notes" ng-model-options="{debounce: 200}" ng-disabled="!partial_billing.perm.u"></textarea>
                         <span class="form-control2"
                               ng-if="!isCreateMode()"
                               ng-bind="SubSelected.Notes" />
                     </div>
                 </div>
 
+                @*EII*@
+                <div class="row" ng-if="isCreateMode() && client === 'EII' && !SubSelected.PartialPremium && isBillingType(SubSelected.BillingType, 'IDX_INVOICETYPE_CREDIT-ADJUSTMENT')">
+                    <hr style="margin:5px 0px" />
+                </div>
+
+                <div class="row" ng-if="isCreateMode() && client === 'EII' && !SubSelected.PartialPremium && isBillingType(SubSelected.BillingType, 'IDX_INVOICETYPE_CREDIT-ADJUSTMENT')">
+                    <div class="col-sm-2">
+                        <span class="form-caption">@Resource.lbl_BankCode</span>
+                    </div>
+                    <div class="col-sm-10">
+                        <select class="form-control2"
+                                ng-if="isCreateMode()"
+                                ng-change="onChangeBankCode()"
+                                ng-disabled="!partial_billing.perm.u"
+                                ng-model="SubSelected.BankCodeValue"
+                                ng-options="x.value as x.value for x in lov_available_banks"></select>
+                    </div>
+                </div>
+
+                <div class="row" ng-if="isCreateMode() && client === 'EII' && !SubSelected.PartialPremium && isBillingType(SubSelected.BillingType, 'IDX_INVOICETYPE_CREDIT-ADJUSTMENT')">
+                    <div class="col-sm-2">
+                        <span class="form-caption">@Resource.lbl_AccountName</span>
+                    </div>
+                    <div class="col-sm-4">
+                        <input class="form-control2"
+                               ng-if="isCreateMode()"
+                               ng-model="SubSelected.AccountHolder"
+                               ng-model-options="{debounce: 200}"
+                               ng-disabled="!partial_billing.perm.u" />
+                    </div>
+                    <div class="col-sm-2">
+                        <span class="form-caption">@Resource.lbl_AccountNum</span>
+                    </div>
+                    <div class="col-sm-4">
+                        <input class="form-control2"
+                               ng-if="isCreateMode()"
+                               ng-model="SubSelected.AccountNumber"
+                               ng-model-options="{debounce: 200}"
+                               ng-disabled="!partial_billing.perm.u" />
+                    </div>
+                </div>
+
+                <div class="row" ng-if="isCreateMode() && client === 'EII' && !SubSelected.PartialPremium && isBillingType(SubSelected.BillingType, 'IDX_INVOICETYPE_CREDIT-ADJUSTMENT')">
+                    <div class="col-sm-2">
+                        <span class="form-caption">@Resource.lbl_RefundPremium</span>
+                    </div>
+                    <div class="col-sm-2">
+                        <span class="form-control2"
+                              ng-bind="SubSelected.OriginalAmount  | currency : @ValueFormat.AngularCurrency" />
+                    </div>
+                    <div class="col-sm-2">
+                        <span class="form-caption">@Resource.lbl_EndorsementFee</span>
+                    </div>
+                    <div class="col-sm-2">
+                        <span class="form-control2"
+                              ng-bind="SubSelected.EndorsementFee  | currency : @ValueFormat.AngularCurrency" />
+                    </div>
+                    <div class="col-sm-2">
+                        <span class="form-caption">@Resource.lbl_ActualAmount</span>
+                    </div>
+                    <div class="col-sm-2">
+                        <span class="form-control2"
+                              ng-bind="SubSelected.Amount  | currency : @ValueFormat.AngularCurrency" />
+                    </div>
+                </div>
+
+
+
+
             </div>
         </div>
-        <!--Footer -->
+        @*Footer*@ 
         <div class="modal-footer">
             
             <div class="row">

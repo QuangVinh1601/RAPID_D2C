@@ -211,6 +211,7 @@ app.controller('baseCtrlMainDataGrid', ['$interval', '$filter', '$scope', '$root
         // 2.0.3.0 (2018-11-20)
         // 2.0.9.0 (2019-9-23)  Add Delay for scrollIntoView
         // 2.0.9.0 (2019-11-6)  Bug fix  scrollIntoView not move Column
+        // 2.2.1.0 (2021-12-7)  Bug Fix
 
         // 2.0.9.0 (2019-11-11)
         $scope.iOS = _service.detect_iOS();
@@ -224,12 +225,12 @@ app.controller('baseCtrlMainDataGrid', ['$interval', '$filter', '$scope', '$root
                         if (index > -1) {
                             if (!$scope.iOS) {
                                 setTimeout(function () {
-                                    $scope.mainGrid.focus();
+                                    // $scope.mainGrid.focus();     // 2.2.1.0 (2021-12-7)
                                     $scope.mainGrid.scrollIntoView(index, -1, true);
                                 }, 250);
                             }
                             else {
-                                $scope.mainGrid.focus();
+                                // $scope.mainGrid.focus();          // 2.2.1.0 (2021-12-7)
                             }
                         }
                     }

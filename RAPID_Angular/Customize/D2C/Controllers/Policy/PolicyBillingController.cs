@@ -13,6 +13,7 @@ namespace RAPID_Angular.Controllers
     public partial class PolicyBillingController
     {
 
+        // 2.2.1.0 (2022-2-9)   EII
         #region "NewRecord"
         partial void Customize_NewRecord(int policyId, ref Scr_PolicyBilling rec)
         {
@@ -28,6 +29,11 @@ namespace RAPID_Angular.Controllers
             string billing_type = rec.BillingType;
             if (lv.LOV_BillingType.Any(c => c.LookupKey == "IDX_INVOICETYPE_CREDIT-ADJUSTMENT" && c.BillingType == billing_type)) {
                 rec.PartialPremium = false;
+                var rs = SessionManager.Get<RapidSession>("rapid_session");
+                if (rs._OperatingClient.ToLower() == "eii") {
+                    rec.OriginalAmount = 0.0;
+                    rec.EndorsementFee = 15000.0;       // Endorsement Fee
+                }
             }
             else {
                 rec.PartialPremium = true;
@@ -36,6 +42,23 @@ namespace RAPID_Angular.Controllers
         }
         #endregion
 
+        // 2.2.1.0 (2022-2-15)  EII
+        #region "Customize_LoadDgcInfo_PaidDebitRefund"
+        static partial void Customize_LoadDgcInfo_PaidDebitRefund(ref List<dgcInfo> dgci, int? policyId)
+        {
+            if (dgci != null) {
+
+
+                var amount = dgci.Where(c => c.binding == "Amount").FirstOrDefault();
+
+                int pos = (amount != null) ? amount.order.Value : dgci.Count;
+                dgci.Insert(pos, new dgcInfo { order = pos, header = Resource.dgc_PolicyCost, binding = "PolicyCost", width = "85", readOnly = "true", datatype = "Number", format = "n2" });
+
+            }
+        }
+        #endregion
+
+        // 2.2.1.0 (2022-2-15)  EII
         #region "GetPaidDebitRefund"
         partial void Customize_GetPaidDebitRefund(int policyId, ref object paid_debit)
         {
@@ -43,18 +66,62 @@ namespace RAPID_Angular.Controllers
 
             var db = new RL2_Entities();
 
-            var data = db.Scr_PolicyBilling_PaidDebit
-                        .Where(c => c.PolicyId == policyId && !c.RefundBillingId.HasValue && !c.RefundAmount.HasValue)
+            var tp = new PolicyBillingPaidDebit_Param { 
+                PolicyId = policyId
+            };
+
+            var data = EfSqlQuery<PolicyBillingPaidDebit_Param, PolicyBillingPaidDebit_Result>(db, "r2_PolicyBilling_PaidDebit_EII_Query", tp)
                         .OrderByDescending(c => c.PremiumDateFrom)
                         .ToList();
+
+            //var data = db.Scr_PolicyBilling_PaidDebit
+            //            .Where(c => c.PolicyId == policyId && !c.RefundBillingId.HasValue && !c.RefundAmount.HasValue)
+            //            .OrderByDescending(c => c.PremiumDateFrom)
+            //            .ToList();
+
+
             DoEncryptTextFieldList(data);
             paid_debit = data;
 
         }
 
+        public class PolicyBillingPaidDebit_Param 
+        { 
+            public int? PolicyId { get; set; }
+        }
 
+        public class PolicyBillingPaidDebit_Result 
+        {
+            public string AdjustmentReason { get; set; }
+            public Nullable<double> Amount { get; set; }
+            public int BillingId { get; set; }
+            public string BillingType { get; set; }
+            public string BillMethod { get; set; }
+            public Nullable<System.DateTime> Created { get; set; }
+            public string CreatedBy { get; set; }
+            public string Notes { get; set; }
+            public string PaymentFrequency { get; set; }
+            public Nullable<int> PolicyId { get; set; }
+            public Nullable<System.DateTime> PremiumDateFrom { get; set; }
+            public Nullable<System.DateTime> PremiumDateTo { get; set; }
+            public Nullable<bool> RebillFlag { get; set; }
+            public Nullable<double> RefundAmount { get; set; }
+            public Nullable<int> RefundBillingId { get; set; }
+            public Nullable<System.DateTime> Updated { get; set; }
+            public Nullable<double> TaxAmount { get; set; }
+            public Nullable<double> TaxablePremiumAmount { get; set; }
+
+
+            public bool? IsRefunded { get; set; } = false;
+            public double? ActualAmount { get; set; } = 0.0;
+
+
+            public double? OriginalAmount { get; set; }
+            public double? EndorsementFee { get; set; }
+            public double? PolicyCost { get; set; }
+            public bool? InitialBillFlag { get; set; }
+        }
         #endregion
-
 
         #region "PrepareData"
         partial void Customize_PrepareData(ref StoredProcedure_SV.PolicyBilling_Insert_Update_Refund_PaidDebit_Execute_InputParameters par, PrepareDataModel data)
@@ -97,6 +164,65 @@ namespace RAPID_Angular.Controllers
         public partial class PrepareDataModel
         {
             public Scr_PolicyBilling_PaidDebit pd { get; set; } = null;
+        }
+        #endregion
+
+        // 2.2.1.0 (2022-2-11)  EII
+        #region "Customize_MultiAddNew"
+        partial void Customize_MultiAddNew(MultiAddNewModel data, ref Guid? guid)
+        {
+            if(data != null) {
+                int count = data.items.Count();
+                if (count > 0) {
+                    double prem = data.items.FirstOrDefault().Amount.Value;     //   Assuming Premium NO Change.
+                    string pay_freq = data.items.FirstOrDefault().PaymentFrequency == "Monthly" ? "month" : "year";
+                    if(count > 1) {
+                        pay_freq = pay_freq + "s";
+                    }
+
+                    data.cr.Notes = string.Format("IDR {0:n0} x {1} {2}", prem, count, pay_freq);
+
+                    var rs = SessionManager.Get<RapidSession>("rapid_session");
+                    var sv = new StoredProcedure_SV();
+                    guid = sv.PolicyBilling_Insert_EII_Execute(data, rs._UserId);
+
+                }
+            }
+
+        }
+        #endregion
+
+        // 2.2.1.0 (2022-2-16)  EII
+        #region "Customize_ValidateRecord"
+        partial void Customize_ValidateRecord(Scr_PolicyBilling rec, IEnumerable<Options> options, ref StringBuilder strErr, ref bool ret, CRUD operation_mode)
+        {
+            var rs = SessionManager.Get<RapidSession>("rapid_session");
+            if (rs._OperatingClient.ToLower() == "eii") {
+                var lv = new LOV_Entities();
+                if (lv.LOV_BillingType.Any(c => c.LookupKey == "IDX_INVOICETYPE_CREDIT-ADJUSTMENT" && c.BillingType == rec.BillingType)) {
+
+                    // Bank Code
+                    if (string.IsNullOrEmpty(rec.BankCode)) {
+                        strErr.AppendLine(Resource.msg_msg_NullBankCode);
+                        ret = false;
+                    }
+
+                    // Account Name
+                    if (string.IsNullOrEmpty(rec.AccountHolder)) {
+                        strErr.AppendLine(Resource.msg_msg_NullUserName);
+                        ret = false;
+                    }
+
+                    // Account Number
+                    if (string.IsNullOrEmpty(rec.AccountNumber)) {
+                        strErr.AppendLine(Resource.msg_msg_NullAccountNum);
+                        ret = false;
+                    } else {
+                        // TBD
+                    }
+
+                }
+            }
         }
         #endregion
     }

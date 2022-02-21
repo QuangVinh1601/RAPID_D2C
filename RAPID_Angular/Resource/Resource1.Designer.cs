@@ -745,6 +745,15 @@ namespace RAPID_Angular.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Send Email.
+        /// </summary>
+        public static string btn_SendEmail {
+            get {
+                return ResourceManager.GetString("btn_SendEmail", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Send SMS.
         /// </summary>
         public static string btn_SendSMS {
@@ -2959,6 +2968,15 @@ namespace RAPID_Angular.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Payment Channel.
+        /// </summary>
+        public static string dgc_PaymentChannel {
+            get {
+                return ResourceManager.GetString("dgc_PaymentChannel", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Payment Date.
         /// </summary>
         public static string dgc_PaymentDate {
@@ -2968,11 +2986,38 @@ namespace RAPID_Angular.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Payment Destination/Token.
+        /// </summary>
+        public static string dgc_PaymentDestination {
+            get {
+                return ResourceManager.GetString("dgc_PaymentDestination", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Payment Expiry Date.
+        /// </summary>
+        public static string dgc_PaymentExpiryDate {
+            get {
+                return ResourceManager.GetString("dgc_PaymentExpiryDate", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Payment Freq.
         /// </summary>
         public static string dgc_PaymentFrequency {
             get {
                 return ResourceManager.GetString("dgc_PaymentFrequency", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Payment Method.
+        /// </summary>
+        public static string dgc_PaymentMethod {
+            get {
+                return ResourceManager.GetString("dgc_PaymentMethod", resourceCulture);
             }
         }
         
@@ -3117,6 +3162,15 @@ namespace RAPID_Angular.Resources {
         public static string dgc_PolicyAgeTo {
             get {
                 return ResourceManager.GetString("dgc_PolicyAgeTo", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Policy Cost.
+        /// </summary>
+        public static string dgc_PolicyCost {
+            get {
+                return ResourceManager.GetString("dgc_PolicyCost", resourceCulture);
             }
         }
         
@@ -3477,6 +3531,15 @@ namespace RAPID_Angular.Resources {
         public static string dgc_RecurrentPayment {
             get {
                 return ResourceManager.GetString("dgc_RecurrentPayment", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Reference ID.
+        /// </summary>
+        public static string dgc_ReferenceID {
+            get {
+                return ResourceManager.GetString("dgc_ReferenceID", resourceCulture);
             }
         }
         
@@ -4372,6 +4435,15 @@ namespace RAPID_Angular.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Xendit Invoice ID.
+        /// </summary>
+        public static string dgc_XenditInvoiceId {
+            get {
+                return ResourceManager.GetString("dgc_XenditInvoiceId", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to X Reference Number.
         /// </summary>
         public static string dgc_XRefCode {
@@ -4836,6 +4908,15 @@ namespace RAPID_Angular.Resources {
         public static string lbl_ActivityType {
             get {
                 return ResourceManager.GetString("lbl_ActivityType", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Actual Amount:.
+        /// </summary>
+        public static string lbl_ActualAmount {
+            get {
+                return ResourceManager.GetString("lbl_ActualAmount", resourceCulture);
             }
         }
         
@@ -6942,6 +7023,15 @@ namespace RAPID_Angular.Resources {
         public static string lbl_EndDate {
             get {
                 return ResourceManager.GetString("lbl_EndDate", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Endorsement Fee:.
+        /// </summary>
+        public static string lbl_EndorsementFee {
+            get {
+                return ResourceManager.GetString("lbl_EndorsementFee", resourceCulture);
             }
         }
         
@@ -9903,6 +9993,24 @@ namespace RAPID_Angular.Resources {
         public static string lbl_RefundOption {
             get {
                 return ResourceManager.GetString("lbl_RefundOption", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Refund Premium:.
+        /// </summary>
+        public static string lbl_RefundPremium {
+            get {
+                return ResourceManager.GetString("lbl_RefundPremium", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Generate ePolicy or eCorrespondence.
+        /// </summary>
+        public static string lbl_Regenerate_Correspondence_Details {
+            get {
+                return ResourceManager.GetString("lbl_Regenerate_Correspondence_Details", resourceCulture);
             }
         }
         
@@ -12963,6 +13071,15 @@ namespace RAPID_Angular.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Are you sure to regenerate &quot;{0}&quot; ?.
+        /// </summary>
+        public static string msg_msg_Confirm_Regen_eCorr {
+            get {
+                return ResourceManager.GetString("msg_msg_Confirm_Regen_eCorr", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Are you sure to reinstate this policy?.
         /// </summary>
         public static string msg_msg_Confirm_Reinstate_Policy {
@@ -13521,6 +13638,17 @@ namespace RAPID_Angular.Resources {
         public static string msg_msg_DDProcessStagingTable_SetRejected_AccountTypeCannotChange {
             get {
                 return ResourceManager.GetString("msg_msg_DDProcessStagingTable_SetRejected_AccountTypeCannotChange", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to As Account Type is changed to &quot;{0}&quot;, are you sure to turn Policy Status as &quot;Suspend&quot; in order to start to bill this policy?
+        ///Click &quot;Confirm&quot; Button: Proceed with All Changes. 
+        ///Click &quot;Cancel&quot; Button: Cancel Operation and Undo All Changes..
+        /// </summary>
+        public static string msg_msg_DDtoCC_Change_toSuspend {
+            get {
+                return ResourceManager.GetString("msg_msg_DDtoCC_Change_toSuspend", resourceCulture);
             }
         }
         
@@ -16039,6 +16167,24 @@ namespace RAPID_Angular.Resources {
         public static string msg_msg_RefundPaidTransaction_SLM {
             get {
                 return ResourceManager.GetString("msg_msg_RefundPaidTransaction_SLM", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to eCorrespondence is already generated and you can go Attachment Tab for checking and send out the new eCorrespondence via Email..
+        /// </summary>
+        public static string msg_msg_Regenerate_eCorrespondence_Success {
+            get {
+                return ResourceManager.GetString("msg_msg_Regenerate_eCorrespondence_Success", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to ePolicy is already generated and you can go Attachment Tab for checking and send out the new ePolicy via Email..
+        /// </summary>
+        public static string msg_msg_Regenerate_ePolicy_Success {
+            get {
+                return ResourceManager.GetString("msg_msg_Regenerate_ePolicy_Success", resourceCulture);
             }
         }
         
@@ -18954,6 +19100,15 @@ namespace RAPID_Angular.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Send Email.
+        /// </summary>
+        public static string msg_title_Send_Email {
+            get {
+                return ResourceManager.GetString("msg_title_Send_Email", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Send ePolicy Document.
         /// </summary>
         public static string msg_title_Send_ePolicy {
@@ -21825,6 +21980,24 @@ namespace RAPID_Angular.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Generating &quot;{0}&quot; Correspondence, please wait......
+        /// </summary>
+        public static string str_Regen_eCorr_InProgress {
+            get {
+                return ResourceManager.GetString("str_Regen_eCorr_InProgress", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Note: Re-generate ePolicy or eCorrespondence and Insert this at Attachment Tab for Send via Email..
+        /// </summary>
+        public static string str_Regenerate_eCorrespondence_Details {
+            get {
+                return ResourceManager.GetString("str_Regenerate_eCorrespondence_Details", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Rejected.
         /// </summary>
         public static string str_Rejected {
@@ -22320,6 +22493,15 @@ namespace RAPID_Angular.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to eCorrespondence.
+        /// </summary>
+        public static string tab_eCorrespondence {
+            get {
+                return ResourceManager.GetString("tab_eCorrespondence", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to ePayment.
         /// </summary>
         public static string tab_ePayment {
@@ -22595,6 +22777,15 @@ namespace RAPID_Angular.Resources {
         public static string tab_SMS {
             get {
                 return ResourceManager.GetString("tab_SMS", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to SMS and eCorrespondence.
+        /// </summary>
+        public static string tab_SMS_eCorrespondence {
+            get {
+                return ResourceManager.GetString("tab_SMS_eCorrespondence", resourceCulture);
             }
         }
         
