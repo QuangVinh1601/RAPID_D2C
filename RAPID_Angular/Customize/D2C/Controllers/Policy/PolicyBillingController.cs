@@ -180,7 +180,7 @@ namespace RAPID_Angular.Controllers
                         pay_freq = pay_freq + "s";
                     }
 
-                    data.cr.Notes = string.Format("IDR {0:n0} x {1} {2}", prem, count, pay_freq);
+                    data.cr.BankAddress = string.Format("IDR {0:n0} x {1} {2}", prem, count, pay_freq);   // 2.2.1.0 (2022-2-28)  Change to use BankAddress
 
                     var rs = SessionManager.Get<RapidSession>("rapid_session");
                     var sv = new StoredProcedure_SV();
