@@ -8922,4 +8922,12 @@ Click "Cancel" Button: Cancel Operation and Undo All Changes.</value>
     <value>eCorrespondence</value>
     <comment>2.0.10.0 (ETIQA)</comment>
   </data>
+  <data name="dgc_Province" xml:space="preserve">
+    <value>Province</value>
+    <comment>2.2.1.0 (EII)</comment>
+  </data>
+  <data name="lbl_Province" xml:space="preserve">
+    <value>Province:</value>
+    <comment>2.2.1.0 (EII)</comment>
+  </data>
 </root>

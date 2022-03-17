@@ -6,7 +6,10 @@
 <head>
     <meta name="viewport" content="width=device-width" />
     <style>
-        
+        mark.postalcode-validate-mark {
+            color: blue;
+            background-color: yellow;
+        }
 
     </style>
 </head>
@@ -32,7 +35,7 @@
                         @Resource.lbl_Address1
                     </div>
                     <div class="col-sm-6" style="padding-right: 0px">
-                        <input class="form-control2" autocomplete="off" ng-model="SubSelected.Address1" ng-model-options="{debounce: 200}"  ng-disabled="!partial_adr.perm.u" />
+                        <input class="form-control2" autocomplete="off" ng-model="SubSelected.Address1" ng-model-options="{debounce: 200}" ng-disabled="!partial_adr.perm.u" />
                     </div>
                     <div class="col-sm-2">
                         @Resource.lbl_AddressType
@@ -46,8 +49,8 @@
                         </select>
 
                         @*<select class="form-control2" ng-model="SubSelected.AddressType" ng-disabled="!partial_adr.perm.u">
-                            <option ng-repeat="x in lov_addresstype track by x.id" value="{{x.value}}">{{x.value}}</option>
-                        </select>*@
+                    <option ng-repeat="x in lov_addresstype track by x.id" value="{{x.value}}">{{x.value}}</option>
+                </select>*@
                     </div>
                 </div>
 
@@ -63,33 +66,31 @@
                         @Resource.lbl_PrimaryAddress
                     </div>
                     <div class="col-sm-2">
-                        <input  type="checkbox"   ng-model="SubSelected.PrimaryAddress" ng-disabled="!partial_adr.perm.u"/>
+                        <input type="checkbox" ng-model="SubSelected.PrimaryAddress" ng-disabled="!partial_adr.perm.u" />
                     </div>
                 </div>
-              
+
                 <!-- row 3 -->
                 <div class="row">
                     <div class="col-sm-2">
                         @Resource.lbl_Address3
                     </div>
                     <div class="col-sm-6" style="padding-right: 0px">
-                        <input class="form-control2" autocomplete="off" ng-model="SubSelected.Address3" ng-model-options="{debounce: 200}"  ng-disabled="!partial_adr.perm.u" />
+                        <input class="form-control2" autocomplete="off" ng-model="SubSelected.Address3" ng-model-options="{debounce: 200}" ng-disabled="!partial_adr.perm.u" />
                     </div>
                     <div class="col-sm-2">
                         @Resource.lbl_StartDate
                     </div>
                     <div class="col-sm-2">
-                        <date-input-popup 
-                             model="SubSelected.StartDate"
-                             date-format="@ValueFormat.ShortDate"
-                             time-zone="@ValueFormat.TimeZone"
-                             enabled="partial_adr.perm.u"
-                             show-button-bar="true"
-                             allow-null="false"
-                             close-text="@Resource.btn_Close"
-                             clear-text="@Resource.btn_Clear"
-                             current-text="@Resource.btn_Today"
-                        />
+                        <date-input-popup model="SubSelected.StartDate"
+                                          date-format="@ValueFormat.ShortDate"
+                                          time-zone="@ValueFormat.TimeZone"
+                                          enabled="partial_adr.perm.u"
+                                          show-button-bar="true"
+                                          allow-null="false"
+                                          close-text="@Resource.btn_Close"
+                                          clear-text="@Resource.btn_Clear"
+                                          current-text="@Resource.btn_Today" />
                     </div>
                 </div>
 
@@ -106,35 +107,34 @@
                     </div>
                     <div class="col-sm-2">
                         <date-input-popup model="SubSelected.EndDate"
-                                            date-format="@ValueFormat.ShortDate"
-                                            time-zone="@ValueFormat.TimeZone"
-                                            enabled="partial_adr.perm.u"
-                                            show-button-bar="true"
-                                            allow-null="true"
-                                            close-text="@Resource.btn_Close"
-                                            clear-text="@Resource.btn_Clear"
-                                            current-text="@Resource.btn_Today" 
-                         />
-                    
+                                          date-format="@ValueFormat.ShortDate"
+                                          time-zone="@ValueFormat.TimeZone"
+                                          enabled="partial_adr.perm.u"
+                                          show-button-bar="true"
+                                          allow-null="true"
+                                          close-text="@Resource.btn_Close"
+                                          clear-text="@Resource.btn_Clear"
+                                          current-text="@Resource.btn_Today" />
 
 
 
-                       
+
+
                         @*<wj-input-date value="SubSelected.EndDate"
-                                       class="form-control2"
-                                       ng-disabled="!partial_adr.perm.u"
-                                       format="@ValueFormat.ShortDate">
-                        </wj-input-date>*@
+                               class="form-control2"
+                               ng-disabled="!partial_adr.perm.u"
+                               format="@ValueFormat.ShortDate">
+                </wj-input-date>*@
                     </div>
                 </div>
 
-                 @*row 4a City => Address4*@  
+                @*row 4a City => Address4*@
                 <div class="row">
                     <div class="col-sm-2">
                         @Resource.lbl_City
                     </div>
                     <div class="col-sm-6" style="padding-right: 0px">
-                         @*2.0.11.0 (2019-12-12)  using auto-complete-box directive*@  
+                        @*2.0.11.0 (2019-12-12)  using auto-complete-box directive*@
                         <auto-complete-box show="'true'"
                                            object-model="SubSelected"
                                            object-field="Address4"
@@ -143,7 +143,7 @@
                                            token-header="tokenHeader"
                                            enabled="partial_adr.perm.u"
                                            api-url="'ContactAddress/LoadAutoCompleteAddress4'">
-                        </auto-complete-box>  
+                        </auto-complete-box>
                     </div>
                     <div class="col-sm-2">
                         &nbsp;
@@ -156,13 +156,8 @@
                 <!-- row 5 -->
                 <div class="row">
                     <div class="col-sm-2">
-                        @Resource.lbl_PostCode
-                    </div>
-                    <div class="col-sm-2">
-                        <input class="form-control2" autocomplete="off" ng-model="SubSelected.PostCode" ng-model-options="{debounce: 200}"  ng-disabled="!partial_adr.perm.u" />
-                    </div>
-                    <div class="col-sm-1">
-                        @Resource.lbl_State
+                        <span class="form-caption" ng-if="client !== 'EII'">@Resource.lbl_State</span>
+                        <span class="form-caption" ng-if="client === 'EII'">@Resource.lbl_Province</span>
                     </div>
                     <div class="col-sm-3">
                         <select class="form-control2"
@@ -173,9 +168,30 @@
                         </select>
 
                         @*<select class="form-control2" ng-model="SubSelected.State" ng-disabled="!partial_adr.perm.u">
-                            <option ng-repeat="x in lov_state track by x.id" value="{{x.value}}">{{x.value}}</option>
+                                <option ng-repeat="x in lov_state track by x.id" value="{{x.value}}">{{x.value}}</option>
                         </select>*@
                     </div>
+
+                    <div class="col-sm-1" style="width:12.5%">
+                        @Resource.lbl_PostCode
+                    </div>
+                    <div class="col-sm-2" style="width:12.5%">
+                        @*2.2.1.0 (2022-3-11) EII*@
+                        <input ng-if="client !== 'EII'" class="form-control2" autocomplete="off" ng-model="SubSelected.PostCode" ng-model-options="{debounce: 200}" ng-disabled="!partial_adr.perm.u" />
+                        <div ng-if="client === 'EII'">
+                            <auto-complete-box show="'true'"
+                                               object-model="SubSelected"
+                                               object-field="PostCode"
+                                               ctrl-id="ac_addr_postcode"
+                                               ctrl-name="ac_addr_postcode"
+                                               token-header="tokenHeader"
+                                               enabled="partial_adr.perm.u"
+                                               api-url="'ContactAddress/LoadAutoCompletePostCode'">
+                            </auto-complete-box>
+                        </div>
+                    </div>
+
+
                     <div class="col-sm-2">
                         @Resource.lbl_Country
                     </div>
@@ -188,8 +204,15 @@
                         </select>
 
                         @*<select class="form-control2" ng-model="SubSelected.Country" ng-disabled="!partial_adr.perm.u">
-                            <option ng-repeat="x in lov_country track by x.id" value="{{x.value}}">{{x.value}}</option>
-                        </select>*@
+                <option ng-repeat="x in lov_country track by x.id" value="{{x.value}}">{{x.value}}</option>
+            </select>*@
+                    </div>
+                </div>
+
+                @*EII*@
+                <div class="row" ng-if="client === 'EII'">
+                    <div class="col-sm-12">
+                        <span class="form-control2" ng-show="postalcode_validate_result"><mark class="postalcode-validate-mark">{{postalcode_validate_result}}</mark></span>
                     </div>
                 </div>
 
@@ -199,10 +222,13 @@
                         @Resource.lbl_AddressDescription
                     </div>
                     <div class="col-sm-10" style="padding-right: 0px">
-                        <textarea rows="2" class="form-control2" ng-model="SubSelected.AddressDescription" ng-model-options="{debounce: 200}"  ng-disabled="!partial_adr.perm.u"></textarea>
+                        <textarea rows="2" class="form-control2" ng-model="SubSelected.AddressDescription" ng-model-options="{debounce: 200}" ng-disabled="!partial_adr.perm.u"></textarea>
                     </div>
 
                 </div>
+
+
+
             </div>
         </div>
         <!--Footer -->

@@ -59,21 +59,43 @@
             <span class="form-caption">@Resource.lbl_City </span>
         </div>
         <div class="col-sm-3">
-            <input class="form-control2" ng-model="Selected.Address4" ng-disabled="!perm.u || $root.isConfirmShowAllUsers" " />
+            @*2022-3-15 EII*@
+            <input class="form-control2" ng-model="Selected.Address4" ng-if="client !== 'EII'" ng-disabled="!perm.u || $root.isConfirmShowAllUsers" />
+            <auto-complete-box show="client === 'EII'"
+                               object-model="Selected"
+                               object-field="Address4"
+                               ctrl-id="sfu_address4"
+                               ctrl-name="sfu_address4"
+                               token-header="tokenHeader"
+                               enabled="perm.u && !$root.isConfirmShowAllUsers"
+                               api-url="'SalesFileUpload/LoadAutoCompleteAddress4'">
+            </auto-complete-box>
         </div>
         <div class="col-sm-3">
             <span class="form-caption">@Resource.lbl_PostCode </span>
         </div>
 
         <div class="col-sm-3">
-            <input class="form-control2" ng-model="Selected.PostCode" ng-disabled="!perm.u || $root.isConfirmShowAllUsers" " />
+            <input class="form-control2" ng-if="client !== 'EII'" ng-model="Selected.PostCode" ng-disabled="!perm.u || $root.isConfirmShowAllUsers" />
+            <auto-complete-box show="client === 'EII'"
+                               object-model="Selected"
+                               object-field="PostCode"
+                               ctrl-id="sfu_postcode"
+                               ctrl-name="sfu_postcode"
+                               token-header="tokenHeader"
+                               enabled="perm.u && !$root.isConfirmShowAllUsers"
+                               api-url="'SalesFileUpload/LoadAutoCompletePostCode'">
+            </auto-complete-box>
         </div>
     </div>
 
 
     @*row 6*@
     <div class="row">
-        <div class="col-sm-3"><span class="form-caption">@Resource.lbl_State</span></div>
+        <div class="col-sm-3">
+            <span class="form-caption" ng-if="client !== 'EII'">@Resource.lbl_State</span>
+            <span class="form-caption" ng-if="client === 'EII'">@Resource.lbl_Province</span>
+        </div>
         <div class="col-sm-3">
             <select class="form-control2"
                     ng-model="Selected.State"

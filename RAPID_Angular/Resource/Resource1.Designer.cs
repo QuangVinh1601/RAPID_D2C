@@ -3445,6 +3445,15 @@ namespace RAPID_Angular.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Province.
+        /// </summary>
+        public static string dgc_Province {
+            get {
+                return ResourceManager.GetString("dgc_Province", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to PV Approval Date.
         /// </summary>
         public static string dgc_PV_EndDate {
@@ -9777,6 +9786,15 @@ namespace RAPID_Angular.Resources {
         public static string lbl_PropertyType {
             get {
                 return ResourceManager.GetString("lbl_PropertyType", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Province:.
+        /// </summary>
+        public static string lbl_Province {
+            get {
+                return ResourceManager.GetString("lbl_Province", resourceCulture);
             }
         }
         

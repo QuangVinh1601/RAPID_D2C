@@ -5,6 +5,10 @@ using System.Web;
 using RAPID_Angular.Models;
 using RAPID_Angular.Resources;
 using RAPID_Angular.Helper;
+using System.Web.Mvc;
+using System.Net;
+using static RAPID_Angular.Helper.AutoCompleteData;
+
 
 namespace RAPID_Angular.Controllers
 {
@@ -98,5 +102,136 @@ namespace RAPID_Angular.Controllers
         }
         #endregion
 
+
+        // 2.2.1.0 (2022-3-14)
+        public class AutoCompleteSFUModel
+        {
+            public string filter { get; set; } = "";
+            public Scr_SalesUpload_StagingTable objmodel { get; set; }
+
+        }
+
+
+        // City
+        #region "LoadAutoCompleteAddress4"
+        [ValidateFormToken]
+        public ActionResult LoadAutoCompleteAddress4(AutoCompleteSFUModel data)
+        {
+            // 2.2.2.0 (2022-1-27)
+            if (!ModelState.IsValid) {
+                return new HttpStatusCodeResult(HttpStatusCode.BadRequest);
+            }
+
+            try {
+
+                List<AutoCompleteRecord> result = null;
+
+                // 2.2.1.0 (2022-3-11)  EII
+                var rs = SessionManager.Get<RapidSession>("rapid_session");
+                if (rs._OperatingClient.ToLower() == "eii") {
+                    var db = new RL2_Entities();
+                    var tp = new AutoCompleteCityParam {
+                        City = data.filter
+                    };
+                    if (data.objmodel != null) {
+                        DoDecryptTextField(data.objmodel);   // 2.1.5.0 (2021-9-8)    AppScan Fix: Unencrypted Connection
+                        tp.Province = data.objmodel.State;
+                    }
+                    result = EfSqlQuery<AutoCompleteCityParam, AutoCompleteCityResult>(db, "r2_AutoComplete_City_EII", tp)
+                                    .Select(c => new AutoCompleteRecord { s = c.city })
+                                    .ToList();
+                }
+                else {
+                    var lv = new LOV_Entities();
+                    result = lv.LOV_City
+                               .Where(c => c.LookupValue.Contains(data.filter))
+                               .Select(c => c.LookupValue)
+                               .Distinct()
+                               .Select(c => new AutoCompleteRecord { s = c })
+                               .Take(50)
+                               .ToList();
+                }
+
+                return Json(result, JsonRequestBehavior.AllowGet);
+            }
+            catch (Exception ex) {
+                return new HttpStatusCodeResult(HttpStatusCode.BadRequest);  // 2.1.5.0 (2021-8-25)  Fix Pen Test: APPLICATION ERROR
+            }
+        }
+
+        public class AutoCompleteCityParam
+        {
+            public string Province { get; set; } = "";
+            public string City { get; set; }
+        }
+
+        public class AutoCompleteCityResult
+        {
+            public string city { get; set; }
+        }
+        #endregion
+
+        // Post Code
+        #region "LoadAutoCompletePostCode"
+        [ValidateFormToken]
+        public ActionResult LoadAutoCompletePostCode(AutoCompleteSFUModel data)
+        {
+            // 2.2.2.0 (2022-1-27)
+            if (!ModelState.IsValid) {
+                return new HttpStatusCodeResult(HttpStatusCode.BadRequest);
+            }
+
+            try {
+
+                List<AutoCompleteRecord> result = null;
+
+                // 2.2.1.0 (2022-3-11)  EII
+                var rs = SessionManager.Get<RapidSession>("rapid_session");
+                if (rs._OperatingClient.ToLower() == "eii") {
+                    var db = new RL2_Entities();
+                    var tp = new AutoCompletePostalCodeParam {
+                        PostalCode = data.filter
+                    };
+                    if (data.objmodel != null) {
+                        DoDecryptTextField(data.objmodel);   // 2.1.5.0 (2021-9-8)    AppScan Fix: Unencrypted Connection
+                        tp.Province = data.objmodel.State;
+                        tp.City = data.objmodel.Address4;
+                    }
+                    result = EfSqlQuery<AutoCompletePostalCodeParam, AutoCompletePostalCodeResult>(db, "r2_AutoComplete_PostCode_EII", tp)
+                                    .Select(c => new AutoCompleteRecord { s = c.postal_code })
+                                    .ToList();
+                }
+                else {
+                    var lv = new LOV_Entities();
+                    result = lv.LOV_ZipCode
+                                   .Where(c => c.LookupValue.Contains(data.filter))
+                                   .Select(c => c.LookupValue)
+                                   .Distinct()
+                                   .Select(c => new AutoCompleteRecord { s = c })
+                                   .Take(50)
+                                   .ToList();
+                }
+
+                return Json(result, JsonRequestBehavior.AllowGet);
+
+            }
+            catch (Exception ex) {
+                return new HttpStatusCodeResult(HttpStatusCode.BadRequest);  // 2.1.5.0 (2021-8-25)  Fix Pen Test: APPLICATION ERROR
+            }
+        }
+
+        public class AutoCompletePostalCodeParam
+        {
+            public string Province { get; set; } = "";
+            public string City { get; set; } = "";
+            public string PostalCode { get; set; }
+        }
+
+        public class AutoCompletePostalCodeResult
+        {
+            public string postal_code { get; set; }
+        }
+
+        #endregion
     }
 }

@@ -217,8 +217,20 @@ namespace RAPID_Angular.Helper
 
             // ------------------------------------------------------------------------------------------------------------------------------
             // 2.2.1.0 (2022-2-18)   SMS
-            sql_cmd = "select * from r2_LOV_SMSType order by SortOrder";
-            var lov_smstype = lv.Database.SqlQuery<LOV_Result>(sql_cmd).ToList();
+            List<LOVResult> lov_smstype = null;
+            try {
+                sql_cmd = "select * from r2_LOV_SMSType order by SortOrder";
+                lov_smstype = lv.Database.SqlQuery<LOV_Result>(sql_cmd)
+                                         .Select(c => new LOVResult {
+                                             id = c.LookupId,
+                                             value = c.LookupValue,
+                                             key = c.LookupKey,
+                                             order = c.SortOrder
+                                         }).ToList();
+            } catch(Exception ex) {
+
+            }
+           
 
             var lovs_d2c = new
             {
@@ -228,12 +240,7 @@ namespace RAPID_Angular.Helper
                 lov_accountholder_relationship = lov_accountholder_relationship,
                 lov_productcode = lov_productcode,                                       // 2.0.2.0 (2018-8-29)
 
-                lov_smstype = lov_smstype.Select(c => new {
-                    id = c.LookupId,
-                    value = c.LookupValue,
-                    key = c.LookupKey,
-                    order = c.SortOrder
-                }),                                                                      // 2.2.1.0 (2022-2-18)
+                lov_smstype = lov_smstype,                                               // 2.2.1.0 (2022-2-18)
 
                 lov_corr_type_regen = lov_corr_type_regen                                // 2.2.1.0 (2022-2-18)
             };

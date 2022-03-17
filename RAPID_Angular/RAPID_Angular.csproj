@@ -408,6 +408,7 @@
     <Compile Include="Controllers\UserSetup\UserHistoryController.cs" />
     <Compile Include="Controllers\UserSetup\UserSetupController.cs" />
     <Compile Include="Controllers\UserSetup\TemplateController.cs" />
+    <Compile Include="Customize\D2C\App_Start\PermissionConfig.cs" />
     <Compile Include="Customize\D2C\Controllers\AllTransaction\AllTransactionController.cs" />
     <Compile Include="Customize\D2C\Controllers\ChangeRequest\ChangeRequestController.cs" />
     <Compile Include="Customize\D2C\Controllers\Claim\ClaimAssessmentController.cs" />

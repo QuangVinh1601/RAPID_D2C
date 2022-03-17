@@ -30,6 +30,7 @@ namespace RAPID_Angular.Controllers
         }
         #endregion
 
+        // 2.2.1.0 (2022-3-11)  EII
         #region "Customize_LoadEntity_DataField"
         partial void Customize_LoadEntity_DataField(ref List<string> exclude_lst, ref List<RenameDisplayNameModel> rename_lst)
         {
@@ -47,6 +48,13 @@ namespace RAPID_Angular.Controllers
                 rename_lst.Add(new RenameDisplayNameModel { field = "County", new_display_field = Resource.lbl_Address4 });
                 rename_lst.Add(new RenameDisplayNameModel { field = "Address4", new_display_field = Resource.lbl_City });
                 rename_lst.Add(new RenameDisplayNameModel { field = "ReferenceCode3", new_display_field = Resource.lbl_ReferenceCode3_Contact_Sunlife });
+
+                // 2.2.1.0 (2022-3-11)  EII
+                var rs = SessionManager.Get<RapidSession>("rapid_session");
+                if (rs._OperatingClient.ToLower() == "eii") {
+                    rename_lst.Add(new RenameDisplayNameModel { field = "State", new_display_field = Resource.lbl_Province });
+                }
+
             }
         }
         #endregion

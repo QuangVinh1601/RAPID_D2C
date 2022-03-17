@@ -23,5 +23,29 @@
             return ret;
         };
 
+        // -----------------------------------------------------------------------------------------------------------------------------
+        // 2.2.1.0 (2022-3-15) EII
+        $scope.setAddressValue = function (rec) {
+            if ($scope.client === 'EII') {
+                $scope.$broadcast('auto-complete-box:init-value', 'sfu_address4', rec.Address4);
+                $scope.$broadcast('auto-complete-box:init-value', 'sfu_postcode', rec.PostCode);        // 2.2.1.0 (2022-3-11)
+            }
+        };
 
+        $scope.getDetailsData = function (rec) {
+            $scope.setAddressValue(rec);
+            $scope.ddl_change(rec);
+        };
+     
+        $scope.initStageCustomize = function () {
+
+            $scope.$parent.$parent.$parent.$parent.lockScreen = false;                                   // Lock Screen
+            $scope.$parent.lockScreen = false;
+
+            setTimeout(function () {                    // 2.0.9.0 (2019-11-6)
+                if ($scope.Selected) {
+                    $scope.setAddressValue($scope.Selected);
+                }
+            }, 250);
+        };
     }]);

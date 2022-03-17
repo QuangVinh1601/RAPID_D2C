@@ -423,8 +423,13 @@ app.controller('baseCtrlMainDataGrid', ['$interval', '$filter', '$scope', '$root
                     }
                 }
                 else if ($scope.perm.c === true && angular.equals($scope.operMode, _enum.CRUD.Create)) {
+
                     if (typeof $scope.cvPaging.refresh !== "undefined")        // 1.9.3.0 (2018-5-30)
                         $scope.cvPaging.refresh();   // Refresh Main DataGrid
+
+                    // 2.2.1.0 (2022-3-14)
+                    $scope.valueChangedCustomize_CreateMode(newVal, oldVal);
+
                 }
             }
             else {
@@ -435,6 +440,12 @@ app.controller('baseCtrlMainDataGrid', ['$interval', '$filter', '$scope', '$root
         // -------------------------------------------------------------------------------------------------------
         // Value Changed Customize : For example, add options here
         $scope.valueChangedCustomize = function (newVal, oldVal) {
+            // This should be overriden by devired controller. 
+        };
+
+        // -------------------------------------------------------------------------------------------------------
+        // 2.2.1.0 (2022-3-14)
+        $scope.valueChangedCustomize_CreateMode = function (newVal, oldVal) {
             // This should be overriden by devired controller. 
         };
 

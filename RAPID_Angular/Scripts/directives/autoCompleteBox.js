@@ -14,12 +14,16 @@ app.directive('autoCompleteBox', ['$compile', function ($compile) {
             apiUrl: "=",                  // Data API Url
             tokenHeader: "=",             // Antiforgery Token at Web Page
         },
-        controller: ['$scope', '$http', function ($scope, $http) {
+        controller: ['$scope', '$http', '_service', function ($scope, $http, _service) {
             $scope.onRemoteApiHandler = function (filter, timeoutPromise) {
+
                 var config = {
                     url: $scope.apiUrl,
-                    method: 'GET',
-                    params: {filter: filter},
+                    method: 'POST',             // 2.2.1.0 (2022-3-14)
+                    data: {
+                        filter: filter,
+                        objmodel: _service.encryptRecordFields($scope.objectModel)
+                    },                          // 2.2.1.0 (2022-3-14)
                     timeout: timeoutPromise,
                     headers: $scope.tokenHeader
                 };

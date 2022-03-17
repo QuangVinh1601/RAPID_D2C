@@ -1,8 +1,14 @@
 ﻿@using RAPID_Angular.Resources
 @using RAPID_Angular.Helper
 
- @*This is D2C version*@ 
- @*2.1.1.0 (2020-11-6)  use sfu-select-handler*@ 
+@*This is D2C version*@
+@*2.1.1.0 (2020-11-6)  use sfu-select-handler*@
+<style>
+    mark.postalcode-validate-mark {
+        color: blue;
+        background-color: yellow;
+    }
+</style>
 <div>
 
     <div class="row">
@@ -13,11 +19,11 @@
         <div class="col-sm-1"><span class="form-caption">@Resource.lbl_Address1</span></div>
         <div class="col-sm-3">
             <span class="form-control2" ng-bind="Selected.Address1" ng-if="!isCreateMode()"></span>
-            <input class="form-control2" 
+            <input class="form-control2"
                    ng-disabled="!perm.u"
-                   ng-model="Selected.Address1" 
-                   ng-trim="false" 
-                   ng-model-options="{debounce: 200}" 
+                   ng-model="Selected.Address1"
+                   ng-trim="false"
+                   ng-model-options="{debounce: 200}"
                    ng-if="isCreateMode()" />
         </div>
         <div class="col-sm-1">&nbsp;</div>
@@ -48,11 +54,11 @@
         <div class="col-sm-1"><span class="form-caption">@Resource.lbl_Address2</span></div>
         <div class="col-sm-3">
             <span class="form-control2" ng-bind="Selected.Address2" ng-if="!isCreateMode()"></span>
-            <input class="form-control2" 
+            <input class="form-control2"
                    ng-disabled="!perm.u"
-                   ng-model="Selected.Address2" 
-                   ng-trim="false" 
-                   ng-model-options="{debounce: 200}" 
+                   ng-model="Selected.Address2"
+                   ng-trim="false"
+                   ng-model-options="{debounce: 200}"
                    ng-if="isCreateMode()" />
         </div>
         <div class="col-sm-1">
@@ -68,7 +74,7 @@
         </div>
     </div>
 
-     @*D2C: Address4 => City*@ 
+    @*D2C: Address4 => City*@
     <div class="row">
         <div class="col-sm-1">
             <span class="form-caption">@Resource.lbl_IntegrationId</span>
@@ -89,18 +95,18 @@
         <div class="col-sm-1"><span class="form-caption">@Resource.lbl_Address3</span></div>
         <div class="col-sm-3">
             <span class="form-control2" ng-bind="Selected.Address3" ng-if="!isCreateMode()"></span>
-            <input class="form-control2" 
+            <input class="form-control2"
                    ng-disabled="!perm.u"
-                   ng-model="Selected.Address3" 
-                   ng-trim="false" 
-                   ng-model-options="{debounce: 200}" 
+                   ng-model="Selected.Address3"
+                   ng-trim="false"
+                   ng-model-options="{debounce: 200}"
                    ng-if="isCreateMode()" />
         </div>
         <div class="col-sm-1">
             <span class="form-caption">@Resource.lbl_City</span>
         </div>
         <div class="col-sm-2">
-             @*2.0.11.0 (2019-12-12)  Use auto-complete-box Directive*@  
+            @*2.0.11.0 (2019-12-12)  Use auto-complete-box Directive*@
             <span class="form-control2" ng-bind="Selected.Address4" ng-if="!isCreateMode()"></span>
             <auto-complete-box show="isCreateMode()"
                                object-model="Selected"
@@ -110,13 +116,13 @@
                                token-header="tokenHeader"
                                enabled="perm.u"
                                api-url="'ContactAddress/LoadAutoCompleteAddress4'">
-            </auto-complete-box>  
+            </auto-complete-box>
 
             @*<input class="form-control2" ng-model="Selected.Address4" ng-trim="false" ng-model-options="{debounce: 200}" ng-if="isCreateMode()" />*@
         </div>
     </div>
 
-     @*D2C: Coutry => Address4*@ 
+    @*D2C: Coutry => Address4*@
     <div class="row">
         <div class="col-sm-1">
             <span class="form-caption">@Resource.lbl_AlternativeId</span>
@@ -137,24 +143,34 @@
         </div>
         <div class="col-sm-3">
             <span class="form-control2" ng-bind="Selected.County" ng-if="!isCreateMode()"></span>
-            <input class="form-control2" 
+            <input class="form-control2"
                    ng-disabled="!perm.u"
-                   ng-model="Selected.County" 
-                   ng-trim="false" 
-                   ng-model-options="{debounce: 200}" 
+                   ng-model="Selected.County"
+                   ng-trim="false"
+                   ng-model-options="{debounce: 200}"
                    ng-if="isCreateMode()" />
         </div>
+
         <div class="col-sm-1">
             <span class="form-caption">@Resource.lbl_PostCode</span>
         </div>
         <div class="col-sm-2">
             <span class="form-control2" ng-bind="Selected.PostCode" ng-if="!isCreateMode()"></span>
-            <input class="form-control2" 
+            <input class="form-control2"
                    ng-disabled="!perm.u"
-                   ng-model="Selected.PostCode" 
-                   ng-trim="false" 
-                   ng-model-options="{debounce: 200}" 
-                   ng-if="isCreateMode()" />
+                   ng-model="Selected.PostCode"
+                   ng-trim="false"
+                   ng-model-options="{debounce: 200}"
+                   ng-if="isCreateMode() && client !== 'EII'" />
+            <auto-complete-box show="isCreateMode() && client === 'EII'"
+                               object-model="Selected"
+                               object-field="PostCode"
+                               ctrl-id="cnt_postcode"
+                               ctrl-name="cnt_postcode"
+                               token-header="tokenHeader"
+                               enabled="perm.u"
+                               api-url="'ContactAddress/LoadAutoCompletePostCode'">
+            </auto-complete-box>
         </div>
     </div>
 
@@ -170,7 +186,7 @@
                     ng-options="x.value as x.value for x in lov_gender"></select>
         </div>
         <div class="col-sm-2" style="width:16.667%">
-             @*2.0.11.0 (2019-12-16)*@ 
+            @*2.0.11.0 (2019-12-16)*@
             <span class="form-control2">
                 <button id="heightAndWeightBtn{{id_suffix}}"
                         type="button"
@@ -185,7 +201,11 @@
                 <ng-include src="'@Url.Content("~/Contact/LoadPartialView?form=partial_heightweight")'"></ng-include>
             </wj-popup>
         </div>
-        <div class="col-sm-1"><span class="form-caption">@Resource.lbl_State</span></div>
+        @*2.2.1.0 (2022-3-11)  EII*@
+        <div class="col-sm-1">
+            <span class="form-caption" ng-if="client !== 'EII'">@Resource.lbl_State</span>
+            <span class="form-caption" ng-if="client === 'EII'">@Resource.lbl_Province</span>
+        </div>
         <div class="col-sm-3">
             <span class="form-control2" ng-bind="Selected.State" ng-if="!isCreateMode()"></span>
             <select class="form-control2"
@@ -197,13 +217,14 @@
         </div>
         <div class="col-sm-1"><span class="form-caption">@Resource.lbl_Country</span></div>
         <div class="col-sm-2">
-            <span class="form-control2" ng-bind="Selected.Country" ng-if="!isCreateMode()" />
-            <select class="form-control2"
-                    ng-disabled="!perm.u"
+            <select ng-disabled="!perm.u"
+                    class="form-control2"
                     ng-if="isCreateMode()"
                     ng-model="Selected.Country"
                     sfu-select-handler="lov_country"
                     ng-options="x.value as x.value for x in lov_country"></select>
+            <span class="form-control2" ng-bind="Selected.Country" ng-if="!isCreateMode()" />
+
         </div>
     </div>
 
@@ -329,6 +350,16 @@
         </div>
         <div class="col-sm-2">
             <input class="form-control2" ng-model="Selected.Phone02" ng-trim="false" ng-model-options="{debounce: 200}" ng-disabled="!perm.u" />
+        </div>
+    </div>
+
+    @*EII*@
+    <div class="row" ng-if="isCreateMode() && client === 'EII'">
+        <div class="col-sm-5">
+
+        </div>
+        <div class="col-sm-7">
+            <span class="form-control2" ng-show="postalcode_validate_result"><mark class="postalcode-validate-mark">{{postalcode_validate_result}}</mark></span>
         </div>
     </div>
 
