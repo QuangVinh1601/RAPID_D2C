@@ -18,6 +18,7 @@ using System.Reflection;
 using System.Net;
 using System.IO;
 using RAPID_Angular.Controllers;
+using System.ComponentModel.DataAnnotations;
 
 // 2.2.0.0 (2021-9-24)
 namespace RAPID_Angular.Helper
@@ -2139,12 +2140,17 @@ namespace RAPID_Angular.Helper
         }
 
         // 1.4.1.310 (2016-7-28)
+        // 2.2.2.0 (2022-2-22)      Vercode Fix: ASP.NET Misconfiguration: Improper Model Validation (CWE ID 1174)
+
         public class Correspondence_ProdTypeCount_Result
         {
+            [StringLength(2550)]
             public string CorrespondenceType { get; set; }
+            [StringLength(2550)]
             public string ProductType { get; set; }
             public int? RecordCount { get; set; }
             public bool? ExtractDataFile { get; set; }
+            [StringLength(2550)]
             public string ExtractDataFile_Ext { get; set; }
             public bool Selected { get; set; } = false;                 // 1.5.0.0
         }

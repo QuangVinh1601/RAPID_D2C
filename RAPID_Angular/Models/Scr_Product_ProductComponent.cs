@@ -12,27 +12,39 @@ namespace RAPID_Angular.Models
     using System;
     using System.Collections.Generic;
     
+    using System.ComponentModel.DataAnnotations;
     public partial class Scr_Product_ProductComponent
     {
+        [StringLength(300)]
         public string BenefitLevel { get; set; }
+        [StringLength(200)]
         public string ClassOfLineOfBusiness { get; set; }
+        [StringLength(500)]
         public string ComponentName { get; set; }
         public Nullable<double> ComponentPremium { get; set; }
         public Nullable<int> ComponentReference { get; set; }
+        [StringLength(500)]
         public string ComponentShortName { get; set; }
         public Nullable<int> ComponentType { get; set; }
         public Nullable<double> FaceAmount { get; set; }
+        [StringLength(3000)]
         public string InsuredType { get; set; }
+        [StringLength(200)]
         public string LineOfBusiness { get; set; }
+        [StringLength(3000)]
         public string PaymentFrequency { get; set; }
         public int ProductComponentId { get; set; }
         public Nullable<int> ProductId { get; set; }
         public Nullable<decimal> ValueOfNewBusiness { get; set; }
         public Nullable<int> AgeFrom { get; set; }
         public Nullable<int> AgeTo { get; set; }
+        [StringLength(500)]
         public string ComponentNameFamilia { get; set; }
+        [StringLength(500)]
         public string ComponentShortNameFamilia { get; set; }
+        [StringLength(200)]
         public string PLOB { get; set; }
+        [StringLength(3000)]
         public string ProfileCentreCode { get; set; }
     }
 }

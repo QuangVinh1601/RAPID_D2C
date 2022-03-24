@@ -4,6 +4,11 @@
 
         // 1.9.4.0 (2018-5-31)  Bug fix : collectionView use "items" instead of "sourceCollection"
 
+        // 2.2.1.0 (2022-1-14)  EII
+        if ($scope.client.toLowerCase() == "eii") {
+            $scope.urlGetData = "PolicyBilling/GetData_EII";
+        }
+
         // -------------------------------------------------------------------------------------------------
         // Billing Type Change
         $scope.onBillingTypeChanged = function () {

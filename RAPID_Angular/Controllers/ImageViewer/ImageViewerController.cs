@@ -6,7 +6,7 @@ using System.Linq;
 using System.Web;
 using System.Web.Mvc;
 using RAPID_Angular.Helper;
-
+using System.Data.SqlClient;
 
 namespace RAPID_Angular.Controllers
 {
@@ -65,14 +65,16 @@ namespace RAPID_Angular.Controllers
             }
 
         }
-
+        
+        // 2.2.1.0 (2021-10-13)   VeraCode Fix:  SQL Injection
         // Load Image from PolicyDocumentImage table
         private void LoadPolicyDocumentImage(int id) 
         {
-            string sql = string.Format("select Id, FileName, DocumentImage from PolicyDocumentImage where Id = {0}", id);
+            string sql = "select top 1 Id, FileName, DocumentImage from PolicyDocumentImage where Id = @id";
+            
             var db = new RL2_Entities();
             string image = "";
-            var data = db.Database.SqlQuery<LoadImageResult>(sql).FirstOrDefault();
+            var data = db.Database.SqlQuery<LoadImageResult>(sql, new SqlParameter("@id", id)).FirstOrDefault();
             if (data != null) {
 
                 string extension = Path.GetExtension(data.FileName);

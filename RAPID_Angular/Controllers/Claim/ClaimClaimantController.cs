@@ -132,11 +132,17 @@ namespace RAPID_Angular.Controllers
         #endregion
 
         // 2.0.7.0 (2019-5-27)  Support Account Number Encrypt
+        // 2.2.2.0 (2022-2-22)  Vercode Fix: ASP.NET Misconfiguration: Improper Model Validation (CWE ID 1174)
         #region "Update"
         [ValidateFormToken]
         [SchudulerJobRunning]
         public ActionResult Update(SaveModel<Scr_ClaimClaimant, IEnumerable<Options>> data)
         {
+            // 2.2.2.0 (2022-2-22)
+            if (!ModelState.IsValid) {
+                return new HttpStatusCodeResult(HttpStatusCode.BadRequest);
+            }
+
             DoDecryptTextField(data.rec1);   // 2.1.5.0 (2021-9-8)    AppScan Fix: Unencrypted Connection
 
             var strErr = new StringBuilder();

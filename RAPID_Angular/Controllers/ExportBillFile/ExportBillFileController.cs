@@ -182,11 +182,17 @@ namespace RAPID_Angular.Controllers
         }
         #endregion
 
+        // 2.2.2.0 (2022-2-22)  Vercode Fix: ASP.NET Misconfiguration: Improper Model Validation (CWE ID 1174)
         #region "ExportFile"
         [ValidateFormToken]
         [SchudulerJobRunning]
         public ActionResult ExportFile(TaskParameterModel data)
         {
+            // 2.2.2.0 (2022-2-22)
+            if (!ModelState.IsValid) {
+                return new HttpStatusCodeResult(HttpStatusCode.BadRequest);
+            }
+
             var sv = new StoredProcedure_SV();
             var rs = SessionManager.Get<RapidSession>("rapid_session");
 
@@ -259,6 +265,8 @@ namespace RAPID_Angular.Controllers
         #endregion
 
         // 2.1.3.0 (2021-5-28)
+        // 2.2.2.0 (2022-1-24) External Control of File Name or Path (CWE ID 73)
+        // 2.2.2.0 (2022-2-11)
         #region "ArchiveFiles"
         static public void ArchiveFiles(List<ExportFileData> files, string scr_path_arg, string dsc_path_arg)
         {
@@ -283,7 +291,13 @@ namespace RAPID_Angular.Controllers
                                     i++;
                                 }
                                 // Copy File Name to Archive Folder
-                                FileUtilities.Copy(FileUtilities.Combine(scr_path, f.file_name), FileUtilities.Combine(dsc_path, f.archive_file_name));
+                                // 2.2.2.0 (2022-1-24) External Control of File Name or Path (CWE ID 73)
+                                // 2.2.2.0 (2022-2-11)
+#if VRCS
+                                FileUtilities.Copy(f.file_name, f.archive_file_name); 
+#else
+                                FileUtilities.Copy(f.file_name, f.archive_file_name, true, scr_path_arg, dsc_path_arg);
+#endif
                             }
                             catch (Exception ex) {
                                 Debug.WriteLine("ArchiveFiles: " + ParseException(ex, GetMethodName()));
@@ -291,7 +305,6 @@ namespace RAPID_Angular.Controllers
                         }
                     }
                 }
-              
             }
         }
         #endregion

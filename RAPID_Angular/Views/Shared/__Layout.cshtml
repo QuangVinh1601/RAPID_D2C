@@ -52,9 +52,12 @@ catch (Exception ex) {
     @*@Styles.Render("~/Content/css")*@
 
 
+
+
     @*2.2.1.0 (2021-10-20) AppScan Fix*@
     @*please load jquery before angularjs*@
     @if (@RapidHelper.IsDebug()) {
+
 
         @Scripts.Render("~/Scripts/jquery.js")
         @Scripts.Render("~/Scripts/aes.js")
@@ -74,6 +77,8 @@ catch (Exception ex) {
 
     }
     else {
+
+
         <script src="~/scripts/jquery.js"></script>
         <script src="~/scripts/aes.js"></script>
         <script src="~/scripts/bootstrap.js"></script>
@@ -90,6 +95,7 @@ catch (Exception ex) {
         <script src="~/scripts/angularjs_dctv.js"></script>
         <script src="~/scripts/angularjs_base.js"></script>
     }
+
 
 
 
@@ -645,6 +651,10 @@ catch (Exception ex) {
               fade-out="false">
         <ng-include src="'@Url.Content("~/Home/exportDialog")'"></ng-include>
     </wj-popup>
+
+    @*2.2.2.0 (2022-1-27)*@
+    @*Download File Link*@
+    <a id="rapid-dl" href="" type="hidden" target="_self"></a>
 
 </body>
 

@@ -12,16 +12,21 @@ namespace RAPID_Angular.Models
     using System;
     using System.Collections.Generic;
     
+    using System.ComponentModel.DataAnnotations;
     public partial class Scr_SystemSetting
     {
         public Nullable<bool> AllowEdit { get; set; }
+        [StringLength(2550)]
         public string Argument { get; set; }
+        [StringLength(2550)]
         public string ControlValue { get; set; }
         public Nullable<System.DateTime> Created { get; set; }
+        [StringLength(500)]
         public string CreatedBy { get; set; }
         public string Description { get; set; }
         public int SysConfId { get; set; }
         public Nullable<System.DateTime> Updated { get; set; }
+        [StringLength(500)]
         public string UpdatedBy { get; set; }
         public Nullable<bool> isMasking { get; set; }
     }

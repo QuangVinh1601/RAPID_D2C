@@ -43,7 +43,7 @@ namespace RAPID_Angular.Controllers
 
                     pos = dgci.Count;
 
-                    dgci.Insert(pos, new dgcInfo { order = pos, header = Resource.dgc_PaymentDestination, binding = "PaymentDestination", width = "200", readOnly = "true" });
+                    dgci.Insert(pos, new dgcInfo { order = pos, header = Resource.dgc_PaymentDestination, binding = "PaymentDestination", width = "275", readOnly = "true" });
 
                     dgci.Insert(pos, new dgcInfo { order = pos, header = Resource.dgc_PaymentChannel, binding = "PaymentChannel", width = "200", readOnly = "true" });
 

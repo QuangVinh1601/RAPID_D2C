@@ -12,14 +12,18 @@ namespace RAPID_Angular.Models
     using System;
     using System.Collections.Generic;
     
+    using System.ComponentModel.DataAnnotations;
     public partial class Scr_LookupValue_Details
     {
         public int LookupId { get; set; }
         public Nullable<int> LookupListTypeID { get; set; }
+        [StringLength(3000)]
         public string LookupValue { get; set; }
+        [StringLength(2550)]
         public string LookupKey { get; set; }
         public Nullable<bool> LookupVisible { get; set; }
         public Nullable<int> SortOrder { get; set; }
+        [StringLength(500)]
         public string UpdatedBy { get; set; }
     }
 }

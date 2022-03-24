@@ -12,14 +12,19 @@ namespace RAPID_Angular.Models
     using System;
     using System.Collections.Generic;
     
+    using System.ComponentModel.DataAnnotations;
     public partial class Scr_Role_Report
     {
         public int RoleId { get; set; }
         public int RptId { get; set; }
+        [StringLength(2550)]
         public string RoleName { get; set; }
+        [StringLength(1000)]
         public string ReportName { get; set; }
+        [StringLength(500)]
         public string CreatedBy { get; set; }
         public Nullable<System.DateTime> Created { get; set; }
+        [StringLength(500)]
         public string UpdatedBy { get; set; }
         public Nullable<System.DateTime> Updated { get; set; }
         public Nullable<bool> Selected { get; set; }

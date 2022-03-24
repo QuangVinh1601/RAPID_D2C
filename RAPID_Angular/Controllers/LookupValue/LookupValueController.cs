@@ -278,10 +278,16 @@ namespace RAPID_Angular.Controllers
         }
         #endregion
 
+        // 2.2.2.0 (2022-2-22)  Vercode Fix: ASP.NET Misconfiguration: Improper Model Validation (CWE ID 1174)
         #region "SimpleSearch_Mode"
         [ValidateFormToken]
         public ActionResult SimpleSearch_Data(SimpleSearchModel par, bool bSaveRequest = true)
         {
+            // 2.2.2.0 (2022-2-22)
+            if (!ModelState.IsValid) {
+                return new HttpStatusCodeResult(HttpStatusCode.BadRequest);
+            }
+
             try {
 
                 // Convert DateTime
@@ -290,8 +296,6 @@ namespace RAPID_Angular.Controllers
                     DateTime d1 = DateTime.Parse(par.parameter, cult);
                     par.display_parameter = d1.ToString("d");
                 }
-
-
 
                 if (bSaveRequest) {
                     // Save Hit Count
@@ -362,15 +366,26 @@ namespace RAPID_Angular.Controllers
         #endregion
 
         #region "AdvancedSearch_Mode"
+
+        // 2.2.2.0 (2022-2-22)  Vercode Fix: ASP.NET Misconfiguration: Improper Model Validation (CWE ID 1174)
         [ValidateFormToken]
         public ActionResult AdvancedSearch_Count(AdvancedSearchModel model)
         {
+            // 2.2.2.0 (2022-2-22)
+            if (!ModelState.IsValid) {
+                return new HttpStatusCodeResult(HttpStatusCode.BadRequest);
+            }
             return _AdvancedSearch_Count(model);
         }
 
+        // 2.2.2.0 (2022-2-22)  Vercode Fix: ASP.NET Misconfiguration: Improper Model Validation (CWE ID 1174)
         [ValidateFormToken]
         public ActionResult AdvancedSearch_Data(AdvancedSearchModel model)
         {
+            // 2.2.2.0 (2022-2-22)
+            if (!ModelState.IsValid) {
+                return new HttpStatusCodeResult(HttpStatusCode.BadRequest);
+            }
             return _AdvancedSearch_Data(model);
         }
 
@@ -465,10 +480,16 @@ namespace RAPID_Angular.Controllers
         #endregion
 
         #region "Update"
+
+        // 2.2.2.0 (2022-2-22)  Vercode Fix: ASP.NET Misconfiguration: Improper Model Validation (CWE ID 1174)
         [ValidateFormToken]
         [SchudulerJobRunning]
         public ActionResult ValidateUpdate(SaveModel<IEnumerable<Scr_LookupValue_Details>, IEnumerable<Scr_LookupValue_Details>> data)
         {
+            // 2.2.2.0 (2022-2-22)
+            if (!ModelState.IsValid) {
+                return new HttpStatusCodeResult(HttpStatusCode.BadRequest);
+            }
 
             DoDecryptTextFieldList(data.rec1);  // 2.1.5.0 (2021-9-8)    AppScan Fix: Unencrypted Connection
             DoDecryptTextFieldList(data.rec2);  // 2.1.5.0 (2021-9-8)    AppScan Fix: Unencrypted Connection
@@ -497,12 +518,19 @@ namespace RAPID_Angular.Controllers
 
         }
 
+        // 2.2.2.0 (2022-2-22)  Vercode Fix: ASP.NET Misconfiguration: Improper Model Validation (CWE ID 1174)
         // data.rec1 :  Add & Update List
         // data.rec2 :  Delete List
         [ValidateFormToken]
         [SchudulerJobRunning]
         public ActionResult Update(SaveModel<IEnumerable<Scr_LookupValue_Details>, IEnumerable<Scr_LookupValue_Details>> data)
         {
+            // 2.2.2.0 (2022-2-22)
+            if (!ModelState.IsValid) {
+                return new HttpStatusCodeResult(HttpStatusCode.BadRequest);
+            }
+
+
             DoDecryptTextFieldList(data.rec1);  // 2.1.5.0 (2021-9-8)    AppScan Fix: Unencrypted Connection
             DoDecryptTextFieldList(data.rec2);  // 2.1.5.0 (2021-9-8)    AppScan Fix: Unencrypted Connection
 

@@ -8,28 +8,36 @@ using System.Linq;
 using System.Web;
 using RAPID_Angular.Helper;
 using System.Security.Cryptography;
+using System.ComponentModel.DataAnnotations;
 
 namespace RAPID_Angular.Models
 {
+    // 2.2.2.0 (2022-2-22)  Vercode Fix: ASP.NET Misconfiguration: Improper Model Validation (CWE ID 1174)
     public partial class RapidSession
     {
-       
         public int PAGESIZE { get; set; } = 50;
  
         public long _MaxUploadFileSize { get; set; }                // 2.0.8.0 (2019-7-11)
   
         public int? _UserId { get; set; }                           // Change to int?
         public int _SessionId { get; set; }
+        [StringLength(250)]
         public string _UserName { get; set; }
+        [StringLength(500)]
         public string _LoginName { get; set; }                         // 1.5.0.0 (2018-2-12)
 
+        [StringLength(500)]
         public string _DefaultForms { get; set; }
+        [StringLength(2500)]
         public string _ProjName { get; set; }
+        [StringLength(500)]
         public string _OperatingClient { get; set; }                 // 1.4.0.301 (2016-4-12)
 
 
         // For Attachment File (Encrypt and Decrypt)
+        [StringLength(5000)]
         public string _Salt { get; set; }
+        [StringLength(5000)]
         public string _Password { get; set; }
 
         public bool _PasswordChangeReminder { get; set; } = true;
@@ -45,7 +53,9 @@ namespace RAPID_Angular.Models
         public bool _ExcludePasswordMinAge { get; set; } = false;                   // 1.4.1.332 (2017-4-18) 
         public bool _EnforcePasswordChange { get; set; } = false;                   // 1.9.3.0   (2018-5-29)
 
+        [StringLength(2500)]
         public string _Function { get; set; }                                       // 1.4.1.320 (2016-12-14)
+        [StringLength(2500)]
         public string _Department { get; set; }                                     // 1.4.1.320 (2016-12-14)
 
         public DateTime? _LastPasswordChangedDate { get; set; }
@@ -70,8 +80,9 @@ namespace RAPID_Angular.Models
         public bool _Is_Encrypt_AccountNum { get; set; } = false;                   // 2.0.4.0 (2019-1-10)
 
         // Json Web Token Secret (or using for pass_code)
+        [StringLength(5000)]
         public string _JWT_Secret { get; set; }                                    // 2.1.0.0 (2020-9-8)
-
+        [StringLength(5000)]
         public string _PassPhrase { get; set; }                                     // 2.1.5.0 (2021-9-2)
 
     }

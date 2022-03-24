@@ -443,16 +443,16 @@
     }
     #endregion
 
-    // 2.1.4.0 (2021-7-13)
-    public partial class SignalR_Hub 
-    {
-        public const string jwt_secret = "4,S2s&f<22aq1flxa356;";
-    }
+    //// 2.1.4.0 (2021-7-13)
+    //public partial class SignalR_Hub 
+    //{
+    //    public const string jwt_secret = "4,S2s&f<22aq1flxa356;";
+    //}
 
-    // 2.1.5.0 (2021-8-19)
-    public partial class CJS 
-    {
-        public const string pass_code = ">!su@7S~uD102$SsP9e#i8w3";
-    }
+    //// 2.1.5.0 (2021-8-19)
+    //public partial class CJS 
+    //{
+    //    public const string pass_code = ">!su@7S~uD102$SsP9e#i8w3";
+    //}
 
 }

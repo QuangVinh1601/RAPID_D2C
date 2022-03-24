@@ -475,10 +475,16 @@ namespace RAPID_Angular.Controllers
         #endregion
 
         // 2.0.4.0 (2019-1-10)      Support Account Number Encrypt
+        // 2.2.2.0 (2022-2-22)      Vercode Fix: ASP.NET Misconfiguration: Improper Model Validation (CWE ID 1174)
         #region "SimpleSearch_Mode"
         [ValidateFormToken]
         public ActionResult SimpleSearch_Data(SimpleSearchModel par, bool bSaveRequest = true, bool show_all_users = false)
         {
+            // 2.2.2.0 (2022-2-22)
+            if (!ModelState.IsValid) {
+                return new HttpStatusCodeResult(HttpStatusCode.BadRequest);
+            }
+
             try {
 
                 // ---------------------------------------------------------------------------------------------------------------
@@ -585,16 +591,26 @@ namespace RAPID_Angular.Controllers
         #endregion
 
         // 2.0.4.0 (2019-1-10)      Support Account Number Encrypt
+        // 2.2.2.0 (2022-2-22)      Vercode Fix: ASP.NET Misconfiguration: Improper Model Validation (CWE ID 1174)
         #region "AdvancedSearch_Mode"
         [ValidateFormToken]
         public ActionResult AdvancedSearch_Count(AdvancedSearchModel model)
         {
+            // 2.2.2.0 (2022-2-22)
+            if (!ModelState.IsValid) {
+                return new HttpStatusCodeResult(HttpStatusCode.BadRequest);
+            }
             return _AdvancedSearch_Count(model);
         }
 
+        // 2.2.2.0 (2022-2-22)      Vercode Fix: ASP.NET Misconfiguration: Improper Model Validation (CWE ID 1174)
         [ValidateFormToken]
         public ActionResult AdvancedSearch_Data(AdvancedSearchModel model)
         {
+            // 2.2.2.0 (2022-2-22)
+            if (!ModelState.IsValid) {
+                return new HttpStatusCodeResult(HttpStatusCode.BadRequest);
+            }
             return _AdvancedSearch_Data(model);
         }
 
@@ -916,11 +932,17 @@ namespace RAPID_Angular.Controllers
         }
         #endregion
 
+        // 2.2.2.0 (2022-2-22)  Vercode Fix: ASP.NET Misconfiguration: Improper Model Validation (CWE ID 1174)
         #region "Update"
         [ValidateFormToken]
         [SchudulerJobRunning]
         public ActionResult Update(SaveModel<Scr_SalesUpload_StagingTable, IEnumerable<Options>> data)
         {
+            // 2.2.2.0 (2022-2-22)
+            if (!ModelState.IsValid) {
+                return new HttpStatusCodeResult(HttpStatusCode.BadRequest);
+            }
+
             DoDecryptTextField(data.rec1);   // 2.1.5.0 (2021-9-8)    AppScan Fix: Unencrypted Connection
 
             bool isOK = true;
@@ -968,11 +990,17 @@ namespace RAPID_Angular.Controllers
         }
         #endregion
 
+        // 2.2.2.0 (2022-2-22)  Vercode Fix: ASP.NET Misconfiguration: Improper Model Validation (CWE ID 1174)
         #region "Delete"
         [ValidateFormToken]
         [SchudulerJobRunning]
         public ActionResult Delete(SaveModel<Scr_SalesUpload_StagingTable, IEnumerable<Options>> data)
         {
+            // 2.2.2.0 (2022-2-22)
+            if (!ModelState.IsValid) {
+                return new HttpStatusCodeResult(HttpStatusCode.BadRequest);
+            }
+
             DoDecryptTextField(data.rec1);   // 2.1.5.0 (2021-9-8)    AppScan Fix: Unencrypted Connection
 
             bool isOK = true;
@@ -1019,11 +1047,17 @@ namespace RAPID_Angular.Controllers
         #endregion
 
         // 1.9.5.0 (2018-6-5)
+        // 2.2.2.0 (2022-2-22)  Vercode Fix: ASP.NET Misconfiguration: Improper Model Validation (CWE ID 1174)
         #region "DeleteBatch"
         [ValidateFormToken]
         [SchudulerJobRunning]
         public ActionResult DeleteBatch(SaveModel<IEnumerable<int>, IEnumerable<Options>> data)
         {
+            // 2.2.2.0 (2022-2-22)
+            if (!ModelState.IsValid) {
+                return new HttpStatusCodeResult(HttpStatusCode.BadRequest);
+            }
+
             bool isOK = true;
             string msg = string.Empty;
 

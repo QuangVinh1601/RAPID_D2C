@@ -12,9 +12,11 @@ namespace RAPID_Angular.Models
     using System;
     using System.Collections.Generic;
     
+    using System.ComponentModel.DataAnnotations;
     public partial class Scr_Product_RefundableSchedule
     {
         public Nullable<System.DateTime> Created { get; set; }
+        [StringLength(500)]
         public string CreatedBy { get; set; }
         public Nullable<int> PaidUpFrom { get; set; }
         public Nullable<int> PaidUpTo { get; set; }
@@ -22,6 +24,7 @@ namespace RAPID_Angular.Models
         public Nullable<int> ProductId { get; set; }
         public Nullable<double> ROPPercent { get; set; }
         public Nullable<System.DateTime> Updated { get; set; }
+        [StringLength(500)]
         public string UpdatedBy { get; set; }
     }
 }

@@ -2,6 +2,7 @@
 using RAPID_Angular.Resources;
 using System;
 using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
 using System.Diagnostics;
 using System.Linq;
 using System.Web;
@@ -9,24 +10,30 @@ using System.Web;
 namespace RAPID_Angular.Models
 {
     // 2.1.0.0 (2020-9-8)   Add JsonProperty
+    // 2.2.2.0 (2022-2-22)  Vercode Fix: ASP.NET Misconfiguration: Improper Model Validation (CWE ID 1174)
     public partial class ExportFileData
     {
         [JsonProperty("file_name")]
+        [StringLength(2550)]
         public string file_name { get; set; }
 
         [JsonProperty("archive_file_name")]
+        [StringLength(2550)]
         public string archive_file_name { get; set; } = null;
 
         [JsonProperty("size")]
         public int? size { get; set; }
 
         [JsonProperty("file_type")]
+        [StringLength(2550)]
         public string file_type { get; set; } = null;
 
         [JsonProperty("desc")]
+        [StringLength(10000)]
         public string desc { get; set; } = null;
 
         [JsonProperty("path_arg")]
+        [StringLength(2550)]
         public string path_arg { get; set; }
 
 

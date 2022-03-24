@@ -12,10 +12,13 @@ namespace RAPID_Angular.Models
     using System;
     using System.Collections.Generic;
     
+    using System.ComponentModel.DataAnnotations;
     public partial class Scr_ClaimBenefitCode
     {
         public Nullable<double> BenefitAmount { get; set; }
+        [StringLength(300)]
         public string BenefitCode { get; set; }
+        [StringLength(2000)]
         public string BenefitDesc { get; set; }
         public int ClaimBenefitCodeId { get; set; }
         public int ClaimId { get; set; }

@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 using System.Data.Entity;
 using System.Linq;
@@ -125,9 +126,11 @@ namespace RAPID_Angular.Models
     }
     #endregion
 
+    // 2.2.2.0 (2022-2-22)  Vercode Fix: ASP.NET Misconfiguration: Improper Model Validation (CWE ID 1174)
     #region "Scr_Users"
     public partial class Scr_Users
     {
+        [StringLength(255)]              // 2022-3-13
         public string AuthText_
         {
             get {
@@ -196,9 +199,11 @@ namespace RAPID_Angular.Models
     #endregion
 
     // 1.9.1.0 (2018-4-10)
+    // 2.2.2.0 (2022-2-22)  Vercode Fix: ASP.NET Misconfiguration: Improper Model Validation (CWE ID 1174)
     #region "Scr_User_Role"
     public partial class Scr_User_Role
     {
+        [StringLength(20)]              // 2022-3-13
         public string CRUD { get; set; } = "r";     // default: r;  c/r/u/d;
         public int? RoleId_Org { get; set; } = null;
     }
@@ -221,9 +226,11 @@ namespace RAPID_Angular.Models
     #endregion
 
     // 1.9.1.0 (2018-4-10)
+    // 2.2.2.0 (2022-2-22)  Vercode Fix: ASP.NET Misconfiguration: Improper Model Validation (CWE ID 1174)
     #region "Scr_Role_Permission"
     public partial class Scr_Role_Permission
     {
+        [StringLength(10)]
         public string CRUD { get; set; } = "r";     // default: r;  c/r/u;
     }
     #endregion
@@ -254,9 +261,11 @@ namespace RAPID_Angular.Models
     #endregion
 
     // 1.9.8.0 (2018-8-3)
+    // 2.2.2.0 (2022-2-22)  Vercode Fix: ASP.NET Misconfiguration: Improper Model Validation (CWE ID 1174)
     #region "Scr_Policy"
     public partial class Scr_Policy
     {
+        [StringLength(9000)]
         public string _pv_status_lk
         {
             get

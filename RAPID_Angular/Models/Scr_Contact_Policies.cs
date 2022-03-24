@@ -12,22 +12,33 @@ namespace RAPID_Angular.Models
     using System;
     using System.Collections.Generic;
     
+    using System.ComponentModel.DataAnnotations;
     public partial class Scr_Contact_Policies
     {
         public int PolicyContactsId { get; set; }
         public Nullable<int> PolicyId { get; set; }
         public Nullable<int> ContactId { get; set; }
+        [StringLength(3000)]
         public string RelationType { get; set; }
+        [StringLength(1000)]
         public string PolicyNumber { get; set; }
+        [StringLength(250)]
         public string AccountNum { get; set; }
+        [StringLength(2550)]
         public string PolicyHolder { get; set; }
+        [StringLength(500)]
         public string IntegrationId { get; set; }
+        [StringLength(300)]
         public string ProductCode { get; set; }
         public Nullable<System.DateTime> EffectiveDate { get; set; }
+        [StringLength(3000)]
         public string Status { get; set; }
+        [StringLength(3000)]
         public string AccountType { get; set; }
+        [StringLength(500)]
         public string CreatedBy { get; set; }
         public Nullable<System.DateTime> Created { get; set; }
+        [StringLength(500)]
         public string UpdatedBy { get; set; }
         public Nullable<System.DateTime> Updated { get; set; }
     }

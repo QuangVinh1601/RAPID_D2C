@@ -21,6 +21,7 @@ using System.Reflection;
 using System.Data.Entity;
 using System.Diagnostics;
 using System.Data.SqlClient;
+using Microsoft.Security.Application;
 
 namespace RAPID_Angular.Controllers
 {
@@ -31,9 +32,14 @@ namespace RAPID_Angular.Controllers
         static public string[] bplac_clients = { "bpi-pl", "bplac_citi", "philam" };        // 2.2.1.0 (2021-11-6)
 
         // 1.9.5.0 (2018-6-12)  Use PolicyModel as input parameter
+        // 2.2.2.0 (2022-1-27)  Vercode Fix: ASP.NET Misconfiguration: Improper Model Validation (CWE ID 1174)
         [IndexView]
         public ActionResult Index(PolicyModel model)
         {
+            // 2.2.2.0 (2022-1-27)
+            if (!ModelState.IsValid) {
+                return new HttpStatusCodeResult(HttpStatusCode.BadRequest);
+            }
 
 
             // 1.9.5.0 (2018-6-12)  Handle Customize Task (if exists) before loading index page.
@@ -220,10 +226,16 @@ namespace RAPID_Angular.Controllers
         #endregion
 
         // 2.0.4.0 (2019-1-10)  Support Account Number Encrypt
+        // 2.2.2.0 (2022-2-22)  Vercode Fix: ASP.NET Misconfiguration: Improper Model Validation (CWE ID 1174)
         #region "SimpleSearch_Mode"
         [ValidateFormToken]
         public ActionResult SimpleSearch_Data(SimpleSearchModel par, bool bSaveRequest = true)
         {
+            // 2.2.2.0 (2022-2-22)
+            if (!ModelState.IsValid) {
+                return new HttpStatusCodeResult(HttpStatusCode.BadRequest);
+            }
+
             try {
 
                 // Convert DateTime
@@ -292,16 +304,26 @@ namespace RAPID_Angular.Controllers
         #endregion
 
         // 2.0.4.0 (2019-1-10)  Support Account Number Encrypt
+        // 2.2.2.0 (2022-2-22)  Vercode Fix: ASP.NET Misconfiguration: Improper Model Validation (CWE ID 1174)
         #region "AdvancedSearch_Mode"
         [ValidateFormToken]
         public ActionResult AdvancedSearch_Count(AdvancedSearchModel model)
         {
+            // 2.2.2.0 (2022-2-22)
+            if (!ModelState.IsValid) {
+                return new HttpStatusCodeResult(HttpStatusCode.BadRequest);
+            }
             return _AdvancedSearch_Count(model);
         }
 
+        // 2.2.2.0 (2022-2-22)  Vercode Fix: ASP.NET Misconfiguration: Improper Model Validation (CWE ID 1174)
         [ValidateFormToken]
         public ActionResult AdvancedSearch_Data(AdvancedSearchModel model)
         {
+            // 2.2.2.0 (2022-2-22)
+            if (!ModelState.IsValid) {
+                return new HttpStatusCodeResult(HttpStatusCode.BadRequest);
+            }
             return _AdvancedSearch_Data(model);
         }
 
@@ -750,10 +772,16 @@ namespace RAPID_Angular.Controllers
         //  ---------------------------------------------------------------------------
         //  Validation  Options
 
+        // 2.2.2.0 (2022-2-22)  Vercode Fix: ASP.NET Misconfiguration: Improper Model Validation (CWE ID 1174)
         [ValidateFormToken]
         [SchudulerJobRunning]
         public ActionResult ValidateUpdate(ValidateModel<Scr_Policy, IEnumerable<Options>> data)
         {
+            // 2.2.2.0 (2022-2-22)
+            if (!ModelState.IsValid) {
+                return new HttpStatusCodeResult(HttpStatusCode.BadRequest);
+            }
+
             bool isOK = true;
             bool isAccOK = true;
             bool isRefundRemind = false;
@@ -836,10 +864,16 @@ namespace RAPID_Angular.Controllers
 
         // 1.9.2.0 (2018-5-4)       Add rec4: ReinstatementModel
         // 2.0.5.0 (2019-1-30)      Support Commit/RollBack
+        // 2.2.2.0 (2022-2-22)      Vercode Fix: ASP.NET Misconfiguration: Improper Model Validation (CWE ID 1174)
         [ValidateFormToken]
         [SchudulerJobRunning]
         public ActionResult Update(SaveModel<Scr_Policy, Scr_PolicyServiceRequest, IEnumerable<PolicyRerateIndvCalculateResult>, ReinstatementModel> data)
         {
+            // 2.2.2.0 (2022-2-22)
+            if (!ModelState.IsValid) {
+                return new HttpStatusCodeResult(HttpStatusCode.BadRequest);
+            }
+
             bool isOK = true;
             string msg = string.Empty;
 
@@ -952,10 +986,15 @@ namespace RAPID_Angular.Controllers
 
         #region "ReCalculatePremium"
 
+        // 2.2.2.0 (2022-2-22)  Vercode Fix: ASP.NET Misconfiguration: Improper Model Validation (CWE ID 1174)
         [ValidateFormToken]
         [SchudulerJobRunning]
         public ActionResult ReCalculatePremium(ValidateModel<Scr_Policy, IEnumerable<Options>> data)
         {
+            // 2.2.2.0 (2022-2-22)
+            if (!ModelState.IsValid) {
+                return new HttpStatusCodeResult(HttpStatusCode.BadRequest);
+            }
 
             try {
 
@@ -1251,19 +1290,24 @@ namespace RAPID_Angular.Controllers
             return ret;
         }
 
-        static partial void Customize_ValidateBenefitLevel(Scr_Policy rec, ValidateBenefitLevelResult ret);     
+        static partial void Customize_ValidateBenefitLevel(Scr_Policy rec, ValidateBenefitLevelResult ret);
         #endregion
 
         #region "ChangePolicyStatus"
+
+        // 2.2.2.0 (2022-2-22)  Vercode Fix: ASP.NET Misconfiguration: Improper Model Validation (CWE ID 1174)
         [ValidateFormToken]
         [SchudulerJobRunning]
         public ActionResult ChangePolicyStatus(ValidateModel<Scr_Policy, IEnumerable<Options>> data)
         {
+            // 2.2.2.0 (2022-2-22)
+            if (!ModelState.IsValid) {
+                return new HttpStatusCodeResult(HttpStatusCode.BadRequest);
+            }
 
             try {
 
                 DoDecryptTextField(data.rec1);   // 2.1.5.0 (2021-9-8)    AppScan Fix: Unencrypted Connection
-
 
                 bool isOK = true;
                 var lv = new LOV_Entities();
@@ -2220,6 +2264,7 @@ namespace RAPID_Angular.Controllers
 
         #region "Rerate Error Message"
         // 2.1.3.0 (2021-5-27)
+        // 2.2.2.0 (2022-1-24)  Improper Neutralization of Script-Related HTML Tags in a Web Page (Basic XSS) (CWE ID80)
         static public string RerateErrorMessage(int errno, PolicyInsuredController.PolicyRerate_IB ib = null)
         {
             string strErr = string.Empty;
@@ -2244,7 +2289,7 @@ namespace RAPID_Angular.Controllers
                     strErr = string.Format(Resource.msg_msg_DOBChange_Err_ErrNo, errno);
                     break;
             }
-            return strErr;
+            return Sanitizer.GetSafeHtmlFragment(strErr);       // 2.2.2.0 (2022-1-24)
         }
         #endregion
 
@@ -2364,10 +2409,15 @@ namespace RAPID_Angular.Controllers
 
         // 2.0.7.0 (2019-6-3)    Add Customize Version of ReinstatementCalc
         // 2.2.1.0 (2021-11-6)   VeraCode Fix: SQL Injection  (Remove EfSqlQuery)
+        // 2.2.2.0 (2022-2-22)   Vercode Fix: ASP.NET Misconfiguration: Improper Model Validation (CWE ID 1174)
         #region "Reinstatement"
         [ValidateFormToken]
         public ActionResult ReinstatememtCalc(ReinstatementModel data)
         {
+            // 2.2.2.0 (2022-2-22)
+            if (!ModelState.IsValid) {
+                return new HttpStatusCodeResult(HttpStatusCode.BadRequest);
+            }
 
             try {
 
@@ -2691,11 +2741,16 @@ namespace RAPID_Angular.Controllers
 
         // 2.1.3.0 (2021-4-19)
         // 2.2.1.0 (2021-11-6)   VeraCode Fix: SQL Injection  (Remove EfSqlCommand)
+        // 2.2.2.0 (2022-2-22)   Vercode Fix: ASP.NET Misconfiguration: Improper Model Validation (CWE ID 1174)
         #region "CancelChangePlan"
         [ValidateFormToken]
         [SchudulerJobRunning]
         public ActionResult CancelChangePlan(Scr_PolicyServiceRequest data)
         {
+            // 2.2.2.0 (2022-2-22)
+            if (!ModelState.IsValid) {
+                return new HttpStatusCodeResult(HttpStatusCode.BadRequest);
+            }
 
             try {
 

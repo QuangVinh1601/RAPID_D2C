@@ -13,6 +13,7 @@ using System.Data.Entity.Core.Objects;
 using System.Web.Configuration;
 using System.Web.Security;
 using RAPID_Angular.Resources;
+using System.Configuration;
 
 namespace RAPID_Angular.Helper
 {
@@ -28,6 +29,8 @@ namespace RAPID_Angular.Helper
         // 2.1.4.0 (2021-8-9)   Pen Test Fix: ARBITRARY HOST HEADER ACCEPTED
         // 2.1.5.0 (2021-8-19)  Pen Test Fix: INFORMATION DISCLOSURE
         // 2.1.5.0 (2021-8-31)  AppScan Fix:  CHECK REFERER
+        // 2.2.2.0 (2022-1-21)  Veracode Fix: Use of Hard-coded Password (CWE ID 259)
+        // 2.2.2.0 (2022-1-22)  Veracode Fix: URL Redirection to Untrusted Site ('Open Redirect') (CWE ID 601)
         public override void OnActionExecuting(ActionExecutingContext filterContext)
         {
 
@@ -35,7 +38,6 @@ namespace RAPID_Angular.Helper
             // 2.1.5.0 (2021-8-31)   AppScan Fix:  Hidden Directory Detected
             if (filterContext.HttpContext.Request != null) {
                 string path = filterContext.HttpContext.Request.Path;
-                //Debug.WriteLine("PATH:" + path);
                 if (path.EndsWith("/")) {
                     filterContext.HttpContext.Response.StatusCode = 404;
                     filterContext.Result = new HttpStatusCodeResult(HttpStatusCode.NotFound);
@@ -124,8 +126,6 @@ namespace RAPID_Angular.Helper
             //}
 
 
-
-
             // Check whenever the user has Rapid Session
             RapidSession rs = SessionManager.Get<RapidSession>("rapid_session");
             if (rs == null) {
@@ -133,9 +133,17 @@ namespace RAPID_Angular.Helper
                 var url1 = new UrlHelper(filterContext.RequestContext);
                 string returnUrl = "?ReturnUrl=" + HttpUtility.UrlEncode(filterContext.HttpContext.Request.RawUrl);
                 var loginUrl = url1.Content("~/account/login" + returnUrl);
-                SetResponseCache(filterContext.HttpContext.Response);                                                       // 2.2.0.0 (2021-9-24)
-                filterContext.HttpContext.Response.Redirect(loginUrl, true);
-                return;                                                                                                     // 2.2.0.0 (2021-10-8)
+
+                // 2.2.2.0 (2022-1-22)  Veracode Fix: URL Redirection to Untrusted Site ('Open Redirect') (CWE ID 601)
+                if (url1.IsLocalUrl(loginUrl)) {
+                    SetResponseCache(filterContext.HttpContext.Response);                                                       // 2.2.0.0 (2021-9-24)
+                    filterContext.HttpContext.Response.Redirect(loginUrl, true);
+                    return;                                                                                                     // 2.2.0.0 (2021-10-8)
+                } else {
+                    filterContext.HttpContext.Response.StatusCode = 400;
+                    filterContext.Result = new HttpStatusCodeResult(HttpStatusCode.BadRequest);
+                    return;
+                }
             }
             else {
 
@@ -143,12 +151,21 @@ namespace RAPID_Angular.Helper
                 if (internal_access && !IPAddressHelper.CheckIPLocalHost(filterContext.HttpContext.Request.Url.Host)) {
                     // send them to internal access page
                     var cjs = new CryptoJS();                                                                               // 2.1.5.0 (2021-8-19)  
-                    string param = cjs.OpenSSLEncrypt(filterContext.HttpContext.Request.Path, CJS.pass_code);
+                    string param = cjs.OpenSSLEncrypt(filterContext.HttpContext.Request.Path, ConfigurationManager.AppSettings["cjs_pass_code"]);   // 2.2.2.0 (2022-1-21)
                     var url2 = new UrlHelper(filterContext.RequestContext);
                     var internalAccessUrl = url2.Content("~/internalaccess?param=" + HttpUtility.UrlEncode(param));         // 2.1.5.0 (2021-8-19)
-                    SetResponseCache(filterContext.HttpContext.Response);                                                   // 2.2.0.0 (2021-9-24)
-                    filterContext.HttpContext.Response.Redirect(internalAccessUrl, true);
-                    return;                                                                                                 // 2.2.0.0 (2021-10-8)
+
+                    // 2.2.2.0 (2022-1-22)  Veracode Fix: URL Redirection to Untrusted Site ('Open Redirect') (CWE ID 601)
+                    if (url2.IsLocalUrl(internalAccessUrl)) {
+                        SetResponseCache(filterContext.HttpContext.Response);                                                   // 2.2.0.0 (2021-9-24)
+                        filterContext.HttpContext.Response.Redirect(internalAccessUrl, true);
+                        return;                                                                                                 // 2.2.0.0 (2021-10-8)
+                    }
+                    else {
+                        filterContext.HttpContext.Response.StatusCode = 400;
+                        filterContext.Result = new HttpStatusCodeResult(HttpStatusCode.BadRequest);
+                        return;
+                    }
                 }
 
 
@@ -161,13 +178,21 @@ namespace RAPID_Angular.Helper
                 if (!SessionManager.CheckPermission(form_name) && str.Length <= 2) {
                     // send them to access denied page
                     var cjs = new CryptoJS();                                                                               // 2.1.5.0 (2021-8-19)  
-                    string param = cjs.OpenSSLEncrypt(filterContext.HttpContext.Request.Path, CJS.pass_code);        
+                    string param = cjs.OpenSSLEncrypt(filterContext.HttpContext.Request.Path, ConfigurationManager.AppSettings["cjs_pass_code"]);   // 2.2.2.0 (2022-1-21)     
                     var url3 = new UrlHelper(filterContext.RequestContext);
                     var accessDeniedUrl = url3.Content("~/accessdenied?param=" + HttpUtility.UrlEncode(param));             // 2.1.5.0 (2021-8-19)
-                    SetResponseCache(filterContext.HttpContext.Response);                                                   // 2.2.0.0 (2021-9-24)
-                    filterContext.HttpContext.Response.Redirect(accessDeniedUrl, true);
-                    return;                                                                                                 // 2.2.0.0 (2021-10-8)
-                   
+
+                    // 2.2.2.0 (2022-1-22)  Veracode Fix: URL Redirection to Untrusted Site ('Open Redirect') (CWE ID 601)
+                    if (url3.IsLocalUrl(accessDeniedUrl)) {
+                        SetResponseCache(filterContext.HttpContext.Response);                                                   // 2.2.0.0 (2021-9-24)
+                        filterContext.HttpContext.Response.Redirect(accessDeniedUrl, true);
+                        return;                                                                                                 // 2.2.0.0 (2021-10-8)
+                    } else {
+                        filterContext.HttpContext.Response.StatusCode = 400;
+                        filterContext.Result = new HttpStatusCodeResult(HttpStatusCode.BadRequest);
+                        return;
+                    }
+
                 }
                 else {
                     // 2.1.4.0 (2021-7-21)   Pen Test:  Missing Function Level Access Control (MFLAC)

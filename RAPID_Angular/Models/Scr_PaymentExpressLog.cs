@@ -12,6 +12,7 @@ namespace RAPID_Angular.Models
     using System;
     using System.Collections.Generic;
     
+    using System.ComponentModel.DataAnnotations;
     public partial class Scr_PaymentExpressLog
     {
         public int id { get; set; }
@@ -19,8 +20,11 @@ namespace RAPID_Angular.Models
         public Nullable<int> PolicyId { get; set; }
         public Nullable<int> UserId { get; set; }
         public Nullable<System.DateTime> ProcessTime { get; set; }
+        [StringLength(500)]
         public string ProcessType { get; set; }
+        [StringLength(500)]
         public string ProcessResult { get; set; }
+        [StringLength(2550)]
         public string ReferenceCode { get; set; }
     }
 }

@@ -12,16 +12,24 @@ namespace RAPID_Angular.Models
     using System;
     using System.Collections.Generic;
     
+    using System.ComponentModel.DataAnnotations;
     public partial class Scr_Product
     {
         public int ProductId { get; set; }
+        [StringLength(300)]
         public string ProductCode { get; set; }
+        [StringLength(2550)]
         public string ProductName { get; set; }
+        [StringLength(3000)]
         public string Sponsor { get; set; }
+        [StringLength(3000)]
         public string ProductType { get; set; }
+        [StringLength(3000)]
         public string ProductRateType { get; set; }
+        [StringLength(3000)]
         public string FreeRatePlan { get; set; }
         public Nullable<int> NumberFreeMonths { get; set; }
+        [StringLength(3000)]
         public string PremiumTaxSpec { get; set; }
         public Nullable<bool> ChildCoverage { get; set; }
         public Nullable<int> MinEntranceAge { get; set; }
@@ -30,24 +38,34 @@ namespace RAPID_Angular.Models
         public Nullable<int> MinEntranceAge_Child { get; set; }
         public Nullable<int> MaxRenewalAge_Child { get; set; }
         public Nullable<int> MaxEntranceAge_Child { get; set; }
+        [StringLength(3000)]
         public string RerateType { get; set; }
         public Nullable<bool> Refundable { get; set; }
         public Nullable<int> PolicyDuration { get; set; }
+        [StringLength(3000)]
         public string PolicyOption { get; set; }
+        [StringLength(500)]
         public string BatchNo { get; set; }
+        [StringLength(2550)]
         public string StatementDesc { get; set; }
         public Nullable<bool> Indexation { get; set; }
+        [StringLength(3000)]
         public string IndexationOption { get; set; }
         public Nullable<double> IndexPremiumPct { get; set; }
         public Nullable<double> IndexBenefitPct { get; set; }
         public Nullable<int> MaxIndexYears { get; set; }
+        [StringLength(100)]
         public string PolicyNumberSuffix { get; set; }
         public Nullable<int> PolicyNumberDigits { get; set; }
+        [StringLength(100)]
         public string PolicyNumberSecondaryPrefix { get; set; }
         public Nullable<System.DateTime> Created { get; set; }
+        [StringLength(500)]
         public string CreatedBy { get; set; }
         public Nullable<System.DateTime> Updated { get; set; }
+        [StringLength(500)]
         public string UpdatedBy { get; set; }
+        [StringLength(100)]
         public string PolicyNumberPrefix { get; set; }
         public Nullable<int> CoolingOffPeriod { get; set; }
         public Nullable<double> CostPerPolicyIssue { get; set; }
@@ -58,10 +76,14 @@ namespace RAPID_Angular.Models
         public Nullable<double> PolicyTaxPercent { get; set; }
         public Nullable<double> ReinsuranceCommissionRate { get; set; }
         public Nullable<double> ReinsurancePercent { get; set; }
+        [StringLength(3000)]
         public string Reinsurer { get; set; }
+        [StringLength(3000)]
         public string CoverStartBasis { get; set; }
+        [StringLength(300)]
         public string OriginalProductCode { get; set; }
         public Nullable<bool> ChildProduct { get; set; }
+        [StringLength(3000)]
         public string CurrencyCode { get; set; }
         public Nullable<bool> Takaful { get; set; }
         public Nullable<int> MaxEntranceAge_Senior { get; set; }
@@ -70,19 +92,24 @@ namespace RAPID_Angular.Models
         public Nullable<bool> SeniorProduct { get; set; }
         public Nullable<bool> NoClaimBonus { get; set; }
         public Nullable<bool> Surrender { get; set; }
+        [StringLength(3000)]
         public string MaturityOn { get; set; }
         public Nullable<int> NewBusinessValidPeriod { get; set; }
         public Nullable<bool> PremiumWaivedTabarruContribution { get; set; }
         public Nullable<decimal> ANPValueOfNewBusiness { get; set; }
+        [StringLength(500)]
         public string AgentCode { get; set; }
+        [StringLength(300)]
         public string MasterPolicyNumber { get; set; }
         public Nullable<bool> ChgPlanBackdateUnpaid { get; set; }
         public Nullable<bool> IndividualPolicyIndicator { get; set; }
         public Nullable<int> MaxNumberOfChild { get; set; }
         public Nullable<int> PremiumRoundRule { get; set; }
+        [StringLength(3000)]
         public string ProductUnderwritingType { get; set; }
         public Nullable<bool> PremiumRateProductIndicator { get; set; }
         public Nullable<int> WaitingPeriod { get; set; }
+        [StringLength(3000)]
         public string ProductTaxCategory { get; set; }
     }
 }

@@ -881,17 +881,16 @@ namespace RAPID_Angular.Helper
             return sv.WS_RemoveWorkInformation(proc_id.ToString());
         }
 
-
+        // 2.2.2.0 (2022-1-24) External Control of File Name or Path (CWE ID 73)
+        // 2.2.2.0 (2022-2-11)
         private void DeleteServerFile(string srvPathArg, string srvFile)
         {
             try {
-                var db = new RL2_Entities();
-                string srvPath = db.Scr_SystemSetting.Where(c => c.Argument == srvPathArg).Select(c => c.ControlValue).FirstOrDefault();
-                if (!srvPath.EndsWith("\\")) {
-                    srvPath = srvPath + "\\";
-                }
-                FileUtilities.Delete(srvPath + srvFile);
-
+#if VRCS
+                FileUtilities.Delete(srvFile);     // 2.2.2.0 (2022-2-11)     
+#else
+                FileUtilities.Delete(srvFile, srvPathArg);     // 2.2.2.0 (2022-2-11)
+#endif
             }
             catch (Exception ex) {
 

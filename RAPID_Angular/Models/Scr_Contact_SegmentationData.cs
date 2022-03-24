@@ -12,25 +12,36 @@ namespace RAPID_Angular.Models
     using System;
     using System.Collections.Generic;
     
+    using System.ComponentModel.DataAnnotations;
     public partial class Scr_Contact_SegmentationData
     {
         public int ContactSegmentationId { get; set; }
         public Nullable<int> ContactId { get; set; }
+        [StringLength(3000)]
         public string AnnualIncome { get; set; }
         public Nullable<bool> SpousePartner { get; set; }
         public Nullable<int> NumberChildren { get; set; }
+        [StringLength(500)]
         public string OtherDependants { get; set; }
+        [StringLength(3000)]
         public string EmploymentStatus { get; set; }
+        [StringLength(3000)]
         public string EducationalLevel { get; set; }
+        [StringLength(3000)]
         public string OccupationalCategory { get; set; }
         public Nullable<int> CustomerValue { get; set; }
         public Nullable<System.DateTime> Created { get; set; }
+        [StringLength(500)]
         public string CreatedBy { get; set; }
         public Nullable<System.DateTime> Updated { get; set; }
+        [StringLength(500)]
         public string UpdatedBy { get; set; }
         public Nullable<System.DateTime> TransEffDate_ { get; set; }
+        [StringLength(3000)]
         public string OccupationClass { get; set; }
+        [StringLength(3000)]
         public string ReligionStatus { get; set; }
+        [StringLength(3000)]
         public string SmokingStatus { get; set; }
         public Nullable<int> Modification_Num { get; set; }
         public Nullable<int> ServiceRequestId_ { get; set; }

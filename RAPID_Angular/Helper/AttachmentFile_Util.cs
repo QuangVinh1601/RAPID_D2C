@@ -1,4 +1,6 @@
 ﻿using RAPID_Angular.Controllers;
+using RAPID_Angular.Models;
+using RAPID_Angular.Resources;
 using SimpleImpersonation;
 using System;
 using System.Collections.Generic;
@@ -8,6 +10,7 @@ using System.Linq;
 using System.Security.Cryptography;
 using System.Text;
 using System.Web;
+
 
 namespace RAPID_Angular.Helper
 {
@@ -77,6 +80,8 @@ namespace RAPID_Angular.Helper
 
 
         #region "EncryptFile"
+        // 2.2.2.0 (2022-1-24)  External Control of File Name or Path (CWE ID 73)
+        // 2.2.2.0 (2022-2-11)
         public string EncryptFile(string InputFile, string OutputFile)
         {
             string ret = null;
@@ -94,39 +99,89 @@ namespace RAPID_Angular.Helper
             return ret;
         }
 
+
+        // 2.2.2.0 (2022-1-24)  External Control of File Name or Path (CWE ID 73)
+        // 2.2.2.0 (2022-2-11)
+        // 2.2.2.0 (2022-2-18)
         private string _encrypt_file(string InputFile, string OutputFile)
         {
             string ret = string.Empty;
 
+#if VRCS
+            const string InputPath = @"C:\inetpub\wwwroot\rapid\bplac\Uploads";
+            const string OutputPath = @"D:\RAPID_Files\BPI-PL\Attachment";
+#else
+            // 2.2.2.0 (2022-2-11)
+            string InputPath = HttpContext.Current.Server.MapPath("~/Uploads");
+
+            var db = new RL2_Entities();
+            string OutputPath = db.Scr_SystemSetting.Where(c => c.Argument == "ServerAttFilePath").Select(c => c.ControlValue).FirstOrDefault();
+#endif
 
             // Loading Salt and Password
             string salt = ConfigurationManager.AppSettings["salt"];
             string password = ConfigurationManager.AppSettings["password"];
             if (string.IsNullOrEmpty(salt) && string.IsNullOrEmpty(password)) {
-                return Resources.Resource.str_ASPEncryptFile + Resources.Resource.str_MissingSalt_And_Password;
+                return Resource.str_ASPEncryptFile + Resource.str_MissingSalt_And_Password;
             }
 
             try {
-                // Start to Encryption
-                var aes = new System.Security.Cryptography.AesManaged();
-                FileStream fsi = new FileStream(InputFile, FileMode.Open, FileAccess.Read);
-                FileStream fso = new FileStream(OutputFile, FileMode.Create, FileAccess.Write);
-                Rfc2898DeriveBytes deriveBytes = new Rfc2898DeriveBytes(password, Encoding.UTF8.GetBytes(salt));
-                aes.Key = deriveBytes.GetBytes(256 / 8);
 
-                fso.Write(BitConverter.GetBytes(aes.IV.Length), 0, intSize);
-                fso.Write(aes.IV, 0, aes.IV.Length);
+                // Validate InputFile and Output File
+                if (string.IsNullOrEmpty(InputPath)) {
+                    return Resource.str_ASPEncryptFile + Resource.msg_msg_InvalidFileName;
+                }
+                if (string.IsNullOrEmpty(InputFile)) {
+                    return Resource.str_ASPEncryptFile + Resource.msg_msg_InvalidFileName;
+                }
+                if (string.IsNullOrEmpty(OutputPath)) {
+                    return Resource.str_ASPEncryptFile + Resource.msg_msg_InvalidFileName;
+                }
+                if (string.IsNullOrEmpty(OutputFile)) {
+                    return Resource.str_ASPEncryptFile + Resource.msg_msg_InvalidFileName;
+                }
 
-                var cs = new CryptoStream(fso, aes.CreateEncryptor(), CryptoStreamMode.Write);
-                int len = (int)fsi.Length;
-                byte[] rawPlaintext = new byte[len + 1];
-                fsi.Read(rawPlaintext, 0, len);
-                cs.Write(rawPlaintext, 0, rawPlaintext.Length);
-                cs.FlushFinalBlock();
+                var regex = new System.Text.RegularExpressions.Regex(@"\.\.|\\|\/");
+                if (!regex.IsMatch(InputFile) && !regex.IsMatch(OutputFile)) {
+                   
 
-                cs.Close();
-                fso.Close();
-                fsi.Close();
+                    string InputFileFull = Path.Combine(InputPath, InputFile);
+                    string OutputFileFull = Path.Combine(OutputPath, OutputFile);
+
+                    if (InputFileFull.StartsWith(InputPath) &&
+                       OutputFileFull.StartsWith(OutputPath) &&
+                       File.Exists(InputFileFull)) {
+
+                        // 2.2.2.0 (2022-2-18) 
+                        // Start to Encryption
+#if !VRCS
+                        var aes = new AesManaged();
+                        FileStream fsi = new FileStream(InputFileFull, FileMode.Open, FileAccess.Read);
+                        FileStream fso = new FileStream(OutputFileFull, FileMode.Create, FileAccess.Write);
+                        Rfc2898DeriveBytes deriveBytes = new Rfc2898DeriveBytes(password, Encoding.UTF8.GetBytes(salt));
+                        aes.Key = deriveBytes.GetBytes(256 / 8);
+
+                        fso.Write(BitConverter.GetBytes(aes.IV.Length), 0, intSize);
+                        fso.Write(aes.IV, 0, aes.IV.Length);
+
+                        var cs = new CryptoStream(fso, aes.CreateEncryptor(), CryptoStreamMode.Write);
+                        int len = (int)fsi.Length;
+                        byte[] rawPlaintext = new byte[len + 1];
+                        fsi.Read(rawPlaintext, 0, len);
+                        cs.Write(rawPlaintext, 0, rawPlaintext.Length);
+                        cs.FlushFinalBlock();
+
+                        cs.Close();
+                        fso.Close();
+                        fsi.Close();
+#endif
+
+                    }
+                    else {
+                        return Resource.str_ASPEncryptFile + Resource.msg_msg_InvalidFileName;
+                    }
+                } 
+               
             }
             catch (Exception ex) {
                 return RapidBaseController.ParseException(ex, RapidBaseController.GetMethodName());          // 2.1.4.0 (2021-8-4)

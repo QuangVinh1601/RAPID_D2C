@@ -12,23 +12,34 @@ namespace RAPID_Angular.Models
     using System;
     using System.Collections.Generic;
     
+    using System.ComponentModel.DataAnnotations;
     public partial class Scr_Product_PaymentMethod
     {
         public int PaymentMethodId { get; set; }
         public Nullable<int> ProductId { get; set; }
+        [StringLength(3000)]
         public string AccountType { get; set; }
+        [StringLength(3000)]
         public string ProcessMethod { get; set; }
         public Nullable<bool> AllowMultiBill { get; set; }
+        [StringLength(3000)]
         public string CardType { get; set; }
         public Nullable<System.DateTime> Created { get; set; }
+        [StringLength(500)]
         public string CreatedBy { get; set; }
         public Nullable<System.DateTime> Updated { get; set; }
+        [StringLength(500)]
         public string UpdatedBy { get; set; }
+        [StringLength(2500)]
         public string AccountDescription { get; set; }
+        [StringLength(2550)]
         public string CardType_Key { get; set; }
+        [StringLength(700)]
         public string RegistrationCode { get; set; }
+        [StringLength(3000)]
         public string DDSetupMethod { get; set; }
         public Nullable<bool> DefaultPaymentType { get; set; }
+        [StringLength(2550)]
         public string ProcessMethod_Key { get; set; }
     }
 }

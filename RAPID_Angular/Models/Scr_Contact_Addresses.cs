@@ -12,27 +12,40 @@ namespace RAPID_Angular.Models
     using System;
     using System.Collections.Generic;
     
+    using System.ComponentModel.DataAnnotations;
     public partial class Scr_Contact_Addresses
     {
         public int ContactAddressId { get; set; }
         public Nullable<int> ContactId { get; set; }
+        [StringLength(3000)]
         public string AddressType { get; set; }
         public Nullable<bool> PrimaryAddress { get; set; }
+        [StringLength(2000)]
         public string Address1 { get; set; }
+        [StringLength(500)]
         public string Address2 { get; set; }
+        [StringLength(500)]
         public string Address3 { get; set; }
+        [StringLength(500)]
         public string Address4 { get; set; }
+        [StringLength(200)]
         public string PostCode { get; set; }
+        [StringLength(3000)]
         public string Country { get; set; }
         public Nullable<System.DateTime> StartDate { get; set; }
         public Nullable<System.DateTime> EndDate { get; set; }
         public Nullable<System.DateTime> Created { get; set; }
+        [StringLength(500)]
         public string CreatedBy { get; set; }
         public Nullable<System.DateTime> Updated { get; set; }
+        [StringLength(500)]
         public string UpdatedBy { get; set; }
+        [StringLength(2550)]
         public string AddressDescription { get; set; }
         public Nullable<System.DateTime> TransEffDate_ { get; set; }
+        [StringLength(3000)]
         public string State { get; set; }
+        [StringLength(500)]
         public string County { get; set; }
         public Nullable<int> Modification_Num { get; set; }
         public Nullable<int> ServiceRequestId_ { get; set; }

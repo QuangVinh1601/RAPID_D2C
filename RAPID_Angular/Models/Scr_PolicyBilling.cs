@@ -12,30 +12,44 @@ namespace RAPID_Angular.Models
     using System;
     using System.Collections.Generic;
     
+    using System.ComponentModel.DataAnnotations;
     public partial class Scr_PolicyBilling
     {
         public int BillingId { get; set; }
         public Nullable<System.DateTime> PremiumDateFrom { get; set; }
         public Nullable<System.DateTime> PremiumDateTo { get; set; }
         public Nullable<bool> RebillFlag { get; set; }
+        [StringLength(2500)]
         public string Notes { get; set; }
+        [StringLength(3000)]
         public string PaymentFrequency { get; set; }
         public Nullable<double> Amount { get; set; }
+        [StringLength(3000)]
         public string BillMethod { get; set; }
+        [StringLength(3000)]
         public string AdjustmentReason { get; set; }
         public Nullable<System.DateTime> Created { get; set; }
+        [StringLength(500)]
         public string CreatedBy { get; set; }
         public Nullable<System.DateTime> Updated { get; set; }
+        [StringLength(500)]
         public string UpdatedBy { get; set; }
+        [StringLength(3000)]
         public string BillingType { get; set; }
         public Nullable<int> PolicyId { get; set; }
         public int C_AddLog { get; set; }
         public Nullable<double> TaxAmount { get; set; }
+        [StringLength(300)]
         public string AccountNumber { get; set; }
+        [StringLength(500)]
         public string BankCode { get; set; }
+        [StringLength(500)]
         public string BranchCode { get; set; }
+        [StringLength(2550)]
         public string AccountHolder { get; set; }
+        [StringLength(5000)]
         public string BankAddress { get; set; }
+        [StringLength(3000)]
         public string PaymentMedia { get; set; }
         public Nullable<double> TaxablePremiumAmount { get; set; }
         public Nullable<bool> PartialPremium { get; set; }

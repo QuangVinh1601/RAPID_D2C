@@ -170,16 +170,18 @@ app.controller('appCtrlReport', ['Upload', '$timeout', '$filter', '$controller',
             $scope.event.fileName = null;
             $scope.resultFile = null;
 
+            var data = {
+                file_name: $scope.event.report.file_name_full,
+                file_ext: $scope.event.outputFormat.file_ext
+            };
+
             // 2.0.5.0 (2019-3-6)
             if ($scope.event.outputFormat && $scope.event.report) {
                 $http({
                     method: 'POST',
                     url: "Report/GetOutputFileName",
                     headers: $scope.tokenHeader,
-                    data: {
-                        file_name: $scope.event.report.file_name_full,              
-                        file_ext: $scope.event.outputFormat.file_ext
-                    }
+                    data: data
                 }).then(function (response) {
 
                     $('html, body').css("cursor", "auto");  // 1.9.7.0 (2018-7-27)

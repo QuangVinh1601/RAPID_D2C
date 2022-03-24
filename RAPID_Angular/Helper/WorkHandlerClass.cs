@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
 using System.Data;
 using System.Data.SqlClient;
 using System.Diagnostics;
@@ -94,6 +95,7 @@ namespace RAPID_Angular.Helper
 
     #endregion
 
+    // 2.2.2.0 (2022-2-22)  Vercode Fix: ASP.NET Misconfiguration: Improper Model Validation(CWE ID 1174)
     // Data Serialization Class which is for WCF Service Implementation
     // RaPID ProcessLog Table 
     #region "Process Log Class"
@@ -106,8 +108,11 @@ namespace RAPID_Angular.Helper
         public DateTime? ProcessEnd { get; set; }
         public DateTime? BillPeriod { get; set; }
         public DateTime? PostDate { get; set; }
+        [StringLength(2500)]                                   
         public string Parameters { get; set; }
+        [StringLength(2500)]                                   
         public string ProcessPath { get; set; }
+        [StringLength(100000)]
         public string ProcessDescription { get; set; }
         public int? ProcessingMethod { get; set; }
         public int? CurrentRecords { get; set; }
@@ -132,6 +137,7 @@ namespace RAPID_Angular.Helper
 
 
         // 1.4.0.302 (2016-5-20)    Move here
+        // 2.2.1.0   (2021-10-13)   VeraCode:  SQL Injection
         #region "Get ProcessLog"
         public void GetProcessLog(int ProcessLogId, string sql_connection_string)
         {
@@ -140,7 +146,8 @@ namespace RAPID_Angular.Helper
                 conn.Open();
                 SqlCommand cmd = new SqlCommand();
                 cmd.CommandType = CommandType.Text;
-                cmd.CommandText = "select * from ProcessLog where ProcessLogId = " + ProcessLogId.ToString();
+                cmd.CommandText = "select * from ProcessLog where ProcessLogId = @ProcessLogId";        // 2.2.1.0 (2021-10-13)
+                cmd.Parameters.Add("@ProcessLogId", SqlDbType.Int).Value = ProcessLogId;                // 2.2.1.0 (2021-10-13)
                 cmd.Connection = conn;
                 SqlDataReader rdr = cmd.ExecuteReader(CommandBehavior.CloseConnection);
                 if (rdr.Read()) {

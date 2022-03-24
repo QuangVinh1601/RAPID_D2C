@@ -72,7 +72,6 @@
                 // Data
                 var data = (!$scope.event.showAllTypes) ? { corr_type: $scope.event.correspondenceType } : null;
 
-
                 $http({
                     method: 'POST',
                     url: url,

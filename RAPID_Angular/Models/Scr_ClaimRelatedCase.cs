@@ -12,16 +12,21 @@ namespace RAPID_Angular.Models
     using System;
     using System.Collections.Generic;
     
+    using System.ComponentModel.DataAnnotations;
     public partial class Scr_ClaimRelatedCase
     {
         public Nullable<double> AmountPayable { get; set; }
+        [StringLength(3000)]
         public string AssessmentStatus { get; set; }
+        [StringLength(300)]
         public string ClaimCode { get; set; }
         public int ClaimId { get; set; }
+        [StringLength(1000)]
         public string ClaimNumber { get; set; }
         public Nullable<System.DateTime> ClaimReceiveDate { get; set; }
         public Nullable<int> ClaimSeqNo { get; set; }
         public Nullable<int> ClaimSerialNo { get; set; }
+        [StringLength(3000)]
         public string DeclineReason { get; set; }
         public Nullable<double> FinalAmountPayable { get; set; }
         public Nullable<System.DateTime> PaymentDate { get; set; }
@@ -29,7 +34,9 @@ namespace RAPID_Angular.Models
         public Nullable<int> PolicyId { get; set; }
         public Nullable<int> ClaimBenefit { get; set; }
         public Nullable<int> ClaimNature { get; set; }
+        [StringLength(1000)]
         public string ClaimGroupNumber { get; set; }
+        [StringLength(3080)]
         public string ClaimReason { get; set; }
         public string Description { get; set; }
         public Nullable<System.DateTime> IncidentDate { get; set; }

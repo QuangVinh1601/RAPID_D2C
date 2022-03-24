@@ -150,10 +150,16 @@ namespace RAPID_Angular.Controllers
 
         #region "AddNew"
 
+        // 2.2.2.0 (2022-2-22)  Vercode Fix: ASP.NET Misconfiguration: Improper Model Validation (CWE ID 1174)
         [ValidateFormToken]
         [SchudulerJobRunning]
         public ActionResult AddNew(ValidateModel<Scr_Product_NCBSchedule, IEnumerable<Options>> data)
         {
+            // 2.2.2.0 (2022-2-22)
+            if (!ModelState.IsValid) {
+                return new HttpStatusCodeResult(HttpStatusCode.BadRequest);
+            }
+
             DoDecryptTextField(data.rec1);   // 2.1.5.0 (2021-9-8)    AppScan Fix: Unencrypted Connection
 
             var strErr = new StringBuilder();
@@ -203,11 +209,16 @@ namespace RAPID_Angular.Controllers
         }
 
 
-
+        // 2.2.2.0 (2022-2-22)  Vercode Fix: ASP.NET Misconfiguration: Improper Model Validation (CWE ID 1174)
         [ValidateFormToken]
         [SchudulerJobRunning]
         public ActionResult ValidateAddNew(ValidateModel<Scr_Product_NCBSchedule, IEnumerable<Options>> data)
         {
+            // 2.2.2.0 (2022-2-22)
+            if (!ModelState.IsValid) {
+                return new HttpStatusCodeResult(HttpStatusCode.BadRequest);
+            }
+
             DoDecryptTextField(data.rec1);   // 2.1.5.0 (2021-9-8)    AppScan Fix: Unencrypted Connection
 
             var strErr = new StringBuilder();
@@ -239,10 +250,16 @@ namespace RAPID_Angular.Controllers
 
         #region "Update"
 
+        // 2.2.2.0 (2022-2-22)  Vercode Fix: ASP.NET Misconfiguration: Improper Model Validation (CWE ID 1174)
         [ValidateFormToken]
         [SchudulerJobRunning]
         public ActionResult Update(ValidateModel<Scr_Product_NCBSchedule, IEnumerable<Options>> data)
         {
+            // 2.2.2.0 (2022-2-22)
+            if (!ModelState.IsValid) {
+                return new HttpStatusCodeResult(HttpStatusCode.BadRequest);
+            }
+
             DoDecryptTextField(data.rec1);   // 2.1.5.0 (2021-9-8)    AppScan Fix: Unencrypted Connection
 
             var strErr = new StringBuilder();
@@ -296,12 +313,16 @@ namespace RAPID_Angular.Controllers
             return new ContentResult { Content = JsonSerialization(result), ContentType = "application/json" };
         }
 
-
-
+        // 2.2.2.0 (2022-2-22)  Vercode Fix: ASP.NET Misconfiguration: Improper Model Validation (CWE ID 1174)
         [ValidateFormToken]
         [SchudulerJobRunning]
         public ActionResult ValidateUpdate(ValidateModel<Scr_Product_NCBSchedule, IEnumerable<Options>> data)
         {
+            // 2.2.2.0 (2022-2-22)
+            if (!ModelState.IsValid) {
+                return new HttpStatusCodeResult(HttpStatusCode.BadRequest);
+            }
+
             DoDecryptTextField(data.rec1);   // 2.1.5.0 (2021-9-8)    AppScan Fix: Unencrypted Connection
 
             var strErr = new StringBuilder();
@@ -331,11 +352,17 @@ namespace RAPID_Angular.Controllers
         }
         #endregion
 
+        // 2.2.2.0 (2022-2-22)  Vercode Fix: ASP.NET Misconfiguration: Improper Model Validation (CWE ID 1174)
         #region "Delete"
         [ValidateFormToken]
         [SchudulerJobRunning]
         public ActionResult Delete(ValidateModel<Scr_Product_NCBSchedule, IEnumerable<Options>> data)
         {
+            // 2.2.2.0 (2022-2-22)
+            if (!ModelState.IsValid) {
+                return new HttpStatusCodeResult(HttpStatusCode.BadRequest);
+            }
+
             DoDecryptTextField(data.rec1);   // 2.1.5.0 (2021-9-8)    AppScan Fix: Unencrypted Connection
 
             var strErr = new StringBuilder();

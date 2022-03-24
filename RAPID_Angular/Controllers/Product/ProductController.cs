@@ -28,9 +28,15 @@ namespace RAPID_Angular.Controllers
 
 
         // 1.9.5.0 (2018-6-12)  Use PolicyModel as input parameter
+        // 2.2.2.0 (2022-2-22)  Vercode Fix: ASP.NET Misconfiguration: Improper Model Validation (CWE ID 1174)
         [IndexView]
         public ActionResult Index(ProductModel model)
         {
+            // 2.2.2.0 (2022-2-22)
+            if (!ModelState.IsValid) {
+                return new HttpStatusCodeResult(HttpStatusCode.BadRequest);
+            }
+
             // These 4 ViewBag Variables must be included.
             ViewBag.ControllerName = "product";
             ViewBag.WidgetConfig = LoadConfig();
@@ -481,13 +487,18 @@ namespace RAPID_Angular.Controllers
         }
         #endregion
 
+        // 2.2.2.0 (2022-2-22)  Vercode Fix: ASP.NET Misconfiguration: Improper Model Validation (CWE ID 1174)
         #region "SimpleSearch_Mode"
         [ValidateFormToken]
         public ActionResult SimpleSearch_Data(SimpleSearchModel par, bool bSaveRequest = true)
         {
+            // 2.2.2.0 (2022-2-22)
+            if (!ModelState.IsValid) {
+                return new HttpStatusCodeResult(HttpStatusCode.BadRequest);
+            }
+
             try
             {
-
                 // Convert DateTime
                 if (par.type == "DateTime")
                 {
@@ -511,8 +522,6 @@ namespace RAPID_Angular.Controllers
                 }
                 int page_num = (par.page_num.HasValue) ? par.page_num.Value : 1;
 
-                
-
                 // Screen Data
                 var db = new RL2_Entities();
 
@@ -527,7 +536,6 @@ namespace RAPID_Angular.Controllers
                 var data = GetQueryData(ioq, page_num, SetDefaultValues());
                 var count = GetQueryCount(ioq);
 
-
                 var scr = new
                 {
                     paging = Paging.Calc(page_num, count),
@@ -536,7 +544,6 @@ namespace RAPID_Angular.Controllers
                 };
                 dynamic lov = Load_LOV(data);
                 dynamic result = TypeMerger.Merger.Merge(scr, lov);
-
 
                 return new ContentResult { Content = JsonSerialization(result), ContentType = "application/json" };
 
@@ -552,15 +559,26 @@ namespace RAPID_Angular.Controllers
         #endregion
 
         #region "AdvancedSearch_Mode"
+        
+        // 2.2.2.0 (2022-2-22)  Vercode Fix: ASP.NET Misconfiguration: Improper Model Validation (CWE ID 1174)
         [ValidateFormToken]
         public ActionResult AdvancedSearch_Count(AdvancedSearchModel model)
         {
+            // 2.2.2.0 (2022-2-22)
+            if (!ModelState.IsValid) {
+                return new HttpStatusCodeResult(HttpStatusCode.BadRequest);
+            }
             return _AdvancedSearch_Count(model);
         }
 
+        // 2.2.2.0 (2022-2-22)  Vercode Fix: ASP.NET Misconfiguration: Improper Model Validation (CWE ID 1174)
         [ValidateFormToken]
         public ActionResult AdvancedSearch_Data(AdvancedSearchModel model)
         {
+            // 2.2.2.0 (2022-2-22)
+            if (!ModelState.IsValid) {
+                return new HttpStatusCodeResult(HttpStatusCode.BadRequest);
+            }
             return _AdvancedSearch_Data(model);
         }
 
@@ -767,10 +785,16 @@ namespace RAPID_Angular.Controllers
 
         #region "Copy"
 
+        // 2.2.2.0 (2022-2-22)  Vercode Fix: ASP.NET Misconfiguration: Improper Model Validation (CWE ID 1174)
         [ValidateFormToken]
         [SchudulerJobRunning]
         public ActionResult ValidateCopy(ValidateModel<CopyProductModel, IEnumerable<Options>> data)
         {
+            // 2.2.2.0 (2022-2-22)
+            if (!ModelState.IsValid) {
+                return new HttpStatusCodeResult(HttpStatusCode.BadRequest);
+            }
+
             DoDecryptTextField(data.rec1);   // 2.1.5.0 (2021-9-8)    AppScan Fix: Unencrypted Connection
 
             bool isOK = true;
@@ -790,7 +814,6 @@ namespace RAPID_Angular.Controllers
                     }
                 }
             }
-
 
             // Output Result 
             dynamic result = new
@@ -814,10 +837,16 @@ namespace RAPID_Angular.Controllers
             return new ContentResult { Content = JsonSerialization(result), ContentType = "application/json" };
         }
 
+        // 2.2.2.0 (2022-2-22)  Vercode Fix: ASP.NET Misconfiguration: Improper Model Validation (CWE ID 1174)
         [ValidateFormToken]
         [SchudulerJobRunning]
         public ActionResult Copy(SaveModel<CopyProductModel, IEnumerable<Options>> data)
         {
+            // 2.2.2.0 (2022-2-22)
+            if (!ModelState.IsValid) {
+                return new HttpStatusCodeResult(HttpStatusCode.BadRequest);
+            }
+
             DoDecryptTextField(data.rec1);   // 2.1.5.0 (2021-9-8)    AppScan Fix: Unencrypted Connection
 
             bool isOK = true;
@@ -867,10 +896,16 @@ namespace RAPID_Angular.Controllers
 
         #region "AddNew"
 
+        // 2.2.2.0 (2022-2-22)  Vercode Fix: ASP.NET Misconfiguration: Improper Model Validation (CWE ID 1174)
         [ValidateFormToken]
         [SchudulerJobRunning]
         public ActionResult ValidateAddNew(ValidateModel<Scr_Product, IEnumerable<Options>> data)
         {
+            // 2.2.2.0 (2022-2-22)
+            if (!ModelState.IsValid) {
+                return new HttpStatusCodeResult(HttpStatusCode.BadRequest);
+            }
+
             DoDecryptTextField(data.rec1);   // 2.1.5.0 (2021-9-8)    AppScan Fix: Unencrypted Connection
 
             bool isOK = true;
@@ -906,10 +941,16 @@ namespace RAPID_Angular.Controllers
             return new ContentResult { Content = JsonSerialization(result), ContentType = "application/json" };
         }
 
+        // 2.2.2.0 (2022-2-22)  Vercode Fix: ASP.NET Misconfiguration: Improper Model Validation (CWE ID 1174)
         [ValidateFormToken]
         [SchudulerJobRunning]
         public ActionResult AddNew(SaveModel<Scr_Product, IEnumerable<Options>> data)
         {
+            // 2.2.2.0 (2022-2-22)
+            if (!ModelState.IsValid) {
+                return new HttpStatusCodeResult(HttpStatusCode.BadRequest);
+            }
+
             DoDecryptTextField(data.rec1);   // 2.1.5.0 (2021-9-8)    AppScan Fix: Unencrypted Connection
 
             bool isOK = true;
@@ -960,10 +1001,15 @@ namespace RAPID_Angular.Controllers
 
         #region "Update"
 
+        // 2.2.2.0 (2022-2-22)  Vercode Fix: ASP.NET Misconfiguration: Improper Model Validation (CWE ID 1174)
         [ValidateFormToken]
         [SchudulerJobRunning]
         public ActionResult ValidateUpdate(ValidateModel<Scr_Product, IEnumerable<Options>> data)
         {
+            // 2.2.2.0 (2022-2-22)
+            if (!ModelState.IsValid) {
+                return new HttpStatusCodeResult(HttpStatusCode.BadRequest);
+            }
 
             DoDecryptTextField(data.rec1);   // 2.1.5.0 (2021-9-8)    AppScan Fix: Unencrypted Connection
 
@@ -1000,10 +1046,16 @@ namespace RAPID_Angular.Controllers
             return new ContentResult { Content = JsonSerialization(result), ContentType = "application/json" };
         }
 
+        // 2.2.2.0 (2022-2-22)  Vercode Fix: ASP.NET Misconfiguration: Improper Model Validation (CWE ID 1174)
         [ValidateFormToken]
         [SchudulerJobRunning]
         public ActionResult Update(SaveModel<Scr_Product, IEnumerable<Options>> data)
         {
+            // 2.2.2.0 (2022-2-22)
+            if (!ModelState.IsValid) {
+                return new HttpStatusCodeResult(HttpStatusCode.BadRequest);
+            }
+
             DoDecryptTextField(data.rec1);   // 2.1.5.0 (2021-9-8)    AppScan Fix: Unencrypted Connection
 
             bool isOK = true;
@@ -1072,11 +1124,17 @@ namespace RAPID_Angular.Controllers
         }
         #endregion
 
+        // 2.2.2.0 (2022-2-22)  Vercode Fix: ASP.NET Misconfiguration: Improper Model Validation (CWE ID 1174)
         #region "Delete"
         [ValidateFormToken]
         [SchudulerJobRunning]
         public ActionResult Delete(SaveModel<Scr_Product, IEnumerable<Options>> data)
         {
+            // 2.2.2.0 (2022-2-22)
+            if (!ModelState.IsValid) {
+                return new HttpStatusCodeResult(HttpStatusCode.BadRequest);
+            }
+
             DoDecryptTextField(data.rec1);   // 2.1.5.0 (2021-9-8)    AppScan Fix: Unencrypted Connection
 
             bool isOK = true;

@@ -3,7 +3,9 @@ using RAPID_Angular.Models;
 using RAPID_Angular.Resources;
 using System;
 using System.Collections.Generic;
+using System.Configuration;
 using System.Linq;
+using System.Net;
 using System.Web;
 using System.Web.Mvc;
 
@@ -12,9 +14,16 @@ namespace RAPID_Angular.Controllers
     public class InternalAccessController : RapidBaseController
     {
         // 2.1.5.0 (2021-8-19)  StringQuery Changed
+        // 2.2.2.0 (2022-1-21)  Use of Hard-coded Password (CWE ID 259)
+        // 2.2.2.0 (2022-2-22)  Vercode Fix: ASP.NET Misconfiguration: Improper Model Validation (CWE ID 1174)
         [Authorize]
         public ActionResult Index(ParamModel model)
         {
+            // 2.2.2.0 (2022-2-22)
+            if (!ModelState.IsValid) {
+                return new HttpStatusCodeResult(HttpStatusCode.BadRequest);
+            }
+
             // These 3 ViewBag Variables must be included.
             ViewBag.ControllerName = "InternalAccess";
             ViewBag.WidgetConfig = LoadConfig();
@@ -24,7 +33,7 @@ namespace RAPID_Angular.Controllers
             string module = "";
             try {
                 var cjs = new CryptoJS();
-                string data = cjs.OpenSSLDecrypt(model.param, Helper.CJS.pass_code);
+                string data = cjs.OpenSSLDecrypt(model.param, ConfigurationManager.AppSettings["cjs_pass_code"]);
                 if (!string.IsNullOrEmpty(data)) {
                     string[] tmp = data.Split(',');
                     if (tmp.Count() >= 1) {

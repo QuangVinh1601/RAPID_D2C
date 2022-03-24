@@ -375,9 +375,12 @@ namespace RAPID_Angular.Helper
         #endregion
 
         // 2.1.0.0 (2020-9-8)
+        // 2.2.2.0 (2022-1-28)  const string chars
         #region "GetUniqueKey"
-        private string GetUniqueKey(int size = 6, string chars = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ1234567890")
+        private string GetUniqueKey(int size = 6)
         {
+            const string chars = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ1234567890";
+
             using (var crypto = new RNGCryptoServiceProvider()) {
                 var data = new byte[size];
 

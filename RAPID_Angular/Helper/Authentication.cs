@@ -282,71 +282,75 @@ namespace RAPID_Angular.Helper
         }
         #endregion
 
+
+        // -----------------------------------------------------------------------------------------------------
+        // REMOVE THIS CODE (AVOID FROM VERACODE SCAN)
         // 1.2.4.132 (2013-2-26)
         // 1.3.3.247 (2016-3-3)    CmdShellProxyAccount_Name and CmdShellProxyAccount_Pwd  by GetRaPIDCredential
         // 1.9.6.0   (2018-7-10)   Static function 
         // 2.1.3.0   (2021-3-30)   Add Email Address
         // 2.1.4.0   (2021-7-27)   Change to use  PrincipalContext
+        // 2.2.2.0   (2022-1-21)   FIX: Improper Neutralization of Special Elements used in an LDAP Query ('LDAP Injection') (CWE ID 90)
         #region "QueryActiveDirectory"
-        public static IEnumerable<ADUserInfo> QueryActiveDirectory()
-        {
+        //public static IEnumerable<ADUserInfo> QueryActiveDirectory()
+        //{
 
-            var ret = new List<ADUserInfo>();
-            Stopwatch timer = Stopwatch.StartNew();
-            int count = 0;
-            try {
-                // LDAP://corp.remarkgroup.local/DC=corp,DC=remarkgroup,DC=local
-                var db = new StoredProdDataContext();
-                string username = db.r2_SystemConfiguration_Query("CmdShellProxyAccount_Name");
-                string password = db.r2_SystemConfiguration_Query("CmdShellProxyAccount_Pwd");
-                if (string.IsNullOrEmpty(username) && string.IsNullOrEmpty(password)) {
-                    db.r2_GetRaPIDCredential("Windows", ref username, ref password);
-                }
-                string path = System.Configuration.ConfigurationManager.ConnectionStrings["ADConnectionString"].ConnectionString;
-                string name = "";
-                string container = "";
-                string[] str = path.Split('/');
-                if (str.Length >= 4) {
-                    name = str[2];
-                    container = str[3];
-                }
+        //    var ret = new List<ADUserInfo>();
+        //    Stopwatch timer = Stopwatch.StartNew();
+        //    int count = 0;
+        //    try {
+        //        // LDAP://corp.remarkgroup.local/DC=corp,DC=remarkgroup,DC=local
+        //        var db = new StoredProdDataContext();
+        //        string username = db.r2_SystemConfiguration_Query("CmdShellProxyAccount_Name");
+        //        string password = db.r2_SystemConfiguration_Query("CmdShellProxyAccount_Pwd");
+        //        if (string.IsNullOrEmpty(username) && string.IsNullOrEmpty(password)) {
+        //            db.r2_GetRaPIDCredential("Windows", ref username, ref password);
+        //        }
+        //        string path = System.Configuration.ConfigurationManager.ConnectionStrings["ADConnectionString"].ConnectionString;
+        //        string name = "";
+        //        string container = "";
+        //        string[] str = path.Split('/');
+        //        if (str.Length >= 4) {
+        //            name = str[2];
+        //            container = str[3];
+        //        }
 
-                using (PrincipalContext context = new PrincipalContext(ContextType.Domain, name, container, username, password)) {
-                    UserPrincipal userPrincipal = new UserPrincipal(context);
-                    userPrincipal.Enabled = true;
-                   // userPrincipal.SamAccountName = "a*";
-                    PrincipalSearcher principalSearch = new PrincipalSearcher(userPrincipal);
-                   // ((DirectorySearcher)principalSearch.GetUnderlyingSearcher()).SizeLimit = 25;
+        //        using (PrincipalContext context = new PrincipalContext(ContextType.Domain, name, container, username, password)) {
+        //            UserPrincipal userPrincipal = new UserPrincipal(context);
+        //            userPrincipal.Enabled = true;
+        //           // userPrincipal.SamAccountName = "a*";
+        //            PrincipalSearcher principalSearch = new PrincipalSearcher(userPrincipal);
+        //           // ((DirectorySearcher)principalSearch.GetUnderlyingSearcher()).SizeLimit = 25;
 
-                    //  principalSearch.QueryFilter = "(&(objectCategory = person)(!userAccountControl:1.2.840.113556.1.4.803:= 2))"; 
-                    foreach (UserPrincipal result in principalSearch.FindAll()) {
+        //            //  principalSearch.QueryFilter = "(&(objectCategory = person)(!userAccountControl:1.2.840.113556.1.4.803:= 2))"; 
+        //            foreach (UserPrincipal result in principalSearch.FindAll()) {
 
-                        var ad = new ADUserInfo {
-                            user_name = result.SamAccountName,
-                            email_address = result.EmailAddress,
-                            full_name = result.Name
-                        };
+        //                var ad = new ADUserInfo {
+        //                    user_name = result.SamAccountName,
+        //                    email_address = result.EmailAddress,
+        //                    full_name = result.Name
+        //                };
 
-                        ret.Add(ad);
-                        //if (result != null && result.EmailAddress != null && result.EmailAddress.Equals(user.Email, StringComparison.OrdinalIgnoreCase)) {
-                        //    user.FirstName = result.GivenName;
-                        //    user.LastName = result.Surname;
-                        //}
+        //                ret.Add(ad);
+        //                //if (result != null && result.EmailAddress != null && result.EmailAddress.Equals(user.Email, StringComparison.OrdinalIgnoreCase)) {
+        //                //    user.FirstName = result.GivenName;
+        //                //    user.LastName = result.Surname;
+        //                //}
 
-                        count++;
-                    }
-                }
+        //                count++;
+        //            }
+        //        }
 
-            }
-            catch (Exception ex) {
-                Debug.WriteLine(ex.Message);
-            }
+        //    }
+        //    catch (Exception ex) {
+        //        Debug.WriteLine(ex.Message);
+        //    }
 
-            timer.Stop();
-            Debug.WriteLine("***QueryActiveDirectory(): {0} count, {1} ms at {2}", count, timer.ElapsedMilliseconds, DateTime.Now.ToString());
-            return ret;
+        //    timer.Stop();
+        //    Debug.WriteLine("***QueryActiveDirectory(): {0} count, {1} ms at {2}", count, timer.ElapsedMilliseconds, DateTime.Now.ToString());
+        //    return ret;
 
-        }
+        //}
 
 
         //public static IEnumerable<ADUserInfo> QueryActiveDirectory()
@@ -418,28 +422,29 @@ namespace RAPID_Angular.Helper
         //}
 
         // 2.1.3.0 (2021-3-30)
-        public static string SearchEmailAddress(DirectoryEntry de, string name)
-        {
-            string email_address = null;
-            try {
-                if (de != null) {
-                    var ds = new DirectorySearcher(de);
-                    ds.Filter = "(cn=" + name + ")";
-                    SearchResult result = ds.FindOne();
-                    if (result != null) {
-                        if (result.Properties["mail"] != null) {
-                            email_address = result.Properties["mail"][0].ToString();
-                        }
-                    }
-                }
-            }
-            catch (Exception ex) {
+        // 2.2.2.0 (2022-1-21)  FIX: Improper Neutralization of Special Elements used in an LDAP Query ('LDAP Injection') (CWE ID 90) 
+        //public static string SearchEmailAddress(DirectoryEntry de, string name)
+        //{
+        //    string email_address = null;
+        //    try {
+        //        if (de != null) {
+        //            var ds = new DirectorySearcher(de);
+        //            ds.Filter = "(cn=" + name + ")";
+        //            SearchResult result = ds.FindOne();
+        //            if (result != null) {
+        //                if (result.Properties["mail"] != null) {
+        //                    email_address = result.Properties["mail"][0].ToString();
+        //                }
+        //            }
+        //        }
+        //    }
+        //    catch (Exception ex) {
 
 
-            }
+        //    }
 
-            return email_address;
-        }
+        //    return email_address;
+        //}
 
         #endregion
 
@@ -549,8 +554,9 @@ namespace RAPID_Angular.Helper
         }
         #endregion
 
-        // 1.3.3.247 (2015-11-26) If reset as Default Password len_password = 0, len_password_old = 0
-        // 1.9.6.0    (2018-7-11)   Add  AltProvider
+        // 1.3.3.247    (2015-11-26)    If reset as Default Password len_password = 0, len_password_old = 0
+        // 1.9.6.0      (2018-7-11)     Add  AltProvider
+        // 2.2.2.0      (2022-1-21)     Use of Hard-coded Password (CWE ID 259)
         #region "ResetPassword"
         static public string ResetPassword(string username, string password, string password_old, int len_password, int len_password_old, int UpdatedById, bool alt_provider = false)
         {
@@ -577,7 +583,7 @@ namespace RAPID_Angular.Helper
                     Debug.Write("ResetPassword : " + ex.Message);
                 }
                 if (string.IsNullOrEmpty(sa_pwd)) {
-                    sa_pwd = "p@ssword";
+                    sa_pwd = ConfigurationManager.AppSettings["sa_pwd"];        // 2.2.2.0 (2022-1-21) Use of Hard-coded Password (CWE ID 259)
                 }
 
                 password = sa_pwd;          // Default RaPID password
@@ -1066,6 +1072,7 @@ namespace RAPID_Angular.Helper
         // 1.3.3.247  (2015-11-26)  Remove password input password parameter
         // 1.5.0.0    (2018-3-27)   Move to Authentication Class
         // 1.9.6.0    (2018-7-11)   Add  AltProvider
+        // 2.2.2.0    (2022-1-21)   Use of Hard-coded Password (CWE ID 259)
         // Login Account Create/Remove
         #region "Create Login Account"
         static public string CreateAccount(string user_name, int updated_id, bool alt_provider = false)
@@ -1086,7 +1093,7 @@ namespace RAPID_Angular.Helper
                 Debug.Write("ResetPassword : " + ex.Message);
             }
             if (string.IsNullOrEmpty(sa_pwd)) {
-                sa_pwd = "p@ssword";
+                sa_pwd = ConfigurationManager.AppSettings["sa_pwd"];        // 2.2.2.0 (2022-1-21) Use of Hard-coded Password (CWE ID 259)
             }
             password = sa_pwd;          // Default RaPID password
 

@@ -21,6 +21,7 @@ using WFC_wcf_ClientLib;
 using System.Threading;
 using System.IO;
 using System.Net;
+using System.Data.SqlClient;
 
 namespace RAPID_Angular.Controllers
 {
@@ -40,6 +41,8 @@ namespace RAPID_Angular.Controllers
                 ObjectContext objContext = ((IObjectContextAdapter)db).ObjectContext;
                 ObjectQuery<Scr_PolicyAttachment> query = new ObjectQuery<Scr_PolicyAttachment>("RL2_Entities.Scr_PolicyAttachment", objContext);
                 IOrderedQueryable<Scr_PolicyAttachment> ioq = query.Where(c => c.PolicyId == policyId).OrderByDescending(c => c.Created);
+
+
                 return GetQuerySubData(ioq);
             }
             catch (Exception ex) {
@@ -154,11 +157,20 @@ namespace RAPID_Angular.Controllers
 
         // 2.0.8.0 (2019-7-10)      Change to use AttachmentOptions and Support Attach Multi Files
         // 2.1.3.0 (2021-7-8)       Pen Test fix: File Path Traversal
+        // 2.2.1.0 (2021-10-13)     VeraCode Fix: SQL Injection
+        // 2.2.2.0 (2022-1-24)      External Control of File Name or Path (CWE ID 73)
+        // 2.2.2.0 (2022-2-22)      Vercode Fix: ASP.NET Misconfiguration: Improper Model Validation (CWE ID 1174)
         #region "AddNew"
         [ValidateFormToken]
         [SchudulerJobRunning]
         public ActionResult AddNew(SaveModel<Scr_PolicyAttachment, IEnumerable<AttachmentOptions>> data)
         {
+
+            // 2.2.2.0 (2022-2-22)
+            if (!ModelState.IsValid) {
+                return new HttpStatusCodeResult(HttpStatusCode.BadRequest);
+            }
+
             DoDecryptTextField(data.rec1);   // 2.1.5.0 (2021-9-8)    AppScan Fix: Unencrypted Connection
 
             var strErr = new StringBuilder();
@@ -167,13 +179,16 @@ namespace RAPID_Angular.Controllers
 
             int? pol_att_id = null;
             var db = new RL2_Entities();
-            string sql = "delete from PolicyAttachment where PolicyAttachmentId = {0}";
+            string sql = "delete from PolicyAttachment where PolicyAttachmentId = @PolicyAttachmentId";     // 2.2.1.0 (2021-10-13)
+
 
             // Save Record
             try {
 
                 string upload_path = Server.MapPath("~/Uploads");
-       
+
+
+
                 // List of Upload files
                 var upload_files = new List<string>();
                 if (data.rec2 != null) {
@@ -209,7 +224,7 @@ namespace RAPID_Angular.Controllers
                     // Check New AttachmentId and Encrypt files
                     pol_att_id = rec.PolicyAttachmentId;
                     string filename = string.Format("Pol_{0}.att", pol_att_id.ToString().PadLeft(7, '0'));
-                    string output_path = FileUtilities.Combine(srv_folder, filename);
+                   // string output_path = FileUtilities.Combine(srv_folder, filename);
 
                     // 2.1.3.0 (2021-7-8)
 
@@ -221,14 +236,16 @@ namespace RAPID_Angular.Controllers
                         var afu = new AttachmentFile_Util();
 
                         // 2.1.3.0 (2021-7-8)
-                        string enc_result = afu.EncryptFile(input_path, output_path);
+                        // 2.2.2.0 (2022-1-24)  External Control of File Name or Path (CWE ID 73)
+                        string enc_result = afu.EncryptFile(rec.FileName, filename);   // 2.2.2.0 (2022-2-11)
                         if (!string.IsNullOrWhiteSpace(enc_result)) {
                             isOK = false;
                             strErr.AppendLine(enc_result);
                         }
 
                         // Delete uploaded file at input_path (~/Uploads)
-                        FileUtilities.Delete(input_path);
+                        //FileUtilities.Delete(upload_path, rec.FileName);                                        // 2.2.2.0 (2022-1-24)
+                        FileUtilities.Delete(rec.FileName);   // 2.2.2.0 (2022-2-11)
 
                     }
                     else {
@@ -238,7 +255,7 @@ namespace RAPID_Angular.Controllers
 
                         // Delete PolicyAttachment Record
                         if (pol_att_id.HasValue) {
-                            db.Database.ExecuteSqlCommand(string.Format(sql, pol_att_id.Value));
+                            db.Database.ExecuteSqlCommand(sql, new SqlParameter("@PolicyAttachmentId", pol_att_id.Value));      // 2.2.1.0 (2021-10-13)
                         }
 
                         break;      // Exit Loop
@@ -257,7 +274,7 @@ namespace RAPID_Angular.Controllers
 
                 // Delete PolicyAttachment Record
                 if (pol_att_id.HasValue) {
-                    db.Database.ExecuteSqlCommand(string.Format(sql, pol_att_id.Value));
+                    db.Database.ExecuteSqlCommand(sql, new SqlParameter("@PolicyAttachmentId", pol_att_id.Value));      // 2.2.1.0 (2021-10-13)
                 }
             }
 
@@ -284,6 +301,7 @@ namespace RAPID_Angular.Controllers
         }
         #endregion
 
+        // 2.2.2.0 (2022-2-22)      Vercode Fix: ASP.NET Misconfiguration: Improper Model Validation (CWE ID 1174)
         #region "Update"
         [ValidateFormToken]
         [SchudulerJobRunning]
@@ -291,12 +309,16 @@ namespace RAPID_Angular.Controllers
         {
             // Note: There is no option for save yet that reserve for future
 
+            // 2.2.2.0 (2022-2-22)
+            if (!ModelState.IsValid) {
+                return new HttpStatusCodeResult(HttpStatusCode.BadRequest);
+            }
+
             DoDecryptTextField(data.rec1);   // 2.1.5.0 (2021-9-8)    AppScan Fix: Unencrypted Connection
 
             var strErr = new StringBuilder();
             bool isOK = true;
             dynamic selected = null;
-
 
             // Save Record
             if (isOK) {
@@ -351,15 +373,20 @@ namespace RAPID_Angular.Controllers
         }
         #endregion
 
+        // 2.2.2.0 (2022-2-22)  Vercode Fix: ASP.NET Misconfiguration: Improper Model Validation (CWE ID 1174)
         #region "Delete"
         [ValidateFormToken]
         [SchudulerJobRunning]
         public ActionResult Delete(Scr_PolicyAttachment rec)
         {
+            // 2.2.2.0 (2022-2-22)
+            if (!ModelState.IsValid) {
+                return new HttpStatusCodeResult(HttpStatusCode.BadRequest);
+            }
+
             var strErr = new StringBuilder();
             bool isOK = true;
             dynamic selected = null;
-
 
             // Delete Record
             if (isOK) {

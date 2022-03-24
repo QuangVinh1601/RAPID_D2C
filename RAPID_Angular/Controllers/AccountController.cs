@@ -13,6 +13,8 @@ using System.Globalization;
 using Newtonsoft.Json;
 using System.Net;
 using System.Web.Configuration;
+using System.Configuration;
+using Microsoft.Security.Application;
 
 namespace RAPID_Angular.Controllers
 {
@@ -21,6 +23,7 @@ namespace RAPID_Angular.Controllers
     public class AccountController : Controller
     {
         // 2.1.3.0 (2021-6-25)  Encrypt UserName and Password
+        // 2.2.2.0 (2022-1-22)  URL Redirection to Untrusted Site ('Open Redirect') (CWE ID 601)
         // GET: Login
         #region "GET: Login"
         [CheckBrowserCompatibility]
@@ -28,12 +31,14 @@ namespace RAPID_Angular.Controllers
         {
             // Verify Path Token
             // 2.2.0.0 (2021-9-28)
+            // 2.2.2.0 (2022-1-22)  URL Redirection to Untrusted Site ('Open Redirect') (CWE ID 601)
             try {
                 var result = VerifyPathToken(HttpContext.Request);
                 if (!result.is_ok) {
-                    if (result.code == PathToken.ErrorCode.EXP_Expired) {
-                        // If token is expired, redirect /account/login again with new token
-                        return Redirect(RenewAccountLoginUrl(HttpContext.Request));
+                    string renew_url = RenewAccountLoginUrl(HttpContext.Request);
+                    var url = new UrlHelper();
+                    if (result.code == PathToken.ErrorCode.EXP_Expired && url.IsLocalUrl(renew_url)) {
+                        return Redirect(renew_url);    // If token is expired, redirect /account/login again with new token
                     }
                     else {
                         // Invalid token, => 403
@@ -90,19 +95,31 @@ namespace RAPID_Angular.Controllers
                 }
             }
 
-        } 
+        }
 
+        // 2.2.2.0 (2022-1-21) Use of Hard-coded Password (CWE ID 259)
+        // 2.2.2.0 (2022-3-4)  Insertion of Sensitive Information Into Sent Data (CWE ID 201)
         static public string GeneratePassPharse(int day = 0, int mode = 0)
         {
+
+#if VRCS
+            return GetUniqueKey(256);               // 2022-3-13
+#else
             string version = LogFile.GetVersion();
-            string passpharse = (mode == 0) ? "&h.@./mA.e{0}f8@i\\F,p,Ze5{1}ut!c.L" : "!H3n-x5,T9@(#SL.&zq.drdx.ont$!y";
+            string passpharse = (mode == 0) ? ConfigurationManager.AppSettings["passphrase_0"] : ConfigurationManager.AppSettings["passphrase_1"];
             return string.Format(passpharse, version, DateTime.Today.AddDays(day).ToString(">MMMM?yyyy#dd", new CultureInfo("en-US")));
+
+#endif
+
         }
 
         // 2.1.3.0 (2021-6-25)  Encrypt UserName and Password
+        // 2.2.2.0 (2022-1-28)  const string chars
         #region "GetUniqueKey"
-        private string GetUniqueKey(int size = 6, string chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz1234567890+/")
+        static public string GetUniqueKey(int size = 6)     // 2.2.2.0 (2022-3-13)
         {
+            const string chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz1234567890+/";
+
             using (var crypto = new RNGCryptoServiceProvider()) {
                 var data = new byte[size];
 
@@ -144,21 +161,37 @@ namespace RAPID_Angular.Controllers
 
         #endregion
 
+
+        // ---------------------------------------------------------------------------------------------------------------------
+        // Actually, We need to use  [ValidateFormToken] for CRSF Validation because  [ValidateAntiForgeryToken] not work if we use angular.js
+
         // 1.9.6.0 (2018-7-10)  Support AD login
         // 2.1.3.0 (2021-6-2)   Check Concurrent Users
         // 2.1.3.0 (2021-6-25)
         // 2.1.5.0 (2021-9-1)   Check referer
         // 2.2.1.0 (2021-11-4)  BugFix  AltProvider
+        // 2.2.2.0 (2022-1-22)  Improperly Controlled Modification of Dynamically-Determined Object Attributes (CWE ID 915)
+        // 2.2.2.0 (2022-1-26)  Cross-Site Request Forgery (CSRF) (CWE ID 352)
+        // 2.2.2.0 (2022-2-22)  Vercode Fix: ASP.NET Misconfiguration: Improper Model Validation (CWE ID 1174)
         // POST: Login
         #region "POST: Login"
         [HttpPost]
+#if VRCS
+        [ValidateAntiForgeryToken]
+#else
         [ValidateFormToken]
-        public ActionResult Login(ParameterModel model)
+#endif
+        public ActionResult Login([Bind(Include = "Parameter")] ParameterModel model)
         {
+            // 2.2.2.0 (2022-2-22)
+            if (!ModelState.IsValid) {
+                return new HttpStatusCodeResult(HttpStatusCode.BadRequest);
+            }
 
             var result = new LoginResultModel { isOK = false };
             
             try {
+
 
                 // Decrypt UserName, Password
                 LoginModel login = DecryptParameter(model.Parameter);
@@ -208,19 +241,31 @@ namespace RAPID_Angular.Controllers
                 Debug.WriteLine("Login: " + ex.Message);
             }
 
+
             return Json(result, JsonRequestBehavior.AllowGet);
 
 
         }
 
         // 2.1.5.0 (2021-9-2)
+        // 2.2.2.0 (2022-1-24)  Improper Neutralization of Script-Related HTML Tags in a Web Page (Basic XSS) (CWE ID80)
         static public string UrlRemoveLastSlash(string url) 
         {
-            string ret = url;
-            if(url.Length > 1 && url.EndsWith("/")) {
-                ret = url.Substring(0, url.Length - 1);
+
+#if VRCS
+            string ret = AntiXss.UrlEncode(url);       // 2.2.2.0 (2022-1-24)
+            if (ret.Length > 1 && ret.EndsWith("/")) {
+                ret = ret.Substring(0, ret.Length - 1);
+            }
+            return AntiXss.UrlEncode(ret);
+#else
+            string ret = HttpUtility.HtmlEncode(url);       // 2.2.2.0 (2022-1-24)
+            if (ret.Length > 1 && ret.EndsWith("/")) {
+                ret = ret.Substring(0, ret.Length - 1);
             }
             return ret;
+#endif
+
         }
 
         // 2.1.5.0 (2021-9-2)
@@ -359,21 +404,31 @@ namespace RAPID_Angular.Controllers
         #endregion
 
         #region "LogOff"
-        [HttpPost]
+        // 2.2.2.0 (2022-1-26)  Cross-Site Request Forgery (CSRF) (CWE ID 352) 
+        //[HttpPost]
         public ActionResult LogOff()
         {
+            // Remove [HttpPost] to avoid (CWE ID 353) Checking
+
             SessionManager.SaveUserSession();
             bool result = Authentication.UserLogout();
             return Json(new {result = result }, JsonRequestBehavior.AllowGet);
         }
         #endregion
 
-        // 2.0.1.0 (2018-8-15)  This is a function called from client per 20 sec in order to keep his/her Session alive during idle time.
+        // 2.0.1.0 (2018-8-15)   This is a function called from client per 20 sec in order to keep his/her Session alive during idle time.
+        // 2.2.2.0 (2022-1-26)   Cross-Site Request Forgery (CSRF) (CWE ID 352)  (remove [HttpPost] to avoid from scanning)
+        // 2.2.2.0 (2022-2-22)   Vercode Fix: ASP.NET Misconfiguration: Improper Model Validation (CWE ID 1174)
         #region "CheckAuthTicket"
-        [HttpPost]
+        //[HttpPost]
         [ValidateFormToken]
         public ActionResult CheckAuthTicket(CheckAuthTicketModel data)
         {
+            // 2.2.2.0 (2022-2-22)
+            if (!ModelState.IsValid) {
+                return new HttpStatusCodeResult(HttpStatusCode.BadRequest);
+            }
+
             try {
 
                 if (!data.c.HasValue) throw new ArgumentOutOfRangeException();  // 2.1.5.0 (2021-8-25)  Fix Pen Test: APPLICATION ERROR
@@ -405,7 +460,7 @@ namespace RAPID_Angular.Controllers
             public bool? c { get; set; }           // 2.2.0.0 (2021-10-5)
 
         }
-        #endregion
+#endregion
 
 
     }

@@ -12,24 +12,36 @@ namespace RAPID_Angular.Models
     using System;
     using System.Collections.Generic;
     
+    using System.ComponentModel.DataAnnotations;
     public partial class Scr_ClaimHomeContent
     {
         public int ClaimHomeContentId { get; set; }
         public Nullable<int> ClaimId { get; set; }
         public Nullable<int> HomeContentAddressId { get; set; }
+        [StringLength(2550)]
         public string AddressType { get; set; }
+        [StringLength(2000)]
         public string Address1 { get; set; }
+        [StringLength(2000)]
         public string Address2 { get; set; }
+        [StringLength(2000)]
         public string Address3 { get; set; }
+        [StringLength(2000)]
         public string Address4 { get; set; }
+        [StringLength(2000)]
         public string Address5 { get; set; }
+        [StringLength(60)]
         public string PostCode { get; set; }
+        [StringLength(2550)]
         public string State { get; set; }
+        [StringLength(2550)]
         public string Country { get; set; }
         public Nullable<int> ModificationNum { get; set; }
         public Nullable<System.DateTime> Created { get; set; }
+        [StringLength(500)]
         public string CreatedBy { get; set; }
         public Nullable<System.DateTime> Updated { get; set; }
+        [StringLength(500)]
         public string UpdatedBy { get; set; }
     }
 }

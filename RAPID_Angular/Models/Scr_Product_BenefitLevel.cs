@@ -12,18 +12,24 @@ namespace RAPID_Angular.Models
     using System;
     using System.Collections.Generic;
     
+    using System.ComponentModel.DataAnnotations;
     public partial class Scr_Product_BenefitLevel
     {
         public int BenefitLevelId { get; set; }
         public Nullable<int> ProductId { get; set; }
+        [StringLength(300)]
         public string Name { get; set; }
+        [StringLength(2550)]
         public string Description { get; set; }
         public Nullable<double> ItemSize { get; set; }
         public Nullable<System.DateTime> Created { get; set; }
+        [StringLength(500)]
         public string CreatedBy { get; set; }
         public Nullable<System.DateTime> Updated { get; set; }
+        [StringLength(500)]
         public string UpdatedBy { get; set; }
         public Nullable<double> MaxItemSize { get; set; }
+        [StringLength(500)]
         public string BenefitLevelType { get; set; }
     }
 }

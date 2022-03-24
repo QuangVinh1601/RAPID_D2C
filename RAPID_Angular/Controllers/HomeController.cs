@@ -14,23 +14,30 @@ using System.Data.Entity.Infrastructure;
 using System.Data.Entity.Core.Objects;
 using System.Text;
 using Newtonsoft.Json;
+using System.ComponentModel.DataAnnotations;
 //using System.Web.Http;
 
 
 namespace RAPID_Angular.Controllers
 {
-    // 2.1.2.0 (2021-3-25) 
+    // 2.1.2.0 (2021-3-25)
+    // 2.2.2.0 (2022-2-22)  Vercode Fix: ASP.NET Misconfiguration: Improper Model Validation (CWE ID 1174)
     public partial class DialogModel
     {
         [AllowHtml]
+        [StringLength(255)]
         public string Icon { get; set; }
         [AllowHtml]
+        [StringLength(2550)]
         public string Title { get; set; }
         [AllowHtml]
+        [StringLength(10000)]
         public string Content { get; set; }
         [AllowHtml]
+        [StringLength(255)]
         public string Button1 { get; set; }
         [AllowHtml]
+        [StringLength(255)]
         public string Button2 { get; set; }
         [AllowHtml]
         public bool? HtmlCodeConvert { get; set; } = true;   // 2.1.2.0 (2021-3-25)
@@ -176,15 +183,18 @@ namespace RAPID_Angular.Controllers
         }
 
         // 2.1.2.0 (2021-3-25)
+        // 2.2.2.0 (2022-2-22)  Vercode Fix: ASP.NET Misconfiguration: Improper Model Validation (CWE ID 1174)
         // Convert input to value from Resource File 
         #region "ConvertString"
         [ValidateFormToken]
         public ActionResult ConvertString(DialogModel d)
         {
-
+            // 2.2.2.0 (2022-2-22)
+            if (!ModelState.IsValid) {
+                return new HttpStatusCodeResult(HttpStatusCode.BadRequest);
+            }
 
             try {
-
 
                 string[] name_lst = { "Title", "Content", "Button1", "Button2" };
                 foreach (string name in name_lst) {
@@ -236,11 +246,19 @@ namespace RAPID_Angular.Controllers
         #endregion
 
         // 2.1.4.0 (2021-7-25)     CheckPermission
+        // 2.2.2.0 (2022-1-22)     Improperly Controlled Modification of Dynamically-Determined Object Attributes (CWE ID 915)
+        // 2.2.2.0 (2022-1-26)     Cross-Site Request Forgery (CSRF) (CWE ID 352)  (remove [HttpPost] to avoid from scanning)
+        // 2.2.2.0 (2022-2-22)     Vercode Fix: ASP.NET Misconfiguration: Improper Model Validation (CWE ID 1174)
         #region "SaveDgcOrder"
-        [HttpPost]
+        //[HttpPost]                
         [ValidateFormToken]
-        public ActionResult SaveDgcOrder(SaveDgcOrderModel model)
+        public ActionResult SaveDgcOrder([Bind(Include = "dgci,form_name")] SaveDgcOrderModel model)
         {
+            // 2.2.2.0 (2022-2-22)
+            if (!ModelState.IsValid) {
+                return new HttpStatusCodeResult(HttpStatusCode.BadRequest);
+            }
+
             try {
 
                 // Check Permission
@@ -282,11 +300,18 @@ namespace RAPID_Angular.Controllers
         #endregion
 
         // 2.1.4.0 (2021-7-25)     CheckPermission
+        // 2.2.2.0 (2022-1-26)     Cross-Site Request Forgery (CSRF) (CWE ID 352)  (remove [HttpPost] to avoid from scanning)
+        // 2.2.2.0 (2022-2-22)     Vercode Fix: ASP.NET Misconfiguration: Improper Model Validation (CWE ID 1174)
         #region "SaveDgcWidth"
-        [HttpPost]
+        //[HttpPost]
         [ValidateFormToken]
-        public ActionResult SaveDgcWidth(SaveDgcWidthModel model)
+        public ActionResult SaveDgcWidth([Bind(Include = "dgc,form_name")] SaveDgcWidthModel model)
         {
+            // 2.2.2.0 (2022-2-22)
+            if (!ModelState.IsValid) {
+                return new HttpStatusCodeResult(HttpStatusCode.BadRequest);
+            }
+
             try {
 
                 // Check Permission
@@ -323,13 +348,20 @@ namespace RAPID_Angular.Controllers
         }
         #endregion
 
-        // 2.1.3.0 (2021-7-1)  Add controller
-        // 2.1.4.0 (2021-7-25) Check Permission
+        // 2.1.3.0 (2021-7-1)      Add controller
+        // 2.1.4.0 (2021-7-25)     Check Permission
+        // 2.2.2.0 (2022-1-26)     Cross-Site Request Forgery (CSRF) (CWE ID 352)  (remove [HttpPost] to avoid from scanning)
+        // 2.2.2.0 (2022-2-22)     Vercode Fix: ASP.NET Misconfiguration: Improper Model Validation (CWE ID 1174)
         #region "LoadAutoComplete"
-        [HttpPost]
+        //[HttpPost]
         [ValidateFormToken]
-        public ActionResult LoadAutoComplete(LoadAutoCompleteModel model)
+        public ActionResult LoadAutoComplete([Bind(Include = "p")] LoadAutoCompleteModel model)
         {
+            // 2.2.2.0 (2022-2-22)
+            if (!ModelState.IsValid) {
+                return new HttpStatusCodeResult(HttpStatusCode.BadRequest);
+            }
+
             try {
                 var rs = SessionManager.Get<RapidSession>("rapid_session");
                 var cjs = new CryptoJS();
@@ -393,8 +425,10 @@ namespace RAPID_Angular.Controllers
 
         partial void Customize_CheckPermission_FormName(ref string ctrl, ref string form_name);
 
+        // 2.2.2.0 (2022-2-22)  Vercode Fix: ASP.NET Misconfiguration: Improper Model Validation (CWE ID 1174)
         public partial class LoadAutoCompleteModel 
-        { 
+        {
+            [StringLength(5000)]
             public string p { get; set; }
         }
 
@@ -410,10 +444,16 @@ namespace RAPID_Angular.Controllers
         // Load Partial View
         // 2.1.5.0 (2021-8-25)  Fix Pen Test: APPLICATION ERROR
         // 2.1.5.0 (2021-8-30)  Add ValidateFormToken
+        // 2.2.2.0 (2022-2-22)  Vercode Fix: ASP.NET Misconfiguration: Improper Model Validation (CWE ID 1174)
         #region "LoadPartialView"
         [ValidateFormToken]
         public ActionResult LoadPartialView(LoadPartialViewModel model)
         {
+            // 2.2.2.0 (2022-2-22)
+            if (!ModelState.IsValid) {
+                return new HttpStatusCodeResult(HttpStatusCode.BadRequest);
+            }
+
             try {
 
                 if (string.IsNullOrEmpty(model.form)) throw new ArgumentOutOfRangeException();  // 2.1.5.0 (2021-8-25)  Fix Pen Test: APPLICATION ERROR

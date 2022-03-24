@@ -2,6 +2,7 @@
 using RAPID_Angular.Resources;
 using System;
 using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
 using System.Diagnostics;
 using System.IO;
 using System.Linq;
@@ -44,6 +45,7 @@ namespace RAPID_Angular.Models
             return ret;
         }
 
+        // 2.2.2.0 (2022-1-29)  Veracode Fix: Improper Resource Shutdown or Release (CWE ID 404)
         static public void SaveHitCount<T>(T entity, string field)
         {
             var rs = SessionManager.Get<RapidSession>("rapid_session");
@@ -76,11 +78,16 @@ namespace RAPID_Angular.Models
                     //hitrec.Records = newlist;
                 }
 
-                MemoryStream ms = new MemoryStream();
-                DataContractSerializer dcs = new DataContractSerializer(typeof(HitCount));
-                dcs.WriteObject(ms, hitcount);
-                string str = System.Text.Encoding.UTF8.GetString(ms.ToArray(), 0, (int)ms.Length);
-                SessionManager.SaveProfileValue("SearchBar_HitCount", ConvertEntityName(entity.ToString()), "All", str);
+                // 2.2.2.0 (2022-3-8)  Veracode Fix: Improper Resource Shutdown or Release (CWE ID 404)
+#if !VRCS
+                using (MemoryStream ms = new MemoryStream()) {
+                    DataContractSerializer dcs = new DataContractSerializer(typeof(HitCount));
+                    dcs.WriteObject(ms, hitcount);
+                    string str = System.Text.Encoding.UTF8.GetString(ms.ToArray(), 0, (int)ms.Length);
+                    SessionManager.SaveProfileValue("SearchBar_HitCount", ConvertEntityName(entity.ToString()), "All", str);
+                }
+#endif
+
             }
         }
 
@@ -395,16 +402,22 @@ namespace RAPID_Angular.Models
     #endregion
 
 
+    // 2.2.2.0 (2022-2-22)  Vercode Fix: ASP.NET Misconfiguration: Improper Model Validation (CWE ID 1174)
     // rename from SimpleSearchParams -> SimpleSearchModel
     #region "SimpleSearchModel"
     public partial class SimpleSearchModel
     {
+        [StringLength(2550)]
         public string type { get; set; }                     // String, DoubleOrInt32, DateTime, Boolean
 
+        [StringLength(2550)]
         public string field { get; set; }
+        [StringLength(10000)]
         public string parameter { get; set; }
 
+        [StringLength(2550)]
         public string display_field { get; set; }
+        [StringLength(2550)]
         public string display_parameter { get; set; }
 
         public int? page_num { get; set; }

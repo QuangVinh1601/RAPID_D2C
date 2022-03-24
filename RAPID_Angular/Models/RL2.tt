@@ -24,6 +24,7 @@ foreach (var entity in typeMapper.GetItemsToGenerate<EntityType>(itemCollection)
     BeginNamespace(code);
 #>
 <#=codeStringGenerator.UsingDirectives(inHeader: false)#>
+using System.ComponentModel.DataAnnotations;
 <#=codeStringGenerator.EntityClassOpening(entity)#>
 {
 <#
@@ -69,6 +70,11 @@ foreach (var entity in typeMapper.GetItemsToGenerate<EntityType>(itemCollection)
     {
         foreach (var edmProperty in simpleProperties)
         {
+            if(edmProperty.MaxLength != null)
+            {
+            #>    [StringLength(<#=edmProperty.MaxLength * 10#>)]
+<#
+            }             
 #>
     <#=codeStringGenerator.Property(edmProperty)#>
 <#

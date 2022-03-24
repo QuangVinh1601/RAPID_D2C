@@ -182,11 +182,17 @@ namespace RAPID_Angular.Controllers
         #endregion
 
         #region "AddNew"
+
+        // 2.2.2.0 (2022-2-22)      Vercode Fix: ASP.NET Misconfiguration: Improper Model Validation (CWE ID 1174)
         // Validate and Save Record in one Action
         [ValidateFormToken]
         [SchudulerJobRunning]
         public ActionResult AddNew(SaveModel<Scr_Contact_ServiceRequests, IEnumerable<Options>> data)
         {
+            // 2.2.2.0 (2022-2-22)
+            if (!ModelState.IsValid) {
+                return new HttpStatusCodeResult(HttpStatusCode.BadRequest);
+            }
 
             DoDecryptTextField(data.rec1);   // 2.1.5.0 (2021-9-8)    AppScan Fix: Unencrypted Connection
 
@@ -240,10 +246,17 @@ namespace RAPID_Angular.Controllers
         #endregion
 
         #region "Update"
+
+        // 2.2.2.0 (2022-2-22)  Vercode Fix: ASP.NET Misconfiguration: Improper Model Validation (CWE ID 1174)
         [ValidateFormToken]
         [SchudulerJobRunning]
         public ActionResult Update(SaveModel<Scr_Contact_ServiceRequests, IEnumerable<Options>> data)
         {
+            // 2.2.2.0 (2022-2-22)
+            if (!ModelState.IsValid) {
+                return new HttpStatusCodeResult(HttpStatusCode.BadRequest);
+            }
+
             DoDecryptTextField(data.rec1);   // 2.1.5.0 (2021-9-8)    AppScan Fix: Unencrypted Connection
 
             // Validate
@@ -304,11 +317,16 @@ namespace RAPID_Angular.Controllers
         #endregion
 
         #region "Delete"
+
+        // 2.2.2.0 (2022-2-22)  Vercode Fix: ASP.NET Misconfiguration: Improper Model Validation (CWE ID 1174)
         [ValidateFormToken]
         [SchudulerJobRunning]
         public ActionResult Delete(SaveModel<Scr_Contact_ServiceRequests, IEnumerable<Options>> data)
         {
-
+            // 2.2.2.0 (2022-2-22)
+            if (!ModelState.IsValid) {
+                return new HttpStatusCodeResult(HttpStatusCode.BadRequest);
+            }
 
             // Validate
             var strErr = new StringBuilder();
@@ -364,10 +382,17 @@ namespace RAPID_Angular.Controllers
         #endregion
 
         #region "ValidateAddNewOrUpdate"
+
+        // 2.2.2.0 (2022-2-22)  Vercode Fix: ASP.NET Misconfiguration: Improper Model Validation (CWE ID 1174)
         [ValidateFormToken]
         [SchudulerJobRunning]
         public ActionResult ValidateAddNewOrUpdate(Scr_Contact_ServiceRequests rec)
         {
+            // 2.2.2.0 (2022-2-22)
+            if (!ModelState.IsValid) {
+                return new HttpStatusCodeResult(HttpStatusCode.BadRequest);
+            }
+
             DoDecryptTextField(rec);   // 2.1.5.0 (2021-9-8)    AppScan Fix: Unencrypted Connection
 
             // Validate

@@ -12,24 +12,30 @@ namespace RAPID_Angular.Models
     using System;
     using System.Collections.Generic;
     
+    using System.ComponentModel.DataAnnotations;
     public partial class Scr_PolicyTakafulAllocation
     {
         public Nullable<int> BillingId { get; set; }
+        [StringLength(3000)]
         public string BillingType { get; set; }
         public Nullable<System.DateTime> CoverDateFrom { get; set; }
         public Nullable<System.DateTime> CoverDateTo { get; set; }
         public Nullable<System.DateTime> Created { get; set; }
+        [StringLength(500)]
         public string CreatedBy { get; set; }
         public Nullable<double> GrossPremiumAmount { get; set; }
         public Nullable<int> InsuredAgeAtLastAnniversary { get; set; }
+        [StringLength(2550)]
         public string InsuredName { get; set; }
         public Nullable<System.DateTime> LastPolicyAnniversaryDate { get; set; }
         public Nullable<double> NetPremiumAmount { get; set; }
         public Nullable<double> ParticipantAmount { get; set; }
+        [StringLength(3000)]
         public string PaymentFrequency { get; set; }
         public Nullable<int> PolicyContactsId { get; set; }
         public Nullable<int> PolicyId { get; set; }
         public Nullable<int> PremiumInstallmentNumber { get; set; }
+        [StringLength(3000)]
         public string RelationType { get; set; }
         public Nullable<double> TabarruChargeAmount { get; set; }
         public Nullable<bool> TabarruChargeByFixedAmount { get; set; }
@@ -37,10 +43,12 @@ namespace RAPID_Angular.Models
         public int TakafulAllocationId { get; set; }
         public Nullable<double> TaxAmount { get; set; }
         public Nullable<System.DateTime> Updated { get; set; }
+        [StringLength(500)]
         public string UpdatedBy { get; set; }
         public Nullable<double> WakalahChargeAmount { get; set; }
         public Nullable<bool> WakalahChargeByFixedAmount { get; set; }
         public Nullable<double> WakalahPercent { get; set; }
+        [StringLength(3000)]
         public string Gender { get; set; }
         public Nullable<System.DateTime> PaidOn { get; set; }
     }

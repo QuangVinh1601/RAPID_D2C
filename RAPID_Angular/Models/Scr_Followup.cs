@@ -12,21 +12,29 @@ namespace RAPID_Angular.Models
     using System;
     using System.Collections.Generic;
     
+    using System.ComponentModel.DataAnnotations;
     public partial class Scr_Followup
     {
         public Nullable<int> ClaimId { get; set; }
         public Nullable<int> ContactId { get; set; }
         public Nullable<System.DateTime> Created { get; set; }
+        [StringLength(500)]
         public string CreatedBy { get; set; }
+        [StringLength(40000)]
         public string Description { get; set; }
         public Nullable<System.DateTime> FollowupDate { get; set; }
         public int FollowupId { get; set; }
+        [StringLength(3000)]
         public string FollowupType { get; set; }
+        [StringLength(2550)]
         public string FollowupType_LookupKey { get; set; }
         public Nullable<int> PolicyId { get; set; }
         public Nullable<System.DateTime> Updated { get; set; }
+        [StringLength(500)]
         public string UpdatedBy { get; set; }
+        [StringLength(3000)]
         public string Status { get; set; }
+        [StringLength(2550)]
         public string Status_LookupKey { get; set; }
     }
 }

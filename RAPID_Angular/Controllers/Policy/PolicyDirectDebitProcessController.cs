@@ -255,11 +255,17 @@ namespace RAPID_Angular.Controllers
 
         // 2.0.4.0 (2019-1-10)      Support Account Number Encrypt
         // 2.0.5.0 (2019-1-30)      Support Commit/RollBack
+        // 2.2.2.0 (2022-2-22)      Vercode Fix: ASP.NET Misconfiguration: Improper Model Validation (CWE ID 1174)
         #region "AddNew"
         [ValidateFormToken]
         [SchudulerJobRunning]
         public ActionResult AddNew(SaveModel<Scr_DDProcess_StagingTable, IEnumerable<Options>> data)
         {
+            // 2.2.2.0 (2022-2-22)
+            if (!ModelState.IsValid) {
+                return new HttpStatusCodeResult(HttpStatusCode.BadRequest);
+            }
+
             DoDecryptTextField(data.rec1);   // 2.1.5.0 (2021-9-8)    AppScan Fix: Unencrypted Connection
 
             // Combine Validate and Save Data in one function
@@ -387,11 +393,16 @@ namespace RAPID_Angular.Controllers
 
         // 2.0.4.0 (2019-1-10)      Support Account Number Encrypt
         // 2.0.5.0 (2019-1-30)      Support Commit/RollBack
+        // 2.2.2.0 (2022-2-22)      Vercode Fix: ASP.NET Misconfiguration: Improper Model Validation (CWE ID 1174)
         #region "Update"
         [ValidateFormToken]
         [SchudulerJobRunning]
         public ActionResult Update(SaveModel<Scr_DDProcess_StagingTable, IEnumerable<Options>> data)
         {
+            // 2.2.2.0 (2022-2-22)
+            if (!ModelState.IsValid) {
+                return new HttpStatusCodeResult(HttpStatusCode.BadRequest);
+            }
 
             DoDecryptTextField(data.rec1);   // 2.1.5.0 (2021-9-8)    AppScan Fix: Unencrypted Connection
 

@@ -276,11 +276,11 @@
                 </div>
 
                 @*EII*@
-                <div class="row" ng-if="isCreateMode() && client === 'EII' && !SubSelected.PartialPremium && isBillingType(SubSelected.BillingType, 'IDX_INVOICETYPE_CREDIT-ADJUSTMENT')">
+                <div class="row" ng-if="client === 'EII' && !SubSelected.PartialPremium && isBillingType(SubSelected.BillingType, 'IDX_INVOICETYPE_CREDIT-ADJUSTMENT')">
                     <hr style="margin:5px 0px" />
                 </div>
 
-                <div class="row" ng-if="isCreateMode() && client === 'EII' && !SubSelected.PartialPremium && isBillingType(SubSelected.BillingType, 'IDX_INVOICETYPE_CREDIT-ADJUSTMENT')">
+                <div class="row" ng-if="client === 'EII' && !SubSelected.PartialPremium && isBillingType(SubSelected.BillingType, 'IDX_INVOICETYPE_CREDIT-ADJUSTMENT')">
                     <div class="col-sm-2">
                         <span class="form-caption">@Resource.lbl_BankCode</span>
                     </div>
@@ -291,10 +291,13 @@
                                 ng-disabled="!partial_billing.perm.u"
                                 ng-model="SubSelected.BankCodeValue"
                                 ng-options="x.value as x.value for x in lov_available_banks"></select>
+                        <span class="form-control2"
+                              ng-if="!isCreateMode()"
+                              ng-bind="SubSelected.BankCodeValue" />
                     </div>
                 </div>
 
-                <div class="row" ng-if="isCreateMode() && client === 'EII' && !SubSelected.PartialPremium && isBillingType(SubSelected.BillingType, 'IDX_INVOICETYPE_CREDIT-ADJUSTMENT')">
+                <div class="row" ng-if="client === 'EII' && !SubSelected.PartialPremium && isBillingType(SubSelected.BillingType, 'IDX_INVOICETYPE_CREDIT-ADJUSTMENT')">
                     <div class="col-sm-2">
                         <span class="form-caption">@Resource.lbl_AccountName</span>
                     </div>
@@ -304,6 +307,9 @@
                                ng-model="SubSelected.AccountHolder"
                                ng-model-options="{debounce: 200}"
                                ng-disabled="!partial_billing.perm.u" />
+                        <span class="form-control2"
+                              ng-if="!isCreateMode()"
+                              ng-bind="SubSelected.AccountHolder" />
                     </div>
                     <div class="col-sm-2">
                         <span class="form-caption">@Resource.lbl_AccountNum</span>
@@ -314,10 +320,13 @@
                                ng-model="SubSelected.AccountNumber"
                                ng-model-options="{debounce: 200}"
                                ng-disabled="!partial_billing.perm.u" />
+                        <span class="form-control2"
+                              ng-if="!isCreateMode()"
+                              ng-bind="SubSelected.AccountNumber" />
                     </div>
                 </div>
 
-                <div class="row" ng-if="isCreateMode() && client === 'EII' && !SubSelected.PartialPremium && isBillingType(SubSelected.BillingType, 'IDX_INVOICETYPE_CREDIT-ADJUSTMENT')">
+                <div class="row" ng-if="client === 'EII' && !SubSelected.PartialPremium && isBillingType(SubSelected.BillingType, 'IDX_INVOICETYPE_CREDIT-ADJUSTMENT')">
                     <div class="col-sm-2">
                         <span class="form-caption">@Resource.lbl_RefundPremium</span>
                     </div>

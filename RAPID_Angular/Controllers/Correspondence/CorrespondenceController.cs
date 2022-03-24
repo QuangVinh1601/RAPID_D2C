@@ -182,6 +182,8 @@ namespace RAPID_Angular.Controllers
         [ValidateFormToken]
         public ActionResult GetCorrespondenceProduct(string corr_type = null, bool? show_zerorec = true)
         {
+
+
             try {
 
                 if (!show_zerorec.HasValue) throw new ArgumentOutOfRangeException();            // 2.1.5.0 (2021-8-25)  Fix Pen Test: APPLICATION ERROR
@@ -277,10 +279,16 @@ namespace RAPID_Angular.Controllers
 
         // Generate Correspondence
         #region "GenerateCorrespondence"
+
+        // 2.2.2.0 (2022-2-22)  Vercode Fix: ASP.NET Misconfiguration: Improper Model Validation (CWE ID 1174)
         [ValidateFormToken]
         [SchudulerJobRunning]
         public ActionResult GenerateCorrespondence(Correspondence_ProdTypeCount_Result data)
         {
+            // 2.2.2.0 (2022-2-22)
+            if (!ModelState.IsValid) {
+                return new HttpStatusCodeResult(HttpStatusCode.BadRequest);
+            }
 
             Guid guid = new Guid(); // Dummy
             string errmsg = null;

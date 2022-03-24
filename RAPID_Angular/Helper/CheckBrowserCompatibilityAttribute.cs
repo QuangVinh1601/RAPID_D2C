@@ -6,10 +6,12 @@ using System.Web.Mvc;
 using UAParser;
 using System.Diagnostics;
 using System.Net;
+using System.Configuration;
 
 namespace RAPID_Angular.Helper
 {
     // 2.1.4.0 (2021-8-9)   Pen Test Fix: ARBITRARY HOST HEADER ACCEPTED
+    // 2.2.2.0 (2022-1-22)  URL Redirection to Untrusted Site ('Open Redirect') (CWE ID 601)
     public class CheckBrowserCompatibilityAttribute : ActionFilterAttribute
     {
         public override void OnActionExecuting(ActionExecutingContext filterContext)
@@ -29,12 +31,6 @@ namespace RAPID_Angular.Helper
             // Reference : http://www.uaparser.org/
             var uaParser = Parser.GetDefault();
             ClientInfo ci = uaParser.Parse(HttpContext.Current.Request.UserAgent);
-
-
-            //var cjs2 = new CryptoJS();
-            //string test = "10,y";
-            //string test1 = HttpUtility.UrlEncode(cjs2.OpenSSLEncrypt(test, CheckBrowser.pass_code));
-            //Debug.WriteLine("encrpt:" + test1);
 
             // 2.1.3.0 (2021-7-13)  ci.UserAgent => ci.UA
             // 2.1.4.0 (2021-7-24)  querystring changed
@@ -59,17 +55,23 @@ namespace RAPID_Angular.Helper
                         }
 
 
-                        //string compatible = (ci.String.Contains("compatible;")) ? "y" : "n";
-
                         var cjs = new CryptoJS();
                         string data = ver + ',' + compatible;
-                        string param = cjs.OpenSSLEncrypt(data, CJS.pass_code);
+                        string param = cjs.OpenSSLEncrypt(data, ConfigurationManager.AppSettings["cjs_pass_code"]);     // 2.2.2.0 (2022-1-21) Use of Hard-coded Password (CWE ID 259)
                         string path = "~/checkbrowser?param=" + HttpUtility.UrlEncode(param);
-
-
                         string checkBrowserUrl = url.Content(path);
-                        SetResponseCache(filterContext.HttpContext.Response);           // 2.2.0.0 (2021-9-24)
-                        filterContext.HttpContext.Response.Redirect(checkBrowserUrl, true);
+
+
+                        // 2.2.2.0 (2022-1-22)  URL Redirection to Untrusted Site ('Open Redirect') (CWE ID 601)
+                        if (url.IsLocalUrl(checkBrowserUrl)) {
+                            SetResponseCache(filterContext.HttpContext.Response);           // 2.2.0.0 (2021-9-24)
+                            filterContext.HttpContext.Response.Redirect(checkBrowserUrl, true);
+                        } else {
+                            filterContext.HttpContext.Response.StatusCode = 400;
+                            filterContext.Result = new HttpStatusCodeResult(HttpStatusCode.BadRequest);
+                            return;
+                        }
+
 
                     }
 

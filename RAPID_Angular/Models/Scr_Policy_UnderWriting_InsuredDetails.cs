@@ -12,44 +12,80 @@ namespace RAPID_Angular.Models
     using System;
     using System.Collections.Generic;
     
+    using System.ComponentModel.DataAnnotations;
     public partial class Scr_Policy_UnderWriting_InsuredDetails
     {
+        [StringLength(3000)]
         public string A01 { get; set; }
+        [StringLength(3000)]
         public string A02 { get; set; }
+        [StringLength(3000)]
         public string A03 { get; set; }
+        [StringLength(3000)]
         public string A04 { get; set; }
+        [StringLength(3000)]
         public string A05 { get; set; }
+        [StringLength(3000)]
         public string A06 { get; set; }
+        [StringLength(3000)]
         public string A07 { get; set; }
+        [StringLength(3000)]
         public string A08 { get; set; }
+        [StringLength(3000)]
         public string A09 { get; set; }
+        [StringLength(3000)]
         public string A10 { get; set; }
+        [StringLength(5000)]
         public string C01 { get; set; }
+        [StringLength(5000)]
         public string C02 { get; set; }
+        [StringLength(5000)]
         public string C03 { get; set; }
+        [StringLength(5000)]
         public string C04 { get; set; }
+        [StringLength(5000)]
         public string C05 { get; set; }
+        [StringLength(5000)]
         public string C06 { get; set; }
+        [StringLength(5000)]
         public string C07 { get; set; }
+        [StringLength(5000)]
         public string C08 { get; set; }
+        [StringLength(5000)]
         public string C09 { get; set; }
+        [StringLength(5000)]
         public string C10 { get; set; }
+        [StringLength(3310)]
         public string Height { get; set; }
+        [StringLength(2550)]
         public string InsuredName { get; set; }
+        [StringLength(3000)]
         public string InsuredType { get; set; }
+        [StringLength(3000)]
         public string OccupationalCategory { get; set; }
         public int PolicyContactsUWId { get; set; }
         public int PolicyId { get; set; }
+        [StringLength(10000)]
         public string Q01 { get; set; }
+        [StringLength(10000)]
         public string Q02 { get; set; }
+        [StringLength(10000)]
         public string Q03 { get; set; }
+        [StringLength(10000)]
         public string Q04 { get; set; }
+        [StringLength(10000)]
         public string Q05 { get; set; }
+        [StringLength(10000)]
         public string Q06 { get; set; }
+        [StringLength(10000)]
         public string Q07 { get; set; }
+        [StringLength(10000)]
         public string Q08 { get; set; }
+        [StringLength(10000)]
         public string Q09 { get; set; }
+        [StringLength(10000)]
         public string Q10 { get; set; }
+        [StringLength(3310)]
         public string Weight { get; set; }
         public Nullable<int> InsuredTypeId { get; set; }
     }

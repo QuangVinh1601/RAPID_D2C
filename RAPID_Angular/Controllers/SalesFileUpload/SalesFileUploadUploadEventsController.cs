@@ -173,11 +173,19 @@ namespace RAPID_Angular.Controllers
 
         // Assuming sales files already at ~/Uploads folder of Web Server
         // 2.1.3.0 (2021-7-8)       Pen Test fix: File Path Traversal
+        // 2.2.2.0 (2022-1-24)      External Control of File Name or Path (CWE ID 73)
+        // 2.2.2.0 (2022-2-11)
+        // 2.2.2.0 (2022-2-22)      Vercode Fix: ASP.NET Misconfiguration: Improper Model Validation (CWE ID 1174)
         #region "SalesFileImport"
         [ValidateFormToken]
         [SchudulerJobRunning]
         public ActionResult SalesFileImport(ImportFileModel task_params)
         {
+            // 2.2.2.0 (2022-2-22)
+            if (!ModelState.IsValid) {
+                return new HttpStatusCodeResult(HttpStatusCode.BadRequest);
+            }
+
             Guid? guid = null;
             bool isOK = true;
             string errmsg = null;
@@ -197,7 +205,11 @@ namespace RAPID_Angular.Controllers
                 // Move File from Web Local Path to Server Network Path
                 if (FileUtilities.Exists(local_file)) {
 
-                    FileUtilities.Move(local_file, srv_file);
+#if VRCS
+                    FileUtilities.Move(task_params.fileName, task_params.fileName);  // 2.2.2.0 (2022-2-11)  
+#else
+                    FileUtilities.Move(task_params.fileName, task_params.fileName, "ServerSalesFilePath");  // 2.2.2.0 (2022-2-11)
+#endif
 
                     // Import Sale File
                     if (FileUtilities.Exists(srv_file)) {

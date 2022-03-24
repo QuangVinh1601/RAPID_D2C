@@ -8857,7 +8857,7 @@ If you want to view PDF file, please logout RaPID from IE and open it by other M
     <comment>2.2.1.0 (EII)</comment>
   </data>
   <data name="dgc_PaymentDestination" xml:space="preserve">
-    <value>Payment Destination/Token</value>
+    <value>Payment Destination/Token/Bank Reference</value>
     <comment>2.2.1.0 (EII)</comment>
   </data>
   <data name="lbl_ActualAmount" xml:space="preserve">
@@ -8869,7 +8869,7 @@ If you want to view PDF file, please logout RaPID from IE and open it by other M
     <comment>2.2.1.0 (EII)</comment>
   </data>
   <data name="lbl_RefundPremium" xml:space="preserve">
-    <value>Refund Premium:</value>
+    <value>Refund Amount:</value>
     <comment>2.2.1.0 (EII)</comment>
   </data>
   <data name="dgc_PolicyCost" xml:space="preserve">
@@ -8929,5 +8929,9 @@ Click "Cancel" Button: Cancel Operation and Undo All Changes.</value>
   <data name="lbl_Province" xml:space="preserve">
     <value>Province:</value>
     <comment>2.2.1.0 (EII)</comment>
+  </data>
+  <data name="msg_msg_InvalidFileName" xml:space="preserve">
+    <value>Invalid File Name.</value>
+    <comment>2.2.2.0 (2022-1-24)</comment>
   </data>
 </root>

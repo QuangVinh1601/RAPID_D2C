@@ -12,16 +12,23 @@ namespace RAPID_Angular.Models
     using System;
     using System.Collections.Generic;
     
+    using System.ComponentModel.DataAnnotations;
     public partial class Scr_CorrespondenceHistory
     {
         public int ID { get; set; }
+        [StringLength(2550)]
         public string ProductType { get; set; }
+        [StringLength(2550)]
         public string CorrespondenceType { get; set; }
         public Nullable<bool> Cleared { get; set; }
+        [StringLength(2550)]
         public string FileName { get; set; }
+        [StringLength(2690)]
         public string Icon_Source { get; set; }
+        [StringLength(500)]
         public string CreatedBy { get; set; }
         public Nullable<System.DateTime> Created { get; set; }
+        [StringLength(500)]
         public string UpdatedBy { get; set; }
         public Nullable<System.DateTime> Updated { get; set; }
     }

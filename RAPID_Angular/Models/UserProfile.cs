@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
 using System.Globalization;
 using System.Linq;
 using System.Runtime.Serialization;
@@ -160,19 +161,24 @@ namespace RAPID_Angular.Models
     }
     #endregion
 
-
+    // 2.2.2.0 (2022-2-22)  Vercode Fix: ASP.NET Misconfiguration: Improper Model Validation (CWE ID 1174)
     #region "SaveDgcOrderModel"
     public partial class SaveDgcOrderModel
     {
         public IEnumerable<dgcInfo> dgci { get; set; }
+
+        [StringLength(2550)]
         public string form_name { get; set; }
     }
     #endregion
 
+    // 2.2.2.0 (2022-2-22)  Vercode Fix: ASP.NET Misconfiguration: Improper Model Validation (CWE ID 1174)
     #region "SaveDgcWidthModel"
     public partial class SaveDgcWidthModel
     {
         public dgcInfo dgc { get; set; }
+
+        [StringLength(2550)]
         public string form_name { get; set; }
     }
     #endregion

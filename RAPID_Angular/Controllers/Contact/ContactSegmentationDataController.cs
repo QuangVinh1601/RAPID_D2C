@@ -62,10 +62,16 @@ namespace RAPID_Angular.Controllers
         // 2.0.5.0 (2019-1-30)      Support Commit/RollBack
         #region "Update"
 
+        // 2.2.2.0 (2022-2-22)      Vercode Fix: ASP.NET Misconfiguration: Improper Model Validation (CWE ID 1174)
         [ValidateFormToken]
         [SchudulerJobRunning]
         public ActionResult Update(SaveModel<Scr_Contact_SegmentationData, Scr_Contact_ServiceRequests> data)
         {
+            // 2.2.2.0 (2022-2-22)
+            if (!ModelState.IsValid) {
+                return new HttpStatusCodeResult(HttpStatusCode.BadRequest);
+            }
+
             DoDecryptTextField(data.rec1);   // 2.1.5.0 (2021-9-8)    AppScan Fix: Unencrypted Connection
 
             bool isOK = true;

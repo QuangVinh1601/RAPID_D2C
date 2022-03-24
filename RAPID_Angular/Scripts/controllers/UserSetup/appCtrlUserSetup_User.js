@@ -782,9 +782,9 @@ app.controller('appCtrlUserSetup_User', ['$interval','$filter', '$controller', '
 
             $scope.$emit("messageBox:show",
                {
-                   clickAction1: 'user:resetpwd:yes',
+                   clickAction1: 'user:rp:yes',         // 2.2.2.0 (2022-1-21) (CWE ID 259)
                    clickOption1: null,
-                   clickAction2: 'user:resetpwd:no',
+                   clickAction2: 'user:rp:no',          // 2.2.2.0 (2022-1-21) (CWE ID 259)
                    clickOption2: null,
                    convert: true,
                    icon: 'warning',
@@ -797,7 +797,7 @@ app.controller('appCtrlUserSetup_User', ['$interval','$filter', '$controller', '
                });
         };
 
-        $scope.$on("user:resetpwd:yes", function (s, e) {
+        $scope.$on("user:rp:yes", function (s, e) {     // 2.2.2.0 (2022-1-21) (CWE ID 259)
             if ($scope.Selected) {
                 $http({
                     url: "UserSetup/ResetDefaultPassword",
@@ -833,7 +833,7 @@ app.controller('appCtrlUserSetup_User', ['$interval','$filter', '$controller', '
            
         });
 
-        $scope.$on("user:resetpwd:no", function (s, e) {
+        $scope.$on("user:rp:no", function (s, e) {          // 2.2.2.0 (2022-1-21) (CWE ID 259)
             $scope.user.resetAsDefaultPassword = false;
         });
 

@@ -194,9 +194,10 @@ namespace RAPID_Angular.Controllers
             if (isOK) {
                 try {
                     // 2.2.0.0 (2021-10-11)  Is Execuatable
+                    // 2.2.2.0 (2022-1-24) External Control of File Name or Path (CWE ID 73)
                     string fullPath = FileUtilities.Combine(uploadPath, fileName);
                     if (CheckIfFileIsExecutable(fullPath) && CheckIfFileIsBinary(fullPath)) {
-                        DeleteFile(fullPath);
+                        DeleteFile(fileName);       // 2.2.2.0 (2022-2-11)
                         throw new RapidException(string.Format(Resource.msg_msg_UploadFile_IsExecutable, fileName));
                     }
 
@@ -345,11 +346,13 @@ namespace RAPID_Angular.Controllers
         #endregion
 
 
+        // 2.2.2.0 (2022-1-24) External Control of File Name or Path (CWE ID 73)
+        // 2.2.2.0 (2022-2-11)
         #region "DeleteFile"
-        private void DeleteFile(string file) 
+        private void DeleteFile(string file_name) 
         {
             try {
-                FileUtilities.Delete(file);
+                FileUtilities.Delete(file_name);     // 2.2.2.0 (2022-2-11)
             }
             catch {
 

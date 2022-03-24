@@ -294,113 +294,142 @@ app.service('_service',  [ '$rootScope','$http', '$q', '$filter', '_enum', '_wid
 
     // ------------------------------------------------------------------------------------------------------------------
     // 2.1.0.0 (2020-9-8)   Download Attachment File verfity with JWT
+    // 2.2.2.0 (2022-1-27)  Improper Neutralization of Script-Related HTML Tags in a Web Page (Basic XSS) (CWE ID80)
     this.downloadAttachmentFileByToken = function (appPath, controller, token) {
 
-        var url = encodeURI(appPath + controller + '/DownloadAndDecryptFile_ByToken?token=' + token);
-        var link = document.createElement('a');
-        document.body.appendChild(link);
-        link.setAttribute("type", "hidden");
-        link.setAttribute("target", "_self");
-//        link.setAttribute("download", "download");
-        link.href = url;
-        link.click();
-        setTimeout(function () {
-           document.body.removeChild(link);
-        }, 1000);
+        // 2.2.2.0 (2022-1-27)
+        // We need to dynamic url for downloading file which we cannot hardcode href with fix url.
+        // We can only make fix anchor tag (i.e. not use document.createElement() and document.body.appendChild() to create dynamic anchor.)  
+        // and sanitize dynamic url which may not be perfect solution.
+        var dl = document.getElementById('rapid-dl');
+        if (dl) {
+            var url = sanitizeUrl(encodeURI(appPath + controller + '/DownloadAndDecryptFile_ByToken?token=' + token));
+            dl.href = url;
+            dl.click();
+        }
+
+//        var url = encodeURI(appPath + controller + '/DownloadAndDecryptFile_ByToken?token=' + token);
+//        var link = document.createElement('a');
+//        document.body.appendChild(link);
+//        link.setAttribute("type", "hidden");
+//        link.setAttribute("target", "_self");
+////        link.setAttribute("download", "download");
+//        link.href = url;
+//        link.click();
+//        setTimeout(function () {
+//           document.body.removeChild(link);
+//        }, 1000);
     }
 
     // -----------------------------------------------------------------------------------------------------------------
     // Download File from MVC
-    this.downloadFile = function (file, appPath, controller, tokenHeader) {
+    // 2.2.2.0 (2022-1-27)  Improper Neutralization of Script-Related HTML Tags in a Web Page (Basic XSS) (CWE ID80)
+    //
+    // This function is OBSOLETED.
+    //
+    //this.downloadFile = function (file, appPath, controller, tokenHeader) {
 
-        var url = appPath + controller + '/DownloadFile';
-        var data = { file: file };
-        DownloadFile(data, url, tokenHeader);
+    //    var url = appPath + controller + '/DownloadFile';
+    //    var data = { file: file };
+    //    DownloadFile(data, url, tokenHeader);
 
-    }
+    //}
 
-    // 1.9.7.0 (2018-7-23)
-    // Wrap up as function that it is shared with downloadFile and downloadAttachmentFile
-    function DownloadFile(data, url, tokenHeader) {
-        $http({
-            method: 'POST',
-            responseType: 'blob',
-            url: url,
-            headers: tokenHeader,
-            data: data
-        }).then(function (response) {
-            if (response.status == 200) {
-                var contentType = response.headers('Content-Type');
-                if (contentType == 'application/octet-stream') {
-                    var blob = response.data;
-                    var filename = "";
-                    var disposition = response.headers('Content-Disposition');
-                    if (disposition && disposition.indexOf('attachment') !== -1) {
-                        var filenameRegex = /filename[^;=\n]*=((['"]).*?\2|[^;\n]*)/;
-                        var matches = filenameRegex.exec(disposition);
-                        if (matches != null && matches[1]) {
-                            filename = matches[1].replace(/['"]/g, '');
-                        }
-                    }
-
-
-                    if (window.navigator.msSaveOrOpenBlob) {
-                        try {
-                            // for IE
-                            window.navigator.msSaveOrOpenBlob(blob, filename);
-                        } catch (err) {
-                            console.log(err);
-                        }
-
-                    }
-                    else {
-                        // for other browser (Edge, Chrome, Firefox)...
-                        var link = document.createElement('a');
-                        document.body.appendChild(link);                // For Firefox, it must create href link that is added in DOM explicitly.
-                        link.setAttribute("type", "hidden");
-                        link.href = window.URL.createObjectURL(blob);
-                        link.download = filename;
-                        link.click();
-                    }
-                }
-            }
+    //// 1.9.7.0 (2018-7-23)
+    //// Wrap up as function that it is shared with downloadFile and downloadAttachmentFile
+    //function DownloadFile(data, url, tokenHeader) {
+    //    $http({
+    //        method: 'POST',
+    //        responseType: 'blob',
+    //        url: url,
+    //        headers: tokenHeader,
+    //        data: data
+    //    }).then(function (response) {
+    //        if (response.status == 200) {
+    //            var contentType = response.headers('Content-Type');
+    //            if (contentType == 'application/octet-stream') {
+    //                var blob = response.data;
+    //                var filename = "";
+    //                var disposition = response.headers('Content-Disposition');
+    //                if (disposition && disposition.indexOf('attachment') !== -1) {
+    //                    var filenameRegex = /filename[^;=\n]*=((['"]).*?\2|[^;\n]*)/;
+    //                    var matches = filenameRegex.exec(disposition);
+    //                    if (matches != null && matches[1]) {
+    //                        filename = matches[1].replace(/['"]/g, '');
+    //                    }
+    //                }
 
 
-        }, function (response) {
-            if (response.status == 404) { // 
-                PromptMessageBox(
-                    {
-                        convert: true,
-                        title: 'msg_title_DownloadFile',
-                        content: response.statusText,
-                        button1: 'btn_OK',
-                        style_btn1: ''
-                    }
-                );
+    //                if (window.navigator.msSaveOrOpenBlob) {
+    //                    try {
+    //                        // for IE
+    //                        window.navigator.msSaveOrOpenBlob(blob, filename);
+    //                    } catch (err) {
+    //                        console.log(err);
+    //                    }
 
-            }
-        });
+    //                }
+    //                else {
+    //                    // for other browser (Edge, Chrome, Firefox)...
+    //                    var link = document.createElement('a');
+    //                    document.body.appendChild(link);                // For Firefox, it must create href link that is added in DOM explicitly.
+    //                    link.setAttribute("type", "hidden");
+    //                    link.href = window.URL.createObjectURL(blob);
+    //                    link.download = filename;
+    //                    link.click();
+    //                }
+    //            }
+    //        }
 
-    };
+
+    //    }, function (response) {
+    //        if (response.status == 404) { // 
+    //            PromptMessageBox(
+    //                {
+    //                    convert: true,
+    //                    title: 'msg_title_DownloadFile',
+    //                    content: response.statusText,
+    //                    button1: 'btn_OK',
+    //                    style_btn1: ''
+    //                }
+    //            );
+
+    //        }
+    //    });
+
+    //};
 
 
     // ------------------------------------------------------------------------------------------------------------------
     // 2.1.0.0 (2020-9-8)   Download File verfity with JWT
+    // 2.2.2.0 (2022-1-27)  Improper Neutralization of Script-Related HTML Tags in a Web Page (Basic XSS) (CWE ID80)
     this.downloadFileByToken = function (appPath, controller, token) {
 
-        var url = encodeURI(appPath + controller + '/DownloadFile_ByToken?token=' + token);
-        var link = document.createElement('a');
-        document.body.appendChild(link);
-        link.setAttribute("type", "hidden");
-        link.setAttribute("target", "_self");
-        link.setAttribute("download", "true");
-        link.href = url;
-      //  link.download = url;
-        link.click();
-        setTimeout(function () {
-            document.body.removeChild(link);
-            //link.remove();
-        }, 1000);
+        // 2.2.2.0 (2022-1-27)
+        // We need to dynamic url for downloading file which we cannot hardcode href with fix url.
+        // We can only make fix anchor tag (i.e. not use document.createElement() and document.body.appendChild() to create dynamic anchor.)  
+        // and sanitize dynamic url which may not be perfect solution.
+        var dl = document.getElementById('rapid-dl');
+        if (dl) {
+            var url = sanitizeUrl(encodeURI(appPath + controller + '/DownloadFile_ByToken?token=' + token));
+            dl.href = url;
+            dl.click();
+        }
+
+
+      //  var url = encodeURI(appPath + controller + '/DownloadFile_ByToken?token=' + token);
+      //  var link = document.createElement('a');
+      //  document.body.appendChild(link);
+      //  link.setAttribute("type", "hidden");
+      //  link.setAttribute("target", "_self");
+      //  link.setAttribute("download", "true");
+      //  link.href = url;
+      ////  link.download = url;
+      //  link.click();
+      //  setTimeout(function () {
+      //      document.body.removeChild(link);
+      //      //link.remove();
+      //  }, 1000);
     }
 
    
@@ -420,6 +449,7 @@ app.service('_service',  [ '$rootScope','$http', '$q', '$filter', '_enum', '_wid
             button2 = data.button2;
           //  style_btn2 = '';
         }
+
 
         // Click Action2
         var clickAction2 = '';
@@ -703,7 +733,7 @@ app.service('_service',  [ '$rootScope','$http', '$q', '$filter', '_enum', '_wid
     function LoadResourceString(key) {
         var str = "";
         if (_widget_config.rsx != undefined) {
-            str = _widget_config.rsx[key];
+            str = unescape(_widget_config.rsx[key]);        // 2.2.2.0 (2022-1-25)  Improper Neutralization of Script-Related HTML Tags in a Web Page (Basic XSS) (CWE ID80)
         }
         return str;
     }
@@ -842,8 +872,7 @@ app.service('_service',  [ '$rootScope','$http', '$q', '$filter', '_enum', '_wid
     // ------------------------------------------------------------------------------------------------------------------------
     // 2.1.4.0 (2021-8-10)
     // for example;   filename = 'test133.pdf', ext_lst = ['pdf']
-    this.validateFileName = function (filename, ext_lst)
-    {
+    this.validateFileName = function (filename, ext_lst) {
         var ret = false;
 
         // Check File Name (Windows)
@@ -851,7 +880,7 @@ app.service('_service',  [ '$rootScope','$http', '$q', '$filter', '_enum', '_wid
         var rg2 = /^\./;                                        // cannot start with dot (.)
         var rg3 = /^(nul|prn|con|lpt[0-9]|com[0-9])(\.|$)/i;    // forbidden file names
 
-        ret =  rg1.test(filename) && !rg2.test(filename) && !rg3.test(filename);
+        ret = rg1.test(filename) && !rg2.test(filename) && !rg3.test(filename);
 
         // Check Extension
         if (Array.isArray(ext_lst)) {
@@ -869,6 +898,61 @@ app.service('_service',  [ '$rootScope','$http', '$q', '$filter', '_enum', '_wid
         }
 
         return ret;
+    };
+
+    // ------------------------------------------------------------------------------------------------------------------------
+    // 2.2.2.0 (2022-1-22)  Check URL this relative Path
+    this.isRelativeURL = function (url) {
+        var exp = new RegExp('^(?:[a-z]+:)?//', 'i');
+        return !exp.test(url);
+    };
+
+    // ------------------------------------------------------------------------------------------------------------------------
+    // 2.2.2.0 (2022-1-27)  
+    /**
+     * Sanitize a URL.
+     *
+     * Source @braintree/sanitize-url
+     * <https://github.com/braintree/sanitize-url>
+     *
+     * @param {string} url
+     * @return {string}
+    */
+    this.sanitizedURL = function (url) {
+        return sanitizeUrl(url);
+    };
+
+
+    function sanitizeUrl(url) {
+        if (!url) {
+            return "about:blank";
+        }
+
+        var invalidProtocolRegex = /^(%20|\s)*(javascript|data|vbscript)/im;
+        var ctrlCharactersRegex = /[^\x20-\x7EÀ-ž]/gim;
+        var urlSchemeRegex = /^([^:]+):/gm;
+        var relativeFirstCharacters = [".", "/"];
+
+        function _isRelativeUrlWithoutProtocol(url) {
+            return relativeFirstCharacters.indexOf(url[0]) > -1;
+        }
+
+        var sanitizedUrl = url.replace(ctrlCharactersRegex, "").trim();
+        if (_isRelativeUrlWithoutProtocol(sanitizedUrl)) {
+            return sanitizedUrl;
+        }
+
+        var urlSchemeParseResults = sanitizedUrl.match(urlSchemeRegex);
+        if (!urlSchemeParseResults) {
+            return sanitizedUrl;
+        }
+
+        var urlScheme = urlSchemeParseResults[0];
+        if (invalidProtocolRegex.test(urlScheme)) {
+            return "about:blank";
+        }
+
+        return sanitizedUrl;
     }
 
 
@@ -877,7 +961,7 @@ app.service('_service',  [ '$rootScope','$http', '$q', '$filter', '_enum', '_wid
     // 1.9.7.0 (2018-7-20)  Comparing 2 arrays (this is to debug angulars.equals)
     this.compareObjects = function (o, p) {
         return CompareObjects(o, p);
-    }
+    };
 
     function CompareObjects(o, p) {
         var i,

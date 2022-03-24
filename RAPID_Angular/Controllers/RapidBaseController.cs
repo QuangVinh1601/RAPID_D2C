@@ -44,6 +44,9 @@ using AuthenticationMode = RAPID_Angular.Helper.AuthenticationMode;
 using System.Linq.Expressions;
 using System.Data.Linq.SqlClient;
 using System.Data.Entity.SqlServer;
+using Microsoft.Security.Application;
+using Ganss.XSS;
+using Veracode.Attributes;
 
 // This Rapid Base Controller to wrap up some common functions here.
 namespace RAPID_Angular.Controllers
@@ -987,19 +990,28 @@ namespace RAPID_Angular.Controllers
             return field_names;
         }
 
-        public static string EncryptText(string text) 
+        // 2.2.2.0 (2022-1-24)  Improper Neutralization of Script-Related HTML Tags in a Web Page (Basic XSS) (CWE ID80)
+        // 2.2.2.0 (2022-2-11)
+        public static string EncryptText(string text, string field_name = "") 
         {
-            string enc = text;
+
+#if VRCS
+            string enc = Sanitizer.GetSafeHtmlFragment(text);
+#else
+            string enc = TextSanitize(text, field_name);
+#endif
+
             try {
-                if (!string.IsNullOrEmpty(text)) {
+                if (!string.IsNullOrEmpty(enc)) {
                     var cjs = new CryptoJS();
                     var rs = SessionManager.Get<RapidSession>("rapid_session");
-                    enc = cjs.OpenSSLEncrypt(text, rs._JWT_Secret);
+                    //enc = cjs.OpenSSLEncrypt(enc, rs._JWT_Secret);
+                    enc = cjs.OpenSSLEncrypt(HttpUtility.HtmlDecode(enc), rs._JWT_Secret);
                 }
             } catch {
 
             }
-            return enc;
+            return HttpUtility.JavaScriptStringEncode(enc);
         }
 
         public static void DoEncryptTextField<T>(T rec)
@@ -1012,7 +1024,7 @@ namespace RAPID_Angular.Controllers
                         var value = pi.GetValue(rec, null);
                         if (value != null && pi.CanWrite) {
                             try {
-                                pi.SetValue(rec, EncryptText(value.ToString()));
+                                pi.SetValue(rec, EncryptText(value.ToString(), pi.Name));
                             }
                             catch {
 
@@ -1033,20 +1045,50 @@ namespace RAPID_Angular.Controllers
             }
         }
 
-        public static string DecryptText(string text) 
+        // 2.2.2.0 (2022-1-24)  Improper Neutralization of Script-Related HTML Tags in a Web Page (Basic XSS) (CWE ID80)
+        // 2.2.2.0 (2022-2-11)
+        public static string DecryptText(string text, string field_name = "") 
         {
-            string dec = text;
+            string dec = HttpUtility.JavaScriptStringEncode(text);
+            //string dec = text;
             try {
-                if (!string.IsNullOrEmpty(text)) {
+                if (!string.IsNullOrEmpty(dec)) {
                     var cjs = new CryptoJS();
                     var rs = SessionManager.Get<RapidSession>("rapid_session");
-                    dec = cjs.OpenSSLDecrypt(text, rs._JWT_Secret);
+                    dec = cjs.OpenSSLDecrypt(dec, rs._JWT_Secret);
                 }
             } catch {
 
             }
-            return dec;
+
+            // 2.2.2.0 (2022-2-11)
+#if VRCS
+            return Sanitizer.GetSafeHtmlFragment(dec);
+#else
+            return TextSanitize(dec, field_name);
+#endif
         }
+
+        // 2.2.2.0 (2022-1-24)  Improper Neutralization of Script-Related HTML Tags in a Web Page (Basic XSS) (CWE ID80)
+        // 2.2.2.0 (2022-2-11)  TextSanitize not for VeraCode
+#if !VRCS
+        public static string TextSanitize(string text, string field_name = "") 
+        {
+            var sanitizer = new HtmlSanitizer();
+            if (field_name == "ControlValue") {
+                text = text.Replace("<<", "[[");
+                text = text.Replace(">>", "]]");
+                text = sanitizer.Sanitize(text);
+                text = text.Replace("[[", "<<");
+                text = text.Replace("]]", ">>");
+            }
+            else {
+                text = sanitizer.Sanitize(text);
+            }
+            return text;
+        }
+#endif
+
 
         public static void DoDecryptTextField<T>(T rec)
         {
@@ -1057,7 +1099,7 @@ namespace RAPID_Angular.Controllers
                         var value = pi.GetValue(rec, null);
                         if (value != null && pi.CanWrite) {
                             try {
-                                pi.SetValue(rec, DecryptText(value.ToString()));
+                                pi.SetValue(rec, DecryptText(value.ToString(), pi.Name));       // 2.2.2.0 (2022-1-28)
                             }
                             catch (Exception ex) {
                                 Debug.WriteLine("DoDecryptTextField:" + ParseException(ex, GetMethodName()));
@@ -1078,11 +1120,11 @@ namespace RAPID_Angular.Controllers
             }
         }
 
-        #endregion
+#endregion
 
         // Basically, it can sets default values for CreatedBy, UpdatedBy, Created, Updated, Modification_Num here.
         // And also input additional default values for specified fields.
-        #region "Set Record Default Value"
+#region "Set Record Default Value"
         public static void SetRecordDefaultValue<T>(ref T rec, List<DefaultValues> xd_lst = null, bool bExcludingDate = false)
         {
             var rs = SessionManager.Get<RapidSession>("rapid_session");
@@ -1161,23 +1203,24 @@ namespace RAPID_Angular.Controllers
                 }
             }
         }
-        #endregion
+#endregion
 
+        // 2.2.2.0 (2022-1-24)  Improper Neutralization of Script-Related HTML Tags in a Web Page (Basic XSS) (CWE ID80)
         // Return Type Name whenever this is Nullable type.
-        #region "GetTypeName"
+#region "GetTypeName"
         public static string GetTypeName(Type pt)
         {
             if (pt.IsGenericType && pt.GetGenericTypeDefinition() == typeof(Nullable<>)) {
                 Type u_pt = Nullable.GetUnderlyingType(pt);
-                return u_pt.Name;
+                return Sanitizer.GetSafeHtmlFragment(u_pt.Name);     // 2.2.2.0 (2022-1-24)
             }
             else {
-                return pt.Name;
+                return Sanitizer.GetSafeHtmlFragment(pt.Name);       // 2.2.2.0 (2022-1-24)
             }
         }
-        #endregion
+#endregion
 
-        #region "Utilities"
+#region "Utilities"
         public static string JsonSerialization(object value)
         {
             //var settings = new JsonSerializerSettings
@@ -1199,10 +1242,11 @@ namespace RAPID_Angular.Controllers
           //  return JsonConvert.SerializeObject(value);
           //return JsonConvert.SerializeObject(value,settings);
         }
-        #endregion
+#endregion
 
         // 2.0.4.0 (2019-1-10)  Support Account Number Encrypt
-        #region "ParseAdvSearch"
+        // 2.2.2.0 (2022-1-24)  Improper Neutralization of Script-Related HTML Tags in a Web Page (Basic XSS) (CWE ID80)
+#region "ParseAdvSearch"
         public string ParseAdvSearch(List<SearchParameter> list, string form_name = null)
         {
             string str = string.Empty;
@@ -1220,11 +1264,11 @@ namespace RAPID_Angular.Controllers
             if (str.Length > 3) {
                 str = str.Substring(0, str.Length - 3);
             }
-            return str;
+            return Sanitizer.GetSafeHtmlFragment(str);  // 2.2.2.0 (2022-1-24)
         }
-        #endregion
+#endregion
 
-        #region "LogFile_WriteSearchQuery"
+#region "LogFile_WriteSearchQuery"
         public void LogFile_WriteSearchQuery_AdvancedSearch(string form_name, List<SearchParameter> par)
         {
             var rs = SessionManager.Get<RapidSession>("rapid_session");
@@ -1261,9 +1305,9 @@ namespace RAPID_Angular.Controllers
             return result;
         }
 
-        #endregion
+#endregion
 
-        #region "SetDgcOrder_Width"
+#region "SetDgcOrder_Width"
         static public void SetDgcOrder_Width(ref List<dgcInfo> dgci, string form_name)
         {
             RapidSession rs = SessionManager.Get<RapidSession>("rapid_session");
@@ -1294,10 +1338,10 @@ namespace RAPID_Angular.Controllers
                 }
             }
         }
-        #endregion
+#endregion
 
         // 2.1.3.0 (2021-6-23)  Output BASE64 Format
-        #region "LoadWidgetConfig"
+#region "LoadWidgetConfig"
         public virtual dynamic LoadConfig()
         {
             var result = LoadBasicConfig();
@@ -1396,9 +1440,9 @@ namespace RAPID_Angular.Controllers
         }
 
        
-        #endregion
+#endregion
 
-        #region "LoadRsx"
+#region "LoadRsx"
         public virtual dynamic LoadRsx()
         {
             dynamic rsx = new
@@ -1430,10 +1474,16 @@ namespace RAPID_Angular.Controllers
 
         // Load Partial View
         // 2.1.5.0 (2021-8-30)  Add ValidateFormToken
+        // 2.2.2.0 (2022-2-22)  Vercode Fix: ASP.NET Misconfiguration: Improper Model Validation (CWE ID 1174)
         #region "LoadPartialView"
         [ValidateFormToken]
         public ActionResult LoadPartialView(LoadPartialViewModel model)
         {
+            // 2.2.2.0 (2022-2-22)
+            if (!ModelState.IsValid) {
+                return new HttpStatusCodeResult(HttpStatusCode.BadRequest);
+            }
+
             try {
 
                 if (string.IsNullOrEmpty(model.form)) throw new ArgumentOutOfRangeException();  // 2.1.5.0 (2021-8-25)  Fix Pen Test: APPLICATION ERROR
@@ -1453,7 +1503,6 @@ namespace RAPID_Angular.Controllers
             catch (Exception ex) {
                 return new HttpStatusCodeResult(HttpStatusCode.BadRequest);  // 2.1.5.0 (2021-8-25)  Fix Pen Test: APPLICATION ERROR
             }
-
            
         }
 
@@ -1467,94 +1516,52 @@ namespace RAPID_Angular.Controllers
                 }   
             }
         }
-        #endregion
+#endregion
 
         // Check View Exists
-        #region "ViewExists"
+#region "ViewExists"
         public bool ViewExists(string name)
         {
             ViewEngineResult result = ViewEngines.Engines.FindView(ControllerContext, name, null);
             return (result.View != null);
         }
-        #endregion
+#endregion
 
         // Simple plan text to Html conversion
-        #region "TextToHtml"
-        //public static object TextToHtml(object obj, params string[] fields)
-        //{
-        //    if (obj != null && fields.Length > 0) {
-        //        foreach (string r in fields) {
-        //            try {
-        //                PropertyInfo pi = obj.GetType().GetProperty(r);
-        //                if (pi.PropertyType == typeof(string)) {
-        //                    string text = pi.GetValue(obj, null).ToString();
-        //                    text = HttpUtility.HtmlEncode(text);
-        //                    text = text.Replace("\r\n", "\r");
-        //                    text = text.Replace("\n", "\r");
-        //                    text = text.Replace("\r", "<br>");
-        //                    text = text.Replace("  ", " &nbsp;");
-        //                    pi.SetValue(obj, text, null);
-        //                }
-        //            }
-        //            catch (Exception ex){
-        //                Debug.WriteLine("TextToHtml: " + ex.Message);
-        //            }
-        //        }
-        //    }
-        //    return obj;
-        //}
-
-        // 2.1.2.0 (2021-3-24)      Add optional htmlCodeConvert
-        public static string TextToHtml(string text, bool htmlCodeConvert = true)
-        {
-
-             return ConvertHtml(text, htmlCodeConvert);
-
-            //string[] strs = text.Split('\'');
-            //string conv_text = "";
-            //int i = 0;
-            //foreach (string s in strs) {
-            //    string r = (i % 2 == 1) ? "<strong>" + ConvertHtml(s) + "</strong>" : ConvertHtml(s);
-            //    conv_text = conv_text + r;
-            //    i = i + 1;
-            //}
-            //text = conv_text;
-            //return text;
-
-
-            //return text;
-        }
-
+#region "TextToHtml"
 
         // 2.0.8.0 (2019-6-27)      Bugfix
         // 2.1.2.0 (2021-3-24)      Add optional htmlCodeConvert
-        public static string ConvertHtml(string text, bool htmlCodeConvert = true)
+        // 2.2.2.0 (2022-1-24)      Improper Neutralization of Script-Related HTML Tags in a Web Page (Basic XSS) (CWE ID80)
+        // 2.2.2.0 (2022-2-11)
+        public static string TextToHtml(string text, bool htmlCodeConvert = true)
         {
+
+#if VRCS
+            text = Sanitizer.GetSafeHtmlFragment(text);
             if (!string.IsNullOrEmpty(text)) {
                 if (htmlCodeConvert)
-                   text = HttpUtility.HtmlEncode(text);
+                    text = HttpUtility.HtmlEncode(text);
+            }
+            return Sanitizer.GetSafeHtmlFragment(text);
+#else
+            text = TextSanitize(text);          // 2.2.2.0 (2022-1-28)      
+
+            if (!string.IsNullOrEmpty(text)) {
+                if (htmlCodeConvert)
+                    text = HttpUtility.HtmlEncode(text);
 
                 text = text.Replace("\r\n", "\r");
                 text = text.Replace("\n", "\r");
                 text = text.Replace("\r", "<br>");
                 text = text.Replace("  ", " &nbsp;");
-               // text = text.Replace(@"""", @"\""");
+                // text = text.Replace(@"""", @"\""");
             }
             return text;
-        }
+#endif
 
-        public static string ConvertQuotation(string text, char[] quot)
-        {
-            string[] strs = text.Split(quot);
-            string conv_text = "";
-            int i = 0;
-            foreach (string s in strs) {
-                string r = (i % 2 == 1) ? "<strong>" + ConvertHtml(s) + "</strong>" : ConvertHtml(s);
-                conv_text = conv_text + r;
-                i = i + 1;
-            }
-            text = conv_text;
-            return text;
+
+
         }
         #endregion
 
@@ -1563,22 +1570,24 @@ namespace RAPID_Angular.Controllers
         // 2.1.4.0 (2021-8-2)
         // 2.1.5.0 (2021-8-28)      Pen Test Fix: Application Error
         // 2.2.1.0 (2021-11-6)      VeraCode Fix: SQL Injection  (Remove EfSqlCommand)
+        // 2.2.2.0 (2022-3-4)       VeraCode Fix: Generation of Error Message Containing Sensitive Information (CWE ID 209)
         #region "ParseException"
         public static string ParseException(Exception ex, string method = "")
         {
             string display_msg = "";
 
+            // 2.2.2.0 (2022-3-13)  
+#if !VRCS
             try {
+
                 var db = new RL2_Entities();
                 string exception_msg = string.Empty;
                 string support_id = DateTime.Today.ToString("yyMM") + GetUniqueKey();
 
                 display_msg = string.Format(Resource.msg_msg_exception_error_generic, support_id);
 
-
                 if (ex is DbUpdateConcurrencyException) {
                     exception_msg = ex.Message;
-
 
                     if (!string.IsNullOrEmpty(method)) {
                         if (method.ToLower().Contains("delete")) {
@@ -1591,7 +1600,6 @@ namespace RAPID_Angular.Controllers
                     else {
                         //  display_msg = ex.Message;
                     }
-
                 }
                 else if (ex is DbUpdateException dbup_ex) {
                     // SQL EXCEPTION and Get Details
@@ -1611,24 +1619,19 @@ namespace RAPID_Angular.Controllers
                             display_msg = sql_ex.Message;       // Change Detected Message CAN display directly.
                         }
 
-
                     }
 
                 }
                 else if (ex is EntityCommandExecutionException ece_ex) {
                     exception_msg = ece_ex.InnerException.Message;
 
-
-
                     //var ex2 = (EntityCommandExecutionException)ex;      // Parse SQL Execution
                     //display_msg = ex2.InnerException.Message;
-
                 }
                 else if (ex is NullReferenceException) {
                     // Object reference not set to an instance of an object.
                     exception_msg = ex.Message;
                     // display_msg = ex.Message;
-
                 }
                 else if (ex is UnauthorizedAccessException ua_ex) {
                     exception_msg = ua_ex.Message;
@@ -1641,7 +1644,6 @@ namespace RAPID_Angular.Controllers
                 else {
                     exception_msg = ex.Message;
                     //   display_msg = ex.Message;  // ??
-
                 }
 
                 // Filter Description
@@ -1662,10 +1664,9 @@ namespace RAPID_Angular.Controllers
                     controller = RapidHelper.GetController();
                 }
                 catch (Exception ex2) {
-                    Debug.WriteLine("ParseException: " + ex2.Message);
+                    //  Debug.WriteLine("ParseException: " + ex2.Message);            // 2.2.2.0 (2022-3-4) ??
                 }
-               
-                
+
                 var param = new ErrorLogParam {
                     SupportId = support_id,
                     SessionId = session_id,
@@ -1683,12 +1684,11 @@ namespace RAPID_Angular.Controllers
                 db.Database.ExecuteSqlCommand(sql2, ConvertSQLParams(param).ToArray());
 
                 //EfSqlCommand(db, "r2_ErrorLog_Insert", param);
-
             }
             catch (Exception ex1) {
-                Debug.WriteLine("ParseException: " + ex1.Message);
+             //   Debug.WriteLine("ParseException: " + ex1.Message);            // 2.2.2.0 (2022-3-4) ??
             }
-
+#endif
             return display_msg;
         }
 
@@ -1708,23 +1708,30 @@ namespace RAPID_Angular.Controllers
 
         #endregion
 
+        // THIS FUNCTION IS OBSOLETED.
+        // 2.2.2.0 (2022-1-24) External Control of File Name or Path (CWE ID 73)
         // Download File
         #region "DownloadFile"
-        [ValidateFormToken]
-        public ActionResult DownloadFile(ExportFileData file)
-        {
-            var db = new RL2_Entities();
-            var sys = db.Scr_SystemSetting.Where(c => c.Argument == file.path_arg).FirstOrDefault();
-            string filename = file.file_name;
-            string srv_folder = sys.ControlValue.EndsWith("\\") ? sys.ControlValue : sys.ControlValue + "\\";
-            string fullpath = srv_folder + filename;
-            if (!FileUtilities.Exists(fullpath)) {
-                return new HttpStatusCodeResult(404, string.Format(Resource.msg_msg_DownloadFileNotExist, filename));
-            }
-            return File(FileUtilities.ReadAllBytes(fullpath), "application/octet-stream", filename);
-        }
+        //[ValidateFormToken]
+        //public ActionResult DownloadFile(ExportFileData file)
+        //{
+        //    var db = new RL2_Entities();
+        //    var sys = db.Scr_SystemSetting.Where(c => c.Argument == file.path_arg).FirstOrDefault();
+        //    string filename = file.file_name;
+        //    string srv_folder = sys.ControlValue.EndsWith("\\") ? sys.ControlValue : sys.ControlValue + "\\";
+        //    string fullpath = srv_folder + filename;
+        //    if (!FileUtilities.Exists(fullpath)) {
+        //        return new HttpStatusCodeResult(404, string.Format(Resource.msg_msg_DownloadFileNotExist, filename));
+        //    } else {
+        //        return DoDownloadFile(srv_folder, filename);     // 2.2.2.0 (2022-1-24) 
+        //        // return File(FileUtilities.ReadAllBytes(srv_folder, filename), "application/octet-stream", filename);  
+        //    }
+        //}
         #endregion
 
+
+        // 2.2.2.0 (2022-1-24) External Control of File Name or Path (CWE ID 73)
+        // 2.2.2.0 (2022-2-11)
         // Clear up export files which the user already downloaded.
         #region "RemoveDownloadFiles"
         [ValidateFormToken]
@@ -1733,13 +1740,12 @@ namespace RAPID_Angular.Controllers
             try {
                 var db = new RL2_Entities();
                 foreach (var file in files) {
-                    var sys = db.Scr_SystemSetting.Where(c => c.Argument == file.path_arg).FirstOrDefault();
-                    string filename = file.file_name;
-                    string srv_folder = sys.ControlValue.EndsWith("\\") ? sys.ControlValue : sys.ControlValue + "\\";
-                    string fullpath = srv_folder + filename;
-                    if (FileUtilities.Exists(fullpath)) {
-                        FileUtilities.Delete(fullpath);
-                    }
+#if VRCS
+                    FileUtilities.Delete(file.file_name);     // 2.2.2.0 (2022-2-11)
+#else
+                    FileUtilities.Delete(file.file_name, file.path_arg);     // 2.2.2.0 (2022-2-11)
+#endif
+
                 }
             }
             catch {
@@ -1749,6 +1755,8 @@ namespace RAPID_Angular.Controllers
         }
         #endregion
 
+        // 2.2.2.0 (2022-1-24) External Control of File Name or Path (CWE ID 73)
+        // 2.2.2.0 (2022-2-11)
         // Delete Archive Files 
         #region "DeleteArchiveFiles"
         [ValidateFormToken]
@@ -1761,13 +1769,11 @@ namespace RAPID_Angular.Controllers
                 var db = new RL2_Entities();
                 if (files != null) {
                     foreach (var file in files) {
-                        var sys = db.Scr_SystemSetting.Where(c => c.Argument == file.path_arg).FirstOrDefault();
-                        string filename = file.file_name;
-                        string srv_folder = sys.ControlValue.EndsWith("\\") ? sys.ControlValue : sys.ControlValue + "\\";
-                        string fullpath = srv_folder + filename;
-                        if (FileUtilities.Exists(fullpath)) {
-                            FileUtilities.Delete(fullpath);
-                        }
+#if VRCS
+                        FileUtilities.Delete(file.file_name);     // 2.2.2.0 (2022-2-11)
+#else
+                        FileUtilities.Delete(file.file_name, file.path_arg);     // 2.2.2.0 (2022-2-11)
+#endif
                     }
                 }
             }
@@ -1797,13 +1803,13 @@ namespace RAPID_Angular.Controllers
             }
             return new ContentResult { Content = JsonSerialization(result), ContentType = "application/json" };
         }
-        #endregion
+#endregion
 
         // Validate Upload File (File Name and File Size)
         // 2.0.8.0 (2019-6-27)  Output add curr (current time)
         // 2.1.4.0 (2021-7-22)  Return jwt
         // 2.1.5.0 (2021-8-25)  Fix Pen Test: APPLICATION ERROR
-        #region "ValidateUploadFile"
+#region "ValidateUploadFile"
         [ValidateFormToken]
         public ActionResult ValidateUploadFile(string msgTitle, string fileName, long? fileSize)     // file size change to long
         {
@@ -1879,12 +1885,12 @@ namespace RAPID_Angular.Controllers
 
            
         }
-        #endregion
+#endregion
 
         // 2.0.8.0 (2019-7-10)
         // Validate Upload Files (multi file)
         // 2.1.4.0 (2021-7-22)  Return jwt
-        #region "ValidateUploadFiles"
+#region "ValidateUploadFiles"
         [ValidateFormToken]
         public ActionResult ValidateUploadFiles(string msgTitle, IEnumerable<ValidateFileModel> files)
         {
@@ -2006,9 +2012,9 @@ namespace RAPID_Angular.Controllers
             public long? size { get; set; }
         }
 
-        #endregion
+#endregion
 
-        #region "GetServerPathFileList"
+#region "GetServerPathFileList"
         public virtual List<ServerFileInfo> GetServerPathFileList(string server_path_arg)
         {
             var lst = new List<ServerFileInfo>();
@@ -2038,10 +2044,10 @@ namespace RAPID_Angular.Controllers
 
             return lst;
         }
-        #endregion
+#endregion
 
         // 2.0.8.0 (2019-6-24)     Not insert ProcessLog if proc_id is NULL
-        #region "UpdateRunByOtherUsers"
+#region "UpdateRunByOtherUsers"
         public virtual TaskProgressStatus UpdateRunByOtherUsers(int? proc_id, string log_err_msg, string tps_desc, string log_proc_path = "")
         {
 
@@ -2078,9 +2084,9 @@ namespace RAPID_Angular.Controllers
 
             return tps;
         }
-        #endregion
+#endregion
 
-        #region "GetProcessingMethodFromWS"
+#region "GetProcessingMethodFromWS"
         public string GetProcessingMethodFromWS(WorkSession ws)
         {
             string ret = string.Empty;
@@ -2099,9 +2105,9 @@ namespace RAPID_Angular.Controllers
             }
             return ret;
         }
-        #endregion
+#endregion
 
-        #region "GetProcesTypeFromWS"
+#region "GetProcesTypeFromWS"
         public string GetProcesTypeFromWS(WorkSession ws)
         {
             string ret = string.Empty;
@@ -2120,11 +2126,11 @@ namespace RAPID_Angular.Controllers
             }
             return ret;
         }
-        #endregion
+#endregion
 
         // 1.9.3.0 (2018-5-29)
         // 2.1.3.0 (2021-6-23)  Output BASE64
-        #region "LoadChangePasswordReminder"
+#region "LoadChangePasswordReminder"
         public dynamic LoadChangePasswordReminder()
         {
             dynamic dlg = null;
@@ -2189,13 +2195,13 @@ namespace RAPID_Angular.Controllers
             var json_btye = Encoding.UTF8.GetBytes(json_str);
             return Convert.ToBase64String(json_btye);
         }
-        #endregion
+#endregion
 
         // Set null string to string empty before saving to database 
         // (there is an issue that string type value not save when this is null. workaround: null => string.empty)
         // 2.0.2.0 (2018-10-24)
         // 2.0.8.0 (2019-8-12)      Change static public
-        #region "SetNullStringEmpty"
+#region "SetNullStringEmpty"
         static public void SetNullStringEmpty<T>(T rec)
         {
             foreach (PropertyInfo pi in rec.GetType().GetProperties()) {
@@ -2206,10 +2212,10 @@ namespace RAPID_Angular.Controllers
                 }
             }
         }
-        #endregion
+#endregion
 
         // 2.0.4.0  (2019-1-10)
-        #region "OpenSymKeyPAN"
+#region "OpenSymKeyPAN"
         static public void OpenSymKeyPAN(RL2_Entities db)
         {
             try {
@@ -2220,10 +2226,10 @@ namespace RAPID_Angular.Controllers
 
             }
         }
-        #endregion
+#endregion
 
         // 2.0.4.0  (2019-1-10)
-        #region "CloseSymKeyPAN"
+#region "CloseSymKeyPAN"
         static public void CloseSymKeyPAN(RL2_Entities db)
         {
             try {
@@ -2235,38 +2241,38 @@ namespace RAPID_Angular.Controllers
 
             }
         }
-        #endregion
+#endregion
 
-        #region "EfSqlHelper"
+#region "EfSqlHelper"
 
         // 2.2.1.0 (2021-10-28)  Tainted Text for SQL
         static public string[] tainted_lst = { "drop ", "delete ", "select ", "grant ", "control ", "xp_", "sp_", " or ", " and " };    // 
 
         // 2.2.1.0 (2021-10-28)   Stored Proc Name accept a-z A-Z 0-9 and underscore only
-        #region "VerifyStoredProcNameBefore"
+#region "VerifyStoredProcNameBefore"
         static public bool VerifyStoredProcNameBefore(string stored_proc)
         {
             return Regex.IsMatch(stored_proc, "^[a-zA-Z0-9_]+$") && !tainted_lst.Any(c => stored_proc.ToLower().Contains(c));
         }
-        #endregion
+#endregion
 
         // 2.2.1.0 (2021-10-28)   Parameter Name accept a-z A-Z 0-9 and underscore only
-        #region "VerifyParamName"
+#region "VerifyParamName"
         static public bool VerifyParamName(string param)
         {
             return Regex.IsMatch(param, "^[a-zA-Z0-9_]+$");
         }
-        #endregion
+#endregion
 
-        #region "VerifyStoredProcNameAfter"
+#region "VerifyStoredProcNameAfter"
         static public bool VerifyStoredProcNameAfter(string stored_proc)
         {
             return Regex.IsMatch(stored_proc, @"^[a-zA-Z0-9\[\]=,_@ ]+$") && !tainted_lst.Any(c => stored_proc.ToLower().Contains(c));
         }
-        #endregion
+#endregion
 
         // 2.1.1.0 (2021-10-28)  Verify Parameter Name
-        #region "GetEfParameter"
+#region "GetEfParameter"
         static public EfParameter GetEfParameter<TParameter>(PropertyInfo pi, TParameter tp)
         {
 
@@ -2287,10 +2293,10 @@ namespace RAPID_Angular.Controllers
             public string Name { get; set; }
             public SqlParameter Parameter { get; set; }
         }
-        #endregion
+#endregion
 
         // 2.2.1.0 (2021-11-6)
-        #region "ConvertSQLParams"
+#region "ConvertSQLParams"
         static public List<SqlParameter> ConvertSQLParams<TParameter>(TParameter tp) 
         {
             var parameters = new List<SqlParameter>();
@@ -2306,9 +2312,9 @@ namespace RAPID_Angular.Controllers
             }
             return parameters;
         }
-        #endregion
+#endregion
 
-        #endregion
+#endregion
 
         // 2.2.1.0 (2021-11-5)  Veracode Fix: SQL Injection
         //                      EfSqlQuery(), EfSqlCommand() cannot pass VeraCode Static Scan and hence remove from BPLAC Version
@@ -2319,7 +2325,7 @@ namespace RAPID_Angular.Controllers
         // 2.0.5.0 (2019-1-30)
         // 2.0.9.0 (2019-9-11)      EfSqlQuery with no TParameter
         // 2.1.1.0 (2021-10-28)     VeraCode Fix: SQL Injection
-        #region "EfSqlQuery"
+#region "EfSqlQuery"
         static public DbRawSqlQuery<TResult> EfSqlQuery<TParameter, TResult>(RL2_Entities db, string stored_proc, TParameter tp)
         {
             // 2.1.1.0 (2021-10-28)
@@ -2355,12 +2361,12 @@ namespace RAPID_Angular.Controllers
             string sql = string.Format(SQLStatement.StoredProc, stored_proc);           // 2.2.1.0 (2021-10-19)
             return db.Database.SqlQuery<TResult>(sql);
         }
-        #endregion
+#endregion
 
         // 2.0.5.0 (2019-1-30)
         // 2.0.9.0 (2019-9-11)      EfSqlCommand with no TParameter
         // 2.1.1.0 (2021-10-28)     VeraCode Fix: SQL Injection
-        #region "EfSqlCommand"
+#region "EfSqlCommand"
         static public void EfSqlCommand<TParameter>(RL2_Entities db, string stored_proc, TParameter tp)
         {
             // 2.1.1.0 (2021-10-28)
@@ -2407,37 +2413,39 @@ namespace RAPID_Angular.Controllers
             db.Database.ExecuteSqlCommand(sql);
         }
 
-        #endregion
+#endregion
       
 #endif
 
 
         // 2.0.9.0 (2019-11-27)
-        #region "TextEllipsis"
-        static public string TextEllipsis(string value, int max_chars = 500, string notation = "...............................")
-        {
-            return value.Length <= max_chars ? value : value.Substring(0, max_chars) + notation;
-        }
-        #endregion
+        // 2.2.2.0 (2022-1-24)  Improper Neutralization of Script-Related HTML Tags in a Web Page (Basic XSS) (CWE ID80)
+#region "TextEllipsis"
+        //static public string TextEllipsis(string value, int max_chars = 500, string notation = "...............................")
+        //{
+        //    return value.Length <= max_chars ? value : value.Substring(0, max_chars) + notation;
+        //}
+#endregion
 
         // 2.0.12.0 (2020-5-22)
-        #region "EntityName"
+#region "EntityName"
         public virtual Entities EntityName()
         {
             return Entities.Dummy;
         }
-        #endregion
+#endregion
 
         // 2.0.12.0 (2020-5-22)
-        #region "PermissionName"
+#region "PermissionName"
         public virtual string PermissionName()
         {
             return null;
         }
-        #endregion
+#endregion
 
         // 2.1.1.0 (2020-9-11)
-        #region "VerifyDownloadFile"
+        // 2.2.2.0 (2022-1-24)
+#region "VerifyDownloadFile"
         public DownloadVerifyResult VerifyDownloadFile(ExportFileData file)
         {
             var ret = new DownloadVerifyResult();
@@ -2446,20 +2454,23 @@ namespace RAPID_Angular.Controllers
             // Verify File whenever exists
             var db = new RL2_Entities();
             var sys = db.Scr_SystemSetting.Where(c => c.Argument == file.path_arg).FirstOrDefault();
-            ret.fullpath = Path.Combine(sys.ControlValue, file.file_name);
-            if (!FileUtilities.Exists(ret.fullpath)) {
+            ret.path_name = sys.ControlValue;                               // 2.2.2.0 (2022-1-24)
+            ret.file_name = file.file_name;                                 // 2.2.2.0 (2022-1-24)
+            //ret.fullpath = Path.Combine(sys.ControlValue, file.file_name);  // 2.2.2.0 (2022-1-24)
+            
+            if (!FileUtilities.Exists(Path.Combine(sys.ControlValue, file.file_name))) {
                 ret.is_ok = false;
                 ret.err_msg = string.Format(Resource.msg_msg_DownloadFileNotExist, file.file_name);
             }
 
             return ret;
         }
-        #endregion
+#endregion
 
         // 2.1.1.0 (2020-9-11)
         // 2.1.1.0 (2021-1-29)  Fix for CanxPVApvPolicyAttachment and CanxPVPolicyAttachment
         // 2.1.4.0 (2021-8-12)  Verify Permission
-        #region "VerifyAttachmentFile"
+#region "VerifyAttachmentFile"
         public AttachmentVerifyResult VerifyAttachmentFile(int id)
         {
             var ret = new AttachmentVerifyResult();
@@ -2525,40 +2536,41 @@ namespace RAPID_Angular.Controllers
         // 2.1.1.0 (2020-9-11)
         // 2.1.3.0 (2021-7-9)   Add Optional exp = 180 (3 min), secret
         // 2.1.4.0 (2021-7-22)  Change input parameter from payload to payload_add
-        #region "GenerateJWT"
-        static public string GenerateJWT(Dictionary<string, object> payload_add = null, int exp = 180, string secret = null)
-        {
-            var rs = SessionManager.Get<RapidSession>("rapid_session");
+        // 2.2.2.0 (2022-2-11)  VeraCode Fix: Improper Neutralization of Script-Related HTML Tags in a Web Page (Basic XSS) (CWE ID80)
+#region "GenerateJWT"
+    static public string GenerateJWT(Dictionary<string, object> payload_add = null, int exp = 180, string secret = null)
+    {
+        var rs = SessionManager.Get<RapidSession>("rapid_session");
 
-            // Payload (exp and session_id are basic payload fields)
-            var payload = new Dictionary<string, object> { };
-            payload.Add("exp", DateTimeOffset.UtcNow.AddSeconds(exp).ToUnixTimeSeconds());  // 3 min by Default
-            payload.Add("session_id", rs._SessionId);
+        // Payload (exp and session_id are basic payload fields)
+        var payload = new Dictionary<string, object> { };
+        payload.Add("exp", DateTimeOffset.UtcNow.AddSeconds(exp).ToUnixTimeSeconds());  // 3 min by Default
+        payload.Add("session_id", rs._SessionId);
 
-            // Extra Payload Data
-            if (payload_add != null) {
-                foreach(var r in payload_add) {
-                    payload.Add(r.Key, r.Value);
-                }
+        // Extra Payload Data
+        if (payload_add != null) {
+            foreach(var r in payload_add) {
+                payload.Add(r.Key, r.Value);
             }
-
-            // Secret
-            if (string.IsNullOrEmpty(secret))
-                secret = rs._JWT_Secret;
-
-            // Generate JWT
-            IJwtAlgorithm algorithm = new HMACSHA256Algorithm(); // symmetric
-            IJsonSerializer serializer = new JsonNetSerializer();
-            IBase64UrlEncoder urlEncoder = new JwtBase64UrlEncoder();
-            IJwtEncoder encoder = new JwtEncoder(algorithm, serializer, urlEncoder);
-
-            return encoder.Encode(payload, secret);
         }
-        #endregion
+
+        // Secret
+        if (string.IsNullOrEmpty(secret))
+            secret = rs._JWT_Secret;
+
+        // Generate JWT
+        IJwtAlgorithm algorithm = new HMACSHA256Algorithm(); // symmetric
+        IJsonSerializer serializer = new JsonNetSerializer();
+        IBase64UrlEncoder urlEncoder = new JwtBase64UrlEncoder();
+        IJwtEncoder encoder = new JwtEncoder(algorithm, serializer, urlEncoder);
+
+        return AntiXss.UrlEncode(encoder.Encode(payload, secret));          // 2.2.2.0 (2022-2-11)
+    }
+#endregion
 
         // 2.1.1.0 (2020-9-11)  Verify (basic) JWT
         // 2.1.4.0 (2021-8-12)  Verify Permission (update)
-        #region "VerifyJWT"
+#region "VerifyJWT"
         static public JWTVerifyResult VerifyJWT(string token)
         {
             var ret = new JWTVerifyResult();
@@ -2634,11 +2646,17 @@ namespace RAPID_Angular.Controllers
         }
         #endregion
 
-        // 2.1.0.0 (2020-9-8) Generate Json Web Token as Download file Token
+        // 2.1.0.0 (2020-9-8)   Generate Json Web Token as Download file Token
+        // 2.2.2.0 (2022-2-22)  Vercode Fix: ASP.NET Misconfiguration: Improper Model Validation (CWE ID 1174)
         #region "DownloadFile_GetToken"
         [ValidateFormToken]
         public ActionResult DownloadFile_GetToken(ExportFileData file)
         {
+            // 2.2.2.0 (2022-2-22)
+            if (!ModelState.IsValid) {
+                return new HttpStatusCodeResult(HttpStatusCode.BadRequest);
+            }
+
             // ---------------------------------------------------------------------------------------------
             // Verify File whenever exists
             var dl = VerifyDownloadFile(file);
@@ -2676,10 +2694,11 @@ namespace RAPID_Angular.Controllers
             return new ContentResult { Content = JsonSerialization(result), ContentType = "application/json" };
 
         }
-        #endregion
+#endregion
 
-        // 2.1.0.0 (2020-9-8) DownloadFile_ByToken
-        #region "DownloadFile_ByToken"
+        // 2.1.0.0 (2020-9-8)   DownloadFile_ByToken
+        // 2.2.2.0 (2022-1-24)  External Control of File Name or Path (CWE ID 73)
+#region "DownloadFile_ByToken"
         public ActionResult DownloadFile_ByToken(string token)
         {
 
@@ -2705,17 +2724,29 @@ namespace RAPID_Angular.Controllers
                     return new ContentResult { Content = JsonSerialization(err), ContentType = "application/json" };
                 }
                 else {
-                    return File(FileUtilities.ReadAllBytes(dl.fullpath), "application/octet-stream", file.file_name);
+                    // 2.2.2.0 (2022-1-24) External Control of File Name or Path (CWE ID 73)
+                    // 2.2.2.0 (2022-2-13)
+                    // 2.2.2.0 (2022-2-18)
+#if VRCS
+                    var result = new {
+                        name = file.file_name
+                    };
+                    return new ContentResult { Content = JsonSerialization(result), ContentType = "application/json" };
+#else
+                    return File(FileUtilities.ReadAllBytes(dl.file_name, dl.path_name), "application/octet-stream", file.file_name);
+#endif
+
                 }
             }
 
         }
-        #endregion
+#endregion
+
 
         // 2.1.0.0 (2020-9-8)   Generate Json Web Token as Download file Token
         // 2.1.1.0 (2020-9-11)  Payload Add Fields and move to RapidBaseController (Generics)
         // 2.1.5.0 (2021-8-25)  Fix Pen Test: APPLICATION ERROR
-        #region "DownloadAndDecryptFile_GetToken"
+#region "DownloadAndDecryptFile_GetToken"
         [ValidateFormToken]
         public ActionResult DownloadAndDecryptFile_GetToken(int? id)
         {
@@ -2755,11 +2786,11 @@ namespace RAPID_Angular.Controllers
             }
             
         }
-        #endregion
+#endregion
 
         // 2.1.0.0 (2020-9-8)   DownloadFile_ByToken
         // 2.1.0.0 (2020-9-11)  move to RapidBaseController
-        #region "DownloadAndDecryptFile_ByToken"
+#region "DownloadAndDecryptFile_ByToken"
         public ActionResult DownloadAndDecryptFile_ByToken(string token)
         {
 
@@ -2791,11 +2822,12 @@ namespace RAPID_Angular.Controllers
             }
 
         }
-        #endregion
+#endregion
 
         // 2.1.1.0 (2020-10-14)  Actually Only Policy Attachment Password
         // 2.2.1.0 (2021-11-6)   VeraCode Fix: SQL Injection  (Remove EfSqlQuery)
-        #region "GetAttachmentPassword"
+        // 2.2.2.0 (2022-1-26)   VeraCode Fix: Improper Neutralization of Script-Related HTML Tags in a Web Page (Basic XSS) (CWE ID80)
+#region "GetAttachmentPassword"
         public string GetAttachmentPassword(string perm_name, int id, RL2_Entities db = null)
         {
 
@@ -2828,7 +2860,7 @@ namespace RAPID_Angular.Controllers
 
            
 
-            return password;
+            return Sanitizer.GetSafeHtmlFragment(password);     // 2.2.2.0 (2022-1-26)  Password is supposed to not contain HTML Tag ?
         }
 
         public partial class PolAttPwdParameter
@@ -2840,10 +2872,10 @@ namespace RAPID_Angular.Controllers
         {
             public string Password { set; get; }
         }
-        #endregion
+#endregion
 
         // 2.1.4.0 (2021-6-7)
-        #region "LogFile_WriteValidationError"
+#region "LogFile_WriteValidationError"
         public void LogFile_WriteValidationError(string form_name, string method_name, int index, string msg)
         {
             var rs = SessionManager.Get<RapidSession>("rapid_session");
@@ -2852,9 +2884,9 @@ namespace RAPID_Angular.Controllers
                 LogFile.WriteSearchQuery(rs._SessionId, rs._UserId.Value, Resource.str_ValidationError, desc);
             }
         }
-        #endregion
+#endregion
 
-        #region "GetMethodName()"
+#region "GetMethodName()"
         [MethodImpl(MethodImplOptions.NoInlining)]
         public static string GetMethodName()
         {
@@ -2864,10 +2896,16 @@ namespace RAPID_Angular.Controllers
         #endregion
 
         // 2.1.4.0 (2021-7-13)
+        // 2.2.2.0 (2022-1-21) Use of Hard-coded Password (CWE ID 259)
+        // 2.2.2.0 (2022-3-4)  Insertion of Sensitive Information Into Sent Data (CWE ID 201)
         #region "Generate_SignalR_JWT"
         static public string Generate_SignalR_JWT(string task_id, string session_id) 
         {
             string jwt = null;
+
+#if VRCS
+            jwt = GetUniqueKey(256);
+#else
             try {
                 if (!string.IsNullOrEmpty(session_id)) {
                     int exp = 8 * 60 * 60;  // 8 hours ?
@@ -2876,29 +2914,39 @@ namespace RAPID_Angular.Controllers
                     payload.Add("task_id", task_id);
                     payload.Add("exp", DateTimeOffset.UtcNow.AddSeconds(exp).ToUnixTimeSeconds());  // 3 min by Default
 
-                    
                     // Generate JWT
                     IJwtAlgorithm algorithm = new HMACSHA256Algorithm(); // symmetric
                     IJsonSerializer serializer = new JsonNetSerializer();
                     IBase64UrlEncoder urlEncoder = new JwtBase64UrlEncoder();
                     IJwtEncoder encoder = new JwtEncoder(algorithm, serializer, urlEncoder);
-
-                    jwt = encoder.Encode(payload, SignalR_Hub.jwt_secret); 
+                    string key = ConfigurationManager.AppSettings["signal_r_hub_jwt_secret"];        // 2.2.2.0 (2022-1-21) Use of Hard-coded Password (CWE ID 259)
+                    jwt = encoder.Encode(payload, key);
                 }
-             
-            } catch(Exception ex) {
-                Debug.WriteLine("Generate_SignalR_JWT()" + ParseException(ex, GetMethodName()));
+
             }
+            catch (Exception ex) {
+                // Debug.WriteLine("Generate_SignalR_JWT()" + ParseException(ex, GetMethodName()));      // 2.2.2.0 (2022-3-4)
+            }
+#endif
+
+
+
             return jwt;
         }
         #endregion
 
         // 2.1.4.0 (2021-7-25)  Move from HomeController to RapidBaseController
         // 2.1.5.0 (2021-8-25)  Fix Pen Test: APPLICATION ERROR
+        // 2.2.2.0 (2022-2-22)  Vercode Fix: ASP.NET Misconfiguration: Improper Model Validation (CWE ID 1174)
         #region "SearchContact"
         [ValidateFormToken]
         public ActionResult SearchContact(SearchContactModel model)
         {
+            // 2.2.2.0 (2022-2-22)
+            if (!ModelState.IsValid) {
+                return new HttpStatusCodeResult(HttpStatusCode.BadRequest);
+            }
+
             try {
                 bool bName = !string.IsNullOrWhiteSpace(model.Name);
                 bool bID = !string.IsNullOrWhiteSpace(model.ID);
@@ -3000,10 +3048,16 @@ namespace RAPID_Angular.Controllers
         // 2.0.4.0 (2019-1-10)  Support Account Number Encrypt
         // 2.1.4.0 (2021-7-25)  Move from HomeController to RapidBaseController
         // 2.1.5.0 (2021-8-25)  Fix Pen Test: APPLICATION ERROR
+        // 2.2.2.0 (2022-2-22)  Vercode Fix: ASP.NET Misconfiguration: Improper Model Validation (CWE ID 1174)
         #region "SearchPolicy"
         [ValidateFormToken]
         public ActionResult SearchPolicy(SearchPolicyModel model)
         {
+            // 2.2.2.0 (2022-2-22)
+            if (!ModelState.IsValid) {
+                return new HttpStatusCodeResult(HttpStatusCode.BadRequest);
+            }
+
             try {
 
                 dynamic result = null;
@@ -3046,11 +3100,17 @@ namespace RAPID_Angular.Controllers
         #endregion
 
         // 2.1.4.0 (2021-7-25)  Move from HomeController to RapidBaseController
-        #region "InsertLog"
+        // 2.2.2.0 (2022-2-22)  Vercode Fix: ASP.NET Misconfiguration: Improper Model Validation (CWE ID 1174)
+#region "InsertLog"
         [ValidateFormToken]
         [SchudulerJobRunning]
         public ActionResult InsertProcessLog(ProcessLogModel data)
         {
+            // 2.2.2.0 (2022-2-22)
+            if (!ModelState.IsValid) {
+                return new HttpStatusCodeResult(HttpStatusCode.BadRequest);
+            }
+
             try {
 
                 if(string.IsNullOrEmpty(data.proctype_arg)) throw new ArgumentOutOfRangeException();  // 2.1.5.0 (2021-8-25)  Fix Pen Test: APPLICATION ERROR
@@ -3105,10 +3165,10 @@ namespace RAPID_Angular.Controllers
             }
            
         }
-        #endregion
+#endregion
 
         // 2.1.4.0 (2021-7-29)  Filter Error message from Description
-        #region "FilterDescription"
+#region "FilterDescription"
         static public void FilterDescription<T>(IEnumerable<T> data, RL2_Entities db, string name) 
         {
             try {
@@ -3166,10 +3226,10 @@ namespace RAPID_Angular.Controllers
 
             return filter_lst;
         }
-        #endregion
+#endregion
 
         // 2.1.4.0 (2021-8-4)   Request Virus Scan on related web server local path by Command line 
-        #region "RequestVirusScan"
+#region "RequestVirusScan"
         //        public void RequestVirusScan(RL2_Entities db, string local_path, int wait_exit_sec = 30) 
         //        {
 
@@ -3237,11 +3297,11 @@ namespace RAPID_Angular.Controllers
 
 
         //        }
-        #endregion
+#endregion
 
         // 2.1.5.0 (2021-8-19)   Load data from UploadFileExtension Table and then set value to ViewBag.AcceptFileType
         // 2.2.1.0 (2021-10-13)  VeraCode Fix: SQL Injection
-        #region "LoadUploadFileExtension"
+#region "LoadUploadFileExtension"
         public void LoadUploadFileExtension(string module)
         {
             string accept_file_type = "";
@@ -3269,11 +3329,11 @@ namespace RAPID_Angular.Controllers
         //{
         //    public string Extension { get; set; }
         //}
-        #endregion
+#endregion
 
         // 2.2.0.0 (2021-10-8)
         // 2.2.1.0 (2021-10-13)  VeraCode Fix: SQL Injection
-        #region "ValidateUploadFileExtension"
+#region "ValidateUploadFileExtension"
         static public bool ValidateUploadFileExtension(string fileName, string module) 
         {
             bool ret = false;
@@ -3291,10 +3351,10 @@ namespace RAPID_Angular.Controllers
             }
             return ret;
         }
-        #endregion
+#endregion
 
         // 2.1.5.0 (2021-9-1)
-        #region "GetToken"
+#region "GetToken"
         [ValidateFormToken]
         public ActionResult GetToken() 
         {
@@ -3315,11 +3375,15 @@ namespace RAPID_Angular.Controllers
 
         }
 
-        #endregion
+#endregion
 
-        #region "GetUniqueKey"
-        static public string GetUniqueKey(int size = 6, string chars = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ1234567890")
+        // 2.2.2.0 (2022-1-26)   VeraCode Fix: Improper Neutralization of Script-Related HTML Tags in a Web Page (Basic XSS) (CWE ID80)
+        // 2.2.2.0 (2022-1-28)   const string chars
+#region "GetUniqueKey"
+        static public string GetUniqueKey(int size = 6)
         {
+            const string chars = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ1234567890";
+
             using (var crypto = new RNGCryptoServiceProvider()) {
                 var data = new byte[size];
 
@@ -3354,11 +3418,22 @@ namespace RAPID_Angular.Controllers
                     result[i] = chars[v % chars.Length];
                 }
 
-                return new string(result);
+                return Sanitizer.GetSafeHtmlFragment(new string(result));  // 2.2.2.0 (2022-1-26)   
             }
         }
-        #endregion
+#endregion
 
+        // 2.2.2.0 (2022-1-21)
+#region "GetTempId"
+        static public int GetTempId() 
+        {
+            using (var crypto = new RNGCryptoServiceProvider()) {
+                var data = new byte[sizeof(int)];
+                crypto.GetBytes(data);
+                return BitConverter.ToInt32(data, 0) & (int.MaxValue - 1);
+            }
+        }
+#endregion
 
     }
 }

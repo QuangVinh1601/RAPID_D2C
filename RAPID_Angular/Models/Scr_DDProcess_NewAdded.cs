@@ -12,28 +12,45 @@ namespace RAPID_Angular.Models
     using System;
     using System.Collections.Generic;
     
+    using System.ComponentModel.DataAnnotations;
     public partial class Scr_DDProcess_NewAdded
     {
+        [StringLength(2550)]
         public string AccountHolder { get; set; }
+        [StringLength(200)]
         public string AccountHolderId { get; set; }
+        [StringLength(250)]
         public string AccountNum { get; set; }
+        [StringLength(3000)]
         public string AccountType { get; set; }
+        [StringLength(600)]
         public string BankCode { get; set; }
+        [StringLength(500)]
         public string BranchCode { get; set; }
         public int DDPAId { get; set; }
+        [StringLength(500)]
         public string IntegrationId { get; set; }
         public Nullable<int> PolicyHolderId { get; set; }
+        [StringLength(2550)]
         public string PolicyHolderName { get; set; }
+        [StringLength(1000)]
         public string PolicyNumber { get; set; }
+        [StringLength(3000)]
         public string PolicyStatus { get; set; }
+        [StringLength(3000)]
         public string SignatureStatus { get; set; }
+        [StringLength(300)]
         public string ProductCode { get; set; }
+        [StringLength(1000)]
         public string XRefPolicyNumber { get; set; }
         public Nullable<System.DateTime> Created { get; set; }
+        [StringLength(500)]
         public string CreatedBy { get; set; }
         public Nullable<System.DateTime> Updated { get; set; }
+        [StringLength(500)]
         public string UpdatedBy { get; set; }
         public Nullable<System.DateTime> ApplicationDate { get; set; }
+        [StringLength(2550)]
         public string SignatureStatus_LookupKey { get; set; }
     }
 }

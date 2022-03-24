@@ -12,11 +12,13 @@ namespace RAPID_Angular.Models
     using System;
     using System.Collections.Generic;
     
+    using System.ComponentModel.DataAnnotations;
     public partial class Scr_ScheduledTask
     {
         public Nullable<bool> AllMethods { get; set; }
         public Nullable<System.DateTime> BillPeriod { get; set; }
         public Nullable<System.DateTime> Created { get; set; }
+        [StringLength(500)]
         public string CreatedBy { get; set; }
         public Nullable<int> CreditAdj { get; set; }
         public Nullable<int> CurFile { get; set; }
@@ -25,16 +27,21 @@ namespace RAPID_Angular.Models
         public Nullable<int> FailRecords { get; set; }
         public Nullable<int> FirstTimeBilling { get; set; }
         public Nullable<int> FirstTimeBilling_Rebill { get; set; }
+        [StringLength(2550)]
         public string LookupKey { get; set; }
         public Nullable<bool> Pending { get; set; }
         public Nullable<System.DateTime> PostDate { get; set; }
         public string ProcessDescription { get; set; }
         public Nullable<System.DateTime> ProcessEnd { get; set; }
+        [StringLength(3000)]
         public string ProcessingMethod { get; set; }
         public int ProcessLogId { get; set; }
+        [StringLength(4000)]
         public string ProcessPath { get; set; }
         public Nullable<System.DateTime> ProcessStart { get; set; }
+        [StringLength(3000)]
         public string ProcessStatus { get; set; }
+        [StringLength(3000)]
         public string ProcessType { get; set; }
         public Nullable<int> SubSeqBilling { get; set; }
         public Nullable<int> SubSeqBilling_Rebill { get; set; }

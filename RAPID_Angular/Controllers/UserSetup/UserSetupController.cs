@@ -28,9 +28,15 @@ namespace RAPID_Angular.Controllers
     [Permission(form_name = Permission.UserSetup, form_name2 = Permission.UserSetup)]
     public partial class UserSetupController : RapidBaseController
     {
+        // 2.2.2.0 (2022-2-22)  Vercode Fix: ASP.NET Misconfiguration: Improper Model Validation (CWE ID 1174)
         [IndexView]
         public ActionResult Index(UserSetupModel model)
         {
+            // 2.2.2.0 (2022-2-22)
+            if (!ModelState.IsValid) {
+                return new HttpStatusCodeResult(HttpStatusCode.BadRequest);
+            }
+
             // These 4 ViewBag Variables must be included.
             ViewBag.ControllerName = "UserSetup";
             ViewBag.WidgetConfig = LoadConfig();
@@ -588,10 +594,16 @@ namespace RAPID_Angular.Controllers
         }
         #endregion
 
+        // 2.2.2.0 (2022-2-22)  Vercode Fix: ASP.NET Misconfiguration: Improper Model Validation (CWE ID 1174)
         #region "SimpleSearch_Mode"
         [ValidateFormToken]
         public ActionResult SimpleSearch_Data(SimpleSearchModel par, bool bSaveRequest = true)
         {
+            // 2.2.2.0 (2022-2-22)
+            if (!ModelState.IsValid) {
+                return new HttpStatusCodeResult(HttpStatusCode.BadRequest);
+            }
+
             try
             {
 
@@ -692,16 +704,25 @@ namespace RAPID_Angular.Controllers
 
         #endregion
 
+        // 2.2.2.0 (2022-2-22)  Vercode Fix: ASP.NET Misconfiguration: Improper Model Validation (CWE ID 1174)
         #region "AdvancedSearch_Mode"
         [ValidateFormToken]
         public ActionResult AdvancedSearch_Count(AdvancedSearchModel model)
         {
+            // 2.2.2.0 (2022-2-22)
+            if (!ModelState.IsValid) {
+                return new HttpStatusCodeResult(HttpStatusCode.BadRequest);
+            }
             return _AdvancedSearch_Count(model);
         }
 
         [ValidateFormToken]
         public ActionResult AdvancedSearch_Data(AdvancedSearchModel model)
         {
+            // 2.2.2.0 (2022-2-22)
+            if (!ModelState.IsValid) {
+                return new HttpStatusCodeResult(HttpStatusCode.BadRequest);
+            }
             return _AdvancedSearch_Data(model);
         }
 
@@ -962,13 +983,18 @@ namespace RAPID_Angular.Controllers
 
         #region "Update"
         // 1.9.1.0 (2018-4-17)    Add Role Based Support
+        // 2.2.2.0 (2022-2-22)    Vercode Fix: ASP.NET Misconfiguration: Improper Model Validation (CWE ID 1174)
         // rec1: scr_users, rec2: IEnumerable<scr_user_role>
         [ValidateFormToken]
         public ActionResult ValidateUpdate(ValidateModel<Scr_Users, IEnumerable<Scr_User_Role>> data)
         {
+            // 2.2.2.0 (2022-2-22)
+            if (!ModelState.IsValid) {
+                return new HttpStatusCodeResult(HttpStatusCode.BadRequest);
+            }
+
             DoDecryptTextField(data.rec1);          // 2.1.5.0 (2021-9-8)    AppScan Fix: Unencrypted Connection
             DoDecryptTextFieldList(data.rec2);      // 2.1.5.0 (2021-9-8)    AppScan Fix: Unencrypted Connection
-
 
             bool isOK = true;
             var strErr = new StringBuilder();
@@ -1006,10 +1032,16 @@ namespace RAPID_Angular.Controllers
         }
 
         // 1.9.1.0 (2018-4-17)    Add Role Based Support
+        // 2.2.2.0 (2022-2-22)    Vercode Fix: ASP.NET Misconfiguration: Improper Model Validation (CWE ID 1174)
         // rec1: scr_users, rec2: IEnumerable<scr_user_role>, rec3: IEnumerable<Scr_User_Permission>
         [ValidateFormToken]
         public ActionResult Update(SaveModel<Scr_Users, IEnumerable<Scr_User_Role>, IEnumerable<Scr_User_Permission>> data)
         {
+            // 2.2.2.0 (2022-2-22)
+            if (!ModelState.IsValid) {
+                return new HttpStatusCodeResult(HttpStatusCode.BadRequest);
+            }
+
             DoDecryptTextField(data.rec1);          // 2.1.5.0 (2021-9-8)    AppScan Fix: Unencrypted Connection
             DoDecryptTextFieldList(data.rec2);      // 2.1.5.0 (2021-9-8)    AppScan Fix: Unencrypted Connection
 
@@ -1070,10 +1102,16 @@ namespace RAPID_Angular.Controllers
 
         #region "ValidateAddNew"
         // 1.9.1.0 (2018-4-17)    Add Role Based Support
+        // 2.2.2.0 (2022-2-22)    Vercode Fix: ASP.NET Misconfiguration: Improper Model Validation (CWE ID 1174)
         // rec1: scr_users, rec2: IEnumerable<scr_user_role>
         [ValidateFormToken]
         public ActionResult ValidateAddNew(ValidateModel<Scr_Users, IEnumerable<Scr_User_Role>> data)
         {
+            // 2.2.2.0 (2022-2-22)
+            if (!ModelState.IsValid) {
+                return new HttpStatusCodeResult(HttpStatusCode.BadRequest);
+            }
+
             DoDecryptTextField(data.rec1);          // 2.1.5.0 (2021-9-8)    AppScan Fix: Unencrypted Connection
             DoDecryptTextFieldList(data.rec2);      // 2.1.5.0 (2021-9-8)    AppScan Fix: Unencrypted Connection
 
@@ -1117,10 +1155,16 @@ namespace RAPID_Angular.Controllers
 
         #region "AddNew"
         // 1.9.1.0 (2018-4-17)    Add Role Based Support
+        // 2.2.2.0 (2022-2-22)    Vercode Fix: ASP.NET Misconfiguration: Improper Model Validation (CWE ID 1174)
         // rec1: scr_users, rec2: IEnumerable<scr_user_role>, rec3: IEnumerable<Scr_User_Permission>
         [ValidateFormToken]
         public ActionResult AddNew(SaveModel<Scr_Users, IEnumerable<Scr_User_Role>, IEnumerable<Scr_User_Permission>> data)
         {
+            // 2.2.2.0 (2022-2-22)
+            if (!ModelState.IsValid) {
+                return new HttpStatusCodeResult(HttpStatusCode.BadRequest);
+            }
+
             DoDecryptTextField(data.rec1);          // 2.1.5.0 (2021-9-8)    AppScan Fix: Unencrypted Connection
             DoDecryptTextFieldList(data.rec2);      // 2.1.5.0 (2021-9-8)    AppScan Fix: Unencrypted Connection
 
@@ -1228,18 +1272,22 @@ namespace RAPID_Angular.Controllers
         #endregion
 
         // 1.9.6.0    (2018-7-11)   Add  AltProvider
+        // 2.2.2.0 (2022-2-22)      Vercode Fix: ASP.NET Misconfiguration: Improper Model Validation (CWE ID 1174)
         #region "Delete"
 
         [ValidateFormToken]
         public ActionResult Delete(Scr_Users rec)
         {
 
-            DoDecryptTextField(rec);          // 2.1.5.0 (2021-9-8)    AppScan Fix: Unencrypted Connection
+            // 2.2.2.0 (2022-2-22)
+            if (!ModelState.IsValid) {
+                return new HttpStatusCodeResult(HttpStatusCode.BadRequest);
+            }
 
+            DoDecryptTextField(rec);          // 2.1.5.0 (2021-9-8)    AppScan Fix: Unencrypted Connection
 
             bool isOK = true;
             string msg = string.Empty;
-
 
             var rs = SessionManager.Get<RapidSession>("rapid_session");
 
@@ -1942,6 +1990,7 @@ namespace RAPID_Angular.Controllers
         #endregion
 
         // 2.1.3.0 (2021-7-16)
+        // 2.2.2.0 (2022-1-22)  FIX: Improper Neutralization of Special Elements used in an LDAP Query ('LDAP Injection') (CWE ID 90)  
         #region "QueryEmailAddress"
         [ValidateFormToken]
         public ActionResult QueryEmailAddress(string login_name = null) 
@@ -1953,29 +2002,35 @@ namespace RAPID_Angular.Controllers
                 string email = null;
 
                 try {
-                    var db = new StoredProdDataContext();
-                    string username = db.r2_SystemConfiguration_Query("CmdShellProxyAccount_Name");
-                    string password = db.r2_SystemConfiguration_Query("CmdShellProxyAccount_Pwd");
-                    if (string.IsNullOrEmpty(username) && string.IsNullOrEmpty(password)) {
-                        db.r2_GetRaPIDCredential("Windows", ref username, ref password);
-                    }
-                    string path = System.Configuration.ConfigurationManager.ConnectionStrings["ADConnectionString"].ConnectionString;
-                    var de = new DirectoryEntry(path, username, password);
-                    var ds = new DirectorySearcher(de);
-                    ds.Filter = "(SAMAccountName=" + login_name + ")";// username is the loginid of the user
-                    ds.PropertiesToLoad.Add("name");                // full name
-                    var sr = ds.FindOne(); //finding the mail id        
-                    if (sr != null) {
-                        if (sr.Properties["name"] != null) {
-                            string full_name = sr.Properties["name"][0].ToString();
-                            //  Debug.WriteLine("Name: " + sr.Properties["Name"][0].ToString());
 
-                            if (!string.IsNullOrWhiteSpace(full_name))
-                                email = Authentication.SearchEmailAddress(de, full_name);
+                    // Search LOV_ADUserName directly.
+                    var lv = new LOV_Entities();
+                    email = lv.LOV_ADUserName.Where(c => c.UserName == login_name).Select(c => c.EmailAddress).FirstOrDefault();
 
 
-                        }
-                    }
+                    //var db = new StoredProdDataContext();
+                    //string username = db.r2_SystemConfiguration_Query("CmdShellProxyAccount_Name");
+                    //string password = db.r2_SystemConfiguration_Query("CmdShellProxyAccount_Pwd");
+                    //if (string.IsNullOrEmpty(username) && string.IsNullOrEmpty(password)) {
+                    //    db.r2_GetRaPIDCredential("Windows", ref username, ref password);
+                    //}
+                    //string path = System.Configuration.ConfigurationManager.ConnectionStrings["ADConnectionString"].ConnectionString;
+                    //var de = new DirectoryEntry(path, username, password);
+                    //var ds = new DirectorySearcher(de);
+                    //ds.Filter = "(SAMAccountName=" + login_name + ")";// username is the loginid of the user
+                    //ds.PropertiesToLoad.Add("name");                // full name
+                    //var sr = ds.FindOne(); //finding the mail id        
+                    //if (sr != null) {
+                    //    if (sr.Properties["name"] != null) {
+                    //        string full_name = sr.Properties["name"][0].ToString();
+                    //        //  Debug.WriteLine("Name: " + sr.Properties["Name"][0].ToString());
+
+                    //        if (!string.IsNullOrWhiteSpace(full_name))
+                    //            email = Authentication.SearchEmailAddress(de, full_name);
+
+
+                    //    }
+                    //}
                 }
                 catch (Exception ex) {
 
@@ -2005,7 +2060,8 @@ namespace RAPID_Angular.Controllers
         #endregion
 
         // 2.1.4.0 (2021-7-28)
-        // 2.1.5.0 (2021-8-25)  Fix Pen Test: APPLICATION ERROR
+        // 2.1.5.0 (2021-8-25)      Fix Pen Test: APPLICATION ERROR
+        // 2.2.1.0 (2021-10-13)     VeraCode Fix: SQL Injection
         #region "QueryADUser"
         [ValidateFormToken]
         public ActionResult QueryADUser(string name = null)
@@ -2014,18 +2070,24 @@ namespace RAPID_Angular.Controllers
 
                 if (string.IsNullOrEmpty(name)) throw new ArgumentOutOfRangeException();  // 2.1.5.0 (2021-8-25)  Fix Pen Test: APPLICATION ERROR
 
-                List<ADUserInfo> lov_ad = null;
+                var lov_ad = new List<ADUserInfo>();
 
                 try {
-                    var db = new RL2_Entities();
-                    string sql = string.Format("SELECT TOP(50) [UserName] as [user_name] ,[FullName] as [full_name] ,[EmailAddress] as [email_address] FROM[dbo].[ADUserName] where UserName like '{0}%'", name);
-                    lov_ad = db.Database.SqlQuery<ADUserInfo>(sql).ToList();
+                    var lv = new LOV_Entities();
+                    var data = lv.LOV_ADUserName.Where(c => c.UserName.StartsWith(name));
+                    foreach(var r in data.OrderBy(c => c.UserName)) {
+                        lov_ad.Add(new ADUserInfo {
+                             email_address = r.EmailAddress,
+                             full_name = r.FullName,
+                             user_name = r.UserName
+                        });
+                    }
                 }
                 catch (Exception ex) {
 
                 }
 
-                var result = lov_ad.OrderBy(c => c.user_name).ToList();
+                var result = lov_ad.ToList();
                 DoEncryptTextFieldList(result);     // 2.1.5.0 (2021-9-8)    AppScan Fix: Unencrypted Connection
 
                 return new ContentResult { Content = JsonSerialization(result), ContentType = "application/json" };

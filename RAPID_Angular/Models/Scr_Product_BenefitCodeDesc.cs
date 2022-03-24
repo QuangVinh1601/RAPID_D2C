@@ -12,22 +12,29 @@ namespace RAPID_Angular.Models
     using System;
     using System.Collections.Generic;
     
+    using System.ComponentModel.DataAnnotations;
     public partial class Scr_Product_BenefitCodeDesc
     {
         public int BenefitCodeId { get; set; }
         public Nullable<int> BenefitLevelId { get; set; }
+        [StringLength(300)]
         public string BenefitCode { get; set; }
+        [StringLength(2000)]
         public string BenefitDesc { get; set; }
+        [StringLength(3000)]
         public string BenefitType { get; set; }
         public Nullable<bool> Indexation { get; set; }
         public Nullable<double> BenefitAmount { get; set; }
+        [StringLength(500)]
         public string CreatedBy { get; set; }
         public Nullable<System.DateTime> Updated { get; set; }
+        [StringLength(500)]
         public string UpdatedBy { get; set; }
         public Nullable<System.DateTime> Created { get; set; }
         public Nullable<double> BenefitMaximumAmount { get; set; }
         public Nullable<int> BenefitPrintingSequence { get; set; }
         public Nullable<int> InsuredBasicBenefitIndicator { get; set; }
+        [StringLength(3000)]
         public string ProductTaxCategory { get; set; }
     }
 }

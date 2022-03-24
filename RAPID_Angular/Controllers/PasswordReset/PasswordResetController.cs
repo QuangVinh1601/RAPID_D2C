@@ -174,11 +174,17 @@ namespace RAPID_Angular.Controllers
 
         // 1.9.6.0   (2018-7-11)   Add  AltProvider
         // 2.1.3.0   (2021-6-25) 
-        // 2.1.3.0   (2021-7-2) 
+        // 2.1.3.0   (2021-7-2)
+        // 2.2.2.0   (2022-2-22)   Vercode Fix: ASP.NET Misconfiguration: Improper Model Validation (CWE ID 1174)
         #region "ChangePassword"
         [ValidateFormToken]
         public ActionResult ChangePassword(ParameterModel data)
         {
+            // 2.2.2.0 (2022-2-22)
+            if (!ModelState.IsValid) {
+                return new HttpStatusCodeResult(HttpStatusCode.BadRequest);
+            }
+
             bool isOK = false;
             string response = string.Empty;
             ChangePasswordModel cpm = DecryptParameter(data.Parameter);

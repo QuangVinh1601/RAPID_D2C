@@ -12,28 +12,39 @@ namespace RAPID_Angular.Models
     using System;
     using System.Collections.Generic;
     
+    using System.ComponentModel.DataAnnotations;
     public partial class Scr_PolicyBeneficiary
     {
         public int BeneficiaryId { get; set; }
+        [StringLength(2550)]
         public string BeneficiaryName { get; set; }
+        [StringLength(3000)]
         public string BeneficiaryRelationship { get; set; }
+        [StringLength(3000)]
         public string BeneficiaryType { get; set; }
         public Nullable<int> ContactId { get; set; }
         public Nullable<System.DateTime> Created { get; set; }
+        [StringLength(500)]
         public string CreatedBy { get; set; }
         public Nullable<System.DateTime> InceptionDate { get; set; }
         public Nullable<double> Percentage { get; set; }
         public Nullable<int> PolicyId { get; set; }
         public Nullable<System.DateTime> TerminationDate { get; set; }
         public Nullable<System.DateTime> Updated { get; set; }
+        [StringLength(500)]
         public string UpdatedBy { get; set; }
         public Nullable<int> BeneficiaryTypeId { get; set; }
         public Nullable<int> Age { get; set; }
+        [StringLength(700)]
         public string BeneficiaryAccountNum { get; set; }
+        [StringLength(700)]
         public string BeneficiaryBankCode { get; set; }
+        [StringLength(700)]
         public string BeneficiaryBranchCode { get; set; }
+        [StringLength(500)]
         public string AlternativeId { get; set; }
         public Nullable<System.DateTime> BirthDate { get; set; }
+        [StringLength(500)]
         public string IntegrationId { get; set; }
         public Nullable<System.DateTime> C_TransEffDate { get; set; }
         public Nullable<int> ServiceRequestId_ { get; set; }

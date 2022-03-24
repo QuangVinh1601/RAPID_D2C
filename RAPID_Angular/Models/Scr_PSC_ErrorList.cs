@@ -12,18 +12,26 @@ namespace RAPID_Angular.Models
     using System;
     using System.Collections.Generic;
     
+    using System.ComponentModel.DataAnnotations;
     public partial class Scr_PSC_ErrorList
     {
         public Nullable<System.DateTime> Created { get; set; }
+        [StringLength(500)]
         public string CreatedBy { get; set; }
+        [StringLength(2550)]
         public string ErrorMessage { get; set; }
+        [StringLength(2550)]
         public string FieldName { get; set; }
+        [StringLength(5000)]
         public string FieldValue { get; set; }
+        [StringLength(2550)]
         public string FileName { get; set; }
         public int ID_ { get; set; }
         public Nullable<int> Location { get; set; }
+        [StringLength(1000)]
         public string SeqNo { get; set; }
         public Nullable<System.DateTime> Updated { get; set; }
+        [StringLength(500)]
         public string UpdatedBy { get; set; }
     }
 }

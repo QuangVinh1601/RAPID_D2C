@@ -12,31 +12,44 @@ namespace RAPID_Angular.Models
     using System;
     using System.Collections.Generic;
     
+    using System.ComponentModel.DataAnnotations;
     public partial class Scr_Reconciliation
     {
+        [StringLength(300)]
         public string AccountNumber { get; set; }
+        [StringLength(3000)]
         public string AccountType { get; set; }
+        [StringLength(3000)]
         public string BankRejectReason { get; set; }
         public Nullable<double> BankTransactionAmount { get; set; }
         public Nullable<double> BillAmount { get; set; }
+        [StringLength(3000)]
         public string BillingType { get; set; }
+        [StringLength(3000)]
         public string BillMethod { get; set; }
         public Nullable<System.DateTime> BillPeriod { get; set; }
+        [StringLength(100)]
         public string CardExpiryDate { get; set; }
         public Nullable<double> CommissionAmount { get; set; }
         public Nullable<double> CommissionRate { get; set; }
         public Nullable<bool> CommissionRateFixed { get; set; }
         public Nullable<System.DateTime> Created { get; set; }
+        [StringLength(500)]
         public string CreatedBy { get; set; }
+        [StringLength(2550)]
         public string MainInsured { get; set; }
+        [StringLength(3000)]
         public string PaymentFrequency { get; set; }
+        [StringLength(3000)]
         public string PaymentStatus { get; set; }
         public Nullable<int> PolicyAge { get; set; }
+        [StringLength(1000)]
         public string PolicyNumber { get; set; }
         public Nullable<System.DateTime> PremiumDateFrom { get; set; }
         public Nullable<System.DateTime> PremiumDateTo { get; set; }
         public Nullable<System.DateTime> PremiumDeductedDate { get; set; }
         public Nullable<System.DateTime> ReconciliationDate { get; set; }
+        [StringLength(3000)]
         public string Sponsor { get; set; }
         public Nullable<int> TransactionCycle { get; set; }
         public Nullable<double> TransactionFee { get; set; }
@@ -44,8 +57,11 @@ namespace RAPID_Angular.Models
         public Nullable<double> TransactionRate { get; set; }
         public Nullable<bool> TransactionRateFixed { get; set; }
         public Nullable<System.DateTime> Updated { get; set; }
+        [StringLength(500)]
         public string UpdatedBy { get; set; }
+        [StringLength(3000)]
         public string ProcessingMethod { get; set; }
+        [StringLength(700)]
         public string Reference { get; set; }
         public Nullable<double> TaxAmount { get; set; }
         public Nullable<double> TaxablePremiumAmount { get; set; }

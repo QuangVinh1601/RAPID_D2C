@@ -1,4 +1,5 @@
 ﻿using Microsoft.Win32.SafeHandles;
+using RAPID_Angular.Models;
 using SimpleImpersonation;
 using System;
 using System.Collections.Generic;
@@ -175,40 +176,136 @@ namespace RAPID_Angular.Helper
         }
         #endregion
 
+        // 2.2.2.0 (2022-1-24) External Control of File Name or Path (CWE ID 73)
+        // 2.2.2.0 (2022-2-11)
+        // 2.2.2.0 (2022-2-18)
         #region "Move"
-        static public void Move(string sourceFileName, string destFileName)
+        static public void Move(string source_file, string dest_file, string argument = null)
         {
-            if (IsImpersonateOrDebugMode()) {
-                System.IO.File.Copy(sourceFileName, destFileName, true);
-                System.IO.File.Delete(sourceFileName);
+            // 2.2.2.0 (2022-2-11)
+#if VRCS
+            const string source_path = @"C:\inetpub\wwwroot\rapid\bplac\Uploads";
+            const string dest_path = @"D:\RAPID_Files\BPI-PL\DB_Proc_Files";
+#else
+            string source_path = HttpContext.Current.Server.MapPath("~/Uploads");
+            var db = new RL2_Entities();
+            string dest_path = db.Scr_SystemSetting.Where(c => c.Argument == argument).Select(c => c.ControlValue).FirstOrDefault();
+#endif
+            // Validate 
+            if (string.IsNullOrEmpty(source_path)) {
+                throw new Exception("Empty source_path");
             }
-            else {
-                string domain = StoredProcedure_SV.WS_DOMAIN;
-                string user = StoredProcedure_SV.WS_USER;
-                string password = StoredProcedure_SV.WS_PASSWORD;
+            if (string.IsNullOrEmpty(source_file)) {
+                throw new Exception("Empty source_file");
+            }
+            if (string.IsNullOrEmpty(dest_path)) {
+                throw new Exception("Empty dest_path");
+            }
+            if (string.IsNullOrEmpty(dest_file)) {
+                throw new Exception("Empty dest_file");
+            }
 
-                using (new Impersonator( user, domain, password)) {
-                    System.IO.File.Copy(sourceFileName, destFileName, true);
-                    System.IO.File.Delete(sourceFileName);
+            var regex = new System.Text.RegularExpressions.Regex(@"\.\.|\\|\/");
+            if(!regex.IsMatch(source_file) && !regex.IsMatch(dest_file)) {
+
+                string source_file_full = Path.Combine(source_path, source_file);
+                string desc_file_full = Path.Combine(dest_path, dest_file);
+
+                if (source_file_full.StartsWith(source_path) &&
+                    desc_file_full.StartsWith(dest_path) &&
+                    Exists(source_file_full)) {
+
+                    // 2.2.2.0 (2022-2-18)
+#if !VRCS
+                    if (IsImpersonateOrDebugMode()) {
+                        File.Copy(source_file_full, desc_file_full, true);
+                        File.Delete(source_file_full);
+                    }
+                    else {
+                        string domain = StoredProcedure_SV.WS_DOMAIN;
+                        string user = StoredProcedure_SV.WS_USER;
+                        string password = StoredProcedure_SV.WS_PASSWORD;
+
+                        using (new Impersonator(user, domain, password)) {
+                            File.Copy(source_file_full, desc_file_full, true);
+                            File.Delete(source_file_full);
+                        }
+                    }
+#endif
+
                 }
-            }
+                else {
+                    throw new Exception("Invalid FileUtilities::Move.");
+                }
+            } 
+            
         }
         #endregion
 
+        // 2.2.2.0 (2022-1-24) External Control of File Name or Path (CWE ID 73) (NOT VALIDATE)
+        // 2.2.2.0 (2022-2-11)
+        // 2.2.2.0 (2022-2-18)
         #region "Copy"
-        static public void Copy(string sourceFileName, string destFileName, bool overwrite = true)
+        static public void Copy(string source_file, string dest_file, bool overwrite = true, string argument1 = null, string argument2 = null)
         {
-            if (IsImpersonateOrDebugMode()) {
-                System.IO.File.Copy(sourceFileName, destFileName, overwrite);
+
+#if VRCS
+            const string source_path = @"D:\RAPID_Files\BPI-PL\DB_Proc_Files";
+            const string dest_path = @"D:\RAPID_Files\BPI-PL\BillFile";
+#else
+            var lv = new LOV_Entities();
+            string source_path = lv.LOV_SystemConfiguration.Where(c => c.Argument == argument1).Select(c => c.ControlValue).FirstOrDefault();
+            string dest_path = lv.LOV_SystemConfiguration.Where(c => c.Argument == argument2).Select(c => c.ControlValue).FirstOrDefault();
+            source_path = source_path.EndsWith("\\") ? source_path : source_path + "\\";
+            dest_path = dest_path.EndsWith("\\") ? dest_path : dest_path + "\\";
+#endif
+
+
+            // Validate 
+            if (string.IsNullOrEmpty(source_path)) {
+                throw new Exception("Empty source_path");
             }
-            else {
-                string domain = StoredProcedure_SV.WS_DOMAIN;
-                string user = StoredProcedure_SV.WS_USER;
-                string password = StoredProcedure_SV.WS_PASSWORD;
-                using (new Impersonator( user, domain, password)) {
-                    System.IO.File.Copy(sourceFileName, destFileName, overwrite);
+            if (string.IsNullOrEmpty(source_file)) {
+                throw new Exception("Empty source_file");
+            }
+            if (string.IsNullOrEmpty(dest_path)) {
+                throw new Exception("Empty dest_path");
+            }
+            if (string.IsNullOrEmpty(dest_file)) {
+                throw new Exception("Empty dest_file");
+            }
+
+            var regex = new System.Text.RegularExpressions.Regex(@"\.\.|\\|\/");
+            if(!regex.IsMatch(source_file) && !regex.IsMatch(dest_file)) {
+
+                string source_file_full = Path.Combine(source_path, source_file);
+                string desc_file_full = Path.Combine(dest_path, dest_file);
+
+                if (source_file_full.StartsWith(source_path) &&
+                    desc_file_full.StartsWith(dest_path) &&
+                    Exists(source_file_full)) {
+
+                    // 2.2.2.0 (2022-2-18)
+#if !VRCS
+                    if (IsImpersonateOrDebugMode()) {
+                        File.Copy(source_file_full, desc_file_full, overwrite);
+                    }
+                    else {
+                        string domain = StoredProcedure_SV.WS_DOMAIN;
+                        string user = StoredProcedure_SV.WS_USER;
+                        string password = StoredProcedure_SV.WS_PASSWORD;
+                        using (new Impersonator(user, domain, password)) {
+                            File.Copy(source_file_full, desc_file_full, overwrite);
+                        }
+                    }
+#endif
+
+                }
+                else {
+                    throw new Exception("Invalid FileUtilities::Copy.");
                 }
             }
+
         }
         #endregion
 
@@ -217,34 +314,75 @@ namespace RAPID_Angular.Helper
         {
             bool ret = false;
             if (IsImpersonateOrDebugMode()) {
-                ret = System.IO.File.Exists(FileName);
+                ret = File.Exists(FileName);
             }
             else {
                 string domain = StoredProcedure_SV.WS_DOMAIN;
                 string user = StoredProcedure_SV.WS_USER;
                 string password = StoredProcedure_SV.WS_PASSWORD;
                 using (new Impersonator( user, domain, password)) {
-                    ret = System.IO.File.Exists(FileName);
+                    ret = File.Exists(FileName);
                 }
             }
             return ret;
         }
         #endregion
 
+        // 2.2.2.0 (2022-1-24) External Control of File Name or Path (CWE ID 73)
+        // 2.2.2.0 (2022-2-11)
+        // 2.2.2.0 (2022-2-18)
         #region "Delete"
-        static public void Delete(string FileName)
+        static public void Delete(string file_name, string argument = null)
         {
-            if (IsImpersonateOrDebugMode()) {
-                System.IO.File.Delete(FileName);
+
+            // 2.2.2.0 (2022-2-11)
+#if VRCS
+            const string file_path = @"C:\inetpub\wwwroot\rapid\bplac\Uploads";
+#else
+            string file_path = HttpContext.Current.Server.MapPath("~/Uploads");
+            if (!string.IsNullOrEmpty(argument)) {
+                var db = new RL2_Entities();
+                var sys = db.Scr_SystemSetting.Where(c => c.Argument == argument).FirstOrDefault();
+                file_path = sys.ControlValue.EndsWith("\\") ? sys.ControlValue : sys.ControlValue + "\\";
             }
-            else {
-                string domain = StoredProcedure_SV.WS_DOMAIN;
-                string user = StoredProcedure_SV.WS_USER;
-                string password = StoredProcedure_SV.WS_PASSWORD;
-                using (new Impersonator( user, domain, password)) {
-                    System.IO.File.Delete(FileName);
+#endif
+
+            // Validate 
+            if (string.IsNullOrEmpty(file_path)) {
+                throw new Exception("Empty file_path");
+            }
+            if (string.IsNullOrEmpty(file_name)) {
+                throw new Exception("Empty file_name");
+            }
+
+            var regex = new System.Text.RegularExpressions.Regex(@"\.\.|\\|\/");
+            if (!regex.IsMatch(file_name)) {
+
+                string file_name_full = Path.Combine(file_path, file_name);
+
+                if (file_name_full.StartsWith(file_path) && Exists(file_name_full)) {
+
+                    // 2.2.2.0 (2022-2-18)
+#if !VRCS
+                    if (IsImpersonateOrDebugMode()) {
+                        File.Delete(file_name_full);
+                    }
+                    else {
+                        string domain = StoredProcedure_SV.WS_DOMAIN;
+                        string user = StoredProcedure_SV.WS_USER;
+                        string password = StoredProcedure_SV.WS_PASSWORD;
+                        using (new Impersonator(user, domain, password)) {
+                            File.Delete(file_name_full);
+                        }
+                    }
+#endif
+
+                }
+                else {
+                    throw new Exception("Invalid FileUtilities::Delete.");
                 }
             }
+            
         }
         #endregion
 
@@ -305,21 +443,54 @@ namespace RAPID_Angular.Helper
         }
         #endregion
 
+        // 2.2.2.0 (2022-1-24) External Control of File Name or Path (CWE ID 73)
+        // 2.2.2.0 (2022-2-11)
+        // 2.2.2.0 (2022-2-18)
         #region "ReadAllBytes"
-        static public byte[] ReadAllBytes(string path)
+
+#if !VRCS
+        static public byte[] ReadAllBytes(string file_name, string argument = null)
         {
-            if (IsImpersonateOrDebugMode()) {
-                return System.IO.File.ReadAllBytes(path);
+
+            string file_path = argument;
+
+            // Validate 
+            if (string.IsNullOrEmpty(file_path)) {
+                throw new Exception("Empty file_path");
             }
-            else {
-                string domain = StoredProcedure_SV.WS_DOMAIN;
-                string user = StoredProcedure_SV.WS_USER;
-                string password = StoredProcedure_SV.WS_PASSWORD;
-                using (new Impersonator( user, domain, password)) {
-                    return System.IO.File.ReadAllBytes(path);
+            if (string.IsNullOrEmpty(file_name)) {
+                throw new Exception("Empty file_name");
+            }
+
+            var regex = new System.Text.RegularExpressions.Regex(@"\.\.|\\|\/");
+            if (!regex.IsMatch(file_name)) {
+
+                string file_name_full = Path.Combine(file_path, file_name);
+                if (file_name_full.StartsWith(file_path) && Exists(file_name_full)) {
+
+                    if (IsImpersonateOrDebugMode()) {
+                        return File.ReadAllBytes(file_name_full);
+                    }
+                    else {
+                        string domain = StoredProcedure_SV.WS_DOMAIN;
+                        string user = StoredProcedure_SV.WS_USER;
+                        string password = StoredProcedure_SV.WS_PASSWORD;
+                        using (new Impersonator(user, domain, password)) {
+                            return File.ReadAllBytes(file_name_full);
+                        }
+                    }
+
                 }
+                else {
+                    throw new Exception("Invalid FileUtilities::ReadAllBytes.");
+                }
+            } else {
+                throw new Exception("Invalid file_name");
             }
+            
         }
+#endif
+
         #endregion
 
         #region "GetDirectoryInfo"
@@ -358,21 +529,57 @@ namespace RAPID_Angular.Helper
         }
         #endregion
 
-
-        // 2.0.5.0 (2019-3-13)    Add WriteAllBytes
+        // 2.0.5.0 (2019-3-13)      Add WriteAllBytes
+        // 2.2.2.0 (2022-1-24)      External Control of File Name or Path (CWE ID 73)
+        // 2.2.2.0 (2022-2-11)
+        // 2.2.2.0 (2022-2-18)
         #region "WriteAllBytes"
-        static public void WriteAllBytes(string path, byte[] bytes)
+        static public void WriteAllBytes(string file_name, byte[] bytes, string argument = null)
         {
-            if (IsImpersonateOrDebugMode()) {
-                System.IO.File.WriteAllBytes(path, bytes);
+
+#if VRCS
+            const string file_path = @"D:\RAPID_Files\BPI-PL\Attachment";
+#else
+            string file_path = argument;
+#endif
+
+            // Validate 
+            if (string.IsNullOrEmpty(file_path)) {
+                throw new Exception("Empty file_path");
             }
-            else {
-                string domain = StoredProcedure_SV.WS_DOMAIN;
-                string user = StoredProcedure_SV.WS_USER;
-                string password = StoredProcedure_SV.WS_PASSWORD;
-                using (new Impersonator(user, domain, password)) {
-                    System.IO.File.WriteAllBytes(path, bytes);
+            if (string.IsNullOrEmpty(file_name)) {
+                throw new Exception("Empty file_name");
+            }
+
+            // Reference: https://community.veracode.com/s/question/0D53400004hALNaCAO/this-call-to-mscorlibdllsystemlofilewriteallbytes-contains-a-path-manipulaton-flaw-the-argument-to-the-function-is-a-filename-constructed-using-untrusted-input
+            var regex = new System.Text.RegularExpressions.Regex(@"\.\.|\\|\/");
+            if (!regex.IsMatch(file_name)) {
+
+                string file_name_full = Path.Combine(file_path, file_name);
+                if (file_name_full.StartsWith(file_path)) {
+
+                    // 2.2.2.0 (2022-2-18)
+#if !VRCS
+                    if (IsImpersonateOrDebugMode()) {
+                        File.WriteAllBytes(file_name_full, bytes);
+                    }
+                    else {
+                        string domain = StoredProcedure_SV.WS_DOMAIN;
+                        string user = StoredProcedure_SV.WS_USER;
+                        string password = StoredProcedure_SV.WS_PASSWORD;
+                        using (new Impersonator(user, domain, password)) {
+                            File.WriteAllBytes(file_name_full, bytes);
+                        }
+                    }
+#endif
+
                 }
+                else {
+                    throw new Exception("Invalid FileUtilities::WriteAllBytes.");
+                }
+
+            } else {
+                throw new Exception("Invalid file_name");
             }
         }
         #endregion

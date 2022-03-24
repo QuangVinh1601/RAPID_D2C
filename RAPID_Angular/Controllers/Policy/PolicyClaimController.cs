@@ -11,6 +11,7 @@ using RAPID_Angular.Resources;
 using RAPID_Angular.Helper;
 using System.Text;
 using System.Net;
+using Microsoft.Security.Application;
 
 namespace RAPID_Angular.Controllers
 {
@@ -316,11 +317,16 @@ namespace RAPID_Angular.Controllers
 
         #endregion
 
+        // 2.2.2.0 (2022-2-22)  Vercode Fix: ASP.NET Misconfiguration: Improper Model Validation (CWE ID 1174)
         #region "AddNew"
         [ValidateFormToken]
         [SchudulerJobRunning]
         public ActionResult AddNew(SaveModel<StoredProcedure_SV.Claim_Insert_InputParameters, IEnumerable<ClaimBenefitCode>, IEnumerable<RelatedCaseGroup>, IEnumerable<Options>> data)
         {
+            // 2.2.2.0 (2022-2-22)
+            if (!ModelState.IsValid) {
+                return new HttpStatusCodeResult(HttpStatusCode.BadRequest);
+            }
 
             string icon = "error";
             var strErr = new StringBuilder();
@@ -454,10 +460,15 @@ namespace RAPID_Angular.Controllers
         // 2.1.3.0  (2021-5-5)
         // 2.1.5.0 (2021-8-25)      Fix Pen Test: APPLICATION ERROR
         // 2.2.1.0 (2021-11-6)      VeraCode Fix: SQL Injection  (Remove EfSqlQuery)
+        // 2.2.2.0 (2022-2-22)      Vercode Fix: ASP.NET Misconfiguration: Improper Model Validation (CWE ID 1174)
         #region "GetBenefitCode"
         [ValidateFormToken]
         public ActionResult GetBenefitCode(ClaimNatureBenefit rec)
         {
+            // 2.2.2.0 (2022-2-22)
+            if (!ModelState.IsValid) {
+                return new HttpStatusCodeResult(HttpStatusCode.BadRequest);
+            }
 
             try {
 
@@ -607,24 +618,28 @@ namespace RAPID_Angular.Controllers
 
         #region "Common"
 
+        // 2.2.2.0 (2022-1-24)  Improper Neutralization of Script-Related HTML Tags in a Web Page (Basic XSS) (CWE ID80)
         static public string FormatInsured(string name, string type)
         {
-            return string.Format("{0} ({1})", name, type);
+            return Sanitizer.GetSafeHtmlFragment(string.Format("{0} ({1})", name, type));
         }
 
+        // 2.2.2.0 (2022-1-24)  Improper Neutralization of Script-Related HTML Tags in a Web Page (Basic XSS) (CWE ID80)
         static public string FormatBeneficiary(string name, string type, string relationship)
         {
-            return string.Format("{0} ({1} <{2}>)", name, type, relationship);
+            return Sanitizer.GetSafeHtmlFragment(string.Format("{0} ({1} <{2}>)", name, type, relationship));
         }
 
+        // 2.2.2.0 (2022-1-24)  Improper Neutralization of Script-Related HTML Tags in a Web Page (Basic XSS) (CWE ID80)
         static public string FormatClaimDesc(string nature, string benefit, string desc)
         {
-            return string.Format("{0} | {1} ({2})", nature, benefit, desc);
+            return Sanitizer.GetSafeHtmlFragment(string.Format("{0} | {1} ({2})", nature, benefit, desc));
         }
 
+        // 2.2.2.0 (2022-1-24)  Improper Neutralization of Script-Related HTML Tags in a Web Page (Basic XSS) (CWE ID80)
         static public string FormatClaimSubTypeDesc(string benefit, string desc)
         {
-            return string.Format("{0} ({1})",  benefit, desc);
+            return Sanitizer.GetSafeHtmlFragment(string.Format("{0} ({1})",  benefit, desc));
         }
 
         static public List<ClaimantData> LoadClaimantData(int? policyId, bool bUnChanged = false)

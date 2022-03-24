@@ -13,6 +13,7 @@ using System.Reflection;
 using RAPID_Angular.Models;
 using JWT.Builder;
 using JWT.Algorithms;
+using System.Configuration;
 
 namespace RAPID_Angular.Hubs
 {
@@ -87,7 +88,7 @@ namespace RAPID_Angular.Hubs
                 // Decode JWT
 
                 // Secret
-                string secret = SignalR_Hub.jwt_secret;
+                string secret = ConfigurationManager.AppSettings["signal_r_hub_jwt_secret"];        // 2.2.2.0 (2022-1-21) Use of Hard-coded Password (CWE ID 259)
 
                 var builder = new JwtBuilder()
                                 .WithAlgorithm(new HMACSHA256Algorithm()) // symmetric

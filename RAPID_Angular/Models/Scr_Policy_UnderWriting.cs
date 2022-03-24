@@ -12,20 +12,29 @@ namespace RAPID_Angular.Models
     using System;
     using System.Collections.Generic;
     
+    using System.ComponentModel.DataAnnotations;
     public partial class Scr_Policy_UnderWriting
     {
         public Nullable<System.DateTime> EffectiveDate { get; set; }
         public int PolicyId { get; set; }
         public Nullable<System.DateTime> UWApplicationDate { get; set; }
+        [StringLength(300)]
         public string UWApplicationNumber { get; set; }
+        [StringLength(20000)]
         public string UWComments { get; set; }
+        [StringLength(5000)]
         public string UWRejectReason { get; set; }
         public Nullable<System.DateTime> UWProcessedDate { get; set; }
+        [StringLength(3000)]
         public string Status { get; set; }
+        [StringLength(2550)]
         public string Status_LookupKey { get; set; }
         public Nullable<System.DateTime> C_TransEffDate { get; set; }
+        [StringLength(500)]
         public string UpdatedBy { get; set; }
+        [StringLength(40000)]
         public string UWExclusionClause { get; set; }
+        [StringLength(2550)]
         public string UWPendingReason { get; set; }
         public Nullable<int> ModificationNum { get; set; }
         public Nullable<System.DateTime> Updated { get; set; }

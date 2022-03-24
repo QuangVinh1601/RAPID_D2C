@@ -29,9 +29,15 @@ namespace RAPID_Angular.Controllers
     {
 
         // 1.9.5.0 (2018-6-12)  Use PolicyModel as input parameter
+        // 2.2.2.0 (2022-2-22)  Vercode Fix: ASP.NET Misconfiguration: Improper Model Validation (CWE ID 1174)
         [IndexView]
         public ActionResult Index(ContactModel model)
         {
+
+            // 2.2.2.0 (2022-2-22)
+            if (!ModelState.IsValid) {
+                return new HttpStatusCodeResult(HttpStatusCode.BadRequest);
+            }
 
             //// 2.1.5.0 (2021-8-25) Validate id
             //if (model.id.HasValue) {
@@ -238,10 +244,16 @@ namespace RAPID_Angular.Controllers
         }
         #endregion
 
+        // 2.2.2.0 (2022-2-22)  Vercode Fix: ASP.NET Misconfiguration: Improper Model Validation (CWE ID 1174)
         #region "SimpleSearch_Mode"
         [ValidateFormToken]
         public ActionResult SimpleSearch_Data(SimpleSearchModel par, bool bSaveRequest = true)
         {
+            // 2.2.2.0 (2022-2-22)
+            if (!ModelState.IsValid) {
+                return new HttpStatusCodeResult(HttpStatusCode.BadRequest);
+            }
+
             try {
 
                 // Convert DateTime
@@ -323,15 +335,26 @@ namespace RAPID_Angular.Controllers
         #endregion
 
         #region "AdvancedSearch_Mode"
+
+        // 2.2.2.0 (2022-2-22)  Vercode Fix: ASP.NET Misconfiguration: Improper Model Validation (CWE ID 1174)
         [ValidateFormToken]
         public ActionResult AdvancedSearch_Count(AdvancedSearchModel model)
         {
+            // 2.2.2.0 (2022-2-22)
+            if (!ModelState.IsValid) {
+                return new HttpStatusCodeResult(HttpStatusCode.BadRequest);
+            }
             return _AdvancedSearch_Count(model);
         }
 
+        // 2.2.2.0 (2022-2-22)  Vercode Fix: ASP.NET Misconfiguration: Improper Model Validation (CWE ID 1174)
         [ValidateFormToken]
         public ActionResult AdvancedSearch_Data(AdvancedSearchModel model)
         {
+            // 2.2.2.0 (2022-2-22)
+            if (!ModelState.IsValid) {
+                return new HttpStatusCodeResult(HttpStatusCode.BadRequest);
+            }
             return _AdvancedSearch_Data(model);
         }
 
@@ -678,15 +701,22 @@ namespace RAPID_Angular.Controllers
         #endregion
 
         #region "Update"
+
         //  ---------------------------------------------------------------------------
         //  Validation  Options
         //
         //  options =  {  key: 'dob_change', value: 'true' } =>   BirthDate Changed; 
         //
+        // 2.2.2.0 (2022-2-22)  Vercode Fix: ASP.NET Misconfiguration: Improper Model Validation (CWE ID 1174)
         [ValidateFormToken]
         [SchudulerJobRunning]
         public ActionResult ValidateUpdate(ValidateModel<Scr_Contact, IEnumerable<Options>> data)
         {
+            // 2.2.2.0 (2022-2-22)
+            if (!ModelState.IsValid) {
+                return new HttpStatusCodeResult(HttpStatusCode.BadRequest);
+            }
+
             DoDecryptTextField(data.rec1);   // 2.1.5.0 (2021-9-8)    AppScan Fix: Unencrypted Connection
 
             bool isOK = true;
@@ -777,10 +807,16 @@ namespace RAPID_Angular.Controllers
         }
 
         // 2.0.5.0 (2019-1-30)      Support Commit/RollBack
+        // 2.2.2.0 (2022-2-22)      Vercode Fix: ASP.NET Misconfiguration: Improper Model Validation (CWE ID 1174)
         [ValidateFormToken]
         [SchudulerJobRunning]
         public ActionResult Update(SaveModel<Scr_Contact, Scr_Contact_ServiceRequests> data)
         {
+            // 2.2.2.0 (2022-2-22)
+            if (!ModelState.IsValid) {
+                return new HttpStatusCodeResult(HttpStatusCode.BadRequest);
+            }
+
             DoDecryptTextField(data.rec1);   // 2.1.5.0 (2021-9-8)    AppScan Fix: Unencrypted Connection
 
             bool isOK = true;
@@ -838,9 +874,6 @@ namespace RAPID_Angular.Controllers
                 }
             }
 
-
-
-
             // Output Result 
             dynamic result = new
             {
@@ -864,10 +897,17 @@ namespace RAPID_Angular.Controllers
         #region "AddNew"
 
         #region "ValidateAddNew"
+        
+        // 2.2.2.0 (2022-2-22)  Vercode Fix: ASP.NET Misconfiguration: Improper Model Validation (CWE ID 1174)
         [ValidateFormToken]
         [SchudulerJobRunning]
         public ActionResult ValidateAddNew(ValidateModel<Scr_Contact, IEnumerable<Options>> data)
         {
+            // 2.2.2.0 (2022-2-22)
+            if (!ModelState.IsValid) {
+                return new HttpStatusCodeResult(HttpStatusCode.BadRequest);
+            }
+
             DoDecryptTextField(data.rec1);   // 2.1.5.0 (2021-9-8)    AppScan Fix: Unencrypted Connection
 
             bool isOK = true;
@@ -919,11 +959,17 @@ namespace RAPID_Angular.Controllers
         #endregion
 
         // 2.0.5.0 (2019-1-30)      Support Commit/RollBack
+        // 2.2.2.0 (2022-2-22)      Vercode Fix: ASP.NET Misconfiguration: Improper Model Validation (CWE ID 1174)
         #region "AddNew"
         [ValidateFormToken]
         [SchudulerJobRunning]
         public ActionResult AddNew(Scr_Contact rec)
         {
+            // 2.2.2.0 (2022-2-22)
+            if (!ModelState.IsValid) {
+                return new HttpStatusCodeResult(HttpStatusCode.BadRequest);
+            }
+
             DoDecryptTextField(rec);   // 2.1.5.0 (2021-9-8)    AppScan Fix: Unencrypted Connection
 
             bool isOK = true;
@@ -986,12 +1032,18 @@ namespace RAPID_Angular.Controllers
         #endregion
 
         // 2.0.5.0 (2019-1-30)      Support Commit/RollBack
+        // 2.2.2.0 (2022-2-22)      Vercode Fix: ASP.NET Misconfiguration: Improper Model Validation (CWE ID 1174)
         #region "Delete"
 
         [ValidateFormToken]
         [SchudulerJobRunning]
         public ActionResult Delete(Scr_Contact rec)
         {
+            // 2.2.2.0 (2022-2-22)
+            if (!ModelState.IsValid) {
+                return new HttpStatusCodeResult(HttpStatusCode.BadRequest);
+            }
+
             DoDecryptTextField(rec);   // 2.1.5.0 (2021-9-8)    AppScan Fix: Unencrypted Connection
 
             bool isOK = true;
@@ -1344,11 +1396,17 @@ namespace RAPID_Angular.Controllers
         #endregion
 
         // 1.9.6.0 (2018-7-12)
-        // 2.1.5.0 (2021-8-25)  Fix Pen Test: APPLICATION ERROR
+        // 2.1.5.0 (2021-8-25)      Fix Pen Test: APPLICATION ERROR
+        // 2.2.2.0 (2022-2-22)      Vercode Fix: ASP.NET Misconfiguration: Improper Model Validation (CWE ID 1174)
         #region "FormatWholeName"
         [ValidateFormToken]
         public ActionResult FormatWholeName(Scr_Contact rec)
         {
+            // 2.2.2.0 (2022-2-22)
+            if (!ModelState.IsValid) {
+                return new HttpStatusCodeResult(HttpStatusCode.BadRequest);
+            }
+
             try {
 
                 DoDecryptTextField(rec);   // 2.1.5.0 (2021-9-8)    AppScan Fix: Unencrypted Connection

@@ -12,6 +12,7 @@ using RAPID_Angular.Resources;
 using System.Net;
 using System.Text;
 using System.Diagnostics;
+using System.ComponentModel.DataAnnotations;
 
 namespace RAPID_Angular.Controllers
 {
@@ -112,17 +113,20 @@ namespace RAPID_Angular.Controllers
         }
 
         // 2.2.0.0 (2021-10-4)
+        // 2.2.2.0 (2022-2-22)  Vercode Fix: ASP.NET Misconfiguration: Improper Model Validation (CWE ID 1174)
         #region "GetParams"
         [ValidateFormToken]
         public ActionResult GetParams(GetParamsModel data)
         {
+            // 2.2.2.0 (2022-2-22)
+            if (!ModelState.IsValid) {
+                return new HttpStatusCodeResult(HttpStatusCode.BadRequest);
+            }
 
             try {
 
                 if (string.IsNullOrEmpty(data.token)) throw new ArgumentOutOfRangeException();  // 2.1.5.0 (2021-8-25)  Fix Pen Test: APPLICATION ERROR
                 if (string.IsNullOrEmpty(data.ts)) throw new ArgumentOutOfRangeException();  // 2.1.5.0 (2021-8-25)  Fix Pen Test: APPLICATION ERROR
-
-
 
                 //// Verify Timestamp
                 //if (string.IsNullOrEmpty(data.ts)) {
@@ -181,19 +185,27 @@ namespace RAPID_Angular.Controllers
 
         }
 
+        // 2.2.2.0 (2022-2-22)  Vercode Fix: ASP.NET Misconfiguration: Improper Model Validation (CWE ID 1174)
         public partial class GetParamsModel 
         {
+            [StringLength(5000)]
             public string token { get; set; } = "";
+            [StringLength(5000)]
             public string ts { get; set; } = "";
         }
 
         #endregion
 
         // 2.2.0.0 (2021-10-4)
+        // 2.2.2.0 (2022-2-22)  Vercode Fix: ASP.NET Misconfiguration: Improper Model Validation (CWE ID 1174)
         #region "LogPrint"
         [ValidateFormToken]
         public ActionResult LogPrint(LogPrintParams data)
         {
+            // 2.2.2.0 (2022-2-22)
+            if (!ModelState.IsValid) {
+                return new HttpStatusCodeResult(HttpStatusCode.BadRequest);
+            }
 
             // Insert Activity Log
             try {
@@ -224,9 +236,12 @@ namespace RAPID_Angular.Controllers
             return new HttpStatusCodeResult(HttpStatusCode.OK);  // OK = 200
         }
 
+        // 2.2.2.0 (2022-2-22)  Vercode Fix: ASP.NET Misconfiguration: Improper Model Validation (CWE ID 1174)
         public partial class LogPrintParams
         {
             public int? id { get; set; }
+
+            [StringLength(255)]
             public string perm { get; set; }
         }
 

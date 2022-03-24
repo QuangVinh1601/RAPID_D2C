@@ -12,18 +12,27 @@ namespace RAPID_Angular.Models
     using System;
     using System.Collections.Generic;
     
+    using System.ComponentModel.DataAnnotations;
     public partial class Scr_Policy
     {
         public int PolicyId { get; set; }
+        [StringLength(300)]
         public string ProductCode { get; set; }
+        [StringLength(1000)]
         public string PolicyNumber { get; set; }
+        [StringLength(2550)]
         public string PolicyHolderName { get; set; }
+        [StringLength(500)]
         public string IntegrationId { get; set; }
+        [StringLength(3000)]
         public string AccountType { get; set; }
+        [StringLength(250)]
         public string AccountNum { get; set; }
         public Nullable<System.DateTime> EffectiveDate { get; set; }
+        [StringLength(3000)]
         public string Status { get; set; }
         public Nullable<System.DateTime> Updated { get; set; }
+        [StringLength(500)]
         public string UpdatedBy { get; set; }
         public Nullable<System.DateTime> BirthDate { get; set; }
         public Nullable<System.DateTime> SalesOrderDate { get; set; }
@@ -32,6 +41,7 @@ namespace RAPID_Angular.Models
         public Nullable<System.DateTime> IssueDate { get; set; }
         public Nullable<System.DateTime> CancelDate { get; set; }
         public Nullable<System.DateTime> CancelNotificationDate { get; set; }
+        [StringLength(1000)]
         public string XRefPolicyNumber { get; set; }
         public Nullable<bool> ApplicationReceived { get; set; }
         public Nullable<double> TotalBillingAmount { get; set; }
@@ -41,23 +51,36 @@ namespace RAPID_Angular.Models
         public Nullable<System.DateTime> PaidToDate { get; set; }
         public Nullable<bool> ToBeRefund { get; set; }
         public Nullable<System.DateTime> Created { get; set; }
+        [StringLength(500)]
         public string CreatedBy { get; set; }
+        [StringLength(2550)]
         public string AccountHolder { get; set; }
+        [StringLength(600)]
         public string BankCode { get; set; }
+        [StringLength(500)]
         public string BranchCode { get; set; }
+        [StringLength(200)]
         public string AccountHolderId { get; set; }
         public Nullable<System.DateTime> ApplicationDate { get; set; }
         public Nullable<System.DateTime> CardExpDate { get; set; }
+        [StringLength(3000)]
         public string RerateType { get; set; }
+        [StringLength(300)]
         public string BenefitLevel { get; set; }
         public Nullable<int> PolicyAge { get; set; }
+        [StringLength(3000)]
         public string Coverage { get; set; }
+        [StringLength(3000)]
         public string CorrespondenceType { get; set; }
+        [StringLength(3000)]
         public string CancelReason { get; set; }
+        [StringLength(500)]
         public string CampaignCode { get; set; }
+        [StringLength(3000)]
         public string PaymentFrequency { get; set; }
         public Nullable<System.DateTime> TransEffDate_ { get; set; }
         public Nullable<System.DateTime> IndexationFreezeDate { get; set; }
+        [StringLength(3000)]
         public string IndexationStatus { get; set; }
         public Nullable<double> IndexationYear { get; set; }
         public Nullable<System.DateTime> LastReindexationDate { get; set; }
@@ -68,21 +91,30 @@ namespace RAPID_Angular.Models
         public Nullable<bool> Indexation { get; set; }
         public Nullable<bool> SignatureReceived { get; set; }
         public Nullable<System.DateTime> SignatureReceivedDate { get; set; }
+        [StringLength(3000)]
         public string SignatureStatus { get; set; }
         public Nullable<double> TotalRefundAmount { get; set; }
+        [StringLength(2550)]
         public string Status_LookupKey { get; set; }
+        [StringLength(500)]
         public string ReferenceCode1 { get; set; }
+        [StringLength(500)]
         public string ReferenceCode2 { get; set; }
+        [StringLength(500)]
         public string ReferenceCode3 { get; set; }
         public Nullable<double> SurrenderValue { get; set; }
         public Nullable<int> MainInsuredId_ { get; set; }
+        [StringLength(3000)]
         public string CurrencyCode { get; set; }
         public Nullable<double> BenefitAmount_ { get; set; }
+        [StringLength(2550)]
         public string BenefitLevelDescription_ { get; set; }
         public Nullable<int> CoolingOffPeriod_ { get; set; }
         public Nullable<bool> Takaful_ { get; set; }
+        [StringLength(2550)]
         public string CoverStartBasis_LookupKey { get; set; }
         public Nullable<int> ProductId_ { get; set; }
+        [StringLength(2550)]
         public string AccountType_LookupKey { get; set; }
         public Nullable<System.DateTime> PremiumWaivedDateFrom { get; set; }
         public Nullable<System.DateTime> PremiumWaivedDateTo { get; set; }
@@ -90,29 +122,41 @@ namespace RAPID_Angular.Models
         public Nullable<double> PremiumWaivedTabarruCredit { get; set; }
         public Nullable<double> PremiumWaivedTabarruDebit { get; set; }
         public Nullable<System.DateTime> PremiumWaivedTabarruPaidToDate { get; set; }
+        [StringLength(200)]
         public string BusinessMarketCode { get; set; }
         public Nullable<double> DocumentaryStampDuty { get; set; }
         public Nullable<double> InitialModalPremium { get; set; }
         public Nullable<bool> BackdateUnpaid_ { get; set; }
         public Nullable<double> PremiumExcessAccount_ { get; set; }
+        [StringLength(500)]
         public string SOBBranchCode { get; set; }
+        [StringLength(5000)]
         public string SOBBranchName { get; set; }
+        [StringLength(300)]
         public string UWApplicationNumber { get; set; }
+        [StringLength(2550)]
         public string CardType { get; set; }
         public Nullable<System.DateTime> InitialPremRcvdDate_ { get; set; }
         public Nullable<int> Modification_Num_ { get; set; }
         public Nullable<int> ServiceRequestId_ { get; set; }
+        [StringLength(3000)]
         public string DisclosureIndicator { get; set; }
         public Nullable<System.DateTime> NCBPeriodStartDate { get; set; }
         public Nullable<System.DateTime> LastNCBEvaluationDate { get; set; }
+        [StringLength(2550)]
         public string ProductName { get; set; }
+        [StringLength(2550)]
         public string ProdUWType_LookupKey { get; set; }
+        [StringLength(300)]
         public string ClientMasterPolicyNumber { get; set; }
         public Nullable<double> TaxablePremiumAmount { get; set; }
+        [StringLength(300)]
         public string PendingChangeBenefitLevel_ { get; set; }
+        [StringLength(3000)]
         public string PendingChangePaymentFrequency_ { get; set; }
         public Nullable<decimal> DiscountedPremium { get; set; }
         public Nullable<int> DiscountValidFor { get; set; }
+        [StringLength(3000)]
         public string AccountHolderRelationToPH { get; set; }
     }
 }

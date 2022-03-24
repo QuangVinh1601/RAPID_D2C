@@ -383,9 +383,10 @@
         };
 
         $.connection.hub.error(function (error) {
-            if ($scope.hub_logging) {
-                console.log('*****SignalR error: ' + error)
-            }
+            // 2.2.2.0 (2022-1-21)   Remove this due (CWE ID 117)
+            //if ($scope.hub_logging) {
+            //    console.log('*****SignalR error: ' + error)      
+            //}
         });
 
         $.connection.hub.reconnecting(function () {

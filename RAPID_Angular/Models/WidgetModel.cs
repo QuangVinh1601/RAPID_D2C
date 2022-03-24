@@ -2,6 +2,7 @@
 using RAPID_Angular.Resources;
 using System;
 using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
 using System.Linq;
 using System.Web;
 
@@ -357,21 +358,29 @@ namespace RAPID_Angular.Models
         public bool disabled { get; set; } = false;             // 2.1.3.0 (2021-4-23)
     }
 
+    // 2.2.2.0 (2022-2-22)  Vercode Fix: ASP.NET Misconfiguration: Improper Model Validation (CWE ID 1174)
     // Contact Search Model
     public partial class SearchContactModel
     {
+        [StringLength(10000)]
         public string Name { get; set; } = null;
+        [StringLength(10000)]
         public string ID { get; set; } = null;
         public DateTime? BirthDate { get; set; } = null;        // 1.9.2.0 (2018-5-11)  For Add New Contact
+        [StringLength(2550)]
         public string Gender { get; set; } = null;              // 1.9.2.0 (2018-5-11)  For Add New Contact
         public int? Age { get; set; } = null;                   // 1.9.2.0 (2018-5-11)  For Add New Contact
     }
-       
+
+    // 2.2.2.0 (2022-2-22)  Vercode Fix: ASP.NET Misconfiguration: Improper Model Validation (CWE ID 1174)
     // Policy Search Model
     public partial class SearchPolicyModel
     {
+        [StringLength(10000)]
         public string field { get; set; }
+        [StringLength(10000)]
         public string parameter { get; set; }
+        [StringLength(10000)]
         public string type { get; set; }
     }
 
@@ -417,7 +426,9 @@ namespace RAPID_Angular.Models
     {
         public bool is_ok { get; set; } = true;
         public string err_msg { get; set; }
-        public string fullpath { get; set; }
+        //public string fullpath { get; set; }
+        public string path_name { get; set; }        // 2.2.2.0 (2022-1-24)
+        public string file_name { get; set; }       // 2.2.2.0 (2022-1-24)
     }
 
     // 2.1.1.0 (2020-9-11)

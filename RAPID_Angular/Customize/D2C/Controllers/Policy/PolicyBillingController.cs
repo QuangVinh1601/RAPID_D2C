@@ -4,6 +4,7 @@ using RAPID_Angular.Resources;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Net;
 using System.Text;
 using System.Web;
 using System.Web.Mvc;
@@ -225,5 +226,107 @@ namespace RAPID_Angular.Controllers
             }
         }
         #endregion
+
+
+
+        // 2.2.1.0 (2022-3-21)   EII
+        #region "GetData_EII"
+        [ValidateFormToken]
+        public ActionResult GetData_EII(int? policyId)
+        {
+            try {
+
+                if (!policyId.HasValue || policyId.Value < 0) throw new ArgumentOutOfRangeException();  // 2.1.5.0 (2021-8-25)  Fix Pen Test: APPLICATION ERROR
+
+                ContentResult result = null;
+
+                using (var db = new RL2_Entities()) {
+                    using (var tx = db.Database.BeginTransaction()) {
+                        // Open Symmetric Key
+                        OpenSymKeyPAN(db);
+
+                        // Query Request
+                        var tp = new PolicyBilling_EII_Param {
+                            PolicyId = policyId
+                        };
+
+                        var lst = EfSqlQuery<PolicyBilling_EII_Param, PolicyBilling_EII_Result>(db, "r2_PolicyBilling_EII_Query", tp)
+                                     .OrderByDescending(c => c.Created)
+                                     .ToList();
+
+
+                        // Set default Value = 0.0 if null value
+                        List<DefaultValues> d_lst = new List<DefaultValues>();
+                        d_lst.Add(new DefaultValues("BillAmount", typeof(double), 0.00, true));
+                        d_lst.Add(new DefaultValues("TaxablePremiumAmount", typeof(double), 0.00, true));           // For D2C and SLM
+                        d_lst.Add(new DefaultValues("TaxAmount", typeof(double), 0.00, true));                      // For D2C and SLM 
+
+                        foreach (var r in lst) {
+                            
+                            if (d_lst != null)                           // 2.1.5.0 (2021-8-30)
+                                DoSetRecordDefaultValue(r, d_lst);
+
+                            if (!string.IsNullOrEmpty(r.BankCode) && !string.IsNullOrEmpty(r.BranchCode)) {
+                                r.BankCodeValue = string.Format("{0} ({1})", r.BankCode, r.BranchCode);
+                            }
+
+                                DoEncryptTextField(r);                      // 2.1.5.0 (2021-8-30)
+                        }
+
+                        result = new ContentResult { Content = JsonSerialization(lst), ContentType = "application/json" };
+
+                        // Close Symmetric Key
+                        CloseSymKeyPAN(db);
+                    }
+                }
+
+                return result;
+            }
+            catch (Exception ex) {
+                return new HttpStatusCodeResult(HttpStatusCode.BadRequest);  // 2.1.5.0 (2021-8-25)  Fix Pen Test: APPLICATION ERROR
+            }
+
+        }
+
+        public partial class PolicyBilling_EII_Param
+        {
+            public int? PolicyId { get; set; }
+        }
+
+        public partial class PolicyBilling_EII_Result
+        {
+            public int BillingId { get; set; }
+            public Nullable<System.DateTime> PremiumDateFrom { get; set; }
+            public Nullable<System.DateTime> PremiumDateTo { get; set; }
+            public Nullable<bool> RebillFlag { get; set; }
+            public string Notes { get; set; }
+            public string PaymentFrequency { get; set; }
+            public Nullable<double> Amount { get; set; }
+            public string BillMethod { get; set; }
+            public string AdjustmentReason { get; set; }
+            public Nullable<System.DateTime> Created { get; set; }
+            public string CreatedBy { get; set; }
+            public Nullable<System.DateTime> Updated { get; set; }
+            public string UpdatedBy { get; set; }
+            public string BillingType { get; set; }
+            public Nullable<int> PolicyId { get; set; }
+            public int C_AddLog { get; set; }
+            public Nullable<double> TaxAmount { get; set; }
+            public string AccountNumber { get; set; }
+            public string BankCode { get; set; }
+            public string BranchCode { get; set; }
+            public string AccountHolder { get; set; }
+            public string BankAddress { get; set; }
+            public string PaymentMedia { get; set; }
+            public Nullable<double> TaxablePremiumAmount { get; set; }
+            public Nullable<bool> PartialPremium { get; set; }
+
+            public double? OriginalAmount { get; set; }
+            public double? EndorsementFee { get; set; }
+            public string BankCodeValue { get; set; }
+        }
+
+        #endregion
+
     }
 }

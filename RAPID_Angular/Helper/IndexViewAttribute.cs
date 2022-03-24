@@ -10,12 +10,14 @@ using System.Net;
 using RAPID_Angular.Controllers;
 using System.Web.Configuration;
 using System.Web.Security;
+using System.Configuration;
 
 namespace RAPID_Angular.Helper
 {
     public class IndexViewAttribute : ActionFilterAttribute
     {
-
+        // 2.2.2.0 (2022-1-21) Use of Hard-coded Password (CWE ID 259)
+        // 2.2.2.0 (2022-1-22) URL Redirection to Untrusted Site ('Open Redirect') (CWE ID 601)
         public override void OnActionExecuting(ActionExecutingContext filterContext)
         {
             if (filterContext.HttpContext.Request != null) {
@@ -52,11 +54,20 @@ namespace RAPID_Angular.Helper
 
                                     var cjs = new CryptoJS();                                                                               // 2.1.5.0 (2021-8-19)  
                                     string text = "Token" + "|" + filterContext.HttpContext.Request.Path + "|" + ((int)(result.code)).ToString();
-                                    string param = cjs.OpenSSLEncrypt(text, CJS.pass_code);
+                                    string param = cjs.OpenSSLEncrypt(text, ConfigurationManager.AppSettings["cjs_pass_code"]);               // 2.2.2.0 (2022-1-21) Use of Hard-coded Password (CWE ID 259)
                                     var url2 = new UrlHelper(filterContext.RequestContext);
                                     var invalidAccessUrl = url2.Content("~/invalidaccess?param=" + HttpUtility.UrlEncode(param));             // 2.1.5.0 (2021-8-19)
-                                    SetResponseCache(filterContext.HttpContext.Response);                                                     // 2.2.0.0 (2021-9-24)
-                                    filterContext.HttpContext.Response.Redirect(invalidAccessUrl, true);
+
+                                    // 2.2.2.0 (2022-1-22) URL Redirection to Untrusted Site ('Open Redirect') (CWE ID 601)
+                                    if (url.IsLocalUrl(invalidAccessUrl)) {
+                                        SetResponseCache(filterContext.HttpContext.Response);                                                     // 2.2.0.0 (2021-9-24)
+                                        filterContext.HttpContext.Response.Redirect(invalidAccessUrl, true);
+                                    } else {
+                                        filterContext.HttpContext.Response.StatusCode = 404;
+                                        filterContext.Result = new HttpStatusCodeResult(HttpStatusCode.NotFound);
+                                        return;
+                                    }
+                                   
                                  
                                 }
                             }

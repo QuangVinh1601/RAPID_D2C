@@ -2986,7 +2986,7 @@ namespace RAPID_Angular.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Payment Destination/Token.
+        ///   Looks up a localized string similar to Payment Destination/Token/Bank Reference.
         /// </summary>
         public static string dgc_PaymentDestination {
             get {
@@ -10015,7 +10015,7 @@ namespace RAPID_Angular.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Refund Premium:.
+        ///   Looks up a localized string similar to Refund Amount:.
         /// </summary>
         public static string lbl_RefundPremium {
             get {
@@ -14414,6 +14414,15 @@ namespace RAPID_Angular.Resources {
         public static string msg_msg_InvalidBankCode {
             get {
                 return ResourceManager.GetString("msg_msg_InvalidBankCode", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Invalid File Name..
+        /// </summary>
+        public static string msg_msg_InvalidFileName {
+            get {
+                return ResourceManager.GetString("msg_msg_InvalidFileName", resourceCulture);
             }
         }
         

@@ -12,18 +12,22 @@ namespace RAPID_Angular.Models
     using System;
     using System.Collections.Generic;
     
+    using System.ComponentModel.DataAnnotations;
     public partial class Scr_User_Permission
     {
         public Nullable<bool> Add { get; set; }
         public Nullable<bool> Delete { get; set; }
         public Nullable<bool> Edit { get; set; }
+        [StringLength(500)]
         public string EditForm { get; set; }
         public int EditFormId { get; set; }
         public int UserId { get; set; }
         public Nullable<bool> View { get; set; }
         public Nullable<System.DateTime> Created { get; set; }
+        [StringLength(500)]
         public string CreatedBy { get; set; }
         public Nullable<System.DateTime> Updated { get; set; }
+        [StringLength(500)]
         public string UpdatedBy { get; set; }
     }
 }

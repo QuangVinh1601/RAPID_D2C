@@ -70,6 +70,7 @@ app.controller('appCtrlHome', ['$scope', '$http', '$interval',  function ($scope
     // 2.1.3.0 (2021-6-25)
     // 2.1.3.0 (2021-6-30)
     // 2.2.1.0 (2021-11-4)    Bugfix ?provider=alt
+    // 2.2.2.0 (2022-1-22)    URL Redirection to Untrusted Site ('Open Redirect') (CWE ID 601)
     $scope.submitLogin = function () {
 
         if (!$scope.isNullOrWhitespace($scope.Selected.LoginName) &&
@@ -102,7 +103,11 @@ app.controller('appCtrlHome', ['$scope', '$http', '$interval',  function ($scope
                 var data = response.data;
                 $scope.InValid = !data.isOK && !data.msg;       // 1.9.6.0 (2018-7-10)
                 if (data.isOK) {
-                    window.location = data.ReturnUrl;
+                    // 2.2.2.0 (2022-1-22)    URL Redirection to Untrusted Site ('Open Redirect') (CWE ID 601)
+                    var url = $scope.sanitizeURL(data.ReturnUrl);
+                    if ($scope.isRelativeURL(url)) {
+                        window.location = url;
+                    }
                 } else {
                     $scope.loginInProgress = false; // 1.9.5.0 (2018-7-5)
                     if (data.msg) {
@@ -120,6 +125,45 @@ app.controller('appCtrlHome', ['$scope', '$http', '$interval',  function ($scope
 
         
     };
+
+    // 2.2.2.0 (2022-1-22)    URL Redirection to Untrusted Site ('Open Redirect') (CWE ID 601)
+    $scope.isRelativeURL = function (url) {
+        var exp = new RegExp('^(?:[a-z]+:)?//', 'i');
+        return !exp.test(url);
+    };
+
+    $scope.sanitizeURL = function (url) {
+        if (!url) {
+            return "about:blank";
+        }
+
+        var invalidProtocolRegex = /^(%20|\s)*(javascript|data|vbscript)/im;
+        var ctrlCharactersRegex = /[^\x20-\x7EÀ-ž]/gim;
+        var urlSchemeRegex = /^([^:]+):/gm;
+        var relativeFirstCharacters = [".", "/"];
+
+        function _isRelativeUrlWithoutProtocol(url) {
+            return relativeFirstCharacters.indexOf(url[0]) > -1;
+        }
+
+        var sanitizedUrl = url.replace(ctrlCharactersRegex, "").trim();
+        if (_isRelativeUrlWithoutProtocol(sanitizedUrl)) {
+            return sanitizedUrl;
+        }
+
+        var urlSchemeParseResults = sanitizedUrl.match(urlSchemeRegex);
+        if (!urlSchemeParseResults) {
+            return sanitizedUrl;
+        }
+
+        var urlScheme = urlSchemeParseResults[0];
+        if (invalidProtocolRegex.test(urlScheme)) {
+            return "about:blank";
+        }
+
+        return sanitizedUrl;
+    };
+
 
     $scope.isNullOrWhitespace = function (input) {
         if (typeof input !== 'string') return true;

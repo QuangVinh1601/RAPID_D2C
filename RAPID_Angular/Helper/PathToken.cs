@@ -254,6 +254,7 @@ namespace RAPID_Angular.Helper
 
         }
 
+        // 2.2.2.0 (2022-1-29)  Veracode Fix: Improper Resource Shutdown or Release (CWE ID 404)
         static public string Encrypt(string data, string salt_hex, string pwd)
         {
 
@@ -274,31 +275,34 @@ namespace RAPID_Angular.Helper
                 // Return String.Empty
             }
 
-            // Iterations
-            byte[] salt = HexStringToBytes(salt_hex).Skip(2).Take(9).ToArray();
+            string result = "";
+            using (MemoryStream encryptionStream = new MemoryStream()) {
 
-            int Iterations = 1000;
+                // Iterations
+                byte[] salt = HexStringToBytes(salt_hex).Skip(2).Take(9).ToArray();
 
-            Rfc2898DeriveBytes k1 = new Rfc2898DeriveBytes(pwd, salt, Iterations);
+                int Iterations = 1000;
 
-            var encAlg = new AesManaged();
-            encAlg.Key = k1.GetBytes(16);
+                Rfc2898DeriveBytes k1 = new Rfc2898DeriveBytes(pwd, salt, Iterations);
 
-            MemoryStream encryptionStream = new MemoryStream();
+                var encAlg = new AesManaged();
+                encAlg.Key = k1.GetBytes(16);
 
-            encryptionStream.Write(encAlg.IV, 0, encAlg.IV.Length);
+                encryptionStream.Write(encAlg.IV, 0, encAlg.IV.Length);
 
+                CryptoStream encrypt = new CryptoStream(encryptionStream, encAlg.CreateEncryptor(), CryptoStreamMode.Write);
+                byte[] utfD1 = new UTF8Encoding(false).GetBytes(data);
+                encrypt.Write(utfD1, 0, utfD1.Length);
+                encrypt.FlushFinalBlock();
+                encrypt.Close();
+                byte[] edata = encryptionStream.ToArray();
+                k1.Reset();
 
-            CryptoStream encrypt = new CryptoStream(encryptionStream, encAlg.CreateEncryptor(), CryptoStreamMode.Write);
-            byte[] utfD1 = new UTF8Encoding(false).GetBytes(data);
-            encrypt.Write(utfD1, 0, utfD1.Length);
-            encrypt.FlushFinalBlock();
-            encrypt.Close();
-            byte[] edata = encryptionStream.ToArray();
-            k1.Reset();
+                // return BitConverter.ToString(edata).Replace("-", "").ToLower();
+                result = Convert.ToBase64String(edata);
+            }
 
-           // return BitConverter.ToString(edata).Replace("-", "").ToLower();
-           return Convert.ToBase64String(edata);
+            return result;
         }
 
         static public string Decrypt(string data, string salt_hex, string pwd)

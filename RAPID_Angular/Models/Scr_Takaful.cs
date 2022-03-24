@@ -12,19 +12,23 @@ namespace RAPID_Angular.Models
     using System;
     using System.Collections.Generic;
     
+    using System.ComponentModel.DataAnnotations;
     public partial class Scr_Takaful
     {
         public Nullable<int> AgeFrom { get; set; }
         public Nullable<int> AgeTo { get; set; }
         public Nullable<System.DateTime> Created { get; set; }
+        [StringLength(500)]
         public string CreatedBy { get; set; }
         public Nullable<int> ProductId { get; set; }
         public int TakafulId { get; set; }
         public Nullable<System.DateTime> Updated { get; set; }
+        [StringLength(500)]
         public string UpdatedBy { get; set; }
         public Nullable<double> ParticipantsContributions { get; set; }
         public Nullable<int> PolicyFrom { get; set; }
         public Nullable<int> PolicyTo { get; set; }
+        [StringLength(3000)]
         public string Gender { get; set; }
         public Nullable<double> AdminFee { get; set; }
         public Nullable<int> BenefitLevelId { get; set; }

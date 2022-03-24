@@ -326,12 +326,17 @@ namespace RAPID_Angular.Controllers
         }
         #endregion
 
+        // 2.2.2.0 (2022-2-22)  Vercode Fix: ASP.NET Misconfiguration: Improper Model Validation (CWE ID 1174)
         // Generate Report
         #region "GenerateReport"
         [ValidateFormToken]
         [SchudulerJobRunning]
         public ActionResult GenerateReport(GenerateReportModel data)
         {
+            // 2.2.2.0 (2022-2-22)
+            if (!ModelState.IsValid) {
+                return new HttpStatusCodeResult(HttpStatusCode.BadRequest);
+            }
 
             try {
 

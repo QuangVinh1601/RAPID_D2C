@@ -12,9 +12,11 @@ namespace RAPID_Angular.Models
     using System;
     using System.Collections.Generic;
     
+    using System.ComponentModel.DataAnnotations;
     public partial class Scr_Product_NCBSchedule
     {
         public Nullable<System.DateTime> Created { get; set; }
+        [StringLength(500)]
         public string CreatedBy { get; set; }
         public Nullable<bool> FullTermForRenewal { get; set; }
         public Nullable<double> NCBPercentage { get; set; }
@@ -25,6 +27,7 @@ namespace RAPID_Angular.Models
         public int ProdNCBId { get; set; }
         public Nullable<int> ProductId { get; set; }
         public Nullable<System.DateTime> Updated { get; set; }
+        [StringLength(500)]
         public string UpdatedBy { get; set; }
     }
 }

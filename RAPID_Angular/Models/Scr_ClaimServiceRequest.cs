@@ -12,28 +12,44 @@ namespace RAPID_Angular.Models
     using System;
     using System.Collections.Generic;
     
+    using System.ComponentModel.DataAnnotations;
     public partial class Scr_ClaimServiceRequest
     {
         public Nullable<int> ClaimId { get; set; }
         public Nullable<System.DateTime> ClosedDate { get; set; }
+        [StringLength(3000)]
         public string ComplaintResolution { get; set; }
+        [StringLength(3000)]
         public string ComplaintType { get; set; }
+        [StringLength(3000)]
         public string ContactChannel { get; set; }
+        [StringLength(2550)]
         public string ContactName { get; set; }
         public Nullable<System.DateTime> Created { get; set; }
+        [StringLength(500)]
         public string CreatedBy { get; set; }
+        [StringLength(10000)]
         public string Description { get; set; }
+        [StringLength(500)]
         public string Owner { get; set; }
         public Nullable<int> PolicyId { get; set; }
+        [StringLength(1000)]
         public string PolicyNumber { get; set; }
+        [StringLength(3000)]
         public string Priority { get; set; }
         public int ServiceRequestId { get; set; }
+        [StringLength(3000)]
         public string ServiceStatus { get; set; }
+        [StringLength(3000)]
         public string ServiceSubType { get; set; }
+        [StringLength(3000)]
         public string ServiceType { get; set; }
+        [StringLength(640)]
         public string SRNumber { get; set; }
         public Nullable<System.DateTime> Updated { get; set; }
+        [StringLength(500)]
         public string UpdatedBy { get; set; }
+        [StringLength(2550)]
         public string CallerName { get; set; }
         public Nullable<System.DateTime> ReceivedDate { get; set; }
     }

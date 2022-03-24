@@ -172,9 +172,9 @@ namespace RAPID_Angular.Controllers
         {
             try {
                 string[] proccess_key = {
-                "IDX_PROCESSTYPE_EXPORTDDAFILE",
-                "IDX_PROCESSTYPE_IMPORTDDAFILE"
-            };
+                    "IDX_PROCESSTYPE_EXPORTDDAFILE",
+                    "IDX_PROCESSTYPE_IMPORTDDAFILE"
+                };
                 var values = new StringBuilder();
                 values.AppendFormat("'{0}'", proccess_key[0]);
                 for (int i = 1; i < proccess_key.Count(); i++) {
@@ -205,10 +205,17 @@ namespace RAPID_Angular.Controllers
         #endregion
 
         #region "ExportFile"
+
+        // 2.2.2.0 (2022-2-22)  Vercode Fix: ASP.NET Misconfiguration: Improper Model Validation (CWE ID 1174)
         [ValidateFormToken]
         [SchudulerJobRunning]
         public ActionResult ExportFile(TaskParameterModel data)
         {
+            // 2.2.2.0 (2022-2-22)
+            if (!ModelState.IsValid) {
+                return new HttpStatusCodeResult(HttpStatusCode.BadRequest);
+            }
+
             var sv = new StoredProcedure_SV();
             var rs = SessionManager.Get<RapidSession>("rapid_session");
 
@@ -277,12 +284,20 @@ namespace RAPID_Angular.Controllers
         #endregion
 
         // 2.1.4.0 (2021-7-14)  not use localFilePath but fileName
+        // 2.2.2.0 (2022-1-24)  External Control of File Name or Path (CWE ID 73)
+        // 2.2.2.0 (2022-2-11)
+        // 2.2.2.0 (2022-2-22)  Vercode Fix: ASP.NET Misconfiguration: Improper Model Validation (CWE ID 1174)
         // Assuming DDA files already at ~/Uploads folder of Web Server
         #region "ImportFile"
         [ValidateFormToken]
         [SchudulerJobRunning]
         public ActionResult ImportFile(ImportFileModel task_params)
         {
+            // 2.2.2.0 (2022-2-22)
+            if (!ModelState.IsValid) {
+                return new HttpStatusCodeResult(HttpStatusCode.BadRequest);
+            }
+
             Guid? guid = null;
             bool isOK = true;
             string errmsg = null;
@@ -300,7 +315,13 @@ namespace RAPID_Angular.Controllers
                 string srv_file = FileUtilities.Combine(srv_path, task_params.fileName);
 
                 // Move File from Web Local Path to Server Network Path
-                FileUtilities.Move(local_file, srv_file);
+#if VRCS
+                FileUtilities.Move(task_params.fileName, task_params.fileName);       // 2.2.2.0 (2022-2-11)    
+#else
+                FileUtilities.Move(task_params.fileName, task_params.fileName, "ServerDDAExcelPath");       // 2.2.2.0 (2022-2-11)
+#endif
+
+
 
                 // Import DDA File
                 if (FileUtilities.Exists(srv_file)) {

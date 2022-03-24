@@ -12,19 +12,24 @@ namespace RAPID_Angular.Models
     using System;
     using System.Collections.Generic;
     
+    using System.ComponentModel.DataAnnotations;
     public partial class Scr_Product_TransactionCharges
     {
         public int TransactionChargeId { get; set; }
         public Nullable<int> PaymentMethodId { get; set; }
+        [StringLength(3000)]
         public string ChargeType { get; set; }
         public Nullable<int> AgeFrom { get; set; }
         public Nullable<int> AgeTo { get; set; }
         public Nullable<bool> FixedAmount { get; set; }
         public Nullable<double> Amount { get; set; }
         public Nullable<System.DateTime> Created { get; set; }
+        [StringLength(500)]
         public string CreatedBy { get; set; }
         public Nullable<System.DateTime> Updated { get; set; }
+        [StringLength(500)]
         public string UpdatedBy { get; set; }
+        [StringLength(3000)]
         public string PaidOn { get; set; }
     }
 }

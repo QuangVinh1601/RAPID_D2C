@@ -184,9 +184,10 @@
         };
 
         $.connection.hub.error(function (error) {
-            if ($scope.hub_logging) {
-                console.log('*****SignalR error: ' + error)
-            }
+            // 2.2.2.0 (2022-1-21)   Remove this due (CWE ID 117)
+            //if ($scope.hub_logging) {
+            //    console.log('*****SignalR error: ' + error)
+            //}
         });
 
         $.connection.hub.reconnecting(function () {
@@ -268,13 +269,33 @@
 
         // ----------------------------------------------------------------------------------------------------------------------------------
         // Download file
+        // 2.2.2.0 (2022-1-27)  Improper Neutralization of Script-Related HTML Tags in a Web Page (Basic XSS) (CWE ID80)
         $scope.clickDownloadFile = false;
         $scope.downloadFile = function (file) {
             $scope.clickDownloadFile = true;
             if ($scope.remove_files.indexOf(file) === -1) {         // record file to be removed after download
                 $scope.remove_files.push(file);
             }
-            _service.downloadFile(file, $scope.url.appPath, $scope.mvcController, $scope.tokenHeader);
+            /*_service.downloadFile(file, $scope.url.appPath, $scope.mvcController, $scope.tokenHeader);*/
+
+            // 2.2.2.0 (2022-1-27)   Use downloadFileByToken as downloadFile is obsoleted.
+            var url = $scope.mvcController + '/DownloadFile_GetToken';
+            $http({
+                method: 'POST',
+                url: url,
+                headers: $scope.tokenHeader,
+                data: file
+            })
+                .then(function (response) {
+                    var data = _service.parseDateFormat(response.data);
+                    if (data.token) {
+                        _service.downloadFileByToken($scope.url.appPath, $scope.mvcController, data.token);
+                    } else {
+                        _service.promptMessageBox(data);
+                    }
+                })
+                .finally(function () {
+                });
         };
        
         $scope.onCloseExportDialog = function (s, e) {
@@ -702,8 +723,9 @@
 
 
         // -------------------------------------------------------------------------------------------------------------------------------
-        // 2.1.5.0 (2021-9-1)
-        // for example, $scope.LocHrefWithToken('id=1', 'Policy')
+        // 2.1.5.0 (2021-9-1)   for example, $scope.LocHrefWithToken('id=1', 'Policy')
+        // 2.2.2.0 (2022-1-22)  URL Redirection to Untrusted Site ('Open Redirect') (CWE ID 601)
+        // 2.2.2.0 (2022-1-25)  Improper Neutralization of Script-Related HTML Tags in a Web Page (Basic XSS) (CWE ID 80)
         $scope.LocHrefWithToken = function (qs, controller) {
             $('html, body').css("cursor", "wait");      // 1.9.7.0 (2018-7-27)
 
@@ -721,15 +743,20 @@
                 if (data.token) {
 
                     var url = "";
+                   
+
+                    // 2.2.2.0 (2022-1-25)  Improper Neutralization of Script-Related HTML Tags in a Web Page (Basic XSS) (CWE ID 80)
                     if (qs) {
-                        url = $scope.url.appPath + controller + "?" + qs + "&t=" + encodeURIComponent(data.token);
+                        url = _service.sanitizedURL(encodeURI($scope.url.appPath + controller + "?" + qs + "&t=") + encodeURIComponent(data.token));
                     } else {
-                        url = $scope.url.appPath + controller + "?t=" + encodeURIComponent(data.token);
+                        url = _service.sanitizedURL(encodeURI($scope.url.appPath + controller + "?t=") + encodeURIComponent(data.token));
                     }
 
-                    window.location.href = url;
-                }
+                    // 2.2.2.0 (2022-1-22)  URL Redirection to Untrusted Site ('Open Redirect') (CWE ID 601)
+                    if (_service.isRelativeURL(url))
+                        window.location.href = url;
 
+                }
 
             }, function (response) {
                 $('html, body').css("cursor", "auto");  // 1.9.7.0 (2018-7-27)

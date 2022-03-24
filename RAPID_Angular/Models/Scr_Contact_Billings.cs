@@ -12,6 +12,7 @@ namespace RAPID_Angular.Models
     using System;
     using System.Collections.Generic;
     
+    using System.ComponentModel.DataAnnotations;
     public partial class Scr_Contact_Billings
     {
         public int BillingId { get; set; }
@@ -19,17 +20,25 @@ namespace RAPID_Angular.Models
         public Nullable<System.DateTime> PremiumDateFrom { get; set; }
         public Nullable<System.DateTime> PremiumDateTo { get; set; }
         public Nullable<bool> RebillFlag { get; set; }
+        [StringLength(2500)]
         public string Notes { get; set; }
+        [StringLength(3000)]
         public string PaymentFrequency { get; set; }
         public Nullable<double> Amount { get; set; }
+        [StringLength(3000)]
         public string BillingType { get; set; }
+        [StringLength(3000)]
         public string BillMethod { get; set; }
+        [StringLength(3000)]
         public string AdjustmentReason { get; set; }
         public Nullable<System.DateTime> Created { get; set; }
+        [StringLength(500)]
         public string CreatedBy { get; set; }
         public Nullable<System.DateTime> Updated { get; set; }
+        [StringLength(500)]
         public string UpdatedBy { get; set; }
         public Nullable<int> PolicyId { get; set; }
+        [StringLength(1000)]
         public string PolicyNumber { get; set; }
     }
 }

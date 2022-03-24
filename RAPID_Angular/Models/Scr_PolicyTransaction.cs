@@ -12,6 +12,7 @@ namespace RAPID_Angular.Models
     using System;
     using System.Collections.Generic;
     
+    using System.ComponentModel.DataAnnotations;
     public partial class Scr_PolicyTransaction
     {
         public int TransactionId { get; set; }
@@ -19,22 +20,31 @@ namespace RAPID_Angular.Models
         public Nullable<int> PolicyId { get; set; }
         public Nullable<System.DateTime> BillPeriod { get; set; }
         public Nullable<int> TransactionCycle { get; set; }
+        [StringLength(3000)]
         public string PaymentFrequency { get; set; }
         public Nullable<System.DateTime> PremiumDateFrom { get; set; }
         public Nullable<System.DateTime> PremiumDateTo { get; set; }
+        [StringLength(3000)]
         public string BillingType { get; set; }
         public Nullable<double> BillAmount { get; set; }
         public Nullable<double> TaxAmount { get; set; }
         public Nullable<double> TaxablePremiumAmount { get; set; }
+        [StringLength(3000)]
         public string PaymentStatus { get; set; }
         public Nullable<System.DateTime> PremiumDeductedDate { get; set; }
         public Nullable<System.DateTime> ReconciliationDate { get; set; }
+        [StringLength(3000)]
         public string BankRejectReason { get; set; }
         public Nullable<double> BankTransactionAmount { get; set; }
+        [StringLength(3000)]
         public string BillMethod { get; set; }
+        [StringLength(3000)]
         public string ProcessingMethod { get; set; }
+        [StringLength(300)]
         public string AccountNumber { get; set; }
+        [StringLength(100)]
         public string CardExpiryDate { get; set; }
+        [StringLength(3000)]
         public string Sponsor { get; set; }
         public Nullable<bool> CommissionRateFixed { get; set; }
         public Nullable<bool> TransactionRateFixed { get; set; }
@@ -44,14 +54,20 @@ namespace RAPID_Angular.Models
         public Nullable<double> CommissionAmount { get; set; }
         public Nullable<int> PolicyAge { get; set; }
         public Nullable<System.DateTime> Created { get; set; }
+        [StringLength(500)]
         public string CreatedBy { get; set; }
         public Nullable<System.DateTime> Updated { get; set; }
+        [StringLength(500)]
         public string UpdatedBy { get; set; }
+        [StringLength(300)]
         public string ORNumber { get; set; }
+        [StringLength(300)]
         public string PaymentNumber { get; set; }
         public Nullable<System.DateTime> PaymentSubmitted { get; set; }
         public Nullable<System.DateTime> PaymentProcessed { get; set; }
+        [StringLength(1000)]
         public string PaymentVoucherNumber { get; set; }
+        [StringLength(3000)]
         public string ApprovalCode { get; set; }
     }
 }

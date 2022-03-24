@@ -7,25 +7,33 @@ using RAPID_Angular.Models;
 using RAPID_Angular.Helper;
 using RAPID_Angular.Resources;
 using System.Text;
+using System.Configuration;
+using System.Net;
 
 namespace RAPID_Angular.Controllers
 {
     public class AccessDeniedController : RapidBaseController
     {
         // 2.1.5.0 (2021-8-19)  StringQuery Changed
+        // 2.2.2.0 (2022-1-21)  Use of Hard-coded Password (CWE ID 259)
+        // 2.2.2.0 (2022-2-22)  Vercode Fix: ASP.NET Misconfiguration: Improper Model Validation (CWE ID 1174)
         [Authorize]
         public ActionResult Index(ParamModel model)
         {
+            // 2.2.2.0 (2022-2-22)
+            if (!ModelState.IsValid) {
+                return new HttpStatusCodeResult(HttpStatusCode.BadRequest);
+            }
+
             // These 3 ViewBag Variables must be included.
             ViewBag.ControllerName = "AccessDenied";
             ViewBag.WidgetConfig = LoadConfig();
             ViewBag.BaseUrl = Request.Url.GetLeftPart(UriPartial.Authority);                    // 1.9.5.0 (2018-6-8)
 
-
            string module = "";
             try {
                 var cjs = new CryptoJS();
-                string data = cjs.OpenSSLDecrypt(model.param, Helper.CJS.pass_code);
+                string data = cjs.OpenSSLDecrypt(model.param, ConfigurationManager.AppSettings["cjs_pass_code"]);   // 2.2.2.0 (2022-1-21)
                 if (!string.IsNullOrEmpty(data)) {
                     string[] tmp = data.Split(',');
                     if (tmp.Count() >= 1) {
@@ -36,7 +44,6 @@ namespace RAPID_Angular.Controllers
             catch {
 
             }
-
 
             string module_name = "RaPID";
             if (!string.IsNullOrWhiteSpace(module)) {

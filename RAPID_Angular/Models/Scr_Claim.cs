@@ -12,33 +12,50 @@ namespace RAPID_Angular.Models
     using System;
     using System.Collections.Generic;
     
+    using System.ComponentModel.DataAnnotations;
     public partial class Scr_Claim
     {
+        [StringLength(3000)]
         public string AssessmentDeclineReason { get; set; }
+        [StringLength(3000)]
         public string AssessmentStatus { get; set; }
+        [StringLength(3000)]
         public string ClaimBenefit { get; set; }
+        [StringLength(2550)]
         public string ClaimBenefit_LookupKey { get; set; }
+        [StringLength(300)]
         public string ClaimCode_ { get; set; }
         public int ClaimId { get; set; }
+        [StringLength(3000)]
         public string ClaimNature { get; set; }
+        [StringLength(1000)]
         public string ClaimNumber { get; set; }
         public Nullable<System.DateTime> ClaimReceiveDate { get; set; }
         public Nullable<int> ClaimSeqNo_ { get; set; }
         public Nullable<int> ClaimSerialNo_ { get; set; }
+        [StringLength(2550)]
         public string CliamNature_LookupKey { get; set; }
         public Nullable<System.DateTime> Created { get; set; }
+        [StringLength(500)]
         public string CreatedBy { get; set; }
         public Nullable<bool> PaidOther_ { get; set; }
         public Nullable<int> PolicyId_ { get; set; }
+        [StringLength(1000)]
         public string PolicyNumber { get; set; }
         public Nullable<System.DateTime> Updated { get; set; }
+        [StringLength(500)]
         public string UpdatedBy { get; set; }
         public Nullable<System.DateTime> AssessmentStartDate { get; set; }
+        [StringLength(500)]
         public string AssessorBy { get; set; }
+        [StringLength(2000)]
         public string ClaimDesc_ { get; set; }
         public Nullable<System.DateTime> PeriodStartDate_ { get; set; }
+        [StringLength(500)]
         public string BranchCode { get; set; }
+        [StringLength(5000)]
         public string BranchName { get; set; }
+        [StringLength(2550)]
         public string AssessmentStatus_Key { get; set; }
         public Nullable<bool> IsDouble_ { get; set; }
         public Nullable<double> ClaimAmountPercent_ { get; set; }

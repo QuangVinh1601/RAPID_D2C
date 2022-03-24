@@ -12,16 +12,21 @@ namespace RAPID_Angular.Models
     using System;
     using System.Collections.Generic;
     
+    using System.ComponentModel.DataAnnotations;
     public partial class Scr_Product_CoverageOption
     {
         public int CoverageId { get; set; }
         public Nullable<int> BenefitLevelId { get; set; }
+        [StringLength(3000)]
         public string PremiumCoverDuration { get; set; }
         public Nullable<double> Premium { get; set; }
+        [StringLength(3000)]
         public string CoverageOption { get; set; }
         public Nullable<System.DateTime> Created { get; set; }
+        [StringLength(500)]
         public string CreatedBy { get; set; }
         public Nullable<System.DateTime> Updated { get; set; }
+        [StringLength(500)]
         public string UpdatedBy { get; set; }
     }
 }

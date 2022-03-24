@@ -12,18 +12,27 @@ namespace RAPID_Angular.Models
     using System;
     using System.Collections.Generic;
     
+    using System.ComponentModel.DataAnnotations;
     public partial class Scr_ClearCorrespondence
     {
+        [StringLength(250)]
         public string AccountNum { get; set; }
+        [StringLength(3000)]
         public string AccountType { get; set; }
         public Nullable<System.DateTime> BirthDate { get; set; }
+        [StringLength(3000)]
         public string CorrespondenceType { get; set; }
         public Nullable<System.DateTime> EffectiveDate { get; set; }
+        [StringLength(500)]
         public string IntegrationId { get; set; }
+        [StringLength(2550)]
         public string PolicyHolderName { get; set; }
         public int PolicyId_ { get; set; }
+        [StringLength(1000)]
         public string PolicyNumber { get; set; }
+        [StringLength(300)]
         public string ProductCode { get; set; }
+        [StringLength(3000)]
         public string Status { get; set; }
     }
 }

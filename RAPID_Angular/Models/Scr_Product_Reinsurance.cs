@@ -12,6 +12,7 @@ namespace RAPID_Angular.Models
     using System;
     using System.Collections.Generic;
     
+    using System.ComponentModel.DataAnnotations;
     public partial class Scr_Product_Reinsurance
     {
         public int ProductId { get; set; }
@@ -30,17 +31,28 @@ namespace RAPID_Angular.Models
         public Nullable<double> ReinsurancePercent3 { get; set; }
         public Nullable<double> ReinsurancePercent4 { get; set; }
         public Nullable<double> ReinsurancePercent5 { get; set; }
+        [StringLength(300)]
         public string ReinsuranceProductCode { get; set; }
+        [StringLength(300)]
         public string ReinsuranceProductCode2 { get; set; }
+        [StringLength(300)]
         public string ReinsuranceProductCode3 { get; set; }
+        [StringLength(300)]
         public string ReinsuranceProductCode4 { get; set; }
+        [StringLength(300)]
         public string ReinsuranceProductCode5 { get; set; }
+        [StringLength(3000)]
         public string Reinsurer { get; set; }
+        [StringLength(3000)]
         public string Reinsurer2 { get; set; }
+        [StringLength(3000)]
         public string Reinsurer3 { get; set; }
+        [StringLength(3000)]
         public string Reinsurer4 { get; set; }
+        [StringLength(3000)]
         public string Reinsurer5 { get; set; }
         public Nullable<System.DateTime> Updated { get; set; }
+        [StringLength(500)]
         public string UpdatedBy { get; set; }
     }
 }

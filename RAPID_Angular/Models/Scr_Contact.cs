@@ -12,67 +12,112 @@ namespace RAPID_Angular.Models
     using System;
     using System.Collections.Generic;
     
+    using System.ComponentModel.DataAnnotations;
     public partial class Scr_Contact
     {
         public Nullable<System.DateTime> TransEffDate_ { get; set; }
+        [StringLength(2000)]
         public string Address1 { get; set; }
+        [StringLength(500)]
         public string Address2 { get; set; }
+        [StringLength(500)]
         public string Address3 { get; set; }
+        [StringLength(500)]
         public string Address4 { get; set; }
+        [StringLength(3000)]
         public string AddressType_ { get; set; }
         public Nullable<int> Age { get; set; }
+        [StringLength(500)]
         public string AlternativeId { get; set; }
         public Nullable<System.DateTime> BirthDate { get; set; }
+        [StringLength(200)]
         public string CellPhoneNo { get; set; }
         public int ContactId { get; set; }
+        [StringLength(3000)]
         public string Country { get; set; }
         public Nullable<System.DateTime> Created { get; set; }
+        [StringLength(500)]
         public string CreatedBy { get; set; }
+        [StringLength(1280)]
         public string EmailAddress { get; set; }
+        [StringLength(200)]
         public string FaxNo { get; set; }
+        [StringLength(500)]
         public string FirstName { get; set; }
         public Nullable<bool> FirstNameLast { get; set; }
+        [StringLength(3000)]
         public string Gender { get; set; }
+        [StringLength(200)]
         public string HomePhoneNo { get; set; }
+        [StringLength(500)]
         public string IntegrationId { get; set; }
+        [StringLength(1200)]
         public string LastName { get; set; }
+        [StringLength(3000)]
         public string MaritalStatus { get; set; }
+        [StringLength(500)]
         public string MiddleName { get; set; }
         public Nullable<bool> OptOut { get; set; }
+        [StringLength(200)]
         public string PostCode { get; set; }
+        [StringLength(3000)]
         public string PreferredCommMed { get; set; }
+        [StringLength(3000)]
         public string Race { get; set; }
+        [StringLength(500)]
         public string ReferenceCode1 { get; set; }
+        [StringLength(500)]
         public string ReferenceCode2 { get; set; }
+        [StringLength(500)]
         public string ReferenceCode3 { get; set; }
         public Nullable<bool> SpouseIndicator { get; set; }
+        [StringLength(3000)]
         public string State { get; set; }
+        [StringLength(3000)]
         public string Status { get; set; }
+        [StringLength(3000)]
         public string Title { get; set; }
         public Nullable<System.DateTime> Updated { get; set; }
+        [StringLength(500)]
         public string UpdatedBy { get; set; }
+        [StringLength(2550)]
         public string WholeName { get; set; }
+        [StringLength(200)]
         public string WorkPhoneNo { get; set; }
+        [StringLength(3000)]
         public string AlternativeIdType { get; set; }
+        [StringLength(3000)]
         public string ContactNameTypeIndicator { get; set; }
         public Nullable<decimal> Height { get; set; }
+        [StringLength(3000)]
         public string HeightUnit { get; set; }
+        [StringLength(3000)]
         public string IntegrationIdType { get; set; }
+        [StringLength(3000)]
         public string Nationality { get; set; }
         public Nullable<decimal> Weight { get; set; }
+        [StringLength(3000)]
         public string WeightUnit { get; set; }
+        [StringLength(2550)]
         public string BirthPlace { get; set; }
+        [StringLength(500)]
         public string CIFNumber_ { get; set; }
+        [StringLength(500)]
         public string ClientNumber_ { get; set; }
+        [StringLength(3000)]
         public string DMCPhoneType_ { get; set; }
+        [StringLength(200)]
         public string Phone01 { get; set; }
+        [StringLength(200)]
         public string Phone02 { get; set; }
         public Nullable<int> ContactId_PolicyStage_ { get; set; }
         public Nullable<int> ContactId_ProposalStage_ { get; set; }
+        [StringLength(500)]
         public string County { get; set; }
         public Nullable<int> AddrModification_Num_ { get; set; }
         public Nullable<int> Modification_Num_ { get; set; }
         public Nullable<int> ServiceRequestId_ { get; set; }
+        [StringLength(3000)]
         public string DisclosureIndicator { get; set; }
     }
 }

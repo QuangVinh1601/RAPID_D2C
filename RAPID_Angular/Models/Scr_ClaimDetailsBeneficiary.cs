@@ -12,32 +12,51 @@ namespace RAPID_Angular.Models
     using System;
     using System.Collections.Generic;
     
+    using System.ComponentModel.DataAnnotations;
     public partial class Scr_ClaimDetailsBeneficiary
     {
+        [StringLength(2000)]
         public string Address1 { get; set; }
+        [StringLength(500)]
         public string Address2 { get; set; }
+        [StringLength(500)]
         public string Address3 { get; set; }
+        [StringLength(500)]
         public string Address4 { get; set; }
+        [StringLength(2550)]
         public string BeneficiaryName { get; set; }
         public Nullable<double> BeneficiaryPercentage { get; set; }
+        [StringLength(3000)]
         public string BeneficiaryRelationship { get; set; }
+        [StringLength(3000)]
         public string BeneficiaryType { get; set; }
         public Nullable<System.DateTime> BirthDate { get; set; }
+        [StringLength(200)]
         public string CellPhoneNo { get; set; }
         public Nullable<int> ClaimId { get; set; }
         public int ClaimPaymentId { get; set; }
         public Nullable<int> ContactId { get; set; }
         public Nullable<System.DateTime> Created { get; set; }
+        [StringLength(500)]
         public string CreatedBy { get; set; }
+        [StringLength(3000)]
         public string Gender { get; set; }
+        [StringLength(200)]
         public string HomePhoneNo { get; set; }
+        [StringLength(500)]
         public string IntegrationId { get; set; }
+        [StringLength(200)]
         public string PostCode { get; set; }
         public Nullable<System.DateTime> Updated { get; set; }
+        [StringLength(500)]
         public string UpdatedBy { get; set; }
+        [StringLength(200)]
         public string WorkPhoneNo { get; set; }
+        [StringLength(700)]
         public string BeneficiaryAccountNum { get; set; }
+        [StringLength(700)]
         public string BeneficiaryBankCode { get; set; }
+        [StringLength(700)]
         public string BeneficiaryBranchCode { get; set; }
         public Nullable<System.DateTime> InceptionDate { get; set; }
         public Nullable<int> Age { get; set; }

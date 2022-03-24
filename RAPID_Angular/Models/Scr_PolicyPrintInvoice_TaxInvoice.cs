@@ -12,6 +12,7 @@ namespace RAPID_Angular.Models
     using System;
     using System.Collections.Generic;
     
+    using System.ComponentModel.DataAnnotations;
     public partial class Scr_PolicyPrintInvoice_TaxInvoice
     {
         public int TransactionId { get; set; }
@@ -20,9 +21,11 @@ namespace RAPID_Angular.Models
         public Nullable<int> PrintId { get; set; }
         public Nullable<bool> PrintedOnce { get; set; }
         public Nullable<bool> Selected { get; set; }
+        [StringLength(300)]
         public string TaxORNumber { get; set; }
         public Nullable<System.DateTime> PremiumDateFrom { get; set; }
         public Nullable<System.DateTime> PremiumDateTo { get; set; }
+        [StringLength(3000)]
         public string BillingType { get; set; }
         public Nullable<System.DateTime> PremiumDeductedDate { get; set; }
         public Nullable<System.DateTime> ReconciliationDate { get; set; }
@@ -30,8 +33,10 @@ namespace RAPID_Angular.Models
         public Nullable<double> TaxAmount { get; set; }
         public Nullable<double> TaxablePremiumAmount { get; set; }
         public System.DateTime Created { get; set; }
+        [StringLength(500)]
         public string CreatedBy { get; set; }
         public System.DateTime Updated { get; set; }
+        [StringLength(500)]
         public string UpdatedBy { get; set; }
     }
 }

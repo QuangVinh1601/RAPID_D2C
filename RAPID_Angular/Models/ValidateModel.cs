@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
 using System.Linq;
 using System.Text;
 using System.Web;
@@ -53,30 +54,41 @@ namespace RAPID_Angular.Models
 
 
     // 2.1.4.0 (2021-7-14)  not use localFilePath, and use fileName
+    // 2.2.2.0 (2022-2-22)  Vercode Fix: ASP.NET Misconfiguration: Improper Model Validation (CWE ID 1174)
     public partial class ImportFileModel
     {
         public int proc_id { get; set; }
-     //   public string localFilePath { get; set; }           // Full Local File Path of the file located at Web Server. For example, C:\inetpub\wwwroot\rapid\dev\Uploads\sfu.txt
+        //   public string localFilePath { get; set; }           // Full Local File Path of the file located at Web Server. For example, C:\inetpub\wwwroot\rapid\dev\Uploads\sfu.txt
+        [StringLength(2550)]
         public string fileName { get; set; }                  // Only fileName
         public TaskParameterModel data { get; set; } = null;
     }
 
+    // 2.2.2.0 (2022-2-22)  Vercode Fix: ASP.NET Misconfiguration: Improper Model Validation (CWE ID 1174)
     public partial class TaskParameterModel
     {
+        [StringLength(2550)]
         public string processType { get; set; }
+        [StringLength(2550)]
         public string processingMethod { get; set; }
         public bool? allProcessingMethod { get; set; } = false;
+        [StringLength(2550)]
         public string fileName { get; set; }
         public DateTime? date1 { get; set; }
         public DateTime? date2 { get; set; }
 
     }
 
+    // 2.2.2.0 (2022-2-22)  Vercode Fix: ASP.NET Misconfiguration: Improper Model Validation (CWE ID 1174)
     public class ProcessLogModel
     {
+        [StringLength(2550)]
         public string proctype_arg { get; set; }
+        [StringLength(2550)]
         public string status_arg { get; set; }
+        [StringLength(2550)]
         public string proc_path { get; set; } = null;
+        [StringLength(2550)]
         public string processing_method { get; set; } = null;
     }
 
@@ -132,11 +144,13 @@ namespace RAPID_Angular.Models
 
     }
 
+    // 2.2.2.0 (2022-2-22)  Vercode Fix: ASP.NET Misconfiguration: Improper Model Validation (CWE ID 1174)
     public partial class GenerateReportModel
     {
         public ReportFileName report { get; set; }
         public IEnumerable<ReportParameter> parameter { get; set; }
         public ReportOutputFormat format { get; set; }
+        [StringLength(2550)]
         public string file_name { get; set; }
     }
 
@@ -165,6 +179,7 @@ namespace RAPID_Angular.Models
     public partial class PolicyModel
     {
         public int? id { get; set; } = null;
+        [StringLength(50)]                                   // 2.2.2.0 (2022-1-27)  Vercode Fix: ASP.NET Misconfiguration: Improper Model Validation (CWE ID 1174)
         public string prod_code { get; set; } = null;
     }
 
@@ -173,9 +188,11 @@ namespace RAPID_Angular.Models
         public int? id { get; set; } = null;
     }
 
+    // 2.2.2.0 (2022-2-22)  Vercode Fix: ASP.NET Misconfiguration: Improper Model Validation (CWE ID 1174)
     public partial class ProductModel
     {
         public int? id { get; set; } = null;
+        [StringLength(2550)]
         public string prod_code { get; set; } = null;
     }
 
@@ -201,8 +218,10 @@ namespace RAPID_Angular.Models
         public int? mode { get; set; } = null;
     }
 
+    // 2.2.2.0 (2022-2-22)  Vercode Fix: ASP.NET Misconfiguration: Improper Model Validation (CWE ID 1174)
     public partial class ParamModel
     {
+        [StringLength(10000)]
         public string param { get; set; } = null;           // 2.1.5.0 (2021-8-19)
 
        // public string module { get; set; } = null;
@@ -222,8 +241,10 @@ namespace RAPID_Angular.Models
     }
 
     // 2.1.3.0 (2021-6-25)
+    // 2.2.2.0 (2022-2-22)  Vercode Fix: ASP.NET Misconfiguration: Improper Model Validation (CWE ID 1174)
     public class ParameterModel 
     {
+        [StringLength(10000)]
         public string Parameter { get; set; }
     }
 
@@ -258,8 +279,10 @@ namespace RAPID_Angular.Models
     }
 
     // 2.0.8.0 (2019-7-17)
+    // 2.2.2.0 (2022-2-22)  Vercode Fix: ASP.NET Misconfiguration: Improper Model Validation (CWE ID 1174)
     public partial class SystemSettingModel
     {
+        [StringLength(2550)]
         public string arg { get; set; }
     }
 
@@ -303,9 +326,12 @@ namespace RAPID_Angular.Models
     }
 
     // 2.1.5.0 (2021-8-27)
+    // 2.2.2.0 (2022-2-22)  Vercode Fix: ASP.NET Misconfiguration: Improper Model Validation (CWE ID 1174)
     public class LoadPartialViewModel
     {
+        [StringLength(2550)]
         public string form { get; set; }
+        [StringLength(2550)]
         public string controller { get; set; }
     }
 }

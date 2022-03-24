@@ -3,6 +3,7 @@ using RAPID_Angular.Models;
 using RAPID_Angular.Resources;
 using System;
 using System.Collections.Generic;
+using System.Configuration;
 using System.Diagnostics;
 using System.Linq;
 using System.Net;
@@ -17,9 +18,15 @@ namespace RAPID_Angular.Controllers
     public partial class IndividualCorrespondenceController : RapidBaseController
     {
 
+        // 2.2.2.0 (2022-1-22)  URL Redirection to Untrusted Site ('Open Redirect') (CWE ID 601)
+        // 2.2.2.0 (2022-2-22)  Vercode Fix: ASP.NET Misconfiguration: Improper Model Validation (CWE ID 1174)
         [IndexView]
         public ActionResult Index(IndividualCorrespondenceModel model )
         {
+            // 2.2.2.0 (2022-2-22)
+            if (!ModelState.IsValid) {
+                return new HttpStatusCodeResult(HttpStatusCode.BadRequest);
+            }
 
             try {
                 // Verify input parameter
@@ -27,15 +34,22 @@ namespace RAPID_Angular.Controllers
                     return new HttpStatusCodeResult(HttpStatusCode.BadRequest, "");
                 }
 
-
                 // Verify Correspondence Permission here...
                 if (!SessionManager.CheckPermission(Permission.WFC_Correspondences, CRUD.Update)) {
                     // send them to access denied page
                     var cjs = new CryptoJS();
-                    string param = cjs.OpenSSLEncrypt(Request.Path, CJS.pass_code);
+                    string param = cjs.OpenSSLEncrypt(Request.Path, ConfigurationManager.AppSettings["cjs_pass_code"]);     // 2.2.2.0 (2022-1-21) Use of Hard-coded Password (CWE ID 259)
                     var url2 = new UrlHelper(Request.RequestContext);
                     var accessDeniedUrl = url2.Content("~/accessdenied?param=" + HttpUtility.UrlEncode(param));             // 2.1.5.0 (2021-8-19)
-                    return Redirect(accessDeniedUrl);
+
+                    // 2.2.2.0 (2022-1-22)  URL Redirection to Untrusted Site ('Open Redirect') (CWE ID 601)
+                    var url = new UrlHelper();
+                    if (url.IsLocalUrl(accessDeniedUrl)) {
+                        return Redirect(accessDeniedUrl);
+                    }
+                    else {
+                        return new HttpStatusCodeResult(HttpStatusCode.BadRequest, "");
+                    }
                 }
 
                 // These 3 ViewBag Variables must be included.

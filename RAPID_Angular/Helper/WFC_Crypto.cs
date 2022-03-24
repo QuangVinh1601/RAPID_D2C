@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Configuration;
 using System.Linq;
 using System.Security.Cryptography;
 using System.Text;
@@ -10,7 +11,7 @@ namespace RAPID_Angular.Helper
 {
     public class WFC_Crypto
     {
-        static string pass_phase_base = "pU31!c5a%e#";
+        //static string pass_phase_base = "pU31!c5a%e#";
 
         const uint MagicPrefix = 0xbaadf00d;
 
@@ -21,6 +22,7 @@ namespace RAPID_Angular.Helper
             string ret = null;
             try {
                 if (text != null) {
+                    string pass_phase_base = ConfigurationManager.AppSettings["wfc_crypto_pass_phrase_base"];        // 2.2.2.0 (2022-1-21) Use of Hard-coded Password (CWE ID 259)
                     string pass_phase = pass_phase_base + DateTime.Today.ToString("ddMMM/yyyy").ToUpper();
                     ret = Convert.ToBase64String(EncryptByPassPhrase(text, pass_phase));
                 }
@@ -36,6 +38,7 @@ namespace RAPID_Angular.Helper
             if (!string.IsNullOrEmpty(text)) {
                 if (IsBase64String(text)) {
 
+                    string pass_phase_base = ConfigurationManager.AppSettings["wfc_crypto_pass_phrase_base"];        // 2.2.2.0 (2022-1-21) Use of Hard-coded Password (CWE ID 259)
                     string pass_phase;
                     DecryptResult result;
 

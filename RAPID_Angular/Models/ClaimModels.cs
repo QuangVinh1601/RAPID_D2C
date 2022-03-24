@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
 using System.Linq;
 using System.Web;
 
@@ -28,20 +29,24 @@ namespace RAPID_Angular.Models
 
     // 2.0.12.0 (2020-1-8)      Add has_subtype
     // 2.1.3.0  (2021-10-29)    Add incident_date and claimbenefit
+    // 2.2.2.0 (2022-2-22)      Vercode Fix: ASP.NET Misconfiguration: Improper Model Validation (CWE ID 1174)
     #region "ClaimNatureBenefit"
     public partial class ClaimNatureBenefit
     {
         public int? id { get; set; }
+        [StringLength(10000)]
         public string value { get; set; }
         public int? policy_id { get; set; }
         public int? benefitlevel_id { get; set; }
         public int? insuredtype_id { get; set; }
         public int? claimnature_id { get; set; }
         public int? claimbenefit_id { get; set; }
+        [StringLength(10000)]
         public string claim_desc { get; set; }
         public bool? allow_furthercase { get; set; }
         public bool? has_subtype { get; set; }
         public DateTime? incident_date { get; set; }
+        [StringLength(3000)]
         public string claimbenefit { get; set; }
     }
     #endregion

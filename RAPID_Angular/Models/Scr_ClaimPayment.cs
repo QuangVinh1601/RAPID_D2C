@@ -12,38 +12,56 @@ namespace RAPID_Angular.Models
     using System;
     using System.Collections.Generic;
     
+    using System.ComponentModel.DataAnnotations;
     public partial class Scr_ClaimPayment
     {
+        [StringLength(3000)]
         public string AssessmentDeclineReason { get; set; }
+        [StringLength(3000)]
         public string AssessmentStatus { get; set; }
         public Nullable<double> BeneficiaryPercentage { get; set; }
+        [StringLength(3000)]
         public string BeneficiaryRelationship { get; set; }
         public Nullable<int> ClaimId { get; set; }
         public int ClaimPaymentId { get; set; }
         public Nullable<int> ContactId { get; set; }
         public Nullable<System.DateTime> Created { get; set; }
+        [StringLength(500)]
         public string CreatedBy { get; set; }
         public Nullable<double> FinalAmountPayable { get; set; }
         public Nullable<double> FinalSharePercentage { get; set; }
+        [StringLength(2550)]
         public string InsuredName { get; set; }
         public Nullable<bool> PaidOther { get; set; }
         public Nullable<System.DateTime> PaymentDate { get; set; }
+        [StringLength(3000)]
         public string RelationType { get; set; }
         public string Remarks { get; set; }
         public Nullable<System.DateTime> Updated { get; set; }
+        [StringLength(500)]
         public string UpdatedBy { get; set; }
+        [StringLength(2550)]
         public string AccountHolder { get; set; }
+        [StringLength(300)]
         public string AccountNumber { get; set; }
+        [StringLength(5000)]
         public string BankAddress { get; set; }
+        [StringLength(500)]
         public string BankCode { get; set; }
+        [StringLength(500)]
         public string BranchCode { get; set; }
+        [StringLength(3000)]
         public string ClaimPaymentType { get; set; }
+        [StringLength(3000)]
         public string PaymentMedia { get; set; }
+        [StringLength(300)]
         public string PaymentNumber { get; set; }
         public Nullable<System.DateTime> PaymentProcessed { get; set; }
         public Nullable<System.DateTime> PaymentSubmitted { get; set; }
+        [StringLength(1000)]
         public string PaymentVoucherNumber { get; set; }
         public Nullable<int> ModificationNum_ { get; set; }
+        [StringLength(2550)]
         public string AssessmentStatus_lk { get; set; }
     }
 }

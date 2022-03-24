@@ -272,12 +272,18 @@ namespace RAPID_Angular.Controllers
         #endregion
 
         // 1.9.2.0 (2018-5-10)
+        // 2.2.2.0 (2022-2-22)  Vercode Fix: ASP.NET Misconfiguration: Improper Model Validation (CWE ID 1174)
         // Void Billing Record
         #region "Void"
         [ValidateFormToken]
         [SchudulerJobRunning]
         public ActionResult Void(SaveModel<Scr_PolicyBilling, PolicyBillingOptions> data)
         {
+            // 2.2.2.0 (2022-2-22)
+            if (!ModelState.IsValid) {
+                return new HttpStatusCodeResult(HttpStatusCode.BadRequest);
+            }
+
             DoDecryptTextField(data.rec1);   // 2.1.5.0 (2021-9-8)    AppScan Fix: Unencrypted Connection
 
             bool isOK = true;
@@ -331,13 +337,17 @@ namespace RAPID_Angular.Controllers
 
         #region "AddNew"
 
+        // 2.2.2.0 (2022-2-22)  Vercode Fix: ASP.NET Misconfiguration: Improper Model Validation (CWE ID 1174)
         #region "ValidateAddNew"
-
-
         [ValidateFormToken]
         [SchudulerJobRunning]
         public ActionResult ValidateAddNew(ValidateModel<Scr_PolicyBilling, PolicyBillingOptions> data)
         {
+            // 2.2.2.0 (2022-2-22)
+            if (!ModelState.IsValid) {
+                return new HttpStatusCodeResult(HttpStatusCode.BadRequest);
+            }
+
             DoDecryptTextField(data.rec1);   // 2.1.5.0 (2021-9-8)    AppScan Fix: Unencrypted Connection
 
             bool isOK = true;
@@ -371,6 +381,7 @@ namespace RAPID_Angular.Controllers
 
         #endregion
 
+        // 2.2.2.0 (2022-2-22)  Vercode Fix: ASP.NET Misconfiguration: Improper Model Validation (CWE ID 1174)
         #region "AddNew"
 
         // Return Guid 
@@ -378,6 +389,11 @@ namespace RAPID_Angular.Controllers
         [SchudulerJobRunning]
         public ActionResult AddNew(SaveModel<Scr_PolicyBilling, PolicyBillingOptions> data)
         {
+            // 2.2.2.0 (2022-2-22)
+            if (!ModelState.IsValid) {
+                return new HttpStatusCodeResult(HttpStatusCode.BadRequest);
+            }
+
             DoDecryptTextField(data.rec1);   // 2.1.5.0 (2021-9-8)    AppScan Fix: Unencrypted Connection
 
             bool isOK = true;

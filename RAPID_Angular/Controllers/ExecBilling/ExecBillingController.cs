@@ -181,11 +181,17 @@ namespace RAPID_Angular.Controllers
         #endregion
 
         // 2.1.4.0 (2021-7-26)  Rename from ExecBilling to DoExec
+        // 2.2.2.0 (2022-2-22)  Vercode Fix: ASP.NET Misconfiguration: Improper Model Validation (CWE ID 1174)
         #region "DoExec"
         [ValidateFormToken]
         [SchudulerJobRunning]
         public ActionResult DoExec(TaskParameterModel data)
         {
+            // 2.2.2.0 (2022-2-22)
+            if (!ModelState.IsValid) {
+                return new HttpStatusCodeResult(HttpStatusCode.BadRequest);
+            }
+
             var sv = new StoredProcedure_SV();
             var rs = SessionManager.Get<RapidSession>("rapid_session");
 

@@ -12,15 +12,21 @@ namespace RAPID_Angular.Models
     using System;
     using System.Collections.Generic;
     
+    using System.ComponentModel.DataAnnotations;
     public partial class Scr_ClaimAssessment
     {
+        [StringLength(3000)]
         public string AssessmentDeclineReason { get; set; }
         public int AssessmentId { get; set; }
+        [StringLength(3000)]
         public string AssessmentStatus { get; set; }
+        [StringLength(500)]
         public string Assessor { get; set; }
+        [StringLength(3000)]
         public string ClaimAdviseOnRenew { get; set; }
         public Nullable<int> ClaimId { get; set; }
         public Nullable<System.DateTime> Created { get; set; }
+        [StringLength(500)]
         public string CreatedBy { get; set; }
         public Nullable<System.DateTime> EndDate { get; set; }
         public Nullable<double> ExpectedAmountPayable { get; set; }
@@ -31,20 +37,28 @@ namespace RAPID_Angular.Models
         public Nullable<System.DateTime> StartDate { get; set; }
         public Nullable<double> TotalDeductedPremium { get; set; }
         public Nullable<System.DateTime> Updated { get; set; }
+        [StringLength(500)]
         public string UpdatedBy { get; set; }
+        [StringLength(500)]
         public string ClaimReason { get; set; }
         public Nullable<double> ApprovedAmountPayable { get; set; }
+        [StringLength(3000)]
         public string CorrespondenceType { get; set; }
         public Nullable<double> GrossPremium { get; set; }
         public string Remark { get; set; }
+        [StringLength(3000)]
         public string ClaimCondition { get; set; }
         public Nullable<int> TAT { get; set; }
+        [StringLength(2550)]
         public string ClaimReason_Desc { get; set; }
+        [StringLength(40000)]
         public string PendingItems { get; set; }
+        [StringLength(2550)]
         public string LookupKey_CorrespondenceType { get; set; }
         public Nullable<bool> IsRefundPremium { get; set; }
         public Nullable<double> TotalRefundPremium { get; set; }
         public Nullable<int> ModificationNum_ { get; set; }
+        [StringLength(2550)]
         public string AssessmentStatus_LookupKey { get; set; }
     }
 }

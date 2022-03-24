@@ -12,25 +12,37 @@ namespace RAPID_Angular.Models
     using System;
     using System.Collections.Generic;
     
+    using System.ComponentModel.DataAnnotations;
     public partial class Scr_PolicyActivity
     {
         public int ActivityId { get; set; }
         public Nullable<int> PolicyId { get; set; }
         public Nullable<System.DateTime> Created { get; set; }
+        [StringLength(3000)]
         public string ActivityType { get; set; }
+        [StringLength(500)]
         public string FieldName { get; set; }
+        [StringLength(3000)]
         public string OldValue { get; set; }
+        [StringLength(3000)]
         public string NewValue { get; set; }
         public Nullable<System.DateTime> ExchangeDate { get; set; }
+        [StringLength(7000)]
         public string Description { get; set; }
         public Nullable<double> CurrentPremium { get; set; }
+        [StringLength(2000)]
         public string CampaignName { get; set; }
+        [StringLength(500)]
         public string TMCode { get; set; }
         public Nullable<System.DateTime> Updated { get; set; }
+        [StringLength(500)]
         public string UpdatedBy { get; set; }
+        [StringLength(5000)]
         public string TSRName { get; set; }
         public Nullable<System.DateTime> ProcessedTimeStamp { get; set; }
+        [StringLength(2550)]
         public string SupervisorCode { get; set; }
+        [StringLength(5000)]
         public string SupervisorName { get; set; }
     }
 }

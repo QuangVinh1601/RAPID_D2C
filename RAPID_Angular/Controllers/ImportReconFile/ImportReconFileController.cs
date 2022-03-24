@@ -195,12 +195,21 @@ namespace RAPID_Angular.Controllers
         #endregion
 
         // 2.1.4.0 (2021-7-14)  not use localFilePath but fileName
+        // 2.2.2.0 (2022-1-24)  External Control of File Name or Path (CWE ID 73)
+        // 2.2.2.0 (2022-2-11)
+        // 2.2.2.0 (2022-2-22)  Vercode Fix: ASP.NET Misconfiguration: Improper Model Validation (CWE ID 1174)
         // Assuming Recon files already at ~/Uploads folder of Web Server
         #region "ImportFile"
         [ValidateFormToken]
         [SchudulerJobRunning]
         public ActionResult ImportFile(ImportFileModel task_params)
         {
+
+            // 2.2.2.0 (2022-2-22)
+            if (!ModelState.IsValid) {
+                return new HttpStatusCodeResult(HttpStatusCode.BadRequest);
+            }
+
             Guid? guid = null;
             bool isOK = true;
             string errmsg = null;
@@ -217,7 +226,12 @@ namespace RAPID_Angular.Controllers
                 string srv_file = FileUtilities.Combine(srv_path, task_params.fileName);
 
                 // Move File from Web Local Path to Server Network Path
-                FileUtilities.Move(local_file, srv_file);
+#if VRCS
+                FileUtilities.Move(task_params.fileName, task_params.fileName);   // 2.2.2.0 (2022-2-11)        
+#else
+                FileUtilities.Move(task_params.fileName, task_params.fileName, "ServerReconFilePath");   // 2.2.2.0 (2022-2-11)
+#endif
+
 
 
                 // Import Recon File

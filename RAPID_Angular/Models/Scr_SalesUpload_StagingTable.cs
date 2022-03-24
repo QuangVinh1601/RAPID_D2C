@@ -12,133 +12,248 @@ namespace RAPID_Angular.Models
     using System;
     using System.Collections.Generic;
     
+    using System.ComponentModel.DataAnnotations;
     public partial class Scr_SalesUpload_StagingTable
     {
         public int SalesFileUploadId { get; set; }
         public Nullable<System.DateTime> Created { get; set; }
+        [StringLength(500)]
         public string CreatedBy { get; set; }
         public Nullable<System.DateTime> Updated { get; set; }
+        [StringLength(500)]
         public string UpdatedBy { get; set; }
+        [StringLength(2550)]
         public string FileName { get; set; }
+        [StringLength(2550)]
         public string ErrorReason { get; set; }
         public Nullable<System.DateTime> SalesOrderDate { get; set; }
+        [StringLength(500)]
         public string TMCode { get; set; }
+        [StringLength(1000)]
         public string XReferencePolicyNumber { get; set; }
+        [StringLength(1000)]
         public string SequenceNo { get; set; }
+        [StringLength(200)]
         public string RecordType { get; set; }
+        [StringLength(1200)]
         public string Name { get; set; }
+        [StringLength(500)]
         public string PersonalId { get; set; }
+        [StringLength(300)]
         public string Sex { get; set; }
         public Nullable<System.DateTime> DOB { get; set; }
+        [StringLength(300)]
         public string MaritalStatus { get; set; }
+        [StringLength(10)]
         public string OptOut { get; set; }
+        [StringLength(500)]
         public string SpouseIndicator { get; set; }
+        [StringLength(300)]
         public string ReferenceCode1 { get; set; }
+        [StringLength(300)]
         public string ReferenceCode2 { get; set; }
+        [StringLength(2000)]
         public string Address1 { get; set; }
+        [StringLength(500)]
         public string Address2 { get; set; }
+        [StringLength(500)]
         public string Address3 { get; set; }
+        [StringLength(500)]
         public string Address4 { get; set; }
+        [StringLength(200)]
         public string HomeTel { get; set; }
+        [StringLength(200)]
         public string OfficeTel { get; set; }
+        [StringLength(200)]
         public string MobileNumber { get; set; }
+        [StringLength(200)]
         public string FaxNumber { get; set; }
+        [StringLength(60)]
         public string PostCode { get; set; }
+        [StringLength(1280)]
         public string EmailAddress { get; set; }
+        [StringLength(1200)]
         public string AccountHolder { get; set; }
+        [StringLength(200)]
         public string AccountHolderId { get; set; }
+        [StringLength(600)]
         public string BankCode { get; set; }
+        [StringLength(100)]
         public string BranchCode { get; set; }
+        [StringLength(500)]
         public string AccountNo { get; set; }
+        [StringLength(500)]
         public string AccountType { get; set; }
         public Nullable<System.DateTime> ExpiryDate { get; set; }
+        [StringLength(300)]
         public string ProductCode { get; set; }
+        [StringLength(300)]
         public string BenefitLevel { get; set; }
+        [StringLength(250)]
         public string CoverCode { get; set; }
+        [StringLength(150)]
         public string PaymentFrequency { get; set; }
+        [StringLength(500)]
         public string CampaignCode { get; set; }
         public Nullable<System.DateTime> PolicyEffectiveDate { get; set; }
+        [StringLength(200)]
         public string PolicyNumber { get; set; }
+        [StringLength(150)]
         public string ResponderId { get; set; }
         public Nullable<System.DateTime> TransactionEffectiveDate { get; set; }
+        [StringLength(300)]
         public string PreferredCommunicationsChannel { get; set; }
+        [StringLength(500)]
         public string BeneficiaryPercentage { get; set; }
+        [StringLength(500)]
         public string BeneficiaryAge { get; set; }
+        [StringLength(500)]
         public string BeneficiaryRelationship { get; set; }
+        [StringLength(3000)]
         public string AnnualIncome { get; set; }
+        [StringLength(500)]
         public string DependantsSpousePartner { get; set; }
+        [StringLength(500)]
         public string DependantsNumberChildren { get; set; }
+        [StringLength(500)]
         public string DependantsNumberOtherDependants { get; set; }
+        [StringLength(500)]
         public string EmploymentStatus { get; set; }
+        [StringLength(500)]
         public string EducationalLevel { get; set; }
+        [StringLength(3000)]
         public string OccupationalCategory { get; set; }
+        [StringLength(500)]
         public string CustomerValueIndicator { get; set; }
         public Nullable<double> RecordTypeId { get; set; }
+        [StringLength(200)]
         public string Contact_AltID { get; set; }
+        [StringLength(500)]
         public string Policy_RefCode1 { get; set; }
+        [StringLength(300)]
         public string Policy_RefCode2 { get; set; }
+        [StringLength(300)]
         public string Policy_RefCode3 { get; set; }
+        [StringLength(200)]
         public string Race { get; set; }
+        [StringLength(300)]
         public string ReferenceCode3 { get; set; }
+        [StringLength(20)]
         public string OfficeCode_ { get; set; }
+        [StringLength(500)]
         public string Country { get; set; }
+        [StringLength(500)]
         public string State { get; set; }
+        [StringLength(200)]
         public string AddressType { get; set; }
+        [StringLength(200)]
         public string Title { get; set; }
+        [StringLength(500)]
         public string AlternativeIdType { get; set; }
+        [StringLength(200)]
         public string AssignedPolicyNumber { get; set; }
+        [StringLength(200)]
         public string BusinessMarketCode { get; set; }
+        [StringLength(200)]
         public string ContactNameTypeIndicator { get; set; }
+        [StringLength(200)]
         public string DecQ01Answer { get; set; }
+        [StringLength(5000)]
         public string DecQ01Comments { get; set; }
+        [StringLength(200)]
         public string DecQ02Answer { get; set; }
+        [StringLength(5000)]
         public string DecQ02Comments { get; set; }
+        [StringLength(200)]
         public string DecQ03Answer { get; set; }
+        [StringLength(5000)]
         public string DecQ03Comments { get; set; }
+        [StringLength(200)]
         public string DecQ04Answer { get; set; }
+        [StringLength(5000)]
         public string DecQ04Comments { get; set; }
+        [StringLength(150)]
         public string Height { get; set; }
+        [StringLength(150)]
         public string HeightUnit { get; set; }
+        [StringLength(500)]
         public string IntegrationIdType { get; set; }
+        [StringLength(500)]
         public string Nationality { get; set; }
         public Nullable<System.DateTime> UWApplicationDate { get; set; }
+        [StringLength(300)]
         public string UWApplicationNumber { get; set; }
+        [StringLength(150)]
         public string Weight { get; set; }
+        [StringLength(150)]
         public string WeightUnit { get; set; }
+        [StringLength(500)]
         public string BirthPlace { get; set; }
+        [StringLength(500)]
         public string CIFNumber { get; set; }
+        [StringLength(500)]
         public string ClientNumber { get; set; }
+        [StringLength(500)]
         public string DMCPhoneNumber { get; set; }
+        [StringLength(200)]
         public string eFulfillmentIndicator { get; set; }
+        [StringLength(500)]
         public string OccupationClass { get; set; }
+        [StringLength(200)]
         public string Phone01 { get; set; }
+        [StringLength(200)]
         public string Phone02 { get; set; }
+        [StringLength(500)]
         public string Religion { get; set; }
+        [StringLength(500)]
         public string SmokingStatus { get; set; }
+        [StringLength(500)]
         public string SOBBranchCode { get; set; }
+        [StringLength(500)]
         public string SOBBranchName { get; set; }
+        [StringLength(500)]
         public string SOBCode { get; set; }
+        [StringLength(2550)]
         public string SupervisorCode { get; set; }
+        [StringLength(5000)]
         public string SupervisorName { get; set; }
+        [StringLength(5000)]
         public string TSRName { get; set; }
+        [StringLength(200)]
         public string DecQ10Answer { get; set; }
+        [StringLength(5000)]
         public string DecQ10Comments { get; set; }
         public Nullable<double> RecordType_SortOrder { get; set; }
+        [StringLength(200)]
         public string AddressType2 { get; set; }
+        [StringLength(2000)]
         public string Address1Type2 { get; set; }
+        [StringLength(500)]
         public string Address2Type2 { get; set; }
+        [StringLength(500)]
         public string Address3Type2 { get; set; }
+        [StringLength(500)]
         public string Address4Type2 { get; set; }
+        [StringLength(60)]
         public string PostcodeType2 { get; set; }
+        [StringLength(500)]
         public string AddressStateType2 { get; set; }
+        [StringLength(500)]
         public string AddressCountryType2 { get; set; }
+        [StringLength(200)]
         public string DecQ09Answer { get; set; }
+        [StringLength(5000)]
         public string DecQ09Comments { get; set; }
+        [StringLength(200)]
         public string DiscountedPremium { get; set; }
+        [StringLength(200)]
         public string DiscountValidFor { get; set; }
+        [StringLength(200)]
         public string FirstPremiumAmount { get; set; }
+        [StringLength(200)]
         public string Init_Payment_Settled { get; set; }
         public Nullable<System.DateTime> Init_Payment_Settled_Date { get; set; }
+        [StringLength(200)]
         public string Init_ApprovalCode { get; set; }
     }
 }

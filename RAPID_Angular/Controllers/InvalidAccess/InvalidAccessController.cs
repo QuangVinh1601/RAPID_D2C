@@ -3,6 +3,7 @@ using RAPID_Angular.Models;
 using RAPID_Angular.Resources;
 using System;
 using System.Collections.Generic;
+using System.Configuration;
 using System.Linq;
 using System.Net;
 using System.Web;
@@ -12,8 +13,14 @@ namespace RAPID_Angular.Controllers
 {
     public class InvalidAccessController : RapidBaseController
     {
+        // 2.2.2.0 (2022-2-22)  Vercode Fix: ASP.NET Misconfiguration: Improper Model Validation (CWE ID 1174)
         public ActionResult Index(ParamModel model)
         {
+            // 2.2.2.0 (2022-2-22)
+            if (!ModelState.IsValid) {
+                return new HttpStatusCodeResult(HttpStatusCode.BadRequest);
+            }
+
             try {
 
                 if (string.IsNullOrEmpty(model.param)) throw new ArgumentNullException();
@@ -28,7 +35,7 @@ namespace RAPID_Angular.Controllers
                 int error_code = 0;
 
                 var cjs = new CryptoJS();
-                string data = cjs.OpenSSLDecrypt(model.param, CJS.pass_code);
+                string data = cjs.OpenSSLDecrypt(model.param, ConfigurationManager.AppSettings["cjs_pass_code"]);   // 2.2.2.0 (2022-1-21) Use of Hard-coded Password (CWE ID 259)
                 if (!string.IsNullOrEmpty(data)) {
                     string[] tmp = data.Split('|');
                     if (tmp.Count() >= 3) {

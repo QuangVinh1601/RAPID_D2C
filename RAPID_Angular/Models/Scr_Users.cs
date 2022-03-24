@@ -12,31 +12,42 @@ namespace RAPID_Angular.Models
     using System;
     using System.Collections.Generic;
     
+    using System.ComponentModel.DataAnnotations;
     public partial class Scr_Users
     {
         public Nullable<bool> AccountCreated_ { get; set; }
         public Nullable<bool> Administrator { get; set; }
         public Nullable<System.DateTime> Created { get; set; }
+        [StringLength(500)]
         public string CreatedBy { get; set; }
+        [StringLength(500)]
         public string FullName { get; set; }
         public Nullable<bool> IsLockedOut { get; set; }
         public Nullable<System.DateTime> LastLoginDate { get; set; }
         public Nullable<System.DateTime> LastPasswordChangedDate { get; set; }
         public Nullable<System.DateTime> Updated { get; set; }
+        [StringLength(500)]
         public string UpdatedBy { get; set; }
         public int UserID_ { get; set; }
+        [StringLength(200)]
         public string UserName { get; set; }
         public Nullable<bool> Template_ { get; set; }
+        [StringLength(2550)]
         public string Description { get; set; }
         public Nullable<bool> PasswordChangeReminder_ { get; set; }
         public Nullable<bool> PasswordNeverExpire_ { get; set; }
+        [StringLength(500)]
         public string DefaultForms { get; set; }
         public Nullable<int> AuthMode_ { get; set; }
+        [StringLength(3000)]
         public string Department { get; set; }
+        [StringLength(3000)]
         public string Function { get; set; }
         public Nullable<bool> ResignedFlag { get; set; }
+        [StringLength(500)]
         public string OriginalTemplate_ { get; set; }
         public Nullable<bool> FirstLogon { get; set; }
+        [StringLength(1280)]
         public string EmailAddress { get; set; }
     }
 }

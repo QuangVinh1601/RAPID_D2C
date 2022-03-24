@@ -12,10 +12,12 @@ namespace RAPID_Angular.Models
     using System;
     using System.Collections.Generic;
     
+    using System.ComponentModel.DataAnnotations;
     public partial class Scr_SalesFileUpload_ErrorList
     {
         public int SFU_ErrorId { get; set; }
         public Nullable<int> SalesFileUploadId { get; set; }
+        [StringLength(2550)]
         public string ErrorMessage { get; set; }
     }
 }

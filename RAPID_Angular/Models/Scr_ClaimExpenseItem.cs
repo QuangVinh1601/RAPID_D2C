@@ -12,16 +12,21 @@ namespace RAPID_Angular.Models
     using System;
     using System.Collections.Generic;
     
+    using System.ComponentModel.DataAnnotations;
     public partial class Scr_ClaimExpenseItem
     {
         public Nullable<double> Amount { get; set; }
+        [StringLength(3000)]
         public string BillType { get; set; }
         public int ClaimExpenseItemId { get; set; }
         public Nullable<int> ClaimId { get; set; }
+        [StringLength(10000)]
         public string Comment { get; set; }
         public Nullable<System.DateTime> Created { get; set; }
+        [StringLength(500)]
         public string CreatedBy { get; set; }
         public Nullable<System.DateTime> Updated { get; set; }
+        [StringLength(500)]
         public string UpdatedBy { get; set; }
         public Nullable<System.DateTime> PostDate { get; set; }
     }

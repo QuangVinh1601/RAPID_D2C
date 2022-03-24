@@ -12,13 +12,17 @@ namespace RAPID_Angular.Models
     using System;
     using System.Collections.Generic;
     
+    using System.ComponentModel.DataAnnotations;
     public partial class Scr_PolicyContract
     {
+        [StringLength(2550)]
         public string ContractName { get; set; }
         public Nullable<System.DateTime> EffectiveDateFrom { get; set; }
         public Nullable<System.DateTime> EffectiveDateTo { get; set; }
+        [StringLength(2550)]
         public string FileName { get; set; }
         public int PolicyContractId { get; set; }
+        [StringLength(300)]
         public string ProductCode { get; set; }
         public Nullable<int> ProductId { get; set; }
         public Nullable<bool> BasicBenefit { get; set; }

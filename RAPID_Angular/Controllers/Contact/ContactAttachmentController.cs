@@ -154,11 +154,18 @@ namespace RAPID_Angular.Controllers
 
         // 2.0.8.0 (2019-7-10)      Change to use AttachmentOptions and Support Attach Multi Files
         // 2.1.3.0 (2021-7-8)       Pen Test fix: File Path Traversal
+        // 2.2.2.0 (2022-1-24)      External Control of File Name or Path (CWE ID 73)
+        // 2.2.2.0 (2022-2-22)      Vercode Fix: ASP.NET Misconfiguration: Improper Model Validation (CWE ID 1174)
         #region "AddNew"
         [ValidateFormToken]
         [SchudulerJobRunning]
         public ActionResult AddNew(SaveModel<Scr_Contact_Attachment, IEnumerable<AttachmentOptions>> data)
         {
+            // 2.2.2.0 (2022-2-22)
+            if (!ModelState.IsValid) {
+                return new HttpStatusCodeResult(HttpStatusCode.BadRequest);
+            }
+
             DoDecryptTextField(data.rec1);   // 2.1.5.0 (2021-9-8)    AppScan Fix: Unencrypted Connection
 
             var strErr = new StringBuilder();
@@ -205,14 +212,15 @@ namespace RAPID_Angular.Controllers
 
                             // Check New AttachmentId and Encrypt files
                             string filename = string.Format("Con_{0}.att", rec.ContactAttachmentId.ToString().PadLeft(7, '0'));
-                            string output_path = FileUtilities.Combine(srv_folder, filename);
+                            //string output_path = FileUtilities.Combine(srv_folder, filename);
 
                             // 2.1.3.0 (2021-7-8)
+                            // 2.2.2.0 (2022-1-24)  External Control of File Name or Path (CWE ID 73)
                             string upload_path = Server.MapPath("~/Uploads");
-                            string input_path = FileUtilities.Combine(upload_path, rec.FileName);
+                            //string input_path = FileUtilities.Combine(upload_path, rec.FileName);
 
                             var afu = new AttachmentFile_Util();
-                            string enc_result = afu.EncryptFile(input_path, output_path);
+                            string enc_result = afu.EncryptFile(rec.FileName, filename);   // 2.2.2.0 (2022-2-11)
                             if (!string.IsNullOrWhiteSpace(enc_result)) {
                                 isOK = false;
                                 strErr.AppendLine(enc_result);
@@ -220,7 +228,8 @@ namespace RAPID_Angular.Controllers
 
                             // 2.1.3.0 (2021-7-8)
                             // Delete uploaded file at input_path (~/Uploads)
-                            FileUtilities.Delete(input_path);
+                            //FileUtilities.Delete(upload_path, rec.FileName);                                       // 2.2.2.0 (2022-1-24)
+                            FileUtilities.Delete(rec.FileName);    // 2.2.2.0 (2022-2-11)
 
                         }
 
@@ -259,10 +268,17 @@ namespace RAPID_Angular.Controllers
         #endregion
 
         #region "Update"
+
+        // 2.2.2.0 (2022-2-22)  Vercode Fix: ASP.NET Misconfiguration: Improper Model Validation (CWE ID 1174)
         [ValidateFormToken]
         [SchudulerJobRunning]
         public ActionResult Update(SaveModel<Scr_Contact_Attachment, IEnumerable<Options>> data)
         {
+            // 2.2.2.0 (2022-2-22)
+            if (!ModelState.IsValid) {
+                return new HttpStatusCodeResult(HttpStatusCode.BadRequest);
+            }
+
             DoDecryptTextField(data.rec1);   // 2.1.5.0 (2021-9-8)    AppScan Fix: Unencrypted Connection
 
             // Note: There is no option for save yet that reserve for future
@@ -326,17 +342,22 @@ namespace RAPID_Angular.Controllers
         #endregion
 
         #region "Delete"
+
+        // 2.2.2.0 (2022-2-22)  Vercode Fix: ASP.NET Misconfiguration: Improper Model Validation (CWE ID 1174)
         [ValidateFormToken]
         [SchudulerJobRunning]
         public ActionResult Delete(Scr_Contact_Attachment rec)
         {
+            // 2.2.2.0 (2022-2-22)
+            if (!ModelState.IsValid) {
+                return new HttpStatusCodeResult(HttpStatusCode.BadRequest);
+            }
 
             DoDecryptTextField(rec);   // 2.1.5.0 (2021-9-8)    AppScan Fix: Unencrypted Connection
 
             var strErr = new StringBuilder();
             bool isOK = true;
             dynamic selected = null;
-
 
             // Delete Record
             if (isOK) {

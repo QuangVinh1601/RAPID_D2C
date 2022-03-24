@@ -12,20 +12,28 @@ namespace RAPID_Angular.Models
     using System;
     using System.Collections.Generic;
     
+    using System.ComponentModel.DataAnnotations;
     public partial class Scr_Product_ClaimSetup
     {
         public Nullable<bool> AllowFurtherClaim { get; set; }
+        [StringLength(300)]
         public string BenefitCode { get; set; }
         public int BenefitCodeClaimId { get; set; }
         public Nullable<int> BenefitCodeId { get; set; }
+        [StringLength(300)]
         public string BenefitLevel { get; set; }
         public Nullable<int> BenefitLevelId { get; set; }
+        [StringLength(3000)]
         public string BenefitType { get; set; }
         public Nullable<double> ClaimAmountFactor { get; set; }
+        [StringLength(3000)]
         public string ClaimBenefit { get; set; }
+        [StringLength(3000)]
         public string ClaimNature { get; set; }
         public Nullable<System.DateTime> Created { get; set; }
+        [StringLength(500)]
         public string CreatedBy { get; set; }
+        [StringLength(2000)]
         public string Description { get; set; }
         public Nullable<bool> DoubleHospitalization { get; set; }
         public Nullable<int> MaxClaim { get; set; }
@@ -33,12 +41,16 @@ namespace RAPID_Angular.Models
         public Nullable<int> MaxClaimPerPeriod { get; set; }
         public Nullable<int> MaxClaimPerPeriod_Double { get; set; }
         public Nullable<double> PeriodValue { get; set; }
+        [StringLength(20)]
         public string PeriodValueUnit { get; set; }
         public Nullable<int> ProductId { get; set; }
+        [StringLength(20000)]
         public string Remarks { get; set; }
         public Nullable<System.DateTime> Updated { get; set; }
+        [StringLength(500)]
         public string UpdatedBy { get; set; }
         public Nullable<double> BenefitAmount { get; set; }
+        [StringLength(360)]
         public string ClaimPeriod_Text { get; set; }
         public Nullable<int> MaxClaimTimes { get; set; }
     }

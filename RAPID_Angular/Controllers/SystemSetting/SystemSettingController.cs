@@ -16,9 +16,15 @@ namespace RAPID_Angular.Controllers
     [Permission(form_name = Permission.SystemSettings, form_name2 = Permission.SystemSettings, internal_access = true)]
     public partial class SystemSettingController : RapidBaseController
     {
+        // 2.2.2.0 (2022-2-22)  Vercode Fix: ASP.NET Misconfiguration: Improper Model Validation (CWE ID 1174)
         [IndexView]
         public ActionResult Index(SystemSettingModel data)
         {
+            // 2.2.2.0 (2022-2-22)
+            if (!ModelState.IsValid) {
+                return new HttpStatusCodeResult(HttpStatusCode.BadRequest);
+            }
+
             // These 4 ViewBag Variables must be included.
             ViewBag.ControllerName = "SystemSetting";
             ViewBag.WidgetConfig = LoadConfig();

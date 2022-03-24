@@ -337,11 +337,11 @@ namespace RAPID_Angular.Controllers
 
         private string GetTxnId(RL2_Entities db)
         {
-            string txnId = "rapid_" + GetUniqueKey(10, "abcdefghijklmnopqrstuvwxyz1234567890");
+            string txnId = "rapid_" + GetUniqueKey(10);     // 2.2.2.0 (2022-3-23)
             // If txnId is already exists, generate new ones.
             if (db != null) {
                 while (db.Scr_PaymentExpressLog.Any(c => c.ProcessType == "GenerateRequest" && c.ReferenceCode == txnId)) {
-                    txnId = "rapid_" + GetUniqueKey(10, "abcdefghijklmnopqrstuvwxyz1234567890");
+                    txnId = "rapid_" + GetUniqueKey(10);    // 2.2.2.0 (2022-3-23)
                 }
             }
             return txnId;

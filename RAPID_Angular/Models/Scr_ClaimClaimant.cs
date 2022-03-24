@@ -12,37 +12,61 @@ namespace RAPID_Angular.Models
     using System;
     using System.Collections.Generic;
     
+    using System.ComponentModel.DataAnnotations;
     public partial class Scr_ClaimClaimant
     {
+        [StringLength(2000)]
         public string Address1 { get; set; }
+        [StringLength(2000)]
         public string Address2 { get; set; }
+        [StringLength(2000)]
         public string Address3 { get; set; }
+        [StringLength(2000)]
         public string Address4 { get; set; }
+        [StringLength(200)]
         public string AlternativeId { get; set; }
         public Nullable<System.DateTime> BirthDate { get; set; }
         public int ClaimantId { get; set; }
+        [StringLength(2550)]
         public string ClaimantName { get; set; }
         public Nullable<int> ClaimId { get; set; }
         public Nullable<int> ContactId { get; set; }
         public Nullable<System.DateTime> Created { get; set; }
+        [StringLength(500)]
         public string CreatedBy { get; set; }
+        [StringLength(1280)]
         public string EmailAddress { get; set; }
+        [StringLength(3000)]
         public string Gender { get; set; }
+        [StringLength(500)]
         public string HomePhone { get; set; }
+        [StringLength(500)]
         public string IntegrationId { get; set; }
+        [StringLength(500)]
         public string MobilePhone { get; set; }
+        [StringLength(500)]
         public string OfficePhone { get; set; }
+        [StringLength(60)]
         public string PostCode { get; set; }
         public Nullable<System.DateTime> Updated { get; set; }
+        [StringLength(500)]
         public string UpdatedBy { get; set; }
+        [StringLength(3000)]
         public string Race { get; set; }
+        [StringLength(300)]
         public string AccountNumber { get; set; }
+        [StringLength(500)]
         public string BankCode { get; set; }
+        [StringLength(500)]
         public string BranchCode { get; set; }
+        [StringLength(2550)]
         public string AccountHolder { get; set; }
+        [StringLength(5000)]
         public string BankAddress { get; set; }
+        [StringLength(2550)]
         public string State { get; set; }
         public Nullable<int> ModificationNum_ { get; set; }
+        [StringLength(2000)]
         public string Address5 { get; set; }
         public Nullable<int> PolicyId { get; set; }
     }

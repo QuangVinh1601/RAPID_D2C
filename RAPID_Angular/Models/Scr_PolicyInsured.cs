@@ -12,33 +12,42 @@ namespace RAPID_Angular.Models
     using System;
     using System.Collections.Generic;
     
+    using System.ComponentModel.DataAnnotations;
     public partial class Scr_PolicyInsured
     {
         public Nullable<int> Age { get; set; }
         public Nullable<System.DateTime> BirthDate { get; set; }
         public Nullable<int> ContactId { get; set; }
         public Nullable<System.DateTime> Created { get; set; }
+        [StringLength(500)]
         public string CreatedBy { get; set; }
         public Nullable<double> GrossPremium { get; set; }
         public Nullable<System.DateTime> InceptionDate { get; set; }
         public int InsuredId { get; set; }
+        [StringLength(2550)]
         public string InsuredName { get; set; }
+        [StringLength(3000)]
         public string InsuredType { get; set; }
+        [StringLength(500)]
         public string IntegrationId { get; set; }
         public Nullable<double> NetPremium { get; set; }
         public Nullable<int> PolicyId { get; set; }
         public Nullable<double> TaxAmount { get; set; }
         public Nullable<System.DateTime> TerminationDate { get; set; }
         public Nullable<System.DateTime> Updated { get; set; }
+        [StringLength(500)]
         public string UpdatedBy { get; set; }
         public Nullable<int> ProductRateId { get; set; }
         public Nullable<int> InsuredTypeId { get; set; }
         public Nullable<int> BenefitLevelId { get; set; }
         public Nullable<System.DateTime> PaidToDate { get; set; }
         public Nullable<double> TotalPaidPremium { get; set; }
+        [StringLength(500)]
         public string AlternativeId { get; set; }
+        [StringLength(2550)]
         public string InsuredType_Key { get; set; }
         public Nullable<bool> Applied { get; set; }
+        [StringLength(3000)]
         public string RelationToPolicyholder { get; set; }
         public Nullable<double> TaxablePremiumAmount { get; set; }
     }

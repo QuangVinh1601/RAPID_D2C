@@ -12,24 +12,34 @@ namespace RAPID_Angular.Models
     using System;
     using System.Collections.Generic;
     
+    using System.ComponentModel.DataAnnotations;
     public partial class Scr_ChangeRequest
     {
         public long RowID { get; set; }
+        [StringLength(800)]
         public string RecID { get; set; }
+        [StringLength(1000)]
         public string SubmissionID { get; set; }
         public int PolicyId { get; set; }
+        [StringLength(1000)]
         public string PolicyNumber { get; set; }
         public Nullable<int> RecStatusID { get; set; }
+        [StringLength(3000)]
         public string SubmissionStatus { get; set; }
         public System.DateTime SubmitDate { get; set; }
         public Nullable<System.DateTime> AssessmentDate { get; set; }
         public Nullable<int> ApproverID { get; set; }
+        [StringLength(500)]
         public string AssessorBy { get; set; }
+        [StringLength(500)]
         public string CreatedBy { get; set; }
         public System.DateTime Created { get; set; }
+        [StringLength(500)]
         public string UpdatedBy { get; set; }
         public Nullable<System.DateTime> Updated { get; set; }
+        [StringLength(2550)]
         public string SubmissionStatus_lk { get; set; }
+        [StringLength(800)]
         public string OverWrittenByRecID { get; set; }
     }
 }

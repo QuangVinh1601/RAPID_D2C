@@ -64,7 +64,6 @@ app.controller('navCtrl', [ '$timeout', '$interval', '$rootScope', '$scope', '$h
 
         $scope.mainFormId = "MainDataGrid";
 
-        $scope.secret = "12345678";         // 2.1.4.0 (2021-7-25)
         $scope.enc_fields = [];             // 2.1.5.0 (2021-8-30)
 
         // Load Init Widget Config from Razor 
@@ -795,6 +794,7 @@ app.controller('navCtrl', [ '$timeout', '$interval', '$rootScope', '$scope', '$h
 
             // If need convertStringValue from Resource File (RESX)
             if (d.convert) {
+
                 $http({
                     url: "Home/ConvertString",
                     method: "POST",
@@ -894,10 +894,11 @@ app.controller('navCtrl', [ '$timeout', '$interval', '$rootScope', '$scope', '$h
         };
 
         // 2.0.2.0 (2018-11-15)  Set focus on default button
+        // 2.2.2.0 (2022-1-25)   Improper Neutralization of Script-Related HTML Tags in a Web Page (Basic XSS) (CWE ID 80)
         $scope.onShownConfirmDlg = function (s, e) {
             // Workaround to set focus after some time
             $timeout(function () {
-                var button = '#confirm_dlg_button' + $scope.dlgModel.focusButton;
+                var button = encodeURI('#confirm_dlg_button' + $scope.dlgModel.focusButton);    // 2.2.2.0 (2022-1-25)
                 $(button).focus();
             }, 250);
 
