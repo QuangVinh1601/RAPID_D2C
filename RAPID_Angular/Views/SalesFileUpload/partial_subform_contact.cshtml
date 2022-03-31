@@ -41,18 +41,18 @@
         </div>
     </div>
 
-    <!-- D2C: DecQ10Comments => Address4 -->
+    @*D2C: DecQ10Comments => Address4*@ 
     @*row 4*@
     <div class="row">
         <div class="col-sm-3">
             <span class="form-caption">@Resource.lbl_Address4 </span>
         </div>
         <div class="col-sm-9">
-            <input class="form-control2" ng-model="Selected.DecQ10Comments" ng-disabled="!perm.u || $root.isConfirmShowAllUsers" />
+            <input class="form-control2" ng-model="Selected.DecQ10Comments" ng-disabled="!perm.u || $root.isConfirmShowAllUsers || (client === 'EII')" />
         </div>
     </div>
 
-    <!-- D2C: Address4 => City -->
+    @*D2C: Address4 => City*@ 
     @*row 5*@
     <div class="row">
         <div class="col-sm-3">

@@ -114,7 +114,7 @@
                                ctrl-id="cnt_address4"
                                ctrl-name="cnt_address4"
                                token-header="tokenHeader"
-                               enabled="perm.u"
+                               enabled="perm.u "
                                api-url="'ContactAddress/LoadAutoCompleteAddress4'">
             </auto-complete-box>
 
@@ -144,7 +144,7 @@
         <div class="col-sm-3">
             <span class="form-control2" ng-bind="Selected.County" ng-if="!isCreateMode()"></span>
             <input class="form-control2"
-                   ng-disabled="!perm.u"
+                   ng-disabled="!perm.u || (client === 'EII')"
                    ng-model="Selected.County"
                    ng-trim="false"
                    ng-model-options="{debounce: 200}"

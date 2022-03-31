@@ -100,7 +100,7 @@
                         @Resource.lbl_Address4
                     </div>
                     <div class="col-sm-6" style="padding-right: 0px">
-                        <input class="form-control2" autocomplete="off" ng-model="SubSelected.County" ng-model-options="{debounce: 200}" ng-disabled="!partial_adr.perm.u" />
+                        <input class="form-control2" autocomplete="off" ng-model="SubSelected.County" ng-model-options="{debounce: 200}" ng-disabled="!partial_adr.perm.u || (client === 'EII')" />
                     </div>
                     <div class="col-sm-2">
                         @Resource.lbl_EndDate
