@@ -185,6 +185,7 @@ namespace RAPID_Angular.Models
         #endregion
 
         // 2.1.1.0 (2020-12-22)   BSOMPO: change to use partial_segmentationdata_bsompo
+        // 2.2.2.0 (2022-5-18)    EII
         #region "Contact"
         partial void Customize_Load_Contact(ref List<tabInfo> lst)
         {
@@ -192,11 +193,19 @@ namespace RAPID_Angular.Models
                 var rs = SessionManager.Get<RapidSession>("rapid_session");
                 if (rs != null) {
                     if (rs._OperatingClient.ToLower() == "bsompo") {
-                        var tab = lst.Find(c => c.id == "tab_segmentationdata");
-                        if (tab != null) {
-                            tab.pane = "partial_segmentationdata_bsompo";
+                        var tab1 = lst.Find(c => c.id == "tab_segmentationdata");
+                        if (tab1 != null) {
+                            tab1.pane = "partial_segmentationdata_bsompo";
                         }
                     }
+
+                    if(rs._OperatingClient.ToLower() == "eii") {
+                        var tab2 = lst.Find(c => c.id == "tab_addresses");
+                        if (tab2 != null) {
+                            tab2.pane = "partial_address_eii";
+                        }
+                    }
+
                 }
                 
             }

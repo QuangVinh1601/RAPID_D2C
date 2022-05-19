@@ -1958,6 +1958,10 @@
     <Content Include="Views\InternalAccess\index.cshtml" />
     <Content Include="Views\ImageViewer\index.cshtml" />
     <Content Include="Views\InvalidAccess\index.cshtml" />
+    <Content Include="Views\Contact\edit_address_eii.cshtml" />
+    <Content Include="Views\Contact\partial_address_eii.cshtml" />
+    <Content Include="Views\Contact\partial_details_contact_shared_d2c.cshtml" />
+    <Content Include="Views\Contact\partial_details_contact_shared_eii.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />

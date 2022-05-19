@@ -56,13 +56,23 @@ namespace RAPID_Angular.Controllers
                     }
 
 
+                    // 2.2.2.0 (2022-05-17)  EII
+                    if (rs._OperatingClient == "EII") {
+                        exclude_lst.Add("Address3");
+                        exclude_lst.Add("DecQ09Comments");      // Address4 (Home Content)
+                        exclude_lst.Add("DecQ10Comments");      // Address4
+                    }
                 }
 
 
                 if (rename_lst != null) {
                     rename_lst.Add(new RenameDisplayNameModel { field = "DMCPhoneNumber", new_display_field = Resource.lbl_DMCPhoneType_ });
 
-                    rename_lst.Add(new RenameDisplayNameModel { field = "DecQ10Comments", new_display_field = Resource.lbl_Address4 });
+                    // 2.2.2.0 (2022-5-17)
+                    if (rs._OperatingClient != "EII")
+                       rename_lst.Add(new RenameDisplayNameModel { field = "DecQ10Comments", new_display_field = Resource.lbl_Address4 });
+                    
+                    
                     rename_lst.Add(new RenameDisplayNameModel { field = "Address4", new_display_field = Resource.lbl_City });
 
                     rename_lst.Add(new RenameDisplayNameModel { field = "ReferenceCode3", new_display_field = Resource.lbl_ReferenceCode3_Contact_Sunlife });
@@ -86,19 +96,57 @@ namespace RAPID_Angular.Controllers
                         rename_lst.Add(new RenameDisplayNameModel { field = "Address1Type2", new_display_field = SearchField.StringRemoveColon(Resource.lbl_Address1) + " (" + Resource.txt_HomeContent + ")" });
                         rename_lst.Add(new RenameDisplayNameModel { field = "Address2Type2", new_display_field = SearchField.StringRemoveColon(Resource.lbl_Address2) + " (" + Resource.txt_HomeContent + ")" });
                         rename_lst.Add(new RenameDisplayNameModel { field = "Address3Type2", new_display_field = SearchField.StringRemoveColon(Resource.lbl_Address3) + " (" + Resource.txt_HomeContent + ")" });
-                        rename_lst.Add(new RenameDisplayNameModel { field = "DecQ09Comments", new_display_field = SearchField.StringRemoveColon(Resource.lbl_Address4) + " (" + Resource.txt_HomeContent + ")" });
                         rename_lst.Add(new RenameDisplayNameModel { field = "Address4Type2", new_display_field = SearchField.StringRemoveColon(Resource.lbl_City) + " (" + Resource.txt_HomeContent + ")" });
                         rename_lst.Add(new RenameDisplayNameModel { field = "PostcodeType2", new_display_field = SearchField.StringRemoveColon(Resource.lbl_PostCode) + " (" + Resource.txt_HomeContent + ")" });
                         rename_lst.Add(new RenameDisplayNameModel { field = "AddressStateType2", new_display_field = SearchField.StringRemoveColon(Resource.lbl_State) + " (" + Resource.txt_HomeContent + ")" });
                         rename_lst.Add(new RenameDisplayNameModel { field = "AddressCountryType2", new_display_field = SearchField.StringRemoveColon(Resource.lbl_Country) + " (" + Resource.txt_HomeContent + ")" });
 
+
                     }
-                    else if (rs._OperatingClient == "STMB") {
+                    // 2.2.2.0 (2022-5-17)
+                    if (rs._OperatingClient == "D2C")
+                        rename_lst.Add(new RenameDisplayNameModel { field = "DecQ09Comments", new_display_field = SearchField.StringRemoveColon(Resource.lbl_Address4) + " (" + Resource.txt_HomeContent + ")" });
+
+
+
+                    if (rs._OperatingClient == "STMB") {
                         rename_lst.Add(new RenameDisplayNameModel { field = "DecQ09Comments", new_display_field = Resource.lbl_AccountHolderRelationToPH });
                     }
                 }
             }
             
+        }
+        #endregion
+
+
+        // 2.2.2.0 (2022-5-17) EII
+        #region "Customize_LoadDgcInfo"
+        partial void Customize_LoadDgcInfo(ref List<dgcInfo> dgci)
+        {
+            // Remove Address3 and Address4
+            var rs = SessionManager.Get<RapidSession>("rapid_session");
+            if(rs != null && dgci != null) {
+                if (rs._OperatingClient == "EII") {
+
+                    var addr_3 = dgci.Where(c => c.binding == "Address3").FirstOrDefault();
+                    if (addr_3 != null) {
+                        dgci.Remove(addr_3);
+                    }
+
+                    var addr_4 = dgci.Where(c => c.binding == "Address4").FirstOrDefault();
+                    if (addr_4 != null) {
+                        dgci.Remove(addr_4);
+                    }
+
+                    string[] bindings = { "FileName", "SequenceNo", "RecordType", "ErrorReason", "Name" };
+                    int order = 1;
+                    foreach (var r in dgci.Where(c => !bindings.Contains(c.binding)).OrderBy(c => c.order)) {
+                        r.order = order;
+                        order = order + 1;
+                    }
+
+                }
+            }
         }
         #endregion
 

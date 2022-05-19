@@ -31,8 +31,9 @@
         </div>
     </div>
 
+    @*WC 2022-5-16*@
     @*row 3*@
-    <div class="row">
+    <div class="row" ng-show="!(client === 'EII')">
         <div class="col-sm-3">
             <span class="form-caption">@Resource.lbl_Address3 </span>
         </div>
@@ -41,18 +42,19 @@
         </div>
     </div>
 
-    @*D2C: DecQ10Comments => Address4*@ 
+    @*WC 2022-5-16*@
+    @*D2C: DecQ10Comments => Address4*@
     @*row 4*@
-    <div class="row">
+    <div class="row" ng-show="!(client === 'EII')">
         <div class="col-sm-3">
             <span class="form-caption">@Resource.lbl_Address4 </span>
         </div>
         <div class="col-sm-9">
-            <input class="form-control2" ng-model="Selected.DecQ10Comments" ng-disabled="!perm.u || $root.isConfirmShowAllUsers || (client === 'EII')" />
+            <input class="form-control2" ng-model="Selected.DecQ10Comments" ng-disabled="!perm.u || $root.isConfirmShowAllUsers " />
         </div>
     </div>
 
-    @*D2C: Address4 => City*@ 
+    @*D2C: Address4 => City*@
     @*row 5*@
     <div class="row">
         <div class="col-sm-3">
@@ -113,7 +115,7 @@
         </div>
     </div>
 
-   
+
 
 
 

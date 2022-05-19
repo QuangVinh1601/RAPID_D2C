@@ -38,6 +38,27 @@ namespace RAPID_Angular.Controllers
                 int pos = (addr4 != null) ? addr4.order.Value : dgci.Count;
                 dgci.Insert(pos, new dgcInfo { order = pos, header = Resource.dgc_City, binding = "Address4", width = "200", readOnly = "true" });
 
+
+                // 2.2.2.0 (2022-5-17)      EII
+                // Remove Address3 and Address4
+                if (rs._OperatingClient == "EII") {
+                    var addr_3 = dgci.Where(c => c.binding == "Address3").FirstOrDefault();
+                    if (addr_3 != null) {
+                        dgci.Remove(addr_3);
+                    }
+
+                    var addr_4 = dgci.Where(c => c.binding == "County").FirstOrDefault();
+                    if (addr_4 != null) {
+                        dgci.Remove(addr_4);
+                    }
+
+                    int order = 1;
+                    foreach (var r in dgci.OrderBy(c => c.order)) {
+                        r.order = order;
+                        order++;
+                    }
+
+                }
             }
         }
         #endregion

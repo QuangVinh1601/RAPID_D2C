@@ -26,6 +26,29 @@ namespace RAPID_Angular.Controllers
                 int pos = (addr4 != null) ? addr4.order.Value : dgci.Count;
                 dgci.Insert(pos, new dgcInfo { order = pos, header = Resource.dgc_City, binding = "Address4", width = "200", readOnly = "true" });
 
+                // 2.2.2.0 (2022-5-17)      EII
+                // Remove Address3 and Address4
+                var rs = SessionManager.Get<RapidSession>("rapid_session");
+                if (rs._OperatingClient == "EII") {
+                    var addr_3 = dgci.Where(c => c.binding == "Address3").FirstOrDefault();
+                    if (addr_3 != null) {
+                        dgci.Remove(addr_3);
+                    }
+
+                    var addr_4 = dgci.Where(c => c.binding == "County").FirstOrDefault();
+                    if (addr_4 != null) {
+                        dgci.Remove(addr_4);
+                    }
+
+                    int order = 1;
+                    foreach(var r in dgci.OrderBy(c => c.order)) {
+                        r.order = order;
+                        order++;
+                    }
+
+                }
+
+
             }
         }
         #endregion
@@ -34,6 +57,8 @@ namespace RAPID_Angular.Controllers
         #region "Customize_LoadEntity_DataField"
         partial void Customize_LoadEntity_DataField(ref List<string> exclude_lst, ref List<RenameDisplayNameModel> rename_lst)
         {
+            var rs = SessionManager.Get<RapidSession>("rapid_session");
+
             if (exclude_lst != null) {
                 exclude_lst.Add("FirstName");
                 exclude_lst.Add("MiddleName");
@@ -42,15 +67,25 @@ namespace RAPID_Angular.Controllers
                 exclude_lst.Add("DisclosureIndicator");
                 exclude_lst.Add("ContactNameTypeIndicator");
                 exclude_lst.Add("Nationality");
+
+                // Remove Address3 and Address4
+                if(rs._OperatingClient == "EII") {
+                    exclude_lst.Add("Address3");
+                    exclude_lst.Add("County");
+                }
+
             }
 
             if (rename_lst != null) {
-                rename_lst.Add(new RenameDisplayNameModel { field = "County", new_display_field = Resource.lbl_Address4 });
+    
+                // 2.2.2.0 (2022-5-17)
+                if(rs._OperatingClient != "EII")
+                    rename_lst.Add(new RenameDisplayNameModel { field = "County", new_display_field = Resource.lbl_Address4 });
+                
                 rename_lst.Add(new RenameDisplayNameModel { field = "Address4", new_display_field = Resource.lbl_City });
                 rename_lst.Add(new RenameDisplayNameModel { field = "ReferenceCode3", new_display_field = Resource.lbl_ReferenceCode3_Contact_Sunlife });
 
                 // 2.2.1.0 (2022-3-11)  EII
-                var rs = SessionManager.Get<RapidSession>("rapid_session");
                 if (rs._OperatingClient.ToLower() == "eii") {
                     rename_lst.Add(new RenameDisplayNameModel { field = "State", new_display_field = Resource.lbl_Province });
                 }

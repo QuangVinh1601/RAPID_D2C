@@ -1,4 +1,5 @@
-﻿using System;
+﻿using RAPID_Angular.Models;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Web;
@@ -26,6 +27,20 @@ namespace RAPID_Angular.Helper
             return string.Empty;
         }
 
+        // 2.2.2.0 (2022-5-18)
+        public static string GetClient() 
+        {
+            string client = "";
+            try {
+                var rs = SessionManager.Get<RapidSession>("rapid_session");
+                if (rs != null) {
+                    client = rs._OperatingClient;
+                }
+            } catch(Exception ex) {
+
+            }
+            return client;
+        }
 
     }
 }

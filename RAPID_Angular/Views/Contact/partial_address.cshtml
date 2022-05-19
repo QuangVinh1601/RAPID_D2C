@@ -5,7 +5,7 @@
    
 </style>
 
-<!-- Datagrid -->
+ @*Datagrid*@ 
 <div ng-app="app" ng-controller="appCtrlContactAddress_D2C" ng-class="{ 'pointer-disabled':  isZeroRecord() }">
     <div class="line-header">
         <span>@Resource.lbl_AddressesDetails</span>
@@ -26,7 +26,7 @@
                   @*sel-changing="dgSelectionChanging(s,e)"*@>
     </grid-wrapper>
 
-    <!-- Add New Button -->
+     @*Add New Button*@ 
     <div>
         <p class="loading-status pull-left" style="margin-left:5px;" ng-if="loadingStatus">
             <span class="glyphicon glyphicon-refresh glyphicon-refresh-animate"></span>
@@ -41,7 +41,7 @@
 
    
 
-    <!--Edit Form-->
+    @*Edit Form*@
     <wj-popup show-trigger="None"
               control="edit_address"
               hide-trigger="None"
@@ -51,7 +51,7 @@
         <ng-include src="'@Url.Content("~/Contact/LoadPartialView?form=edit_address")'"></ng-include>
     </wj-popup>
 
-    <!-- Context Menu -->
+     @*Context Menu*@ 
     <wj-menu id="mnu_adr"
              ng-show="false"
              display-member-path="header"

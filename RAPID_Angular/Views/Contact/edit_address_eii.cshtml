@@ -1,0 +1,225 @@
+﻿
+@using RAPID_Angular.Resources
+@using RAPID_Angular.Helper
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <style>
+        mark.postalcode-validate-mark {
+            color: blue;
+            background-color: yellow;
+        }
+
+    </style>
+</head>
+ @*2.1.1.0 (2020-11-6)  use sfu-select-handler*@ 
+ @*2.2.2.0 (2022-5-18)  EII Version*@
+<body>
+    <form class="modal-content" style="width:900px;  font-size:12px;">
+        <div class="modal-header">
+            <span>
+                {{ isCreateMode() ? "@Resource.msg_title_ContactAddress_InsertRecord" : "@Resource.msg_title_ContactAddress_UpdateRecord" }}
+            </span>
+            <button type="button" tabindex="-1" class="close" ng-click="onClickCancel(s,e)">&times;</button>
+        </div>
+        <div class="modal-body">
+            <div class="container" style="padding-right:0px">
+
+                <div class="row">
+                    {{ isCreateMode() ? "@Resource.lbl_AddNewRecord" : "@Resource.lbl_EditRecord" }}
+                </div>
+
+                 @*row 1*@ 
+                <div class="row">
+                    <div class="col-sm-2">
+                        @Resource.lbl_Address1
+                    </div>
+                    <div class="col-sm-6" style="padding-right: 0px">
+                        <input class="form-control2" autocomplete="off" ng-model="SubSelected.Address1" ng-model-options="{debounce: 200}" ng-disabled="!partial_adr.perm.u" />
+                    </div>
+                    <div class="col-sm-2">
+                        @Resource.lbl_AddressType
+                    </div>
+                    <div class="col-sm-2">
+                        <select class="form-control2"
+                                ng-disabled="!partial_adr.perm.u"
+                                ng-model="SubSelected.AddressType"
+                                sfu-select-handler="lov_addresstype"
+                                ng-options="x.value as x.value for x in lov_addresstype">
+                        </select>
+
+                        @*<select class="form-control2" ng-model="SubSelected.AddressType" ng-disabled="!partial_adr.perm.u">
+                    <option ng-repeat="x in lov_addresstype track by x.id" value="{{x.value}}">{{x.value}}</option>
+                </select>*@
+                    </div>
+                </div>
+
+                 @*row 2*@ 
+                <div class="row">
+                    <div class="col-sm-2">
+                        @Resource.lbl_Address2
+                    </div>
+                    <div class="col-sm-6" style="padding-right: 0px">
+                        <input class="form-control2" autocomplete="off" ng-model="SubSelected.Address2" ng-model-options="{debounce: 200}" ng-disabled="!partial_adr.perm.u" />
+                    </div>
+                    <div class="col-sm-2">
+                        @Resource.lbl_PrimaryAddress
+                    </div>
+                    <div class="col-sm-2">
+                        <input type="checkbox" ng-model="SubSelected.PrimaryAddress" ng-disabled="!partial_adr.perm.u" />
+                    </div>
+                </div>
+
+                 @*row 3 (City)*@ 
+                <div class="row">
+                    <div class="col-sm-2">
+                        @Resource.lbl_City
+                    </div>
+                    <div class="col-sm-6" style="padding-right: 0px">
+                        @*2.0.11.0 (2019-12-12)  using auto-complete-box directive*@
+                        <auto-complete-box show="'true'"
+                                           object-model="SubSelected"
+                                           object-field="Address4"
+                                           ctrl-id="ac_addr_address4"
+                                           ctrl-name="ac_addr_address4"
+                                           token-header="tokenHeader"
+                                           enabled="partial_adr.perm.u"
+                                           api-url="'ContactAddress/LoadAutoCompleteAddress4'">
+                        </auto-complete-box>
+                    </div>
+                    <div class="col-sm-2">
+                        @Resource.lbl_StartDate
+                    </div>
+                    <div class="col-sm-2">
+                        <date-input-popup model="SubSelected.StartDate"
+                                          date-format="@ValueFormat.ShortDate"
+                                          time-zone="@ValueFormat.TimeZone"
+                                          enabled="partial_adr.perm.u"
+                                          show-button-bar="true"
+                                          allow-null="false"
+                                          close-text="@Resource.btn_Close"
+                                          clear-text="@Resource.btn_Clear"
+                                          current-text="@Resource.btn_Today" />
+                    </div>
+                </div>
+
+                
+
+                @*row 4*@
+            <div class="row">
+                <div class="col-sm-2">
+                    <span class="form-caption">@Resource.lbl_Province</span>
+                </div>
+                <div class="col-sm-3">
+                    <select class="form-control2"
+                            ng-disabled="!partial_adr.perm.u"
+                            ng-model="SubSelected.State"
+                            sfu-select-handler="lov_state"
+                            ng-options="x.value as x.value for x in lov_state">
+                    </select>
+
+                </div>
+                <div class="col-sm-1" style="width:12.5%">
+                    @Resource.lbl_PostCode
+                </div>
+                <div class="col-sm-2" style="width:12.5%">
+                    @*2.2.1.0 (2022-3-11) EII*@
+                    <auto-complete-box show="'true'"
+                                       object-model="SubSelected"
+                                       object-field="PostCode"
+                                       ctrl-id="ac_addr_postcode"
+                                       ctrl-name="ac_addr_postcode"
+                                       token-header="tokenHeader"
+                                       enabled="partial_adr.perm.u"
+                                       api-url="'ContactAddress/LoadAutoCompletePostCode'">
+                    </auto-complete-box>
+                </div>
+                <div class="col-sm-2">
+                    @Resource.lbl_EndDate
+
+                </div>
+                <div class="col-sm-2">
+                    <date-input-popup model="SubSelected.EndDate"
+                                      date-format="@ValueFormat.ShortDate"
+                                      time-zone="@ValueFormat.TimeZone"
+                                      enabled="partial_adr.perm.u"
+                                      show-button-bar="true"
+                                      allow-null="true"
+                                      close-text="@Resource.btn_Close"
+                                      clear-text="@Resource.btn_Clear"
+                                      current-text="@Resource.btn_Today" />
+                </div>
+            </div>
+
+            @*row 5*@ 
+            <div class="row">
+                <div class="col-sm-2">
+                    <span class="form-caption">@Resource.lbl_Country</span>
+                </div>
+                <div class="col-sm-6" style="padding-right: 0px"">
+                    <select class="form-control2"
+                            ng-disabled="!partial_adr.perm.u"
+                            ng-model="SubSelected.Country"
+                            sfu-select-handler="lov_country"
+                            ng-options="x.value as x.value for x in lov_country">
+                    </select>
+                </div>
+               
+                <div class="col-sm-2">
+                    
+                </div>
+                <div class="col-sm-2">
+                   
+
+                </div>
+            </div>
+
+                @*EII*@
+                <div class="row" >
+                    <div class="col-sm-12">
+                        <span class="form-control2" ng-show="postalcode_validate_result"><mark class="postalcode-validate-mark">{{postalcode_validate_result}}</mark></span>
+                    </div>
+                </div>
+
+                 @*row 6*@
+                <div class="row">
+                    <div class="col-sm-2">
+                        @Resource.lbl_AddressDescription
+                    </div>
+                    <div class="col-sm-10" style="padding-right: 0px">
+                        <textarea rows="2" class="form-control2" ng-model="SubSelected.AddressDescription" ng-model-options="{debounce: 200}" ng-disabled="!partial_adr.perm.u"></textarea>
+                    </div>
+
+                </div>
+
+
+
+            </div>
+        </div>
+        @*Footer*@ 
+        <div class="modal-footer">
+            <div class="row">
+                <div class="col-sm-10">
+
+                </div>
+                <div class="col-sm-2">
+                    <div class="btn-group-justified" role="group" id="cc_btn_grp">
+                        <div class="btn-group" role="group">
+                            <button type="button" class="btn btn-xs" ng-click="onClickConfirm(s,e)" ng-disabled="!(partial_adr.perm.u && isEnabled.confirm)">
+                                @Resource.btn_Confirm
+                            </button>
+                        </div>
+                        <div class="btn-group" role="group">
+                            <button type="button" class="btn btn-xs" ng-click="onClickCancel(s,e)">
+                                @Resource.btn_Cancel
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>  
+        </div>
+    </form>
+</body>
+</html>
+
