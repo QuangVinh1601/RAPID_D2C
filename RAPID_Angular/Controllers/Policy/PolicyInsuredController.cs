@@ -62,7 +62,7 @@ namespace RAPID_Angular.Controllers
             // Default Order
             List<dgcInfo> dgci = new List<dgcInfo> {
                 new dgcInfo { order=1, header=Resource.dgc_InsuredType, binding="InsuredType", width="150", readOnly="true"},
-                new dgcInfo { order=2, header=Resource.dgc_Name, binding="InsuredName", width="250", readOnly="true" },
+                new dgcInfo { order=2, header=Resource.dgc_Name, binding="InsuredName", width="300", readOnly="true" },
                 new dgcInfo { order=3, header=Resource.dgc_IntegrationID, binding="IntegrationId", width="125", readOnly="true" },
                 new dgcInfo { order=4, header=Resource.dgc_AlternativeID, binding="AlternativeId", width="125", readOnly="true" },
                 new dgcInfo { order=5, header=Resource.dgc_CurrentAge, binding="Age", width="150", readOnly="true" },

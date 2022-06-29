@@ -25,10 +25,15 @@
 
         // -----------------------------------------------------------------------------------------------------------------------------
         // 2.2.1.0 (2022-3-15) EII
+        // 2.2.2.0 (2022-6-1)  EII
         $scope.setAddressValue = function (rec) {
-            if ($scope.client === 'EII') {
-                $scope.$broadcast('auto-complete-box:init-value', 'sfu_address4', rec.Address4);
-                $scope.$broadcast('auto-complete-box:init-value', 'sfu_postcode', rec.PostCode);        // 2.2.1.0 (2022-3-11)
+            if ($scope.client === 'EII' && rec) {
+
+                setTimeout(function () {                    // 2.0.9.0 (2019-11-6)
+                    $scope.$broadcast('auto-complete-box:init-value', 'sfu_address4', rec.Address4);
+                    $scope.$broadcast('auto-complete-box:init-value', 'sfu_postcode', rec.PostCode);        // 2.2.1.0 (2022-3-11)
+                }, 100);
+              
             }
         };
 
@@ -42,10 +47,10 @@
             $scope.$parent.$parent.$parent.$parent.lockScreen = false;                                   // Lock Screen
             $scope.$parent.lockScreen = false;
 
-            setTimeout(function () {                    // 2.0.9.0 (2019-11-6)
-                if ($scope.Selected) {
-                    $scope.setAddressValue($scope.Selected);
-                }
-            }, 250);
+            //setTimeout(function () {                    // 2.0.9.0 (2019-11-6)
+            //    if ($scope.Selected) {
+            //        $scope.setAddressValue($scope.Selected);
+            //    }
+            //}, 250);
         };
     }]);

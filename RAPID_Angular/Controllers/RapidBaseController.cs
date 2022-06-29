@@ -917,8 +917,10 @@ namespace RAPID_Angular.Controllers
 
         #endregion
 
+
+        // 2.2.2.0 (2022-6-6)       Change to static
         #region "LoadSearchQuery"
-        public Entity_DataAccessStatus LoadSearchQuery(Entities en)
+        static public Entity_DataAccessStatus LoadSearchQuery(Entities en)
         {
             Entity_DataAccessStatus das = null;
             RapidSession rs = SessionManager.Get<RapidSession>("rapid_session");
@@ -984,8 +986,9 @@ namespace RAPID_Angular.Controllers
                 "OldValue", "NewValue", "Description", "ControlValue",
                 "Email", "EmailAddress", "email_address", 
                 "AccountNum", "AccountNumPrev", "AccountNumber", "AccountNo" ,
-                "BeneficiaryAccountNum",                                    // 2.2.0.0 (2021-9-17)  
-                "CTAAccountNumber", "CTAAccountNumber_",                    // 2.2.0.0 (2021-9-28)
+                "BeneficiaryAccountNum",                                            // 2.2.0.0 (2021-9-17)  
+                "CTAAccountNumber", "CTAAccountNumber_",                            // 2.2.0.0 (2021-9-28)
+                "AccountNumMasked", "AccountNumMasked_SchemeNetwork",               // 2.2.2.0 (2022-4-14)
             };
             return field_names;
         }
@@ -2982,33 +2985,38 @@ namespace RAPID_Angular.Controllers
                 ioq = ioq.OrderBy(c => c.WholeName);
 
                 // Result
-                var result = ioq.AsEnumerable().Select(c => new SearchContactResult {
-                    ContactId = c.ContactId,
-                    WholeName =  c.WholeName,
-                    IntegrationId =  c.IntegrationId,
-                    AlternativeId = c.AlternativeId,
-                    BirthDate = c.BirthDate,
-                    Gender = c.Gender,
-                    Race = c.Race,
-                    Age = c.Age,
+                var result = new List<SearchContactResult>();
+                foreach(var c in ioq.AsEnumerable()) {
+                    var cnt = new SearchContactResult {
+                        ContactId = c.ContactId,
+                        WholeName = c.WholeName,
+                        IntegrationId = c.IntegrationId,
+                        AlternativeId = c.AlternativeId,
+                        BirthDate = c.BirthDate,
+                        Gender = c.Gender,
+                        Race = c.Race,
+                        Age = c.Age,
 
-                    // ---------------------------------------------------------------------------------
-                    // New Add Fields
-                    Address1 = c.Address1,
-                    Address2 = c.Address2,
-                    Address3 = c.Address3,
-                    Address4 = c.Address4,
-                    PostCode = c.PostCode,
-                    State = c.State,
-                    Country = c.Country,
-                    EmailAddress = c.EmailAddress,
-                    CellPhoneNo = c.CellPhoneNo,
-                    WorkPhoneNo = c.WorkPhoneNo,
-                    HomePhoneNo = c.HomePhoneNo
+                        // ---------------------------------------------------------------------------------
+                        // New Add Fields
+                        Address1 = c.Address1,
+                        Address2 = c.Address2,
+                        Address3 = c.Address3,
+                        Address4 = c.Address4,
+                        PostCode = c.PostCode,
+                        State = c.State,
+                        Country = c.Country,
+                        EmailAddress = c.EmailAddress,
+                        CellPhoneNo = c.CellPhoneNo,
+                        WorkPhoneNo = c.WorkPhoneNo,
+                        HomePhoneNo = c.HomePhoneNo
 
-                }).ToList();
+                    };
 
-                DoEncryptTextFieldList(result);   // 2.1.5.0 (2021-9-8)    AppScan Fix: Unencrypted Connection
+                    result.Add(cnt);
+                }
+
+                 DoEncryptTextFieldList(result);   // 2.1.5.0 (2021-9-8)    AppScan Fix: Unencrypted Connection
                 
                 return new ContentResult { Content = RapidBaseController.JsonSerialization(result), ContentType = "application/json" };
 
@@ -3203,6 +3211,11 @@ namespace RAPID_Angular.Controllers
             if (include_lfcr_filter) {
                 filter_lst.Add(new FilterPattern {
                     Pattern = @"[\t\n\r]+",
+                    Replacement = " "
+                });
+
+                filter_lst.Add(new FilterPattern {
+                    Pattern = @"[\t\n]+",
                     Replacement = " "
                 });
             }
@@ -3421,10 +3434,27 @@ namespace RAPID_Angular.Controllers
                 return Sanitizer.GetSafeHtmlFragment(new string(result));  // 2.2.2.0 (2022-1-26)   
             }
         }
+        #endregion
+
+        // 2.2.2.0 (2022-1-21) Use of Hard-coded Password (CWE ID 259)
+        // 2.2.2.0 (2022-3-4)  Insertion of Sensitive Information Into Sent Data (CWE ID 201)
+#region "GeneratePassPharse"
+    static public string GeneratePassPharse(int day = 0, int mode = 0)
+    {
+
+    #if VRCS
+        return GetUniqueKey(256);               // 2022-3-13
+    #else
+        string version = LogFile.GetVersion();
+        string passpharse = (mode == 0) ? ConfigurationManager.AppSettings["passphrase_0"] : ConfigurationManager.AppSettings["passphrase_1"];
+        return string.Format(passpharse, version, DateTime.Today.AddDays(day).ToString(">MMMM?yyyy#dd", new CultureInfo("en-US")));
+    #endif
+
+    }
 #endregion
 
         // 2.2.2.0 (2022-1-21)
-#region "GetTempId"
+        #region "GetTempId"
         static public int GetTempId() 
         {
             using (var crypto = new RNGCryptoServiceProvider()) {

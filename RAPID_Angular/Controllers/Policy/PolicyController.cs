@@ -696,7 +696,7 @@ namespace RAPID_Angular.Controllers
             List<dgcInfo> dgci = new List<dgcInfo> {
                 new dgcInfo { order=1, header=Resource.dgc_ProductCode , binding="ProductCode", width="100", readOnly="true"},
                 new dgcInfo { order=2, header=Resource.dgc_PolicyNumber, binding="PolicyNumber", width="150", readOnly="true" },
-                new dgcInfo { order=3, header=Resource.dgc_PolicyHolderName, binding="PolicyHolderName", width="250", readOnly="true" },
+                new dgcInfo { order=3, header=Resource.dgc_PolicyHolderName, binding="PolicyHolderName", width="300", readOnly="true" },
                 new dgcInfo { order=4, header=Resource.dgc_IntegrationID, binding="IntegrationId", width="125", readOnly="true" },
                 new dgcInfo { order=5, header=Resource.dgc_AccountType, binding="AccountType", width="150", readOnly="true" },
                 new dgcInfo { order=6, header=Resource.dgc_AccountNumber, binding="AccountNum", width="150", readOnly="true" },
@@ -803,8 +803,9 @@ namespace RAPID_Angular.Controllers
                         string prev_status = data.rec2.Where(c => c.key == "status_prev").Select(c => c.value).FirstOrDefault();
                         string prev_status_lk = data.rec2.Where(c => c.key == "status_lk_prev").Select(c => c.value).FirstOrDefault();
                         string cancel_refund = data.rec2.Where(c => c.key == "cancel_refund").Select(c => c.value).FirstOrDefault();
-                        if (cancel_refund.ToLower() == "true" && !string.IsNullOrWhiteSpace(prev_status) && !string.IsNullOrWhiteSpace(prev_status_lk)) {
-                            isRefundRemind = Validate_CancelRefund(data.rec1, prev_status, prev_status_lk, ref strTitle, ref strErr);
+                        if (!string.IsNullOrWhiteSpace(cancel_refund) && !string.IsNullOrWhiteSpace(prev_status) && !string.IsNullOrWhiteSpace(prev_status_lk)) {   // 2.2.2.0 (2022-4-25)
+                            if (cancel_refund.ToLower() == "true")
+                               isRefundRemind = Validate_CancelRefund(data.rec1, prev_status, prev_status_lk, ref strTitle, ref strErr);
                         }
                     }
                     catch {

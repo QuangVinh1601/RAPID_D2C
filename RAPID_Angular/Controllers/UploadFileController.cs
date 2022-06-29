@@ -28,6 +28,7 @@ namespace RAPID_Angular.Controllers
         // 2.1.4.0 (2021-8-3)       Pen Test fix: Malicious File Upload
         // 2.1.4.0 (2021-8-9)       Pen Test Fix: ARBITRARY HOST HEADER ACCEPTED
         // 2.2.0.0 (2021-9-30)      Add Customize_Post_CheckPermission()
+        // 2.2.2.0 (2022-5-10)      HOST HEADER ISSUE: Check if HOST HEADER EXISTS 
         public async Task<HttpResponseMessage> Post()
         {
             string err = "";
@@ -38,7 +39,7 @@ namespace RAPID_Angular.Controllers
                 string referer = Request.Headers.GetValues("Referer").FirstOrDefault();
                 if (referer != null) {
                     var uri = new Uri(referer);
-                    if (!IPAddressHelper.CheckIPAddress(uri.Host)) {
+                    if (!IPAddressHelper.CheckIPAddress(uri.Host, "UploadFileController:Post()")) {
                         return Request.CreateErrorResponse(HttpStatusCode.BadRequest, "");
                     }
                 }
@@ -51,9 +52,11 @@ namespace RAPID_Angular.Controllers
             // Validate HOST HEADER
             try {
                 string host = Request.Headers.GetValues("Host").FirstOrDefault();
-                bool isValidIP =  IPAddressHelper.CheckIPAddress(host);
-                if (!isValidIP) {
-                    return Request.CreateErrorResponse(HttpStatusCode.BadRequest, "");
+                if (!string.IsNullOrEmpty(host)) {
+                    bool isValidIP = IPAddressHelper.CheckIPAddress(host, "UploadFileController:Post()");
+                    if (!isValidIP) {
+                        return Request.CreateErrorResponse(HttpStatusCode.BadRequest, "");
+                    }
                 }
             } catch(Exception ex) {
                 return Request.CreateErrorResponse(HttpStatusCode.BadRequest, "");

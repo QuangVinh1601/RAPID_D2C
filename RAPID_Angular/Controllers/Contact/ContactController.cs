@@ -21,6 +21,8 @@ using System.Globalization;
 using System.Data.Entity;
 using System.Web.Security;
 using System.Text.RegularExpressions;
+using System.ComponentModel.DataAnnotations;
+using System.Data.SqlClient;
 
 namespace RAPID_Angular.Controllers
 {
@@ -698,6 +700,18 @@ namespace RAPID_Angular.Controllers
             }
             return cxtMenus;
         }
+        #endregion
+
+        // 2.2.2.0 (2022-4-19)
+        #region "LoadRsx"
+        public override dynamic LoadRsx()
+        {
+            dynamic rsx = base.LoadRsx();
+            Customize_LoadRsx(ref rsx);
+            return rsx;
+
+        }
+        partial void Customize_LoadRsx(ref dynamic rsx);
         #endregion
 
         #region "Update"
@@ -1398,6 +1412,7 @@ namespace RAPID_Angular.Controllers
         // 1.9.6.0 (2018-7-12)
         // 2.1.5.0 (2021-8-25)      Fix Pen Test: APPLICATION ERROR
         // 2.2.2.0 (2022-2-22)      Vercode Fix: ASP.NET Misconfiguration: Improper Model Validation (CWE ID 1174)
+        // 2.2.2.0 (2022-6-16)      Add Suffix (if exists)
         #region "FormatWholeName"
         [ValidateFormToken]
         public ActionResult FormatWholeName(Scr_Contact rec)
@@ -1417,6 +1432,18 @@ namespace RAPID_Angular.Controllers
                 string first_name = (!string.IsNullOrEmpty(rec.FirstName)) ? rec.FirstName.Trim() : string.Empty;
                 string title = (!string.IsNullOrEmpty(rec.Title)) ? rec.Title.Trim() : string.Empty;
                 string type = (!string.IsNullOrEmpty(rec.ContactNameTypeIndicator)) ? rec.ContactNameTypeIndicator.Trim() : string.Empty;
+                
+                // 2.2.2.0 (2022-6-16)
+                string suffix = string.Empty;
+                PropertyInfo pi = rec.GetType().GetProperty("Suffix");
+                if (pi != null) {
+                    var value = pi.GetValue(rec, null);
+                    if (value is string) {
+                        suffix = (!string.IsNullOrEmpty(value.ToString())) ? value.ToString().Trim() : string.Empty;
+                    }
+                }
+
+
 
                 var lv = new LOV_Entities();
                 string mode = lv.LOV_SystemConfiguration.Where(c => c.Argument == "Contact_LastNameFirstName").Select(c => c.ControlValue).FirstOrDefault();
@@ -1430,10 +1457,24 @@ namespace RAPID_Angular.Controllers
                         }
                         break;
                     case "2":
-                        var sv = new StoredProcedure_SV();
-                        whole_name = sv.Contact_FormatWholeName(rec.ContactId, last_name, middle_name, first_name, title, type);
+                        //var sv = new StoredProcedure_SV();
+                        //whole_name = sv.Contact_FormatWholeName(rec.ContactId, last_name, middle_name, first_name, title, type);
+                        var db = new RL2_Entities();
+                        string sql = "select [dbo].[r2_Contact_FormatWholeName](@ContactId, @FirstName, @MiddleName, @LastName, @Title, @TypeIndicator, @Suffix)";
+                        whole_name = db.Database.SqlQuery<string>(sql,
+                                            new SqlParameter("@ContactId", rec.ContactId),
+                                            new SqlParameter("@FirstName", first_name),
+                                            new SqlParameter("@MiddleName", middle_name),
+                                            new SqlParameter("@LastName", last_name),
+                                            new SqlParameter("@Title", title),
+                                            new SqlParameter("@TypeIndicator", type),
+                                            new SqlParameter("@Suffix", suffix)
+                                      ).Single();
                         break;
                 }
+
+              
+
 
 
                 // Output Result 

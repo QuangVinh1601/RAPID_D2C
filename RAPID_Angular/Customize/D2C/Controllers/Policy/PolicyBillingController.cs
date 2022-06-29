@@ -324,6 +324,16 @@ namespace RAPID_Angular.Controllers
             public double? OriginalAmount { get; set; }
             public double? EndorsementFee { get; set; }
             public string BankCodeValue { get; set; }
+
+            // 2.2.2.0 (2022-6-22)
+            public DateTime? PaymentExpiryDate { get; set; }
+            public string PaymentInvoiceId { get; set; }
+            public string RapidReferenceId { get; set; }
+            public string RecurringPlanId { get; set; }
+            public string ScheduleId { get; set; }
+            public string CycleId { get; set; }
+            public int? CycleNumber { get; set; }
+
         }
 
         #endregion

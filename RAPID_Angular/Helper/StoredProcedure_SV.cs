@@ -1309,17 +1309,18 @@ namespace RAPID_Angular.Helper
         #region "CONTACT"
 
         // 1.3.3.247 (2015-10-30)
+        // 2.2.2.0   (2022-6-16)   OBSELETE
         #region "Format WholeName"
-        public string Contact_FormatWholeName(int id, string lastname, string middlename, string firstname, string title, string indicator)
-        {
+        //public string Contact_FormatWholeName(int id, string lastname, string middlename, string firstname, string title, string indicator)
+        //{
 
-            StoredProdDataContext db = new StoredProdDataContext();
-            db.CommandTimeout = int.MaxValue;
-            return db.r2_Contact_FormatWholeName(id, firstname, middlename, lastname, title, indicator);
-            //Return db.r2_Contact_FormatWholeName(id, firstname, middlename, lastname, _
-            //                              title, indicator).AsEnumerable()
+        //    StoredProdDataContext db = new StoredProdDataContext();
+        //    db.CommandTimeout = int.MaxValue;
+        //    return db.r2_Contact_FormatWholeName(id, firstname, middlename, lastname, title, indicator);
+        //    //Return db.r2_Contact_FormatWholeName(id, firstname, middlename, lastname, _
+        //    //                              title, indicator).AsEnumerable()
 
-        }
+        //}
         #endregion
 
         // 1.2.3.99 (2012-10-8)

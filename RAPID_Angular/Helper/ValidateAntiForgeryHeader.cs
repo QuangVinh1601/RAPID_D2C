@@ -21,13 +21,16 @@ namespace RAPID_Angular.Helper
         public void OnAuthorization(AuthorizationContext filterContext)
         {
             try {
-                // 2.1.4.0 (2021-8-9)   Pen Test Fix: ARBITRARY HOST HEADER ACCEPTED
+                // 2.1.4.0 (2021-8-9)       Pen Test Fix: ARBITRARY HOST HEADER ACCEPTED
+                // 2.2.2.0 (2022-5-10)      HOST HEADER ISSUE: Check if HOST HEADER EXISTS
                 // Check HEADER Host IP Address
-                if (!IPAddressHelper.CheckIPAddress(filterContext.HttpContext.Request.Headers["Host"])) {
-                    throw new HttpAntiForgeryException("Arbitrary Host Header Found");
+                string host = filterContext.HttpContext.Request.Headers["Host"];
+                if (!string.IsNullOrEmpty(host)) {
+                    if (!IPAddressHelper.CheckIPAddress(host, "ValidateFormToken:OnAuthorization()")) {
+                        throw new HttpAntiForgeryException("Arbitrary Host Header Found");
+                    }
                 }
-
-
+                
 
                 // --------------------------------------------------------------------------------------------------------------
                 // Get Cookies

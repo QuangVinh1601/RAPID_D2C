@@ -5,6 +5,7 @@ using System.Net;
 using System.Web;
 using System.Web.Mvc;
 using System.Diagnostics;
+using RAPID_Angular.Controllers;
 
 // Set No Cache for Controller without PermissionAttribute
 namespace RAPID_Angular.Helper
@@ -19,7 +20,7 @@ namespace RAPID_Angular.Helper
             string refer_url = filterContext.HttpContext.Request.Headers["Referer"];
             if (refer_url != null) {
                 var uri = new Uri(refer_url);
-                if (!IPAddressHelper.CheckIPAddress(uri.Host)) {
+                if (!IPAddressHelper.CheckIPAddress(uri.Host, "NoCacheAttribute:OnActionExecuting")) {
                     filterContext.HttpContext.Response.StatusCode = 400;
                     filterContext.Result = new HttpStatusCodeResult(HttpStatusCode.BadRequest);
                     return;
@@ -29,18 +30,23 @@ namespace RAPID_Angular.Helper
         }
 
         // 2.1.4.0 (2021-7-14)
-        // 2.1.4.0 (2021-8-9)   Pen Test Fix: ARBITRARY HOST HEADER ACCEPTED
+        // 2.1.4.0 (2021-8-9)       Pen Test Fix: ARBITRARY HOST HEADER ACCEPTED
+        // 2.2.2.0 (2022-5-10)      HOST HEADER ISSUE: Check if HOST HEADER EXISTS
         public override void OnActionExecuted(ActionExecutedContext filterContext)
         {
 
             SetResponseCache(filterContext.HttpContext.Response);
 
             // Check HEADER Host IP Address
-            if (!IPAddressHelper.CheckIPAddress(filterContext.HttpContext.Request.Headers["Host"])) {
-                filterContext.HttpContext.Response.StatusCode = 400;
-                filterContext.Result = new HttpStatusCodeResult(HttpStatusCode.BadRequest);
-                return;
+            string host = filterContext.HttpContext.Request.Headers["Host"];
+            if (!string.IsNullOrEmpty(host)) {
+                if (!IPAddressHelper.CheckIPAddress(host, "NoCacheAttribute:OnActionExecuted()")) {
+                    filterContext.HttpContext.Response.StatusCode = 400;
+                    filterContext.Result = new HttpStatusCodeResult(HttpStatusCode.BadRequest);
+                    return;
+                }
             }
+            
 
             base.OnActionExecuted(filterContext);
         }

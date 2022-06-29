@@ -12,19 +12,21 @@
 <head>
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width" />
-    @*<link rel="shortcut icon" href="~/images/rapid1.ico" type="image/x-icon" />*@
-    @*<link rel="SHORTCUT ICON" href=@Url.Content("~/images/rapid1.ico") type="image/x-icon" />*@
-    <link rel="icon" type="image/png" href="@( (ViewBag.BaseUrl != null) ? Html.Raw(ViewBag.BaseUrl + @Url.Content("~/images/Rapid-icon-2020.png")) : Html.Raw("../images/Rapid-icon-2020.png"))" sizes="96x96" />
 
-    @*<link rel="icon"  type="image/png" href=@Url.Content("~/images/rapid_icon.png")/>*@
+    @*<link rel="icon" type="image/png" href="@( (ViewBag.BaseUrl != null) ? Html.Raw(ViewBag.BaseUrl + @Url.Content("~/images/Rapid-icon-2020.png")) : Html.Raw("../images/Rapid-icon-2020.png"))" sizes="96x96" />*@
+    <link rel="icon" type="image/png" href="~/images/Rapid-icon-2020.png" sizes="96x96" />
+
+
+
     <title>@ViewBag.Title</title>
 
     <link href="~/Content/rapid_bundle.css" rel="stylesheet" />
 
 
-    @*2.2.1.0 (2021-10-20) AppScan Fix*@ 
+    @*2.2.1.0 (2021-10-20) AppScan Fix*@
     @*angulajs script should be loaded after jquery*@
     @if (@RapidHelper.IsDebug()) {
+
         @Scripts.Render("~/Scripts/jquery.js")
         @Scripts.Render("~/Scripts/bootstrap.js")
 
@@ -40,6 +42,7 @@
 
     }
     else {
+
         <script src="~/scripts/jquery.js"></script>
         <script src="~/scripts/bootstrap.js"></script>
 

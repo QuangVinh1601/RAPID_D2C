@@ -989,12 +989,13 @@ namespace RAPID_Angular.Helper
         }
 
         // 2.2.0.0 (2021-9-29)
-        private string FilterDescrition(string text) 
+        // 2.2.2.0 (2022-5-30)
+        private string FilterDescrition(string text, bool include_lfcr_filter = false) 
         {
             string msg = text;
             try {
                 var db = new RL2_Entities();
-                var filter_lst = RapidBaseController.GetFiterPatterns(db, false);
+                var filter_lst = RapidBaseController.GetFiterPatterns(db, include_lfcr_filter);
                 foreach (var f in filter_lst) {
                     msg = Regex.Replace(msg, f.Pattern, f.Replacement);
                 }

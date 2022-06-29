@@ -23,11 +23,13 @@ namespace RAPID_Angular.Helper
             bool ret = false;
             try {
 
+                // 2.2.2.0 (2022-5-10)      HOST HEADER ISSUE: Check if HOST HEADER EXISTS
                 // Check Host Header
-                if(request != null) {
+                if (request != null) {
                     if(request.Headers != null) {
                         string host = request.Headers["Host"];
-                        ret = IPAddressHelper.CheckIPAddress(host);
+                        if(!string.IsNullOrWhiteSpace(host))
+                            ret = IPAddressHelper.CheckIPAddress(host, "RapidHubAuthorizeAttribute:AuthorizeHubConnection()");
                     }
                 }
 
@@ -37,7 +39,7 @@ namespace RAPID_Angular.Helper
                         string referer = request.Headers["Referer"];
                         if(referer != null) {
                             var uri = new Uri(referer);
-                            ret = IPAddressHelper.CheckIPAddress(uri.Host);
+                            ret = IPAddressHelper.CheckIPAddress(uri.Host, "RapidHubAuthorizeAttribute:AuthorizeHubConnection()");
                         }
                     }
                 }

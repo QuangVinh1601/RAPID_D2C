@@ -57,12 +57,13 @@
     }
 
     .login-information {
-         /*background-color: #00539B;*/
-          background-color: #2997c8;
+        /*background-color: #00539B;*/
+        background-color: #2997c8;
         color: white;
         font-size: 15px;
-        padding:3px 10px;
+        padding: 3px 10px;
         text-align: center;
+        min-height: 25px;
     }
 
 
@@ -110,7 +111,7 @@
         <br />
 
         <div ng-style="{padding : ( formPadding + 'px 0px' ) }">
-            <form class="form-reset">
+            <div class="form-reset">
                 <div class="form-group row">
                     <label for="login-name" class="col-sm-4 col-form-label">@Resource.lbl_LoginName</label>
                     <div class="col-sm-8">
@@ -148,7 +149,7 @@
                     </div>
                 </div>
 
-            </form>
+            </div>
         </div>
 
         <br />

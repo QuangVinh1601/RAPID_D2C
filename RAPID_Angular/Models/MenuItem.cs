@@ -177,30 +177,26 @@ namespace RAPID_Angular.Models
             if (!IsResetPasswordMode()) {       // 1.9.3.0 (2018-5-30)
 
                 string group = Resource.menu_Admin;
-                bool bAddSeperator;
 
                 //-------------------------------------------------------------------------------------
                 // User Setup, Password Reset
-                bAddSeperator = false;
-                bAddSeperator = bAddSeperator | ((AddMenuItem(ref lst, Permission.UserSetup, group, PathToMenuName("usersetup"), contentPath + "usersetup") != null) ? true : false);
-                if (rs != null) {
-                    if (rs._AuthMode == RAPID_Angular.Helper.AuthenticationMode.Forms_SQLMember) {
-                        bAddSeperator = bAddSeperator | ((AddMenuItem(ref lst, Permission.PasswordReset, group, PathToMenuName("passwordreset"), contentPath + "passwordreset") != null) ? true : false);
-                    }
+                AddMenuItem(ref lst, Permission.UserSetup, group, PathToMenuName("usersetup"), contentPath + "usersetup");
+                if (rs._AuthMode == Helper.AuthenticationMode.Forms_SQLMember) {
+                    AddMenuItem(ref lst, Permission.PasswordReset, group, PathToMenuName("passwordreset"), contentPath + "passwordreset");
                 }
-                if (bAddSeperator)
-                    AddSeperator(ref lst, group, "#1");
 
                 // -------------------------------------------------------------------------------------
                 // Scheduled Tasks
-                bAddSeperator = CheckPermission(Permission.ScheduledTasks);
-                bAddSeperator = bAddSeperator | ((AddMenuItem(ref lst, Permission.ScheduledTasks, group, PathToMenuName("scheduledtasklog"), contentPath + "scheduledtasklog") != null) ? true : false);
-                if (bAddSeperator)
-                    AddSeperator(ref lst, group, "#2");
+                if (CheckPermission(Permission.ScheduledTasks))
+                    AddSeperator(ref lst, group, "#1");
+                AddMenuItem(ref lst, Permission.ScheduledTasks, group, PathToMenuName("scheduledtasklog"), contentPath + "scheduledtasklog");
 
                 // ----------------------------------------------------------------------------------------  
                 // Lookup Values Setup, System Setting Setup
                 //  bAddSeperator = CheckPermission(Permission.LookupLists) || CheckPermission(Permission.SystemSettings);
+                if (CheckPermission(Permission.LookupLists) || CheckPermission(Permission.SystemSettings))
+                    AddSeperator(ref lst, group, "#2");
+
                 AddMenuItem(ref lst, Permission.LookupLists, group, PathToMenuName("lookupvalue"), contentPath + "lookupvalue");
                 AddMenuItem(ref lst, Permission.SystemSettings, group, PathToMenuName("systemsetting"), contentPath + "systemsetting");
 

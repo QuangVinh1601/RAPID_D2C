@@ -7,11 +7,13 @@ using UAParser;
 using System.Diagnostics;
 using System.Net;
 using System.Configuration;
+using RAPID_Angular.Controllers;
 
 namespace RAPID_Angular.Helper
 {
-    // 2.1.4.0 (2021-8-9)   Pen Test Fix: ARBITRARY HOST HEADER ACCEPTED
-    // 2.2.2.0 (2022-1-22)  URL Redirection to Untrusted Site ('Open Redirect') (CWE ID 601)
+    // 2.1.4.0 (2021-8-9)       Pen Test Fix: ARBITRARY HOST HEADER ACCEPTED
+    // 2.2.2.0 (2022-1-22)      URL Redirection to Untrusted Site ('Open Redirect') (CWE ID 601)
+    // 2.2.2.0 (2022-5-10)      HOST HEADER ISSUE: Check if HOST HEADER EXISTS 
     public class CheckBrowserCompatibilityAttribute : ActionFilterAttribute
     {
         public override void OnActionExecuting(ActionExecutingContext filterContext)
@@ -19,10 +21,13 @@ namespace RAPID_Angular.Helper
 
 
             // Check HEADER Host IP Address
-            if (!IPAddressHelper.CheckIPAddress(filterContext.HttpContext.Request.Headers["Host"])) {
-                filterContext.HttpContext.Response.StatusCode = 400;
-                filterContext.Result = new HttpStatusCodeResult(HttpStatusCode.BadRequest);
-                return;
+            string host = filterContext.HttpContext.Request.Headers["Host"];
+            if (!string.IsNullOrEmpty(host)) {
+                if (!IPAddressHelper.CheckIPAddress(host, "CheckBrowserCompatibilityAttribute:OnActionExecuting")) {
+                    filterContext.HttpContext.Response.StatusCode = 400;
+                    filterContext.Result = new HttpStatusCodeResult(HttpStatusCode.BadRequest);
+                    return;
+                }
             }
 
 

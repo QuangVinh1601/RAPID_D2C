@@ -2977,6 +2977,15 @@ namespace RAPID_Angular.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Payment Charge ID.
+        /// </summary>
+        public static string dgc_PaymentChargeId {
+            get {
+                return ResourceManager.GetString("dgc_PaymentChargeId", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Payment Date.
         /// </summary>
         public static string dgc_PaymentDate {

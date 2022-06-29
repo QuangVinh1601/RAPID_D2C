@@ -23,11 +23,8 @@ catch (Exception ex) {
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width" />
     <meta name="format-detection" content="telephone=no" />
-    <link rel="icon" type="image/png" href="@( (ViewBag.BaseUrl != null) ? Html.Raw(ViewBag.BaseUrl + @Url.Content("~/images/Rapid-icon-2020.png")) : Html.Raw("../images/Rapid-icon-2020.png"))" sizes="96x96" />
-
-    @*<link rel="short icon" type="image/png" href="@( (ViewBag.BaseUrl != null) ? Html.Raw(ViewBag.BaseUrl + @Url.Content("~/images/rapid_icon.png")) : Html.Raw("../images/rapid_icon.png"))" sizes="96x96" />*@
-    @*<link rel="icon" href=@Url.Content("~/images/rapid_icon.png") sizes="96x96" />*@
-    @*<link rel="icon" type="image/png" href=@Url.Content("~/images/rapid_icon.png") />*@
+    @*<link rel="icon" type="image/png" href="@( (ViewBag.BaseUrl != null) ? Html.Raw(ViewBag.BaseUrl + @Url.Content("~/images/Rapid-icon-2020.png")) : Html.Raw("../images/Rapid-icon-2020.png"))" sizes="96x96" />*@
+    <link rel="icon" type="image/png" href="~/images/Rapid-icon-2020.png" sizes="96x96" />
     <title>@ViewBag.Title</title>
 
     @*<script>
@@ -131,48 +128,48 @@ catch (Exception ex) {
         System.Diagnostics.Debug.WriteLine("PartialView: " + ex.Message);
     }
 
-    <style>
+<style>
          @@media not all and (min-resolution:.001dpcm) {
                 @@media {
 		         select {
-                        background: url('@( (ViewBag.BaseUrl != null) ? Html.Raw(ViewBag.BaseUrl + @Url.Content("~/images/select-arrow.svg")) : Html.Raw("../images/select-arrow.svg"))') right .4rem center/1.2rem .6rem no-repeat #fff;
+                        background: url('@Url.Content("~/images/select-arrow.svg")') right .4rem center/1.2rem .6rem no-repeat #fff;
                     }
 	        }
         }
 
          @@media screen and (-webkit-min-device-pixel-ratio:0) and (min-resolution:.001dpcm) {
             select {
-                background: url('@( (ViewBag.BaseUrl != null) ? Html.Raw(ViewBag.BaseUrl + @Url.Content("~/images/select-arrow.svg")) : Html.Raw("../images/select-arrow.svg"))') right .4rem center/1.2rem .6rem no-repeat #fff;
+                background: url('@Url.Content("~/images/select-arrow.svg")') right .4rem center/1.2rem .6rem no-repeat #fff;
             }
         }
 
 
          @@media all and (-ms-high-contrast: none), (-ms-high-contrast: active) {
             select {
-                background: url('@( (ViewBag.BaseUrl != null) ? Html.Raw(ViewBag.BaseUrl + @Url.Content("~/images/select-arrow.svg")) : Html.Raw("../images/select-arrow.svg"))') right .4rem center/1.2rem .6rem no-repeat #fff;
+                background: url('@Url.Content("~/images/select-arrow.svg")') right .4rem center/1.2rem .6rem no-repeat #fff;
             }
         }
 
         @@-moz-document url-prefix() {
             select {
-                background: url('@( (ViewBag.BaseUrl != null) ? Html.Raw(ViewBag.BaseUrl + @Url.Content("~/images/select-arrow.svg")) : Html.Raw("../images/select-arrow.svg"))') right .4rem center/1.2rem .6rem no-repeat #fff;
+                background: url('@Url.Content("~/images/select-arrow.svg")') right .4rem center/1.2rem .6rem no-repeat #fff;
             }
         }
 
         .splitter {
-            background: url('@( (ViewBag.BaseUrl != null) ? Html.Raw(ViewBag.BaseUrl + @Url.Content("~/images/v-sizegrip.svg")) : Html.Raw("../images/v-sizegrip.svg"))') center center no-repeat #ddd;
+            background: url('@Url.Content("~/images/v-sizegrip.svg")') center center no-repeat #ddd;
         }
 
         .splitter:hover {
-            background: url('@( (ViewBag.BaseUrl != null) ? Html.Raw(ViewBag.BaseUrl + @Url.Content("~/images/v-sizegrip.svg")) : Html.Raw("../images/v-sizegrip.svg"))') center center no-repeat rgb(255,255,240);
+            background: url('@Url.Content("~/images/v-sizegrip.svg")') center center no-repeat rgb(255,255,240);
         }
 
         .splitter-horizontal{
-            background: url('@( (ViewBag.BaseUrl != null) ? Html.Raw(ViewBag.BaseUrl + @Url.Content("~/images/h-sizegrip.svg")) : Html.Raw("../images/h-sizegrip.svg"))') center center no-repeat #ddd;
+            background: url('@Url.Content("~/images/h-sizegrip.svg")') center center no-repeat #ddd;
         }
 
         .splitter-horizontal:hover{
-            background: url('@( (ViewBag.BaseUrl != null) ? Html.Raw(ViewBag.BaseUrl + @Url.Content("~/images/h-sizegrip.svg")) : Html.Raw("../images/h-sizegrip.svg"))') center center no-repeat  rgb(255,255,240);
+            background: url('@Url.Content("~/images/h-sizegrip.svg")') center center no-repeat  rgb(255,255,240);
         }
 
 
@@ -364,7 +361,7 @@ catch (Exception ex) {
            color: rgb(200,200,200);
        }
 
-    </style>
+</style>
 
     <script>
 

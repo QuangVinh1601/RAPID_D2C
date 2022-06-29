@@ -8934,4 +8934,8 @@ Click "Cancel" Button: Cancel Operation and Undo All Changes.</value>
     <value>Invalid File Name.</value>
     <comment>2.2.2.0 (2022-1-24)</comment>
   </data>
+  <data name="dgc_PaymentChargeId" xml:space="preserve">
+    <value>Payment Charge ID</value>
+    <comment>2.2.2.0 (EII)</comment>
+  </data>
 </root>

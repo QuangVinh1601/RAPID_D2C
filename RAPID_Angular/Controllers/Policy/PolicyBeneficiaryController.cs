@@ -67,7 +67,7 @@ namespace RAPID_Angular.Controllers
             List<dgcInfo> dgci = new List<dgcInfo> {
                 new dgcInfo { order=1, header=Resource.dgc_BeneficiaryType, binding="BeneficiaryType", width="150", readOnly="true"},
                 new dgcInfo { order=2, header=Resource.dgc_BeneficiaryRelationship, binding="BeneficiaryRelationship", width="150", readOnly="true" },
-                new dgcInfo { order=3, header=Resource.dgc_Name, binding="BeneficiaryName", width="250", readOnly="true" },
+                new dgcInfo { order=3, header=Resource.dgc_Name, binding="BeneficiaryName", width="300", readOnly="true" },
                 new dgcInfo { order=4, header=Resource.dgc_Percentage, binding="Percentage", width="150", readOnly="true" , datatype="Number", format="n2" },
 
                 // SLM: these 3 field will be removed from SLM version

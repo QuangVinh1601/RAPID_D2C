@@ -45,10 +45,11 @@ namespace RAPID_Angular.Controllers
                         return new HttpStatusCodeResult(403);
                     }
                 }
-            } catch {
+            }
+            catch {
                 return Redirect("~/");      // 2.2.0 (2021-9-28)
             }
-           
+
 
             ViewBag.Title = Resource.lbl_RAPIDLogin;
             ViewBag.BaseUrl = Request.Url.GetLeftPart(UriPartial.Authority);            // 2.0.3.0 (2018-11-26)
@@ -82,14 +83,16 @@ namespace RAPID_Angular.Controllers
 
             // Test Day 0
             var result0 = PathToken.Verify(token, cookie_session_id, "/account/login", GeneratePassPharse(0, 1));
-            if(result0.is_ok || (!result0.is_ok && result0.code == PathToken.ErrorCode.Param_Invalid)) {
+            if (result0.is_ok || (!result0.is_ok && result0.code == PathToken.ErrorCode.Param_Invalid)) {
                 return result0;
-            } else {
+            }
+            else {
                 // Test Day -1
                 var result1 = PathToken.Verify(token, cookie_session_id, "/account/login", GeneratePassPharse(-1, 1));
                 if (result1.is_ok || (!result1.is_ok && result1.code == PathToken.ErrorCode.Param_Invalid)) {
                     return result1;
-                } else {
+                }
+                else {
                     // Test Day 1
                     return PathToken.Verify(token, cookie_session_id, "/account/login", GeneratePassPharse(1, 1));
                 }
@@ -200,38 +203,44 @@ namespace RAPID_Angular.Controllers
                     // Before Login, it has to check parameter url ?provider=alt
                    // bool bAltProvider = Authentication.GetAltProviderMembership();
 
+                    // 2.2.2.0 (2022-5-10)     HOST HEADER ISSUE: Check if HOST HEADER EXISTS 
                     // Check UrlReferrer must from Rapid itself.
                     var uri = Request.UrlReferrer;
-                    if (!string.IsNullOrEmpty(uri.Host) && IPAddressHelper.CheckIPAddress(uri.Host)) {
-                        // Return Result
-                        result = Authentication.UserLogin(HttpContext.Request, login.LoginName, login.Password, login.AltProvider);       // 2.2.1.0 (2021-11-4)
-                        if (result.isOK) {
+                    if (!string.IsNullOrEmpty(uri.Host)) {
+                        if (IPAddressHelper.CheckIPAddress(uri.Host, "AccountController:Login()")) {
 
-                            // -------------------------------------------------------------------
-                            // Init User Information, for example: User EditForm Permission, UserProfiles....
-                            // Handle Exception later.
-                            try {
-                                SessionManager.InitUserSession(login.LoginName, login.AltProvider);     // 2.2.1.0 (2021-11-4)
-                            }
-                            catch (Exception ex) {
-                                Authentication.UserLogout();            // login out
-                                result.isOK = false;
-                                result.msg = new ResponseMsg {
-                                    title = Resource.msg_title_AccessError,
-                                    icon = "error",
-                                    content = RapidBaseController.ParseException(ex, RapidBaseController.GetMethodName()),       // 2.1.5.0 (2021-8-20)
-                                    button1 = Resource.btn_OK
-                                };
-                            }
-
-                            // -------------------------------------------------------------------
-                            // Preventing Open Redirection Attacks 
-                            // Check and return ReturnUrl here
+                            // Return Result
+                            result = Authentication.UserLogin(HttpContext.Request, login.LoginName, login.Password, login.AltProvider);       // 2.2.1.0 (2021-11-4)
                             if (result.isOK) {
-                                string ReturnUrl = HttpUtility.ParseQueryString(uri.Query).Get("ReturnUrl");
-                                result.ReturnUrl = (IsLocalUrl(ReturnUrl) && !IsResetPasswordMode()) ? UrlAddToken(ReturnUrl) : UrlRemoveLastSlash(Url.Content("~/"));    // 1.9.3.0 (2018-5-30)
+
+                                // -------------------------------------------------------------------
+                                // Init User Information, for example: User EditForm Permission, UserProfiles....
+                                // Handle Exception later.
+                                try {
+                                    SessionManager.InitUserSession(login.LoginName, login.AltProvider);     // 2.2.1.0 (2021-11-4)
+                                }
+                                catch (Exception ex) {
+                                    Authentication.UserLogout();            // login out
+                                    result.isOK = false;
+                                    result.msg = new ResponseMsg {
+                                        title = Resource.msg_title_AccessError,
+                                        icon = "error",
+                                        content = RapidBaseController.ParseException(ex, RapidBaseController.GetMethodName()),       // 2.1.5.0 (2021-8-20)
+                                        button1 = Resource.btn_OK
+                                    };
+                                }
+
+                                // -------------------------------------------------------------------
+                                // Preventing Open Redirection Attacks 
+                                // Check and return ReturnUrl here
+                                if (result.isOK) {
+                                    string ReturnUrl = HttpUtility.ParseQueryString(uri.Query).Get("ReturnUrl");
+                                    result.ReturnUrl = (IsLocalUrl(ReturnUrl) && !IsResetPasswordMode()) ? UrlAddToken(ReturnUrl) : UrlRemoveLastSlash(Url.Content("~/"));    // 1.9.3.0 (2018-5-30)
+                                }
                             }
+
                         }
+                        
                     }
                    
                 }
@@ -403,7 +412,7 @@ namespace RAPID_Angular.Controllers
 
         #endregion
 
-        #region "LogOff"
+#region "LogOff"
         // 2.2.2.0 (2022-1-26)  Cross-Site Request Forgery (CSRF) (CWE ID 352) 
         //[HttpPost]
         public ActionResult LogOff()

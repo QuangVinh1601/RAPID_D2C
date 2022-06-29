@@ -88,15 +88,15 @@ namespace RAPID_Angular.Controllers
             var perm = SessionManager.LoadPermission(Permission.UserSetup, "Role");
             var cxtMnu = LoadCxtMenu();
 
-            // TEST
-            foreach (var x in cxtMnu) {
-                x.isAllow = true;
-            }
-            // TEST
-            perm.c = true;
-            perm.d = true;
-            perm.r = true;
-            perm.u = true;
+            //// TEST
+            //foreach (var x in cxtMnu) {
+            //    x.isAllow = true;
+            //}
+            //// TEST
+            //perm.c = true;
+            //perm.d = true;
+            //perm.r = true;
+            //perm.u = true;
 
             var result = new
             {

@@ -393,14 +393,14 @@ namespace RAPID_Angular.Controllers
         }
         #endregion
 
-        // 2.1.3.0 (2021-6-25)
-        #region "GeneratePassPharse"
-        private string GeneratePassPharse(int day = 0)
-        {
-            string version = LogFile.GetVersion();
-            return string.Format("&h.was/mAx.e{0}f7yi\\u,p.sve5{1}&y~.L", version, DateTime.Today.AddDays(day).ToString(">MMMM?yyyy#dd", new CultureInfo("en-US")));
-        }
-        #endregion
+        //// 2.1.3.0 (2021-6-25)
+        //#region "GeneratePassPharse"
+        //private string GeneratePassPharse(int day = 0)
+        //{
+        //    string version = LogFile.GetVersion();
+        //    return string.Format("&h.was/mAx.e{0}f7yi\\u,p.sve5{1}&y~.L", version, DateTime.Today.AddDays(day).ToString(">MMMM?yyyy#dd", new CultureInfo("en-US")));
+        //}
+        //#endregion
 
         //// 2.1.3.0 (2021-6-25)  Encrypt UserName and Password
         //#region "GetUniqueKey"

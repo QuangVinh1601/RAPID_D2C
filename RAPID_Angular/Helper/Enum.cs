@@ -121,6 +121,8 @@
         MaintenanceSchedule,            // 2.1.4.0 (2021-8-13)
         PromotionSchedule,              // 2.1.4.0 (2021-8-16)
         ChangeRequest,                  // 2.0.2.0 (2018-9-5)
+        Hierarchy,                      // 2.2.2.0 (2022-6-6)
+        ServicePrincipal,               // 2.2.2.0 (2022-6-23)
         Dummy
     }
     #endregion
@@ -410,6 +412,12 @@
         public const string Policy_ID_Image = "Policy: ID Image";
         public const string Maintenance_Schedule = "Maintenance Schedule";
         public const string Promotion_Schedule = "Promotion Schedule";
+
+        // 2.2.2.0 (2022-6-2)   
+        public const string Hierarchy = "Hierarchy";
+
+        // 2.2.2.0 (2022-6-23)
+        public const string ServicePrincipal = "Service Principal";
 
     }
     #endregion
