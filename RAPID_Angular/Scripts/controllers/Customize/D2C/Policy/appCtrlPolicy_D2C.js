@@ -275,4 +275,43 @@
         };
        
 
+        // ------------------------------------------------------------------------------------------------------------------------------------------
+        // 2.2.2.0 (2022-7-5)   EII
+        $scope.getDetailsData = function (rec) {
+            $scope.ddl_change(rec);
+            $scope.getChangePlanDetails(rec);  // 2.1.3.0 (2021-4-30)
+
+            if ($scope.toLower($scope.client) == "eii") {
+                $scope.getRecurringPlan(rec);
+            }
+
+        };
+
+        $scope.recurringPlan = {
+            desc: null
+        };
+
+        $scope.getRecurringPlan = function (rec) {
+
+            $scope.recurringPlan = {
+                desc: null
+            };
+
+            $http({
+                method: 'POST',
+                url: 'Policy/GetRecurringPlan',
+                headers: $scope.tokenHeader,
+                data: { policyId: rec.PolicyId }
+            }).then(function (response) {
+                if (response.data && (rec.PolicyId == $scope.Selected.PolicyId)) {
+                    var data = response.data;
+                    if (data.desc) {
+                        $scope.recurringPlan.desc = data.desc;
+                    }
+                }
+            }, function (response) {
+
+            });
+        };
+
     }]);

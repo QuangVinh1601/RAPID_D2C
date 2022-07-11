@@ -54,7 +54,7 @@ namespace RAPID_Angular.Controllers
 
                     dgci.Insert(pos, new dgcInfo { order = pos, header = Resource.dgc_ReferenceID, binding = "RapidReferenceId", width = "200", readOnly = "true" });
 
-                    dgci.Insert(pos, new dgcInfo { order = pos, header = Resource.dgc_XenditInvoiceId, binding = "PaymentInvoiceId", width = "200", readOnly = "true" });
+                    dgci.Insert(pos, new dgcInfo { order = pos, header = Resource.dgc_InvoiceId, binding = "PaymentInvoiceId", width = "200", readOnly = "true" });
 
                     dgci.Insert(pos, new dgcInfo { order = pos, header = Resource.dgc_PaymentExpiryDate, binding = "PaymentExpiryDate", width = "150", readOnly = "true", datatype = "Date", format = ValueFormat.LongDate });
                 }

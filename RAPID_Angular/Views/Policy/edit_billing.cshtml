@@ -275,7 +275,7 @@
                     </div>
                 </div>
 
-                @*EII*@
+                @*EII CREDIT ADJUSTMEMT*@
                 <div class="row" ng-if="client === 'EII' && !SubSelected.PartialPremium && isBillingType(SubSelected.BillingType, 'IDX_INVOICETYPE_CREDIT-ADJUSTMENT')">
                     <hr style="margin:5px 0px" />
                 </div>
@@ -351,6 +351,72 @@
                 </div>
 
 
+                @*EII DEBIT*@
+                <div class="row" ng-if="client === 'EII' && (SubSelected.RecurringPlanId || SubSelected.PaymentInvoiceId) && isBillingType(SubSelected.BillingType, 'IDX_INVOICETYPE_DEBIT')">
+                    <hr style="margin:5px 0px" />
+                </div>
+
+                @*Xendit Recurring Plan*@
+                <div class="row" ng-if="client === 'EII' && SubSelected.RecurringPlanId  && isBillingType(SubSelected.BillingType, 'IDX_INVOICETYPE_DEBIT')">
+                    <div class="col-sm-2">
+                        <span class="form-caption">@Resource.lbl_ReferenceId</span>
+                    </div>
+                    <div class="col-sm-4">
+                        <span class="form-control2">{{SubSelected.RapidReferenceId}}</span>
+                    </div>
+                    <div class="col-sm-2">
+                        <span class="form-caption">@Resource.lbl_RecurringPlanId</span>
+                    </div>
+                    <div class="col-sm-4">
+                        <span class="form-control2">{{SubSelected.RecurringPlanId}}</span>
+                    </div>
+                </div>
+
+
+                <div class="row" ng-if="client === 'EII' && SubSelected.RecurringPlanId && isBillingType(SubSelected.BillingType, 'IDX_INVOICETYPE_DEBIT')">
+                    <div class="col-sm-2">
+                        <span class="form-caption">@Resource.lbl_CycleNumber</span>
+                    </div>
+                    <div class="col-sm-4">
+                        <span class="form-control2">{{SubSelected.CycleNumber}}</span>
+                    </div>
+                    <div class="col-sm-2">
+                        <span class="form-caption">@Resource.lbl_CycleId</span>
+                    </div>
+                    <div class="col-sm-4">
+                        <span class="form-control2">{{SubSelected.CycleId}}</span>
+                    </div>
+                </div>
+
+
+                @*Xendit Invoice*@
+                <div class="row" ng-if="client === 'EII' && SubSelected.PaymentInvoiceId  && isBillingType(SubSelected.BillingType, 'IDX_INVOICETYPE_DEBIT')">
+                    <div class="col-sm-2">
+                        <span class="form-caption">@Resource.lbl_ReferenceId</span>
+                    </div>
+                    <div class="col-sm-4">
+                        <span class="form-control2">{{SubSelected.RapidReferenceId}}</span>
+                    </div>
+                    <div class="col-sm-2">
+                        <span class="form-caption">@Resource.lbl_RecurringInvoiceId</span>
+                    </div>
+                    <div class="col-sm-4">
+                        <span class="form-control2">{{SubSelected.PaymentInvoiceId}}</span>
+                    </div>
+                </div>
+
+                <div class="row" ng-if="client === 'EII' && SubSelected.PaymentInvoiceId  && isBillingType(SubSelected.BillingType, 'IDX_INVOICETYPE_DEBIT')">
+                    <div class="col-sm-2">
+                        <span class="form-caption">@Resource.lbl_PaymentExpiryDate</span>
+                    </div>
+                    <div class="col-sm-4">
+                        <span class="form-control2" ng-bind="SubSelected.PaymentExpiryDate  | date: '@ValueFormat.AngularLongDate' : '@ValueFormat.TimeZone'" />
+                    </div>
+                    <div class="col-sm-2">
+                    </div>
+                    <div class="col-sm-4">
+                    </div>
+                </div>
 
 
             </div>

@@ -8938,4 +8938,56 @@ Click "Cancel" Button: Cancel Operation and Undo All Changes.</value>
     <value>Payment Charge ID</value>
     <comment>2.2.2.0 (EII)</comment>
   </data>
+  <data name="str_Xendit_RecurringPlan_Desc" xml:space="preserve">
+    <value>Recurring Plan - Reference ID: {0}, Start Date: {1:d}</value>
+    <comment>2.2.2.0 (EII)</comment>
+  </data>
+  <data name="dgc_CycleId" xml:space="preserve">
+    <value>Cycle ID</value>
+    <comment>2.2.2.0 (EII)</comment>
+  </data>
+  <data name="dgc_CycleNumber" xml:space="preserve">
+    <value>Cycle Number</value>
+    <comment>2.2.2.0 (EII)</comment>
+  </data>
+  <data name="dgc_RecurringPlanId" xml:space="preserve">
+    <value>Recurring Plan ID</value>
+    <comment>2.2.2.0 (EII)</comment>
+  </data>
+  <data name="lbl_CycleId" xml:space="preserve">
+    <value>Cycle ID:</value>
+    <comment>2.2.2.0 (EII)</comment>
+  </data>
+  <data name="lbl_CycleNumber" xml:space="preserve">
+    <value>Cycle Number:</value>
+    <comment>2.2.2.0 (EII)</comment>
+  </data>
+  <data name="lbl_PaymentExpiryDate" xml:space="preserve">
+    <value>Payment Expiry Date:</value>
+    <comment>2.2.2.0 (EII)</comment>
+  </data>
+  <data name="lbl_RecurringPlanId" xml:space="preserve">
+    <value>Recurring Plan ID:</value>
+    <comment>2.2.2.0 (EII)</comment>
+  </data>
+  <data name="lbl_ReferenceId" xml:space="preserve">
+    <value>Reference ID:</value>
+    <comment>2.2.2.0 (EII)</comment>
+  </data>
+  <data name="lbl_XenditInvoiceId" xml:space="preserve">
+    <value>Xendit Invoice ID:</value>
+    <comment>2.2.2.0 (EII)</comment>
+  </data>
+  <data name="dgc_InvoiceId" xml:space="preserve">
+    <value>Invoice ID</value>
+    <comment>2.2.2.0 (EII)</comment>
+  </data>
+  <data name="dgc_RecurringInvoiceId" xml:space="preserve">
+    <value>Recurring Invoice ID</value>
+    <comment>2.2.2.0 (EII)</comment>
+  </data>
+  <data name="lbl_RecurringInvoiceId" xml:space="preserve">
+    <value>Recurring Invoice ID:</value>
+    <comment>2.2.2.0 (EII)</comment>
+  </data>
 </root>

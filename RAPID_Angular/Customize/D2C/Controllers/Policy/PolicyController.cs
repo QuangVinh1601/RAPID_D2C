@@ -14,6 +14,8 @@ using System.Security.Cryptography;
 using System.Configuration;
 using System.Data.SqlClient;
 using System.Data;
+using System.Net;
+using System.ComponentModel.DataAnnotations;
 
 namespace RAPID_Angular.Controllers
 {
@@ -796,6 +798,56 @@ namespace RAPID_Angular.Controllers
             public double? ItemSize_New { get; set; }
         }
         #endregion
+
+        // 2.2.2.0 (2022-7-5)  EII Enhancement
+        #region "GetRecurringPlan"
+        [ValidateFormToken]
+        public ActionResult GetRecurringPlan(int? policyId)
+        {
+            try {
+
+                if (!policyId.HasValue || policyId.Value < 0) throw new ArgumentOutOfRangeException();  // 2.1.5.0 (2021-8-25)  Fix Pen Test: APPLICATION ERROR
+
+                var db = new RL2_Entities();
+                var tp = new PolicyRecurringPlanParam { 
+                    PolicyId = policyId
+                };
+                var plan = EfSqlQuery<PolicyRecurringPlanParam, PolicyRecurringPlanResult>(db, "r2_Policy_RecurringPlan_Query", tp).FirstOrDefault();
+                string desc = string.Empty;
+                if (plan != null) {
+                    if (!string.IsNullOrEmpty(plan.RecurringReference) && plan.AnchorDate.HasValue) {
+                        desc = string.Format(Resource.str_Xendit_RecurringPlan_Desc, plan.RecurringReference, plan.AnchorDate.Value);
+                    }
+                }
+
+                var result = new {
+                    desc = desc
+                };
+
+                return new ContentResult { Content = JsonSerialization(result), ContentType = "application/json" };
+            }
+            catch (Exception ex) {
+                return new HttpStatusCodeResult(HttpStatusCode.BadRequest);  // 2.1.5.0 (2021-8-25)  Fix Pen Test: APPLICATION ERROR
+            }
+
+        }
+
+        public partial class PolicyRecurringPlanParam 
+        {
+            public int? PolicyId { get; set; }
+        }
+
+        public partial class PolicyRecurringPlanResult 
+        {
+            public int? PolicyId { get; set; }
+
+            [StringLength(2550)]
+            public string RecurringReference { get; set; }
+           
+            public DateTime? AnchorDate { get; set; }
+        }
+        #endregion
+
 
     }
 }

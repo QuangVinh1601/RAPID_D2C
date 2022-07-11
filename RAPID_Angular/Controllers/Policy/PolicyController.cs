@@ -1803,11 +1803,12 @@ namespace RAPID_Angular.Controllers
                     ret = false;
                 }
 
-                // Over 25 chars 
-                if (rec.AccountNum.Trim().Length > 25) {
-                    strErr.AppendLine(string.Format(Resource.msg_msg_ExceedMaxLengthAccountNum, "25"));
-                    ret = false;
-                }
+                // 2.2.2.0 (2022-6-29)  Obsolute
+                //// Over 25 chars 
+                //if (rec.AccountNum.Trim().Length > 25) {
+                //    strErr.AppendLine(string.Format(Resource.msg_msg_ExceedMaxLengthAccountNum, "25"));
+                //    ret = false;
+                //}
 
             }
 

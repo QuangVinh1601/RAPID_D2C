@@ -2050,6 +2050,24 @@ namespace RAPID_Angular.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Cycle ID.
+        /// </summary>
+        public static string dgc_CycleId {
+            get {
+                return ResourceManager.GetString("dgc_CycleId", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Cycle Number.
+        /// </summary>
+        public static string dgc_CycleNumber {
+            get {
+                return ResourceManager.GetString("dgc_CycleNumber", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Data Source Code.
         /// </summary>
         public static string dgc_DataSourceCode {
@@ -2532,6 +2550,15 @@ namespace RAPID_Angular.Resources {
         public static string dgc_IntegrationID {
             get {
                 return ResourceManager.GetString("dgc_IntegrationID", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Invoice ID.
+        /// </summary>
+        public static string dgc_InvoiceId {
+            get {
+                return ResourceManager.GetString("dgc_InvoiceId", resourceCulture);
             }
         }
         
@@ -3549,6 +3576,24 @@ namespace RAPID_Angular.Resources {
         public static string dgc_RecurrentPayment {
             get {
                 return ResourceManager.GetString("dgc_RecurrentPayment", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Recurring Invoice ID.
+        /// </summary>
+        public static string dgc_RecurringInvoiceId {
+            get {
+                return ResourceManager.GetString("dgc_RecurringInvoiceId", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Recurring Plan ID.
+        /// </summary>
+        public static string dgc_RecurringPlanId {
+            get {
+                return ResourceManager.GetString("dgc_RecurringPlanId", resourceCulture);
             }
         }
         
@@ -6721,6 +6766,24 @@ namespace RAPID_Angular.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Cycle ID:.
+        /// </summary>
+        public static string lbl_CycleId {
+            get {
+                return ResourceManager.GetString("lbl_CycleId", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Cycle Number:.
+        /// </summary>
+        public static string lbl_CycleNumber {
+            get {
+                return ResourceManager.GetString("lbl_CycleNumber", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Data Source Code:.
         /// </summary>
         public static string lbl_DataSourceCode {
@@ -8944,6 +9007,15 @@ namespace RAPID_Angular.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Payment Expiry Date:.
+        /// </summary>
+        public static string lbl_PaymentExpiryDate {
+            get {
+                return ResourceManager.GetString("lbl_PaymentExpiryDate", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Payment Freq.:.
         /// </summary>
         public static string lbl_PaymentFrequency {
@@ -9934,6 +10006,24 @@ namespace RAPID_Angular.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Recurring Invoice ID:.
+        /// </summary>
+        public static string lbl_RecurringInvoiceId {
+            get {
+                return ResourceManager.GetString("lbl_RecurringInvoiceId", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Recurring Plan ID:.
+        /// </summary>
+        public static string lbl_RecurringPlanId {
+            get {
+                return ResourceManager.GetString("lbl_RecurringPlanId", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Reference #1:.
         /// </summary>
         public static string lbl_ReferenceCode1 {
@@ -9984,6 +10074,15 @@ namespace RAPID_Angular.Resources {
         public static string lbl_ReferenceCode3_Policy_Sunlife {
             get {
                 return ResourceManager.GetString("lbl_ReferenceCode3_Policy_Sunlife", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Reference ID:.
+        /// </summary>
+        public static string lbl_ReferenceId {
+            get {
+                return ResourceManager.GetString("lbl_ReferenceId", resourceCulture);
             }
         }
         
@@ -11541,6 +11640,15 @@ namespace RAPID_Angular.Resources {
         public static string lbl_WorkPhoneNo {
             get {
                 return ResourceManager.GetString("lbl_WorkPhoneNo", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Xendit Invoice ID:.
+        /// </summary>
+        public static string lbl_XenditInvoiceId {
+            get {
+                return ResourceManager.GetString("lbl_XenditInvoiceId", resourceCulture);
             }
         }
         
@@ -22309,6 +22417,15 @@ namespace RAPID_Angular.Resources {
         public static string str_VerifyingData {
             get {
                 return ResourceManager.GetString("str_VerifyingData", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Recurring Plan - Reference ID: {0}, Start Date: {1:d}.
+        /// </summary>
+        public static string str_Xendit_RecurringPlan_Desc {
+            get {
+                return ResourceManager.GetString("str_Xendit_RecurringPlan_Desc", resourceCulture);
             }
         }
         

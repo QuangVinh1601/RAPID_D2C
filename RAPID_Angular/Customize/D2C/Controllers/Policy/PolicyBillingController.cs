@@ -227,8 +227,6 @@ namespace RAPID_Angular.Controllers
         }
         #endregion
 
-
-
         // 2.2.1.0 (2022-3-21)   EII
         #region "GetData_EII"
         [ValidateFormToken]
@@ -336,6 +334,44 @@ namespace RAPID_Angular.Controllers
 
         }
 
+        #endregion
+
+        // 2.2.2.0 (2022-7-5)    EII
+        #region"LoadDgcInfo"
+        static partial void Customize_LoadDgcInfo(ref List<dgcInfo> dgci)
+        {
+            var rs = SessionManager.Get<RapidSession>("rapid_session");
+            if (rs._OperatingClient.ToLower() == "eii") {
+                
+                if (dgci != null) {
+
+                    var col = dgci.Where(c => c.binding == "AdjustmentReason").FirstOrDefault();
+                    int pos = (col != null) ? col.order.Value : dgci.Count;
+                    dgci.Insert(pos, new dgcInfo { order = pos, header = Resource.dgc_PaymentExpiryDate, binding = "PaymentExpiryDate", width = "150", readOnly = "true", datatype = "Date", format = ValueFormat.LongDate });
+
+                    pos++;
+                    dgci.Insert(pos, new dgcInfo { order = pos, header = Resource.dgc_RecurringInvoiceId, binding = "PaymentInvoiceId", width = "200", readOnly = "true" });
+
+                    pos++;
+                    dgci.Insert(pos, new dgcInfo { order = pos, header = Resource.dgc_ReferenceID, binding = "RapidReferenceId", width = "200", readOnly = "true" });
+
+                    pos++;
+                    dgci.Insert(pos, new dgcInfo { order = pos, header = Resource.dgc_RecurringPlanId, binding = "RecurringPlanId", width = "300", readOnly = "true" });
+
+                    pos++;
+                    dgci.Insert(pos, new dgcInfo { order = pos, header = Resource.dgc_CycleId, binding = "CycleId", width = "300", readOnly = "true" });
+
+                    pos++;
+                    dgci.Insert(pos, new dgcInfo { order = pos, header = Resource.dgc_CycleNumber, binding = "CycleNumber", width = "100", readOnly = "true" });
+
+                    int i = 0;
+                    foreach (dgcInfo r in dgci) {
+                        r.order = i;
+                        i++;
+                    }
+                }
+            }
+        }
         #endregion
 
     }
