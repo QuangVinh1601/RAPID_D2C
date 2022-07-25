@@ -56,7 +56,7 @@ namespace RAPID_Angular.Controllers
 
                     dgci.Insert(pos, new dgcInfo { order = pos, header = Resource.dgc_InvoiceId, binding = "PaymentInvoiceId", width = "200", readOnly = "true" });
 
-                    dgci.Insert(pos, new dgcInfo { order = pos, header = Resource.dgc_PaymentExpiryDate, binding = "PaymentExpiryDate", width = "150", readOnly = "true", datatype = "Date", format = ValueFormat.LongDate });
+                    dgci.Insert(pos, new dgcInfo { order = pos, header = Resource.dgc_InvoiceExpiryDate, binding = "PaymentExpiryDate", width = "150", readOnly = "true", datatype = "Date", format = ValueFormat.LongDate });
                 }
                 else {
                     // 1.3.3.240 (2015-8-19)
@@ -101,13 +101,17 @@ namespace RAPID_Angular.Controllers
                             PolicyId = policyId
                         };
 
-                        var lst = EfSqlQuery<PolicyTransaction_EII_Param, PolicyTransaction_EII_Result>(db, "r2_PolicyTransaction_Query_EII", tp)
-                                     .OrderByDescending(c => c.BillPeriod)
-                                     .ThenByDescending(c => c.TransactionCycle)
-                                     .ThenByDescending(c => c.PremiumDateFrom)
-                                     .ThenBy(c => c.BillingType)
-                                     .ToList();
+                        //var lst = EfSqlQuery<PolicyTransaction_EII_Param, PolicyTransaction_EII_Result>(db, "r2_PolicyTransaction_Query_EII", tp)
+                        //             .OrderByDescending(c => c.BillPeriod)
+                        //             .ThenByDescending(c => c.TransactionCycle)
+                        //             .ThenByDescending(c => c.PremiumDateFrom)
+                        //             .ThenBy(c => c.BillingType)
+                        //             .ToList();
 
+
+                        var lst = EfSqlQuery<PolicyTransaction_EII_Param, PolicyTransaction_EII_Result>(db, "r2_PolicyTransaction_Query_EII", tp)
+                                .OrderByDescending(c => c.Created)
+                                .ToList();
 
                         // Set default Value = 0.0 if null value
                         List<DefaultValues> d_lst = new List<DefaultValues>();

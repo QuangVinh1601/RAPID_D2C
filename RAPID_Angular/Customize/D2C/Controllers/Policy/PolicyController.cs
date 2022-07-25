@@ -816,7 +816,7 @@ namespace RAPID_Angular.Controllers
                 string desc = string.Empty;
                 if (plan != null) {
                     if (!string.IsNullOrEmpty(plan.RecurringReference) && plan.AnchorDate.HasValue) {
-                        desc = string.Format(Resource.str_Xendit_RecurringPlan_Desc, plan.RecurringReference, plan.AnchorDate.Value);
+                        desc = string.Format(Resource.str_Xendit_RecurringPlan_Desc, plan.RecurringReference, plan.RecurringPlanId);        // 2.2.2.0 (2022-7-19)
                     }
                 }
 
@@ -845,6 +845,9 @@ namespace RAPID_Angular.Controllers
             public string RecurringReference { get; set; }
            
             public DateTime? AnchorDate { get; set; }
+
+            [StringLength(2550)]
+            public string RecurringPlanId { get; set; }
         }
         #endregion
 

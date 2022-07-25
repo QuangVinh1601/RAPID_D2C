@@ -323,6 +323,9 @@ namespace RAPID_Angular.Controllers
             public double? EndorsementFee { get; set; }
             public string BankCodeValue { get; set; }
 
+            // 2.2.2.0 (2022-7-13)
+            public DateTime? SentDate { get; set; }
+
             // 2.2.2.0 (2022-6-22)
             public DateTime? PaymentExpiryDate { get; set; }
             public string PaymentInvoiceId { get; set; }
@@ -347,7 +350,11 @@ namespace RAPID_Angular.Controllers
 
                     var col = dgci.Where(c => c.binding == "AdjustmentReason").FirstOrDefault();
                     int pos = (col != null) ? col.order.Value : dgci.Count;
-                    dgci.Insert(pos, new dgcInfo { order = pos, header = Resource.dgc_PaymentExpiryDate, binding = "PaymentExpiryDate", width = "150", readOnly = "true", datatype = "Date", format = ValueFormat.LongDate });
+                    dgci.Insert(pos, new dgcInfo { order = pos, header = Resource.dgc_InvoiceSubmitDate, binding = "SentDate", width = "150", readOnly = "true", datatype = "Date", format = ValueFormat.LongDate });
+
+                    pos++;
+                    dgci.Insert(pos, new dgcInfo { order = pos, header = Resource.dgc_InvoiceExpiryDate, binding = "PaymentExpiryDate", width = "150", readOnly = "true", datatype = "Date", format = ValueFormat.LongDate });
+
 
                     pos++;
                     dgci.Insert(pos, new dgcInfo { order = pos, header = Resource.dgc_RecurringInvoiceId, binding = "PaymentInvoiceId", width = "200", readOnly = "true" });

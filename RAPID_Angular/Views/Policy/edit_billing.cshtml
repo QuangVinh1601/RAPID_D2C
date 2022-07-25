@@ -407,14 +407,16 @@
 
                 <div class="row" ng-if="client === 'EII' && SubSelected.PaymentInvoiceId  && isBillingType(SubSelected.BillingType, 'IDX_INVOICETYPE_DEBIT')">
                     <div class="col-sm-2">
-                        <span class="form-caption">@Resource.lbl_PaymentExpiryDate</span>
+                        <span class="form-caption">@Resource.lbl_InvoiceSubmitDate</span>
+                    </div>
+                    <div class="col-sm-4">
+                        <span class="form-control2" ng-bind="SubSelected.SentDate  | date: '@ValueFormat.AngularLongDate' : '@ValueFormat.TimeZone'" />
+                    </div>
+                    <div class="col-sm-2">
+                        <span class="form-caption">@Resource.lbl_InvoiceExpiryDate</span>
                     </div>
                     <div class="col-sm-4">
                         <span class="form-control2" ng-bind="SubSelected.PaymentExpiryDate  | date: '@ValueFormat.AngularLongDate' : '@ValueFormat.TimeZone'" />
-                    </div>
-                    <div class="col-sm-2">
-                    </div>
-                    <div class="col-sm-4">
                     </div>
                 </div>
 

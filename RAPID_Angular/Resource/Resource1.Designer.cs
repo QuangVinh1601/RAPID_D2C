@@ -2554,6 +2554,15 @@ namespace RAPID_Angular.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Invoice Expiry Date.
+        /// </summary>
+        public static string dgc_InvoiceExpiryDate {
+            get {
+                return ResourceManager.GetString("dgc_InvoiceExpiryDate", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Invoice ID.
         /// </summary>
         public static string dgc_InvoiceId {
@@ -2568,6 +2577,15 @@ namespace RAPID_Angular.Resources {
         public static string dgc_InvoiceNumber {
             get {
                 return ResourceManager.GetString("dgc_InvoiceNumber", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Invoice Submit Date.
+        /// </summary>
+        public static string dgc_InvoiceSubmitDate {
+            get {
+                return ResourceManager.GetString("dgc_InvoiceSubmitDate", resourceCulture);
             }
         }
         
@@ -7950,6 +7968,24 @@ namespace RAPID_Angular.Resources {
         public static string lbl_InvoiceDetails {
             get {
                 return ResourceManager.GetString("lbl_InvoiceDetails", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Invoice Expiry Date:.
+        /// </summary>
+        public static string lbl_InvoiceExpiryDate {
+            get {
+                return ResourceManager.GetString("lbl_InvoiceExpiryDate", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Invoice Submit Date:.
+        /// </summary>
+        public static string lbl_InvoiceSubmitDate {
+            get {
+                return ResourceManager.GetString("lbl_InvoiceSubmitDate", resourceCulture);
             }
         }
         
@@ -22421,7 +22457,7 @@ namespace RAPID_Angular.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Recurring Plan - Reference ID: {0}, Start Date: {1:d}.
+        ///   Looks up a localized string similar to Recurring Plan - Reference ID: {0}, Recurring Plan ID: {1}.
         /// </summary>
         public static string str_Xendit_RecurringPlan_Desc {
             get {
