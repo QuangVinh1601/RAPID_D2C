@@ -9006,4 +9006,20 @@ Click "Cancel" Button: Cancel Operation and Undo All Changes.</value>
     <value>Invoice Submit Date:</value>
     <comment>2.2.2.0 (EII)</comment>
   </data>
+  <data name="lbl_PaymentSource" xml:space="preserve">
+    <value>Payment Source:</value>
+    <comment>2.2.2.0 (EII)</comment>
+  </data>
+  <data name="lbl_PromotionCode" xml:space="preserve">
+    <value>Promotion Code:</value>
+    <comment>2.2.2.0 (EII)</comment>
+  </data>
+  <data name="dgc_SalesSource" xml:space="preserve">
+    <value>Sales Source</value>
+    <comment>2.2.2.0 (EII)</comment>
+  </data>
+  <data name="lbl_SalesSource" xml:space="preserve">
+    <value>Sales Source:</value>
+    <comment>2.2.2.0 (EII)</comment>
+  </data>
 </root>

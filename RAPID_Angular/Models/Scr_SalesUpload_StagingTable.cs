@@ -255,5 +255,11 @@ namespace RAPID_Angular.Models
         public Nullable<System.DateTime> Init_Payment_Settled_Date { get; set; }
         [StringLength(200)]
         public string Init_ApprovalCode { get; set; }
+        [StringLength(300)]
+        public string PromotionCode { get; set; }
+        [StringLength(5000)]
+        public string PaymentSource { get; set; }
+        [StringLength(5000)]
+        public string SalesSource { get; set; }
     }
 }

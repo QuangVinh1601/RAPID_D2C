@@ -1962,6 +1962,7 @@
     <Content Include="Views\Contact\partial_address_eii.cshtml" />
     <Content Include="Views\Contact\partial_details_contact_shared_d2c.cshtml" />
     <Content Include="Views\Contact\partial_details_contact_shared_eii.cshtml" />
+    <Content Include="Views\Policy\partial_details_eii.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />

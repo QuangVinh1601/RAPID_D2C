@@ -1098,6 +1098,8 @@ warning 6002: The table/view 'RAPID_D2C.dbo.r2_Scr_Policy' does not have a prima
           <Property Name="DiscountedPremium" Type="decimal" Precision="18" Scale="2" />
           <Property Name="DiscountValidFor" Type="int" />
           <Property Name="AccountHolderRelationToPH" Type="nvarchar" MaxLength="300" />
+          <Property Name="PaymentSource" Type="nvarchar" MaxLength="300" />
+          <Property Name="PromotionCode" Type="nvarchar" MaxLength="30" />
         </EntityType>
         <!--Errors Found During Generation:
 warning 6002: The table/view 'RAPID_D2C.dbo.r2_Scr_Policy_BenefitCode' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
@@ -2250,6 +2252,9 @@ warning 6002: The table/view 'RAPID_D2C.dbo.r2_Scr_SalesUpload_StagingTable' doe
           <Property Name="Init_Payment_Settled" Type="nvarchar" MaxLength="20" />
           <Property Name="Init_Payment_Settled_Date" Type="datetime" />
           <Property Name="Init_ApprovalCode" Type="nvarchar" MaxLength="20" />
+          <Property Name="PromotionCode" Type="nvarchar" MaxLength="30" />
+          <Property Name="PaymentSource" Type="nvarchar" MaxLength="500" />
+          <Property Name="SalesSource" Type="nvarchar" MaxLength="500" />
         </EntityType>
         <!--Errors Found During Generation:
 warning 6002: The table/view 'RAPID_D2C.dbo.r2_Scr_ScheduledTask' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
@@ -3063,6 +3068,8 @@ warning 6002: The table/view 'RAPID_D2C.dbo.r2_Scr_Users' does not have a primar
           <Parameter Name="NCBPeriodStartDate" Type="datetime" Mode="In" />
           <Parameter Name="TaxablePremiumAmount" Type="float" Mode="In" />
           <Parameter Name="AccountHolderRelationToPH" Type="nvarchar" Mode="In" />
+          <Parameter Name="PaymentSource" Type="nvarchar" Mode="In" />
+          <Parameter Name="PromotionCode" Type="nvarchar" Mode="In" />
         </Function>
         <Function Name="r2_PolicyAttachment_Delete" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
           <Parameter Name="PolicyAttachmentId" Type="int" Mode="In" />
@@ -3984,6 +3991,9 @@ warning 6002: The table/view 'RAPID_D2C.dbo.r2_Scr_Users' does not have a primar
           <Parameter Name="FirstPremiumAmount" Type="nvarchar" Mode="In" />
           <Parameter Name="DiscountedPremium" Type="nvarchar" Mode="In" />
           <Parameter Name="DiscountValidFor" Type="nvarchar" Mode="In" />
+          <Parameter Name="PromotionCode" Type="nvarchar" Mode="In" />
+          <Parameter Name="PaymentSource" Type="nvarchar" Mode="In" />
+          <Parameter Name="SalesSource" Type="nvarchar" Mode="In" />
         </Function>
         <Function Name="r2_SystemConfiguration_Delete" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
           <Parameter Name="SysConfId" Type="int" Mode="In" />
@@ -5028,7 +5038,9 @@ FROM [dbo].[r2_Scr_LookupValue_Details] AS [r2_Scr_LookupValue_Details]</Definin
 [r2_Scr_Policy].[PendingChangePaymentFrequency_] AS [PendingChangePaymentFrequency_], 
 [r2_Scr_Policy].[DiscountedPremium] AS [DiscountedPremium], 
 [r2_Scr_Policy].[DiscountValidFor] AS [DiscountValidFor], 
-[r2_Scr_Policy].[AccountHolderRelationToPH] AS [AccountHolderRelationToPH]
+[r2_Scr_Policy].[AccountHolderRelationToPH] AS [AccountHolderRelationToPH], 
+[r2_Scr_Policy].[PaymentSource] AS [PaymentSource], 
+[r2_Scr_Policy].[PromotionCode] AS [PromotionCode]
 FROM [dbo].[r2_Scr_Policy] AS [r2_Scr_Policy]</DefiningQuery>
           </EntitySet>
           <EntitySet Name="r2_Scr_Policy_BenefitCode" EntityType="Self.r2_Scr_Policy_BenefitCode" store:Type="Views" store:Schema="dbo">
@@ -6048,7 +6060,10 @@ FROM [dbo].[r2_Scr_SalesFileUpload_ErrorList] AS [r2_Scr_SalesFileUpload_ErrorLi
 [r2_Scr_SalesUpload_StagingTable].[DiscountValidFor] AS [DiscountValidFor], 
 [r2_Scr_SalesUpload_StagingTable].[Init_Payment_Settled] AS [Init_Payment_Settled], 
 [r2_Scr_SalesUpload_StagingTable].[Init_Payment_Settled_Date] AS [Init_Payment_Settled_Date], 
-[r2_Scr_SalesUpload_StagingTable].[Init_ApprovalCode] AS [Init_ApprovalCode]
+[r2_Scr_SalesUpload_StagingTable].[Init_ApprovalCode] AS [Init_ApprovalCode], 
+[r2_Scr_SalesUpload_StagingTable].[PromotionCode] AS [PromotionCode], 
+[r2_Scr_SalesUpload_StagingTable].[PaymentSource] AS [PaymentSource], 
+[r2_Scr_SalesUpload_StagingTable].[SalesSource] AS [SalesSource]
 FROM [dbo].[r2_Scr_SalesUpload_StagingTable] AS [r2_Scr_SalesUpload_StagingTable]</DefiningQuery>
           </EntitySet>
           <EntitySet Name="r2_Scr_ScheduledTask" EntityType="Self.r2_Scr_ScheduledTask" store:Type="Views" store:Schema="dbo">
@@ -6446,7 +6461,9 @@ FROM [dbo].[r2_Scr_Users] AS [r2_Scr_Users]</DefiningQuery>
           <Property Type="String" Name="PendingChangePaymentFrequency_" MaxLength="300" FixedLength="false" Unicode="true" />
           <Property Type="Decimal" Name="DiscountedPremium" Precision="18" Scale="2" />
           <Property Type="Int32" Name="DiscountValidFor" />
-          <Property Type="String" Name="AccountHolderRelationToPH" MaxLength="300" FixedLength="false" Unicode="true" /></EntityType>
+          <Property Type="String" Name="AccountHolderRelationToPH" MaxLength="300" FixedLength="false" Unicode="true" />
+          <Property Name="PaymentSource" Type="String" MaxLength="300" FixedLength="false" Unicode="true" />
+          <Property Name="PromotionCode" Type="String" MaxLength="30" FixedLength="false" Unicode="true" /></EntityType>
         <EntityType Name="Scr_PolicyBilling">
           <Key>
             <PropertyRef Name="BillingId" />
@@ -6662,7 +6679,10 @@ FROM [dbo].[r2_Scr_Users] AS [r2_Scr_Users]</DefiningQuery>
           <Property Type="String" Name="FirstPremiumAmount" MaxLength="20" FixedLength="false" Unicode="true" />
           <Property Type="String" Name="Init_Payment_Settled" MaxLength="20" FixedLength="false" Unicode="true" />
           <Property Type="DateTime" Name="Init_Payment_Settled_Date" Precision="3" />
-          <Property Type="String" Name="Init_ApprovalCode" MaxLength="20" FixedLength="false" Unicode="true" /></EntityType>
+          <Property Type="String" Name="Init_ApprovalCode" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="PromotionCode" Type="String" MaxLength="30" FixedLength="false" Unicode="true" />
+          <Property Name="PaymentSource" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+          <Property Name="SalesSource" Type="String" MaxLength="500" FixedLength="false" Unicode="true" /></EntityType>
         <EntityType Name="Scr_Product">
           <Key>
             <PropertyRef Name="ProductId" /></Key>
@@ -8438,6 +8458,8 @@ FROM [dbo].[r2_Scr_Users] AS [r2_Scr_Users]</DefiningQuery>
           <EntitySetMapping Name="Scr_Policy">
             <EntityTypeMapping TypeName="IsTypeOf(RL2Model.Scr_Policy)">
               <MappingFragment StoreEntitySet="r2_Scr_Policy">
+                <ScalarProperty Name="PromotionCode" ColumnName="PromotionCode" />
+                <ScalarProperty Name="PaymentSource" ColumnName="PaymentSource" />
                 <ScalarProperty Name="AccountHolderRelationToPH" ColumnName="AccountHolderRelationToPH" />
                 <ScalarProperty Name="DiscountValidFor" ColumnName="DiscountValidFor" />
                 <ScalarProperty Name="DiscountedPremium" ColumnName="DiscountedPremium" />
@@ -8564,6 +8586,8 @@ FROM [dbo].[r2_Scr_Users] AS [r2_Scr_Users]</DefiningQuery>
                   <ScalarProperty Name="AccountHolderId" ParameterName="AccountHolderId" />
                   <ResultBinding Name="PolicyId" ColumnName="PolicyId" /></InsertFunction>
                 <UpdateFunction FunctionName="RL2Model.Store.r2_Policy_Update">
+                  <ScalarProperty Name="PromotionCode" ParameterName="PromotionCode" Version="Current" />
+                  <ScalarProperty Name="PaymentSource" ParameterName="PaymentSource" Version="Current" />
                   <ScalarProperty Name="AccountHolderRelationToPH" ParameterName="AccountHolderRelationToPH" Version="Current" />
                   <ScalarProperty Name="TaxablePremiumAmount" ParameterName="TaxablePremiumAmount" Version="Current" />
                   <ScalarProperty Name="NCBPeriodStartDate" ParameterName="NCBPeriodStartDate" Version="Current" />
@@ -8828,6 +8852,9 @@ FROM [dbo].[r2_Scr_Users] AS [r2_Scr_Users]</DefiningQuery>
           <EntitySetMapping Name="Scr_SalesUpload_StagingTable">
             <EntityTypeMapping TypeName="IsTypeOf(RL2Model.Scr_SalesUpload_StagingTable)">
               <MappingFragment StoreEntitySet="r2_Scr_SalesUpload_StagingTable">
+                <ScalarProperty Name="SalesSource" ColumnName="SalesSource" />
+                <ScalarProperty Name="PaymentSource" ColumnName="PaymentSource" />
+                <ScalarProperty Name="PromotionCode" ColumnName="PromotionCode" />
                 <ScalarProperty Name="Init_ApprovalCode" ColumnName="Init_ApprovalCode" />
                 <ScalarProperty Name="Init_Payment_Settled_Date" ColumnName="Init_Payment_Settled_Date" />
                 <ScalarProperty Name="Init_Payment_Settled" ColumnName="Init_Payment_Settled" />
@@ -8959,6 +8986,9 @@ FROM [dbo].[r2_Scr_Users] AS [r2_Scr_Users]</DefiningQuery>
                 <InsertFunction FunctionName="RL2Model.Store.r2_Scr_SalesUpload_StagingTable_Insert">
                   <ScalarProperty Name="SalesFileUploadId" ParameterName="SalesFileUploadId" /></InsertFunction>
                 <UpdateFunction FunctionName="RL2Model.Store.r2_Scr_SalesUpload_StagingTable_Update">
+                  <ScalarProperty Name="SalesSource" ParameterName="SalesSource" Version="Current" />
+                  <ScalarProperty Name="PaymentSource" ParameterName="PaymentSource" Version="Current" />
+                  <ScalarProperty Name="PromotionCode" ParameterName="PromotionCode" Version="Current" />
                   <ScalarProperty Name="FirstPremiumAmount" ParameterName="FirstPremiumAmount" Version="Current" />
                   <ScalarProperty Name="DiscountValidFor" ParameterName="DiscountValidFor" Version="Current" />
                   <ScalarProperty Name="DiscountedPremium" ParameterName="DiscountedPremium" Version="Current" />

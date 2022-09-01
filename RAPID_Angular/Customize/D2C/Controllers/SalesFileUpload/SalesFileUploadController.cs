@@ -57,11 +57,21 @@ namespace RAPID_Angular.Controllers
 
 
                     // 2.2.2.0 (2022-05-17)  EII
+                    // 2.2.2.0 (2022-08-19)  EII
                     if (rs._OperatingClient == "EII") {
                         exclude_lst.Add("Address3");
                         exclude_lst.Add("DecQ09Comments");      // Address4 (Home Content)
                         exclude_lst.Add("DecQ10Comments");      // Address4
+                      
+                    } else {
+
+                        exclude_lst.Add("PromotionCode");
+                        exclude_lst.Add("PaymentSource");
+                        exclude_lst.Add("SalesSource");
                     }
+
+                    
+
                 }
 
 

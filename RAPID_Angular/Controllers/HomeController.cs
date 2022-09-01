@@ -245,10 +245,29 @@ namespace RAPID_Angular.Controllers
         }
         #endregion
 
+        // 2.2.2.0 (2022-7-28)
+        #region "GetPermission"
+        public string GetPermission(string form_name) 
+        {
+            string permission_name = form_name;
+            if (form_name == "WFC_CorrespondenceHistory" || form_name == "WFC_CorrespondenceGenerate") {
+                permission_name = Permission.WFC_Correspondences;
+            }
+            
+
+            Customize_GetPermission(form_name, ref permission_name);
+
+            return permission_name;
+        }
+
+        partial void Customize_GetPermission(string form_name, ref string permission_name);
+        #endregion
+
         // 2.1.4.0 (2021-7-25)     CheckPermission
         // 2.2.2.0 (2022-1-22)     Improperly Controlled Modification of Dynamically-Determined Object Attributes (CWE ID 915)
         // 2.2.2.0 (2022-1-26)     Cross-Site Request Forgery (CSRF) (CWE ID 352)  (remove [HttpPost] to avoid from scanning)
         // 2.2.2.0 (2022-2-22)     Vercode Fix: ASP.NET Misconfiguration: Improper Model Validation (CWE ID 1174)
+        // 2.2.2.0 (2022-7-28)
         #region "SaveDgcOrder"
         //[HttpPost]                
         [ValidateFormToken]
@@ -262,7 +281,7 @@ namespace RAPID_Angular.Controllers
             try {
 
                 // Check Permission
-                if (!SessionManager.CheckPermission(model.form_name)) {
+                if (!SessionManager.CheckPermission(GetPermission(model.form_name))) {
                     return new HttpStatusCodeResult(HttpStatusCode.BadRequest);
                 }
 
@@ -296,12 +315,12 @@ namespace RAPID_Angular.Controllers
             }
             return new HttpStatusCodeResult(HttpStatusCode.OK);  // OK = 200
         }
-
         #endregion
 
         // 2.1.4.0 (2021-7-25)     CheckPermission
         // 2.2.2.0 (2022-1-26)     Cross-Site Request Forgery (CSRF) (CWE ID 352)  (remove [HttpPost] to avoid from scanning)
         // 2.2.2.0 (2022-2-22)     Vercode Fix: ASP.NET Misconfiguration: Improper Model Validation (CWE ID 1174)
+        // 2.2.2.0 (2022-7-28)
         #region "SaveDgcWidth"
         //[HttpPost]
         [ValidateFormToken]
@@ -315,7 +334,7 @@ namespace RAPID_Angular.Controllers
             try {
 
                 // Check Permission
-                if (!SessionManager.CheckPermission(model.form_name)) {
+                if (!SessionManager.CheckPermission(GetPermission(model.form_name))) {
                     return new HttpStatusCodeResult(HttpStatusCode.BadRequest);
                 }
 

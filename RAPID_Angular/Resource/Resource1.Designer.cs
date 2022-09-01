@@ -3814,6 +3814,15 @@ namespace RAPID_Angular.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Sales Source.
+        /// </summary>
+        public static string dgc_SalesSource {
+            get {
+                return ResourceManager.GetString("dgc_SalesSource", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Selected.
         /// </summary>
         public static string dgc_Selected {
@@ -9097,6 +9106,15 @@ namespace RAPID_Angular.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Payment Source:.
+        /// </summary>
+        public static string lbl_PaymentSource {
+            get {
+                return ResourceManager.GetString("lbl_PaymentSource", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Payment Status:.
         /// </summary>
         public static string lbl_PaymentStatus {
@@ -9898,6 +9916,15 @@ namespace RAPID_Angular.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Promotion Code:.
+        /// </summary>
+        public static string lbl_PromotionCode {
+            get {
+                return ResourceManager.GetString("lbl_PromotionCode", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Property Type:.
         /// </summary>
         public static string lbl_PropertyType {
@@ -10470,6 +10497,15 @@ namespace RAPID_Angular.Resources {
         public static string lbl_SalesRecordDetails {
             get {
                 return ResourceManager.GetString("lbl_SalesRecordDetails", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Sales Source:.
+        /// </summary>
+        public static string lbl_SalesSource {
+            get {
+                return ResourceManager.GetString("lbl_SalesSource", resourceCulture);
             }
         }
         

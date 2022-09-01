@@ -109,11 +109,20 @@ namespace RAPID_Angular.Controllers
         }
 
         // 2.0.5.0 (2019-3-11)  Change to Static Public function and shared this with LoadLOV
+        // 2.2.2.0 (2022-8-11)  EII
         static public void  Customize_Policy_LoadEntity_DataField(ref List<string> exclude_lst, ref List<RenameDisplayNameModel> rename_lst)
         {
             var rs = SessionManager.Get<RapidSession>("rapid_session");
             if (rs != null) {
                 if (exclude_lst != null) {
+
+                    // 2.2.2.0 (2022-8-11) EII
+                    if (rs._OperatingClient != "EII") {
+                        exclude_lst.Add("PaymentSource");
+                        exclude_lst.Add("PromotionCode");
+                    }
+                    
+                    
                     if (rs._OperatingClient != "STMB") {
                         exclude_lst.Add("AccountHolderRelationToPH");
                     }
@@ -653,6 +662,7 @@ namespace RAPID_Angular.Controllers
         {
             dynamic d2c = new
             {
+                str_InsertingBillingRecord_InProgress = Resource.str_InsertingBillingRecord_InProgress,     // 2.0.11.0 (2019-12-16)
                 str_ePolicyDocument = Resource.str_ePolicyDocument,
                 str_eCorrespondence = Resource.str_eCorrespondence,
                 popup_menu_ePolicySend = Resource.popup_menu_ePolicySend,

@@ -68,6 +68,7 @@ namespace RAPID_Angular.Helper
         }
         #endregion
 
+        // 2.2.2.0 (2022-8-19)      EII
         #region "SalesUploadFiles"
         partial void Customize_LOV_SalesUploadFiles(ref object lovs)
         {
@@ -121,14 +122,43 @@ namespace RAPID_Angular.Helper
 
             lovs = TypeMerger.Merger.Merge(lovs, lovs_d2c);
 
+            // 2.2.2.0 (2022-8-19)  EII
+            var rs = SessionManager.Get<RapidSession>("rapid_session");
+            if (rs._OperatingClient.ToLower() == "eii") {
+                // EII
+                try {
+
+                    // Payment Source
+                    List<LOVResult> lov_paymentsource = null;
+                    string sql_cmd = "select * from r2_LOV_PaymentSource order by SortOrder";
+                    lov_paymentsource = lv.Database.SqlQuery<LOV_Result>(sql_cmd)
+                                     .Select(c => new LOVResult {
+                                         id = c.LookupId,
+                                         value = c.LookupValue,
+                                         key = c.LookupKey,
+                                         order = c.SortOrder
+                                     }).ToList();
+
+                    var lovs_eii = new {
+                        lov_paymentsource = lov_paymentsource
+                    };
+                    lovs = TypeMerger.Merger.Merge(lovs, lovs_eii);
+
+                }
+                catch (Exception ex) {
+
+                }
+
+            }
+
         }
         #endregion
-
 
         // 2.0.9.0 (2019-11-14)     BSOMPO: Send SMS
         // 2.1.3.0 (2021-4-23)      BSOMPO: Change Plan Rule
         // 2.2.1.0 (2022-2-8)       EII:  Xendit
         // 2.2.1.0 (2022-2-18)      Correspondence Type (Regenerate)
+        // 2.2.2.0 (2022-8-11)      EII
         #region "Policy"
         partial void Customize_LOV_Policy(ref object lovs, IEnumerable<string> prod_codes, IEnumerable<string> pbs)
         {
@@ -292,17 +322,38 @@ namespace RAPID_Angular.Helper
                 }
                 else if (rs._OperatingClient.ToLower() == "eii") {
                     // EII
-                    sql_cmd = "SELECT * FROM [dbo].[Xendit_AvailbleBanks] order by BankCode";
-                    var lov_available_banks = lv.Database.SqlQuery<XenditAvailbleBank>(sql_cmd).ToList();
-                    foreach(var r in lov_available_banks) {
-                        r.value = string.Format("{0} ({1})", r.BankCode , r.BankName);
-                    }
-                    var lovs_eii = new {
-                        lov_available_banks = lov_available_banks
-                    };
-                    lovs = TypeMerger.Merger.Merge(lovs, lovs_eii);
-                }
+                    try {
+                        
+                        // Xendit Avaible Banks
+                        sql_cmd = "SELECT * FROM [dbo].[Xendit_AvailbleBanks] order by BankCode";
+                        var lov_available_banks = lv.Database.SqlQuery<XenditAvailbleBank>(sql_cmd).ToList();
+                        foreach (var r in lov_available_banks) {
+                            r.value = string.Format("{0} ({1})", r.BankCode, r.BankName);
+                        }
 
+                        // Payment Source
+                        List<LOVResult> lov_paymentsource = null;
+                        sql_cmd = "select * from r2_LOV_PaymentSource order by SortOrder";
+                        lov_paymentsource = lv.Database.SqlQuery<LOV_Result>(sql_cmd)
+                                         .Select(c => new LOVResult {
+                                             id = c.LookupId,
+                                             value = c.LookupValue,
+                                             key = c.LookupKey,
+                                             order = c.SortOrder
+                                         }).ToList();
+
+                        var lovs_eii = new {
+                            lov_available_banks = lov_available_banks,
+                            lov_paymentsource = lov_paymentsource
+                        };
+                        lovs = TypeMerger.Merger.Merge(lovs, lovs_eii);
+
+
+                    } catch(Exception ex) {
+
+                    }
+                   
+                }
 
             }
 

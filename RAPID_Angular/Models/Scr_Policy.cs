@@ -158,5 +158,9 @@ namespace RAPID_Angular.Models
         public Nullable<int> DiscountValidFor { get; set; }
         [StringLength(3000)]
         public string AccountHolderRelationToPH { get; set; }
+        [StringLength(3000)]
+        public string PaymentSource { get; set; }
+        [StringLength(300)]
+        public string PromotionCode { get; set; }
     }
 }

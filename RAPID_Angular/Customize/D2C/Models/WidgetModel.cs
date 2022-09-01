@@ -61,6 +61,7 @@ namespace RAPID_Angular.Models
         // 2.0.6.0 (2019-3-20)    ATUM:  Add Loan Info Tab
         // 2.1.1.0 (2020-11-2)    STMB:  change to use partial_attachment_stmb
         // 2.1.3.0 (2021-5-4)     BSOMPO
+        // 2.2.2.0 (2022-8-11)    EII
         #region "Policy"
         partial void Customize_Load_Policy(ref List<tabInfo> lst)
         {
@@ -70,11 +71,12 @@ namespace RAPID_Angular.Models
                 if (rs != null) {
                     // ----------------------------------------------------------------------------------------
                     // Policy Details (STMB has his own partial_details_stmb.cshtml)
+                    var tab_details = lst.Where(c => c.id == "tab_details").FirstOrDefault();
+
                     if (rs._OperatingClient == "STMB") {
 
-                        var policy_details = lst.Where(c => c.id == "tab_details").FirstOrDefault();
-                        if (policy_details != null) {
-                            policy_details.pane = "partial_details_stmb";
+                        if (tab_details != null) {
+                            tab_details.pane = "partial_details_stmb";
                         }
 
                         // 2.1.1.0 (2020-11-2)
@@ -86,13 +88,18 @@ namespace RAPID_Angular.Models
                     }
                     else if (rs._OperatingClient.ToLower() == "bsompo") {
                         // 2.1.3.0 (2021-5-4)  BSOMPO
-                        var tab_details = lst.Where(c => c.id == "tab_details").FirstOrDefault();
+                        
                         if (tab_details != null) {
                             tab_details.pane = "partial_details_bsompo";
                         }
                         var tab_benefit = lst.Where(c => c.id == "tab_benefit").FirstOrDefault();
                         if (tab_benefit != null) {
                             tab_benefit.pane = "partial_benefit_bsompo";
+                        }
+                    }
+                    else if (rs._OperatingClient.ToLower() == "eii") {
+                        if (tab_details != null) {
+                            tab_details.pane = "partial_details_eii";
                         }
                     }
 

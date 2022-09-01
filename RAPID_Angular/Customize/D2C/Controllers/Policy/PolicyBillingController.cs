@@ -60,6 +60,7 @@ namespace RAPID_Angular.Controllers
         #endregion
 
         // 2.2.1.0 (2022-2-15)  EII
+        // 2.2.2.0 (2022-8-2)   EII Fix Bug
         #region "GetPaidDebitRefund"
         partial void Customize_GetPaidDebitRefund(int policyId, ref object paid_debit)
         {
@@ -67,22 +68,28 @@ namespace RAPID_Angular.Controllers
 
             var db = new RL2_Entities();
 
-            var tp = new PolicyBillingPaidDebit_Param { 
-                PolicyId = policyId
-            };
+            // 2.2.2.0 (2022-8-2)
+            var rs = SessionManager.Get<RapidSession>("rapid_session");
+            if (rs._OperatingClient.ToLower() == "eii") {
+                var tp = new PolicyBillingPaidDebit_Param {
+                    PolicyId = policyId
+                };
 
-            var data = EfSqlQuery<PolicyBillingPaidDebit_Param, PolicyBillingPaidDebit_Result>(db, "r2_PolicyBilling_PaidDebit_EII_Query", tp)
-                        .OrderByDescending(c => c.PremiumDateFrom)
-                        .ToList();
+                var data1 = EfSqlQuery<PolicyBillingPaidDebit_Param, PolicyBillingPaidDebit_Result>(db, "r2_PolicyBilling_PaidDebit_EII_Query", tp)
+                            .OrderByDescending(c => c.PremiumDateFrom)
+                            .ToList();
+                DoEncryptTextFieldList(data1);
+                paid_debit = data1;
+            }
+            else {
+                var data2 = db.Scr_PolicyBilling_PaidDebit
+                            .Where(c => c.PolicyId == policyId && !c.RefundBillingId.HasValue && !c.RefundAmount.HasValue)
+                            .OrderByDescending(c => c.PremiumDateFrom)
+                            .ToList();
+                DoEncryptTextFieldList(data2);
+                paid_debit = data2;
+            }
 
-            //var data = db.Scr_PolicyBilling_PaidDebit
-            //            .Where(c => c.PolicyId == policyId && !c.RefundBillingId.HasValue && !c.RefundAmount.HasValue)
-            //            .OrderByDescending(c => c.PremiumDateFrom)
-            //            .ToList();
-
-
-            DoEncryptTextFieldList(data);
-            paid_debit = data;
 
         }
 

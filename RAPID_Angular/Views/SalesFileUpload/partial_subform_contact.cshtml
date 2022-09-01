@@ -186,7 +186,36 @@
         <div class="col-sm-3">
             <input class="form-control2" ng-model="Selected.Phone02" ng-disabled="!perm.u || $root.isConfirmShowAllUsers" />
         </div>
+    </div>
 
+    @*EII (2022-08-19) *@
+    <div class="row" ng-show="client === 'EII'">
+        <div class="col-sm-3">
+            <span class="form-caption">@Resource.lbl_PaymentSource</span>
+        </div>
+        <div class="col-sm-9">
+            <select class="form-control2"
+                    ng-model="Selected.PaymentSource"
+                    sfu-select-handler="lov_paymentsource"
+                    ng-disabled="!perm.u || $root.isConfirmShowAllUsers"
+                    ng-options="x.value as x.value for x in lov_paymentsource"></select>
+        </div>
+    </div>
+
+    @*EII (2022-08-19) *@
+    <div class="row" ng-show="client === 'EII'">
+        <div class="col-sm-3">
+            <span class="form-caption">@Resource.lbl_PromotionCode</span>
+        </div>
+        <div class="col-sm-3">
+            <input class="form-control2" ng-model="Selected.PromotionCode" ng-disabled="!perm.u || $root.isConfirmShowAllUsers" />
+        </div>
+        <div class="col-sm-3">
+            <span class="form-caption">@Resource.lbl_SalesSource</span>
+        </div>
+        <div class="col-sm-3">
+            <span class="form-control2" ng-bind="Selected.SalesSource"> </span>
+        </div>
     </div>
 
 </div>
