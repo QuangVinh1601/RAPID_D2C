@@ -1,4 +1,5 @@
-﻿using RAPID_Angular.Helper;
+﻿using Newtonsoft.Json;
+using RAPID_Angular.Helper;
 using RAPID_Angular.Resources;
 using System;
 using System.Collections.Generic;
@@ -503,6 +504,14 @@ namespace RAPID_Angular.Models
         public bool? IsPrintDoc { get; set; }
         public string PDF_Password { get; set; }
     
+    }
+
+    // 2.2.3.0 (2022-9-1)
+    public partial class PageModel 
+    {
+        [JsonProperty("id")]
+        public int? id { get; set; } 
+        
     }
 
 

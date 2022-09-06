@@ -15,6 +15,7 @@ using System.Net;
 using System.Web.Configuration;
 using System.Configuration;
 using Microsoft.Security.Application;
+using System.IO;
 
 namespace RAPID_Angular.Controllers
 {
@@ -201,13 +202,15 @@ namespace RAPID_Angular.Controllers
                 
                 if (login != null) {
                     // Before Login, it has to check parameter url ?provider=alt
-                   // bool bAltProvider = Authentication.GetAltProviderMembership();
+                    // bool bAltProvider = Authentication.GetAltProviderMembership();
 
-                    // 2.2.2.0 (2022-5-10)     HOST HEADER ISSUE: Check if HOST HEADER EXISTS 
+                    // 2.2.2.0 (2022-5-10)      HOST HEADER ISSUE: Check if HOST HEADER EXISTS 
+                    // 2.2.3.0 (2022-9-1)       CheckURI
+
                     // Check UrlReferrer must from Rapid itself.
                     var uri = Request.UrlReferrer;
                     if (!string.IsNullOrEmpty(uri.Host)) {
-                        if (IPAddressHelper.CheckIPAddress(uri.Host, "AccountController:Login()")) {
+                        if (IPAddressHelper.CheckURI(uri, "AccountController:Login()")) {
 
                             // Return Result
                             result = Authentication.UserLogin(HttpContext.Request, login.LoginName, login.Password, login.AltProvider);       // 2.2.1.0 (2021-11-4)
@@ -240,9 +243,10 @@ namespace RAPID_Angular.Controllers
                             }
 
                         }
-                        
+
                     }
-                   
+
+
                 }
 
                 
@@ -428,6 +432,7 @@ namespace RAPID_Angular.Controllers
         // 2.0.1.0 (2018-8-15)   This is a function called from client per 20 sec in order to keep his/her Session alive during idle time.
         // 2.2.2.0 (2022-1-26)   Cross-Site Request Forgery (CSRF) (CWE ID 352)  (remove [HttpPost] to avoid from scanning)
         // 2.2.2.0 (2022-2-22)   Vercode Fix: ASP.NET Misconfiguration: Improper Model Validation (CWE ID 1174)
+        // 2.2.3.0 (2022-8-31)   AppScan Fix: API Mass Assignment
         #region "CheckAuthTicket"
         //[HttpPost]
         [ValidateFormToken]
@@ -439,6 +444,9 @@ namespace RAPID_Angular.Controllers
             }
 
             try {
+
+                // 2.2.3.0 (2022-8-31)   AppScan Fix: API Mass Assignment
+                var parseData = TryExactParseInputModel<CheckAuthTicketModel>();
 
                 if (!data.c.HasValue) throw new ArgumentOutOfRangeException();  // 2.1.5.0 (2021-8-25)  Fix Pen Test: APPLICATION ERROR
 
@@ -463,9 +471,26 @@ namespace RAPID_Angular.Controllers
 
         }
 
+        // 2.2.2.3 (2022-9-1)
+        // Try Exact Parse json Body into Input Parameter Model
+        // If not exact, throw Exception.
+        private T TryExactParseInputModel<T>() 
+        {
+            var req = Request.InputStream;
+            req.Seek(0, SeekOrigin.Begin);
+            string json = new StreamReader(req).ReadToEnd();
+            T p = JsonConvert.DeserializeObject<T>(json, new JsonSerializerSettings {
+                MissingMemberHandling = MissingMemberHandling.Error
+            });
+            return p;
+        }
+
+
         // 2.0.1.0 (2018-8-16)
+        // 2.2.3.0 (2022-9-1)
         public partial class CheckAuthTicketModel
         {
+            [JsonProperty("c")]
             public bool? c { get; set; }           // 2.2.0.0 (2021-10-5)
 
         }

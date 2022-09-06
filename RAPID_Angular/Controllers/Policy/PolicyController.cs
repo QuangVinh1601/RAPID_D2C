@@ -122,13 +122,18 @@ namespace RAPID_Angular.Controllers
         }
         #endregion
 
-        // 2.1.5.0 (2021-8-25)  Fix Pen Test: APPLICATION ERROR
+        // 2.1.5.0 (2021-8-25)      Fix Pen Test: APPLICATION ERROR
+        // 2.2.3.0 (2022-8-31)      AppScan Fix: API Mass Assignment   
         #region "By PageId"
         [ValidateFormToken]
-        public ActionResult Page(int? id = 1)
+        public ActionResult Page(PageModel data)
         {
             try {
-                if (!id.HasValue || id.Value < 0) throw new ArgumentOutOfRangeException();  // 2.1.5.0 (2021-8-25)  Fix Pen Test: APPLICATION ERROR
+
+                // 2.2.3.0 (2022-8-31)   AppScan Fix: API Mass Assignment
+                var parseData = TryExactParseInputModel<PageModel>();
+
+                if (!data.id.HasValue || data.id.Value < 0) throw new ArgumentOutOfRangeException();  // 2.1.5.0 (2021-8-25)  Fix Pen Test: APPLICATION ERROR
 
 
                 // Find whenever there is saved search query before
@@ -136,11 +141,11 @@ namespace RAPID_Angular.Controllers
                 if (das != null) {
                     switch (das.FetchDataMode) {
                         case FetchDataModes.AllRecords:
-                            return AllRecords_Data(id);
+                            return AllRecords_Data(data.id);
                         case FetchDataModes.SimpleSearch:
                             var sp = das.SearchParameters.FirstOrDefault();
                             var par = new SimpleSearchModel() {
-                                page_num = id,
+                                page_num = data.id,
                                 type = sp.type,
                                 field = sp.field,
                                 parameter = sp.parameter,
@@ -152,15 +157,15 @@ namespace RAPID_Angular.Controllers
                             return _AdvancedSearch_Data(
                                 new AdvancedSearchModel() {
                                     par = das.SearchParameters,
-                                    page_num = id,
+                                    page_num = data.id,
                                     bSaveRequest = false
                                 });
                         default:
-                            return AllRecords_Data(id);
+                            return AllRecords_Data(data.id);
                     }
                 }
                 else {
-                    return AllRecords_Data(id);
+                    return AllRecords_Data(data.id);
                 }
             }
             catch (Exception ex) {

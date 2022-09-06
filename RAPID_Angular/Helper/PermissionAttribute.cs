@@ -33,6 +33,7 @@ namespace RAPID_Angular.Helper
         // 2.2.2.0 (2022-1-21)      Veracode Fix: Use of Hard-coded Password (CWE ID 259)
         // 2.2.2.0 (2022-1-22)      Veracode Fix: URL Redirection to Untrusted Site ('Open Redirect') (CWE ID 601)
         // 2.2.2.0 (2022-5-10)      HOST HEADER ISSUE: Check if HOST HEADER EXISTS
+        // 2.2.3.0 (2022-9-1)       CheckURI
         public override void OnActionExecuting(ActionExecutingContext filterContext)
         {
 
@@ -53,7 +54,7 @@ namespace RAPID_Angular.Helper
             string refer_url = filterContext.HttpContext.Request.Headers["Referer"];
             if (refer_url != null) {
                 var uri = new Uri(refer_url);
-                if (!IPAddressHelper.CheckIPAddress(uri.Host, "PermissionAttribute:OnActionExecuting()")) {
+                if (!IPAddressHelper.CheckURI(uri, "PermissionAttribute:OnActionExecuting()")) {
                     filterContext.HttpContext.Response.StatusCode = 400;
                     filterContext.Result = new HttpStatusCodeResult(HttpStatusCode.BadRequest);
                     return;

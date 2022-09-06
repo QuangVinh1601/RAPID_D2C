@@ -33,13 +33,14 @@ namespace RAPID_Angular.Helper
                     }
                 }
 
+                // 2.2.3.0 (2022-9-1)       CheckURI
                 // Check Referer Header
                 if (ret) {
                     if (request.Headers != null) {
                         string referer = request.Headers["Referer"];
                         if(referer != null) {
                             var uri = new Uri(referer);
-                            ret = IPAddressHelper.CheckIPAddress(uri.Host, "RapidHubAuthorizeAttribute:AuthorizeHubConnection()");
+                            ret = IPAddressHelper.CheckURI(uri, "RapidHubAuthorizeAttribute:AuthorizeHubConnection()");
                         }
                     }
                 }

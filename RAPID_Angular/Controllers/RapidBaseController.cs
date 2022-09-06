@@ -3434,7 +3434,7 @@ namespace RAPID_Angular.Controllers
                 return Sanitizer.GetSafeHtmlFragment(new string(result));  // 2.2.2.0 (2022-1-26)   
             }
         }
-        #endregion
+#endregion
 
         // 2.2.2.0 (2022-1-21) Use of Hard-coded Password (CWE ID 259)
         // 2.2.2.0 (2022-3-4)  Insertion of Sensitive Information Into Sent Data (CWE ID 201)
@@ -3453,17 +3453,35 @@ namespace RAPID_Angular.Controllers
     }
 #endregion
 
-        // 2.2.2.0 (2022-1-21)
-        #region "GetTempId"
-        static public int GetTempId() 
-        {
-            using (var crypto = new RNGCryptoServiceProvider()) {
-                var data = new byte[sizeof(int)];
-                crypto.GetBytes(data);
-                return BitConverter.ToInt32(data, 0) & (int.MaxValue - 1);
-            }
+    // 2.2.2.0 (2022-1-21)
+#region "GetTempId"
+    static public int GetTempId() 
+    {
+        using (var crypto = new RNGCryptoServiceProvider()) {
+            var data = new byte[sizeof(int)];
+            crypto.GetBytes(data);
+            return BitConverter.ToInt32(data, 0) & (int.MaxValue - 1);
         }
-#endregion
+    }
+        #endregion
+
+
+        // 2.2.2.3 (2022-9-1)
+        // Try Exact Parse json Body into Input Parameter Model
+        // If not exact, throw Exception.
+    #region "TryExactParseInputModel"
+    public T TryExactParseInputModel<T>()
+    {
+        var req = Request.InputStream;
+        req.Seek(0, SeekOrigin.Begin);
+        string json = new StreamReader(req).ReadToEnd();
+        T p = JsonConvert.DeserializeObject<T>(json, new JsonSerializerSettings {
+            MissingMemberHandling = MissingMemberHandling.Error
+        });
+        return p;
+    }
+    #endregion
+
 
     }
 }

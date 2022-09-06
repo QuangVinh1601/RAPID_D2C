@@ -15,6 +15,7 @@ using System.Data.Entity.Core.Objects;
 using System.Text;
 using Newtonsoft.Json;
 using System.ComponentModel.DataAnnotations;
+using Microsoft.Security.Application;
 //using System.Web.Http;
 
 
@@ -245,11 +246,12 @@ namespace RAPID_Angular.Controllers
         }
         #endregion
 
-        // 2.2.2.0 (2022-7-28)
+        // 2.2.2.0 (2022-07-28)
+        // 2.2.3.0 (2022-09-01)  Improper Neutralization of Script-Related HTML Tags in a Web Page (Basic XSS) (CWE ID80)
         #region "GetPermission"
         public string GetPermission(string form_name) 
         {
-            string permission_name = form_name;
+            string permission_name = Sanitizer.GetSafeHtmlFragment(form_name);       //  2.2.3.0 (2022-09-01)
             if (form_name == "WFC_CorrespondenceHistory" || form_name == "WFC_CorrespondenceGenerate") {
                 permission_name = Permission.WFC_Correspondences;
             }
@@ -257,7 +259,9 @@ namespace RAPID_Angular.Controllers
 
             Customize_GetPermission(form_name, ref permission_name);
 
-            return permission_name;
+            return Sanitizer.GetSafeHtmlFragment(permission_name);       //  2.2.3.0 (2022-09-01)
+
+
         }
 
         partial void Customize_GetPermission(string form_name, ref string permission_name);

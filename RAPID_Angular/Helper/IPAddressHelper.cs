@@ -6,12 +6,14 @@ using System.Diagnostics;
 using System.Linq;
 using System.Net;
 using System.Web;
+using UAParser;
 
 namespace RAPID_Angular.Helper
 {
     public partial class IPAddressHelper
     {
-
+        // 2.2.3.0 (2022-9-1)   AppScan Fix:  ADNS Blind SSRF on Sensitve Headers
+        // Not Use DNS 
         static public bool CheckIPLocalHost(string host) 
         {
             bool ret = false;
@@ -23,13 +25,16 @@ namespace RAPID_Angular.Helper
                     string[] str = host.Split(':');  // if Hostname + portname
                     if (str.Count() > 0) {
 
-                        IPAddress[] ip_host = Dns.GetHostAddresses(str[0]);
-                        if (ip_host != null) {
+                        var whitelist = new List<string> { "localhost", "127.0.0.1" };
+                        ret = whitelist.Any(c => str[0].ToLower().Contains(c.ToLower()));
 
-                            // Check LocalHost IP Address
-                            ret = ip_host.Any(c => c.AddressFamily == System.Net.Sockets.AddressFamily.InterNetwork && c.ToString() == "127.0.0.1") |
-                                  ip_host.Any(c => c.AddressFamily == System.Net.Sockets.AddressFamily.InterNetworkV6 && c.ToString() == "::1");
-                        }
+                        //IPAddress[] ip_host = Dns.GetHostAddresses(str[0]);
+                        //if (ip_host != null) {
+
+                        //    // Check LocalHost IP Address
+                        //    ret = ip_host.Any(c => c.AddressFamily == System.Net.Sockets.AddressFamily.InterNetwork && c.ToString() == "127.0.0.1") |
+                        //          ip_host.Any(c => c.AddressFamily == System.Net.Sockets.AddressFamily.InterNetworkV6 && c.ToString() == "::1");
+                        //}
                     }
                 }
 
@@ -45,9 +50,46 @@ namespace RAPID_Angular.Helper
         }
 
 
+        // 2.2.3.0 (2022-9-1)   AppScan Fix:  ADNS Blind SSRF on Sensitve Headers
+        // Check IP Address, Port Number (80,443), URL Scheme (http, https)
+        static public bool CheckURI(Uri uri, string method_name = "") 
+        {
+            bool ret = false;
+
+            // Check IP Address
+            if (!string.IsNullOrEmpty(uri.Host)) {
+                ret = CheckIPAddress(uri.Host, method_name);
+            }
+
+            // Check URL Scheme ONLY HTTP, HTTPS
+            var schemes = new List<string>{ "http", "https" };
+            ret &= schemes.Contains(uri.Scheme.ToLower());
+
+            // Check Port Number
+            var ports = new List<int>{ 80, 443};
+            string check_port_num_whitelist = ConfigurationManager.AppSettings["check_port_num_whitelist"];
+            if (!string.IsNullOrEmpty(check_port_num_whitelist)) {
+                string[] whitelist = check_port_num_whitelist.Split(';');
+                foreach(string r in whitelist) {
+                    try {
+                        int port = Int32.Parse(r);
+                        ports.Add(port);
+                    } catch (Exception ex) {
+
+                    }
+                }
+            }
+            ret &= ports.Contains(uri.Port);
+
+
+            return ret;
+        }
+
+
         // Check IP Address is either localhost or web server.
         // 2.2.2.0 (2022-5-14)   Add method_name for debug
-        // 2.2.2.0 (2022-5-14)   Add WhiteList for CheckIPAddress 
+        // 2.2.2.0 (2022-5-14)   Add WhiteList for CheckIPAddress
+        // 2.2.3.0 (2022-9-1)    AppScan Fix:  ADNS Blind SSRF on Sensitve Headers
         static public bool CheckIPAddress(string host, string method_name = "")
         {
 
@@ -61,22 +103,29 @@ namespace RAPID_Angular.Helper
 
                     if (!string.IsNullOrEmpty(host)) {
 
+
+                     //   var uri = new Uri(host);
+
+
                         // Check IPAddress 
                         string[] str = host.Split(':');  // if Hostname + portname
                         if (str.Count() > 0) {
 
                             // Check IPAddress from WhiteList
                             if (!ret) {
+                                string ip_addr = str[0].ToLower();
+                                var whitelist = new List<string> { "localhost", "127.0.0.1" };
                                 string check_ip_address_whitelist = ConfigurationManager.AppSettings["check_ip_address_whitelist"];
                                 if (!string.IsNullOrEmpty(check_ip_address_whitelist)) {
-                                    string[] whitelist = check_ip_address_whitelist.Split(';');
-                                    if (whitelist.Length > 0) {
-                                        ret = whitelist.Any(c => str[0].Contains(c));
-                                    }
+                                    whitelist.AddRange(check_ip_address_whitelist.Split(';'));
                                 }
+                                ret = whitelist.Any(c => ip_addr.Contains(c.ToLower()));
                             }
 
-                            if (!ret) {
+                            // 2.2.3.0 (2022-9-1) AppScan Fix:  ADNS Blind SSRF on Sensitve Headers
+                            // Check by DNS (Not Recommended)
+                            string check_ip_address_by_dns = ConfigurationManager.AppSettings["check_ip_address_by_dns"];
+                            if (!ret && (check_ip_address_by_dns == "1")) {
                                 IPAddress[] ip_host = Dns.GetHostAddresses(str[0]);
                                 if (ip_host != null) {
                                     // Check LocalHost IP Address

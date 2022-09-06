@@ -12,7 +12,8 @@ namespace RAPID_Angular.Helper
 {
     public class NoCacheAttribute : ActionFilterAttribute
     {
-        // 2.1.5.0 (2021-8-31)  AppScan Fix: Validate Referer
+        // 2.1.5.0 (2021-8-31)      AppScan Fix: Validate Referer
+        // 2.2.3.0 (2022-9-1)       CheckURI
         public override void OnActionExecuting(ActionExecutingContext filterContext)
         {
             // If Referer URL is null, OK ? (No referer which is input URL from Address bar of browser directly)
@@ -20,7 +21,7 @@ namespace RAPID_Angular.Helper
             string refer_url = filterContext.HttpContext.Request.Headers["Referer"];
             if (refer_url != null) {
                 var uri = new Uri(refer_url);
-                if (!IPAddressHelper.CheckIPAddress(uri.Host, "NoCacheAttribute:OnActionExecuting")) {
+                if (!IPAddressHelper.CheckURI(uri, "NoCacheAttribute:OnActionExecuting")) {
                     filterContext.HttpContext.Response.StatusCode = 400;
                     filterContext.Result = new HttpStatusCodeResult(HttpStatusCode.BadRequest);
                     return;

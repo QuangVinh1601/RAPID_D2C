@@ -15,26 +15,31 @@ using System.Data.Entity;
 using System.Net;
 using System.Data.SqlClient;
 using System.ComponentModel.DataAnnotations;
+using Newtonsoft.Json;
 
 namespace RAPID_Angular.Controllers
 {
     [Permission(form_name = Permission.Policy, form_name2 = Permission.Policy_Insured)]
     public partial class PolicyInsuredController : RapidBaseController
     {
-        // 2.1.5.0 (2021-8-25)  Fix Pen Test: APPLICATION ERROR
+        // 2.1.5.0 (2021-8-25)      Fix Pen Test: APPLICATION ERROR
+        // 2.2.3.0 (2022-8-31)      AppScan Fix: API Mass Assignment   
         #region "GetData"
         [ValidateFormToken]
-        public ActionResult GetData(int? policyId)
+        public ActionResult GetData(GetDataModel data)
         {
 
             try {
 
-                if (!policyId.HasValue ||  policyId.Value < 0) throw new ArgumentOutOfRangeException();  // 2.1.5.0 (2021-8-25)  Fix Pen Test: APPLICATION ERROR
+                // 2.2.3.0 (2022-8-31)   AppScan Fix: API Mass Assignment
+                var parseData = TryExactParseInputModel<GetDataModel>();
+
+                if (!data.policyId.HasValue ||  data.policyId.Value < 0) throw new ArgumentOutOfRangeException();  // 2.1.5.0 (2021-8-25)  Fix Pen Test: APPLICATION ERROR
 
                 var db = new RL2_Entities();
                 ObjectContext objContext = ((IObjectContextAdapter)db).ObjectContext;
                 ObjectQuery<Scr_PolicyInsured> query = new ObjectQuery<Scr_PolicyInsured>("RL2_Entities.Scr_PolicyInsured", objContext);
-                IOrderedQueryable<Scr_PolicyInsured> ioq = query.Where(c => c.PolicyId == policyId).OrderBy(c => c.InsuredTypeId).ThenBy(c => c.TerminationDate);
+                IOrderedQueryable<Scr_PolicyInsured> ioq = query.Where(c => c.PolicyId == data.policyId).OrderBy(c => c.InsuredTypeId).ThenBy(c => c.TerminationDate);
 
                 // Set default Value = 0.0 if null value
                 List<DefaultValues> d_lst = new List<DefaultValues>();
@@ -51,6 +56,13 @@ namespace RAPID_Angular.Controllers
             }
 
         }
+
+        public class GetDataModel 
+        {
+            [JsonProperty("PolicyId")]
+            public int? policyId { get; set; }
+        }
+
 
         #endregion
 
