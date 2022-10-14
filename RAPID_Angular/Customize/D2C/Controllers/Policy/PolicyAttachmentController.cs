@@ -105,7 +105,7 @@ namespace RAPID_Angular.Controllers
                     try {
 
                         var afu = new AttachmentFile_Util();
-                        FileUtilities.WriteAllBytes(pdf_path, afu.DecryptFile(att_path));      // 2.0.5.0 (2019-3-13)    
+                        FileUtilities.WriteAllBytes(att.FileName, afu.DecryptFile(att_path), epol.ControlValue);      // 2.2.3.0 (2022-9-28) 
 
                         if (!FileUtilities.Exists(pdf_path)) {
                             isOK = false;
