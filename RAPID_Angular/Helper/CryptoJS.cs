@@ -47,13 +47,19 @@ namespace RAPID_Angular.Helper
             return DecryptStringFromBytesAes(encryptedBytes, key, iv);
         }
 
+        // 2.2.3.0 (2022-12-20)     Veracode Fix: Use of a Broken or Risky Cryptographic Algorithm (CWE ID 327)
         private static void DeriveKeyAndIV(string passphrase, byte[] salt, out byte[] key, out byte[] iv)
         {
             // generate key and iv
             List<byte> concatenatedHashes = new List<byte>(48);
             byte[] password = Encoding.UTF8.GetBytes(passphrase);
             byte[] currentHash = new byte[0];
-            MD5 md5 = MD5.Create();
+
+#if VRCS            
+            var hash = SHA256.Create();
+#else 
+            var hash = MD5.Create();
+#endif            
             bool enoughBytesForKey = false;
             // See http://www.openssl.org/docs/crypto/EVP_BytesToKey.html#KEY_DERIVATION_ALGORITHM
             while (!enoughBytesForKey) {
@@ -62,7 +68,7 @@ namespace RAPID_Angular.Helper
                 Buffer.BlockCopy(currentHash, 0, preHash, 0, currentHash.Length);
                 Buffer.BlockCopy(password, 0, preHash, currentHash.Length, password.Length);
                 Buffer.BlockCopy(salt, 0, preHash, currentHash.Length + password.Length, salt.Length);
-                currentHash = md5.ComputeHash(preHash);
+                currentHash = hash.ComputeHash(preHash);
                 concatenatedHashes.AddRange(currentHash);
                 if (concatenatedHashes.Count >= 48)
                     enoughBytesForKey = true;
@@ -71,8 +77,9 @@ namespace RAPID_Angular.Helper
             iv = new byte[16];
             concatenatedHashes.CopyTo(0, key, 0, 32);
             concatenatedHashes.CopyTo(32, iv, 0, 16);
-            md5.Clear();
-            md5 = null;
+            hash.Clear();
+            hash = null;
+
         }
 
         static byte[] EncryptStringToBytesAes(string plainText, byte[] key, byte[] iv)

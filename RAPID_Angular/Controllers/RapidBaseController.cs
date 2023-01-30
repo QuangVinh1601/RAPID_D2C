@@ -82,6 +82,7 @@ namespace RAPID_Angular.Controllers
         // 2.0.12.0  (2020-5-28)    parameter trim space
         // 2.2.1.0   (2021-10-13)   VeraCode Fix:  SQL Injection
         // 2.2.1.0   (2021-11-6)    Fix Like Operator
+        // 2.2.4.0   (2023-01-10)   Fix Include (support String)
         #region "Dynamic LINQ to Entities (For Simple Search)"
         static public ObjectQuery<T> Entity_SimpleSearchQuery<T>(ObjectQuery<T> en, string field = null, string parameter = null, string querytype = null)
         {
@@ -206,35 +207,37 @@ namespace RAPID_Angular.Controllers
                         //string strWhere = string.Format("it.{0} IN {{{1}}}", field, parameter);
                         //result = en.Where(strWhere);
 
-                        // Only BPLAC use this at this moment for Product.ProductId
-                        if (field == "ProductId") {
-                            // ProductId List
-                            var lst_prod_id = new List<int>();
-                            int prod_id;
-                            foreach(var r in parameter.Split(',')) {
-                                if (Int32.TryParse(r, out prod_id)) {
-                                    lst_prod_id.Add(prod_id);
-                                }
-                            }
-                            if(lst_prod_id.Count > 0) {
+                        //// Only BPLAC use this at this moment for Product.ProductId
+                        //if (field == "ProductId") {
+                        //    // ProductId List
+                        //    var lst_prod_id = new List<int>();
+                        //    int prod_id;
+                        //    foreach(var r in parameter.Split(',')) {
+                        //        if (Int32.TryParse(r, out prod_id)) {
+                        //            lst_prod_id.Add(prod_id);
+                        //        }
+                        //    }
+                        //    if(lst_prod_id.Count > 0) {
 
-                                // List of ProductId to call .Contains() against.
-                                //var instance6 = Expression.Variable(typeof(List<int>), "lst_prod_id");
-                                var instance6 = Expression.Constant(lst_prod_id);
+                        //        // List of ProductId to call .Contains() against.
+                        //        //var instance6 = Expression.Variable(typeof(List<int>), "lst_prod_id");
+                        //        var instance6 = Expression.Constant(lst_prod_id);
 
-                                // Method info for List<int>.Contains(ProductId).
-                                var refmethod6 = typeof(List<int>).GetMethod("Contains", new[] { typeof(int) });
+                        //        // Method info for List<int>.Contains(ProductId).
+                        //        var refmethod6 = typeof(List<int>).GetMethod("Contains", new[] { typeof(int) });
 
-                                var condition6 = Expression.Lambda<Func<T, bool>>(
-                                  Expression.Call(instance6, refmethod6, property),
-                                       param
-                                );
-                                result = (ObjectQuery<T>)en.Where(condition6);
+                        //        var condition6 = Expression.Lambda<Func<T, bool>>(
+                        //          Expression.Call(instance6, refmethod6, property),
+                        //               param
+                        //        );
+                        //        result = (ObjectQuery<T>)en.Where(condition6);
 
 
-                            }
-                        }
-                       
+                        //    }
+                        //}
+
+                        // 2.2.4.0 (2023-01-10)
+                        result = QueryInclude(en, field, parameter);
                         break;
                     case "IsNull":
                         //strWhere = string.Format("it.{0} is NULL", field);
@@ -357,6 +360,7 @@ namespace RAPID_Angular.Controllers
         }
 
         // 2.2.1.0 (2021-10-13)   VeraCode Fix: SQL Injection
+        // 2.2.4.0 (2023-01-10)   Support String Include (bug fix)
         static public ObjectQuery<T> QueryInclude<T>(ObjectQuery<T> en, string field, string parameter)
         {
 
@@ -364,25 +368,23 @@ namespace RAPID_Angular.Controllers
             var fi = GetFieldInfo<T>(field);
             if (fi == null) throw new ArgumentException("Invalid field name.");
 
-            // Only BPLAC use this at this moment for Product.ProductId
-            if (field == "ProductId") {
 
-                var param = Expression.Parameter(typeof(T));
-                var property = Expression.Property(param, field);
+            var param = Expression.Parameter(typeof(T));
+            var property = Expression.Property(param, field);
 
-                // ProductId List
-                var lst_prod_id = new List<int>();
-                int prod_id;
+            string type_name = GetTypeName(fi.PropertyType);
+
+            if (type_name == "Int32") {
+                // Integer List
+                var lst_id = new List<int>();
                 foreach (var r in parameter.Split(',')) {
-                    if (Int32.TryParse(r, out prod_id)) {
-                        lst_prod_id.Add(prod_id);
+                    if (Int32.TryParse(r, out int id)) {
+                        lst_id.Add(id);
                     }
                 }
-                if (lst_prod_id.Count > 0) {
-
+                if (lst_id.Count > 0) {
                     // List of ProductId to call .Contains() against.
-                    //var instance = Expression.Variable(typeof(List<int>), "lst_prod_id");
-                    var instance = Expression.Constant(lst_prod_id);
+                    var instance = Expression.Constant(lst_id);
 
                     // Method info for List<int>.Contains(ProductId).
                     var refmethod = typeof(List<int>).GetMethod("Contains", new[] { typeof(int) });
@@ -390,9 +392,20 @@ namespace RAPID_Angular.Controllers
                     var condition = Expression.Lambda<Func<T, bool>>(
                       Expression.Call(instance, refmethod, property),
                            param
-                   );
+                     );
                     return (ObjectQuery<T>)en.Where(condition);
-
+                }
+            } else if (type_name == "String") {
+                // String List
+                string[] lst_str = parameter.Split(',');
+                if (lst_str.Count() > 0) {
+                    var instance = Expression.Constant(lst_str.ToList());
+                    var refmethod = typeof(List<string>).GetMethod("Contains", new[] { typeof(string) });
+                    var condition = Expression.Lambda<Func<T, bool>>(
+                    Expression.Call(instance, refmethod, property),
+                         param
+                    );
+                    return (ObjectQuery<T>)en.Where(condition);
                 }
             }
 
@@ -482,13 +495,14 @@ namespace RAPID_Angular.Controllers
                       );
                     return (ObjectQuery<T>)en.Where(condition6);
                 case "sn":
-                    // is NULL
+                    // Empty (is NULL)
                     var condition7 = Expression.Lambda<Func<T, bool>>(
                       Expression.Call(typeof(string), nameof(string.IsNullOrEmpty), null, property),
                           param
                       );
                     return (ObjectQuery<T>)en.Where(condition7);
                 case "nn":
+                    // Not Empty
                     var refmethod8 = Expression.Call(typeof(string), nameof(string.IsNullOrEmpty), null, property);
                     var condition8 = Expression.Lambda<Func<T, bool>>(
                       Expression.Not(refmethod8),
@@ -1643,6 +1657,14 @@ namespace RAPID_Angular.Controllers
                 else if (ex is RapidException r_ex) {       // 2.2.0.0 (2021-9-18)   RapidException allow to view at frontend.
                     exception_msg = r_ex.Message;
                     display_msg = r_ex.Message;
+                }
+                else if (ex is SqlException sql_ex ) {      // 2.2.4.0 (2023-1-20)
+                    exception_msg = sql_ex.Message;
+                    
+                    // Customization Error Message
+                    if (sql_ex.Number == 50000 && sql_ex.Class == 16 && sql_ex.State == 1) {
+                        display_msg = sql_ex.Message;
+                    }
                 }
                 else {
                     exception_msg = ex.Message;
@@ -3466,21 +3488,22 @@ namespace RAPID_Angular.Controllers
         #endregion
 
 
-        // 2.2.2.3 (2022-9-1)
-        // Try Exact Parse json Body into Input Parameter Model
-        // If not exact, throw Exception.
-    #region "TryExactParseInputModel"
-    public T TryExactParseInputModel<T>()
-    {
-        var req = Request.InputStream;
-        req.Seek(0, SeekOrigin.Begin);
-        string json = new StreamReader(req).ReadToEnd();
-        T p = JsonConvert.DeserializeObject<T>(json, new JsonSerializerSettings {
-            MissingMemberHandling = MissingMemberHandling.Error
-        });
-        return p;
-    }
-    #endregion
+        // 2.2.3.0 (2022-9-1)     Try Exact Parse json Body into Input Parameter Model. If not exact, throw Exception.
+        // 2.2.3.0 (2022-9-6)     VeraCode Fix: Improper Resource Shutdown or Release (CWE ID 404)
+        #region "TryExactParseInputModel"
+        public T TryExactParseInputModel<T>()
+        {
+            var req = Request.InputStream;
+            req.Seek(0, SeekOrigin.Begin);
+            var sr = new StreamReader(req);
+            string json = sr.ReadToEnd();
+            sr.Close();
+            T p = JsonConvert.DeserializeObject<T>(json, new JsonSerializerSettings {
+                MissingMemberHandling = MissingMemberHandling.Error
+            });
+            return p;
+        }
+        #endregion
 
 
     }

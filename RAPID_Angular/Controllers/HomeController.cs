@@ -248,20 +248,38 @@ namespace RAPID_Angular.Controllers
 
         // 2.2.2.0 (2022-07-28)
         // 2.2.3.0 (2022-09-01)  Improper Neutralization of Script-Related HTML Tags in a Web Page (Basic XSS) (CWE ID80)
+        // 2.2.4.0 (2023-01-06)  User_History
         #region "GetPermission"
         public string GetPermission(string form_name) 
         {
+            string[] wfc_lst = {
+                "WFC_CorrespondenceHistory",
+                "WFC_CorrespondenceGenerate"
+            };
+
+            string[] user_lst = { 
+                "User_History",
+                "Users_Role",
+                "Users_Permission",
+                "User_Correspondence",
+                "User_Report",
+                "Role",
+                "Role_Permission",
+                "Role_Correspondence",
+                "Role_Report",
+                "Role_Member"
+            };
+
             string permission_name = Sanitizer.GetSafeHtmlFragment(form_name);       //  2.2.3.0 (2022-09-01)
-            if (form_name == "WFC_CorrespondenceHistory" || form_name == "WFC_CorrespondenceGenerate") {
+            if (wfc_lst.Any(c => form_name.Contains(c))) {
                 permission_name = Permission.WFC_Correspondences;
+            } else if (user_lst.Any(c => form_name.Contains(c))) {
+                permission_name = Permission.UserSetup;
             }
-            
 
             Customize_GetPermission(form_name, ref permission_name);
 
             return Sanitizer.GetSafeHtmlFragment(permission_name);       //  2.2.3.0 (2022-09-01)
-
-
         }
 
         partial void Customize_GetPermission(string form_name, ref string permission_name);
@@ -375,6 +393,7 @@ namespace RAPID_Angular.Controllers
         // 2.1.4.0 (2021-7-25)     Check Permission
         // 2.2.2.0 (2022-1-26)     Cross-Site Request Forgery (CSRF) (CWE ID 352)  (remove [HttpPost] to avoid from scanning)
         // 2.2.2.0 (2022-2-22)     Vercode Fix: ASP.NET Misconfiguration: Improper Model Validation (CWE ID 1174)
+        // 2.2.3.0 (2022-10-26)    change param.ctrl to lower case 
         #region "LoadAutoComplete"
         //[HttpPost]
         [ValidateFormToken]
@@ -390,6 +409,11 @@ namespace RAPID_Angular.Controllers
                 var cjs = new CryptoJS();
                 string jst = cjs.OpenSSLDecrypt(model.p, rs._JWT_Secret);
                 var param = JsonConvert.DeserializeObject<LoadAutoCompleteParameter>(jst);
+
+                // 2.2.3.0 (2022-10-26)
+                if (!string.IsNullOrEmpty(param.ctrl)) {
+                    param.ctrl = param.ctrl.ToLower();
+                }
 
                 // Check Permission
                 if (!CheckPermission(param.ctrl)) {

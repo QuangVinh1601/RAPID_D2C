@@ -55,10 +55,12 @@ namespace RAPID_Angular.Models
 
         [StringLength(2500)]
         public string _Function { get; set; }                                       // 1.4.1.320 (2016-12-14)
+        
         [StringLength(2500)]
         public string _Department { get; set; }                                     // 1.4.1.320 (2016-12-14)
 
         public DateTime? _LastPasswordChangedDate { get; set; }
+        
         public DateTime? _Expiration { get; set; }
 
         public AuthenticationMode _AuthMode { get; set; } = AuthenticationMode.Forms_ADMember;
@@ -72,6 +74,7 @@ namespace RAPID_Angular.Models
         public List<Entity_DataAccessStatus> _enDAS { get; set; } = new List<Entity_DataAccessStatus>();
         
         public int? _Time_HourStep { get; set; } = 1;                               // New for Rapid 2.0
+        
         public int? _Time_MinStep { get; set; } = 5;                                // New for Rapid 2.0
 
         public bool _PasswordChangeReminderPrompted { get; set; } = false;          // 1.9.3.0 (2018-5-29)
@@ -82,9 +85,11 @@ namespace RAPID_Angular.Models
         // Json Web Token Secret (or using for pass_code)
         [StringLength(5000)]
         public string _JWT_Secret { get; set; }                                    // 2.1.0.0 (2020-9-8)
+        
         [StringLength(5000)]
         public string _PassPhrase { get; set; }                                     // 2.1.5.0 (2021-9-2)
 
+        public int? _AccessLevel { get; set; }                                      // 2.2.4.0 (2023-1-6)
     }
 
 

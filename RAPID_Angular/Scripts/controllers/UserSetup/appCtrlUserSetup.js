@@ -4,7 +4,12 @@
 app.controller('appCtrlUserSetup', ['$interval', 'Upload', '$timeout', '$filter', '$controller', '$rootScope', '$scope', '$http', '$compile', '_service', '_enum',
     function ($interval, Upload, $timeout, $filter, $controller, $rootScope, $scope, $http, $compile, _service, _enum) {
 
-       
+        // 2.2.4.0 (2023-1-19)
+        $scope.$parent.lockScreen = false;          // Parent
+        $rootScope.$on('rapid:lock_screen', function (s, e) {
+            $scope.$parent.lockScreen = e;
+        });
+
 
         // ------------------------------------------------------------------------------------------------------------------
         $scope.intervalCallback = function () {

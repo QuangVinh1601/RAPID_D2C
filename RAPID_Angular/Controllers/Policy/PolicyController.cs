@@ -123,11 +123,18 @@ namespace RAPID_Angular.Controllers
         #endregion
 
         // 2.1.5.0 (2021-8-25)      Fix Pen Test: APPLICATION ERROR
-        // 2.2.3.0 (2022-8-31)      AppScan Fix: API Mass Assignment   
+        // 2.2.3.0 (2022-8-31)      AppScan Fix: API Mass Assignment
+        // 2.2.3.0 (2022-9-6)       Vercode Fix: ASP.NET Misconfiguration: Improper Model Validation (CWE ID 1174)
         #region "By PageId"
         [ValidateFormToken]
         public ActionResult Page(PageModel data)
         {
+            // 2.2.3.0 (2022-9-6)
+            if (!ModelState.IsValid) {
+                return new HttpStatusCodeResult(HttpStatusCode.BadRequest);
+            }
+
+
             try {
 
                 // 2.2.3.0 (2022-8-31)   AppScan Fix: API Mass Assignment
@@ -992,10 +999,12 @@ namespace RAPID_Angular.Controllers
 
         #region "ReCalculatePremium"
 
-        // 2.2.2.0 (2022-2-22)  Vercode Fix: ASP.NET Misconfiguration: Improper Model Validation (CWE ID 1174)
+        // 2.2.2.0 (2022-2-22)      Vercode Fix: ASP.NET Misconfiguration: Improper Model Validation (CWE ID 1174)
+        // 2.2.3.0 (2022-12-10)     AppScan Fix: API Mass Assignment
+        // 2.2.3.0 (2022-12-10)     AppScan Fix: Blind XPath Injection
         [ValidateFormToken]
         [SchudulerJobRunning]
-        public ActionResult ReCalculatePremium(ValidateModel<Scr_Policy, IEnumerable<Options>> data)
+        public ActionResult ReCalculatePremium([Bind(Include = "rec")] EncryptedStringModel model)
         {
             // 2.2.2.0 (2022-2-22)
             if (!ModelState.IsValid) {
@@ -1003,6 +1012,19 @@ namespace RAPID_Angular.Controllers
             }
 
             try {
+
+                // 2.2.3.0 (2022-8-31)   AppScan Fix: API Mass Assignment
+                var parseData = TryExactParseInputModel<EncryptedStringModel>();
+
+                //
+                // 2.2.3.0 (2022-12-10)   
+                //
+                // Note: DateTime Field may not parse correct by JsonConvert.DeserializeObject but we don't use datetime field here.
+                //
+                var cjs = new CryptoJS();
+                var rs = SessionManager.Get<RapidSession>("rapid_session");
+                var json_text = cjs.OpenSSLDecrypt(model.rec, rs._JWT_Secret);
+                var data = JsonConvert.DeserializeObject<ValidateModel<Scr_Policy, IEnumerable<Options>>>(json_text);
 
                 bool isOK = true;
                 string err_msg = string.Empty;
@@ -1016,16 +1038,16 @@ namespace RAPID_Angular.Controllers
                 IEnumerable<PolicyRerateIndvCalculateResult> lst_prem = null;
                 var pol_rerate = ReCalculatePremium(data.rec1, ref err_msg);
                 if (pol_rerate != null) {
+                    var pol = GetPolicy(data.rec1.PolicyId, false);     // 2.2.3.0 (2022-12-10)
                     lst_prem = pol_rerate.lst_insured;
                     new_values = new {
                         changed = pol_rerate.prems,
-                        eff = ReCalcEffective(data.rec1)                  // 2.1.3.0 (2021-4-20)
+                        eff = ReCalcEffective(pol)                      // 2.2.3.0 (2022-12-10)
                     };
                 }
                 else {
                     isOK = false;           // Fail
                 }
-
 
                 // Output Result 
                 dynamic result = new {
@@ -1040,7 +1062,6 @@ namespace RAPID_Angular.Controllers
 
                     // 2.1.4.0 (2021-6-7) Validation Error Log
                     LogFile_WriteValidationError(Permission.Policy, GetMethodName(), data.rec1.PolicyId, err_msg);
-
 
                     dynamic fail_result = new {
                         title = Resource.msg_title_InvalidPremiumCalc,
@@ -1057,7 +1078,6 @@ namespace RAPID_Angular.Controllers
                 return new HttpStatusCodeResult(HttpStatusCode.BadRequest);  // 2.1.5.0 (2021-8-25)  Fix Pen Test: APPLICATION ERROR
             }
         }
-
 
 
         // Shared with PolicyInsuredController
@@ -1194,15 +1214,23 @@ namespace RAPID_Angular.Controllers
         // 2.0.5.0 (2019-1-30)
         // 2.1.5.0 (2021-8-25)      Fix Pen Test: APPLICATION ERROR
         // 2.2.1.0 (2021-10-27)     Fix App Scan: Blind XPath Injection
+        // 2.2.3.0 (2022-12-19)     VeraCode Scan: ASP.NET Misconfiguration: Improper Model Validation (CWE ID 1174)
         #region "ChangeBenefitLevel"
 
         [ValidateFormToken]
         [SchudulerJobRunning]
-        public ActionResult ChangeBenefitLevel(string rec)
+        public ActionResult ChangeBenefitLevel([Bind(Include = "rec")] EncryptedStringModel model)
         {
 
+            // 2.2.2.0 (2022-2-22)
+            if (!ModelState.IsValid) {
+                return new HttpStatusCodeResult(HttpStatusCode.BadRequest);
+            }
 
             try {
+
+                // 2.2.3.0 (2022-8-31)   AppScan Fix: API Mass Assignment
+                var parseData = TryExactParseInputModel<EncryptedStringModel>();
 
                 //
                 // 2.2.1.0 (2021-10-27)   
@@ -1211,7 +1239,7 @@ namespace RAPID_Angular.Controllers
                 //
                 var cjs = new CryptoJS();
                 var rs = SessionManager.Get<RapidSession>("rapid_session");
-                var json_text = cjs.OpenSSLDecrypt(rec, rs._JWT_Secret);
+                var json_text = cjs.OpenSSLDecrypt(model.rec, rs._JWT_Secret);
                 var pol = JsonConvert.DeserializeObject<Scr_Policy>(json_text);
                 
 
@@ -1301,10 +1329,12 @@ namespace RAPID_Angular.Controllers
 
         #region "ChangePolicyStatus"
 
-        // 2.2.2.0 (2022-2-22)  Vercode Fix: ASP.NET Misconfiguration: Improper Model Validation (CWE ID 1174)
+        // 2.2.2.0 (2022-02-22)      Vercode Fix: ASP.NET Misconfiguration: Improper Model Validation (CWE ID 1174)
+        // 2.2.3.0 (2022-11-17)      AppScan Fix: API Mass Assignment
+        // 2.2.3.0 (2022-11-28)      AppScan Fix: Blind Xpath Injection
         [ValidateFormToken]
         [SchudulerJobRunning]
-        public ActionResult ChangePolicyStatus(ValidateModel<Scr_Policy, IEnumerable<Options>> data)
+        public ActionResult ChangePolicyStatus([Bind(Include = "rec")] EncryptedStringModel model)
         {
             // 2.2.2.0 (2022-2-22)
             if (!ModelState.IsValid) {
@@ -1312,6 +1342,20 @@ namespace RAPID_Angular.Controllers
             }
 
             try {
+
+                // 2.2.3.0 (2022-8-31)   AppScan Fix: API Mass Assignment
+                var parseData = TryExactParseInputModel<EncryptedStringModel>();
+
+                // 2.2.1.0 (2021-10-27)   
+                //
+                // Note: DateTime Field may not parse correct by JsonConvert.DeserializeObject but we don't use datetime field here.
+                //
+                var cjs = new CryptoJS();
+                var rs = SessionManager.Get<RapidSession>("rapid_session");
+                var json_text = cjs.OpenSSLDecrypt(model.rec, rs._JWT_Secret);
+                var data = JsonConvert.DeserializeObject<ValidateModel<Scr_Policy, IEnumerable<Options>>>(json_text);
+
+
 
                 DoDecryptTextField(data.rec1);   // 2.1.5.0 (2021-9-8)    AppScan Fix: Unencrypted Connection
 

@@ -338,8 +338,18 @@
                         <span class="form-caption">@Resource.lbl_EndorsementFee</span>
                     </div>
                     <div class="col-sm-2">
-                        <span class="form-control2"
-                              ng-bind="SubSelected.EndorsementFee  | currency : @ValueFormat.AngularCurrency" />
+                        <input class="form-control2"
+                               ng-if="isCreateMode()"
+                               ng-change="updateAmounts_EII()"
+                               ng-model="SubSelected.EndorsementFee"
+                               ng-model-options="{debounce: 200}"
+                               ng-disabled="!partial_billing.perm.u"
+                               currency-symbol=""
+                               ng-currency
+                               fraction="2" />
+
+                        <span class="form-control2" ng-if="!isCreateMode()" ng-bind="SubSelected.EndorsementFee  | currency : @ValueFormat.AngularCurrency" />
+
                     </div>
                     <div class="col-sm-2">
                         <span class="form-caption">@Resource.lbl_ActualAmount</span>

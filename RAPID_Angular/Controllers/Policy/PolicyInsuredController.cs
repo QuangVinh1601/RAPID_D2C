@@ -23,11 +23,17 @@ namespace RAPID_Angular.Controllers
     public partial class PolicyInsuredController : RapidBaseController
     {
         // 2.1.5.0 (2021-8-25)      Fix Pen Test: APPLICATION ERROR
-        // 2.2.3.0 (2022-8-31)      AppScan Fix: API Mass Assignment   
+        // 2.2.3.0 (2022-8-31)      AppScan Fix: API Mass Assignment
+        // 2.2.3.0 (2022-9-6)       Vercode Fix: ASP.NET Misconfiguration: Improper Model Validation (CWE ID 1174)
         #region "GetData"
         [ValidateFormToken]
         public ActionResult GetData(GetDataModel data)
         {
+            // 2.2.3.0 (2022-9-6)
+            if (!ModelState.IsValid) {
+                return new HttpStatusCodeResult(HttpStatusCode.BadRequest);
+            }
+
 
             try {
 
@@ -153,6 +159,7 @@ namespace RAPID_Angular.Controllers
         #endregion
 
         // 2.1.3.0 (2021-4-21)
+        // 2.2.3.0 (2022-10-31)   Check with Benefit Level ReadOnly
         #region "LoadModifyDgcInfo"
         private List<dgcInfo> LoadModifyDgcInfo(CRUD crud = CRUD.Update)
         {
@@ -162,7 +169,12 @@ namespace RAPID_Angular.Controllers
             List<dgcInfo> dgc = LoadDgcInfo();
             if (crud == CRUD.Update) {
                 // Insert "Applied" Column in the first position
-                var col = new dgcInfo { order = 1, header = Resource.dgc_Terminate, binding = "Applied", width = "150", readOnly = "false" };
+                var lv = new LOV_Entities();
+                string read_only = "false";
+                if (lv.LOV_SystemConfiguration.Any(c => c.Argument == "Policy_BenefitLevel_ReadOnly" && c.ControlValue == "1")) {
+                    read_only = "true";
+                }
+                var col = new dgcInfo { order = 1, header = Resource.dgc_Terminate, binding = "Applied", width = "150", readOnly = read_only };
                 dgc.Insert(0, col);
                 int i = 0;
                 foreach (dgcInfo r in dgc) {

@@ -351,6 +351,8 @@ app.controller('baseCtrlMainDataGrid', ['$interval', '$filter', '$scope', '$root
             };
 
             $scope.$parent.lockScreen = false;          // Parent
+            $rootScope.$broadcast('rapid:lock_screen', false);          // 2.2.4.0 (2023-1-19)
+    
 
             $scope.operMode = _enum.CRUD.Read;
 
@@ -397,6 +399,8 @@ app.controller('baseCtrlMainDataGrid', ['$interval', '$filter', '$scope', '$root
                                                 cancel: true
                                             };
                                             $scope.$parent.lockScreen = true;                                   // Lock Screen
+                                            $rootScope.$broadcast('rapid:lock_screen', true);                   // 2.2.4.0 (2023-1-19)
+
                                         }
 
 
@@ -718,6 +722,8 @@ app.controller('baseCtrlMainDataGrid', ['$interval', '$filter', '$scope', '$root
                         cancel: true
                     };
                     $scope.$parent.lockScreen = true;                                   // Lock Screen
+                    $rootScope.$broadcast('rapid:lock_screen', true);                   // 2.2.4.0 (2023-1-19)
+
                 }
             });
         };

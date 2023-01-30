@@ -56,7 +56,7 @@ namespace RAPID_Angular.Helper
                                              .Select(c => new LOV_GenericResult2 { id = c.LookupId, value = c.LookupValue, key = c.LookupKey, order = c.SortOrder })
                                              .ToList();
             try {
-                string sql = "SELECT a.LookupId FROM[dbo].[LookupList] a inner join[dbo].[LookupListType] b on a.LookupListTypeID = b.LookupListTypeID where b.LookupListTypeName = 'Occupational Category' and a.ReferenceCode1 = 'DISABLE'";
+                string sql = "SELECT a.LookupId FROM [dbo].[LookupList] a inner join[dbo].[LookupListType] b on a.LookupListTypeID = b.LookupListTypeID where b.LookupListTypeName = 'Occupational Category' and a.ReferenceCode1 = 'DISABLE'";
                 var dis_lov = lv.Database.SqlQuery<int?>(sql).ToList();
                 if (dis_lov != null) {
                     foreach (var r in lov_occupationalcategory.Where(c => dis_lov.Contains(c.id))) {
@@ -893,9 +893,15 @@ namespace RAPID_Angular.Helper
                 lovs = TypeMerger.Merger.Merge(lovs, lovs_role_based);
             }
 
+            // ---------------------------------------------------------------------------------------------------------------------------
+            // Customize
+            Customize_LOV_User(ref lovs);
 
             return lovs;
         }
+
+        // 2.2.3.0 (2023-01-05)
+        partial void Customize_LOV_User(ref object lovs);
         #endregion
 
         #region "Template"
@@ -918,6 +924,26 @@ namespace RAPID_Angular.Helper
 
             return lovs;
         }
+        #endregion
+
+        // 2.2.4.0 (2023-01-05)
+        #region "Role"
+        public dynamic LOV_Role(List<Scr_Role> items)
+        {
+
+            dynamic lovs = new {
+
+            };
+
+            // ---------------------------------------------------------------------------------------------------------------------------
+            // Customize
+            Customize_LOV_Role(ref lovs);
+
+
+            return lovs;
+        }
+
+        partial void Customize_LOV_Role(ref object lovs);
         #endregion
 
         // 2.1.3.0 (2021-5-13)     lov_occupationalcategory output result use LOV_GenericResult2
@@ -1237,5 +1263,6 @@ namespace RAPID_Angular.Helper
             return result;
         }
         #endregion
+
     }
 }

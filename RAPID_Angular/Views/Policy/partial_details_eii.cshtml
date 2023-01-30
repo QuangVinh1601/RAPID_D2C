@@ -236,7 +236,7 @@
                     ng-model="Selected.BenefitLevel"
                     ng-disabled="!perm.u"
                     ng-options="x as x for x in lov_benefitlevel_f"></select>
-            <span class="form-control2" ng-if="syscfg.benefitlevel_readonly || Selected.PendingChangeBenefitLevel_">{{Selected.BenefitLevel}} &#160;&#160;<mark class="change-plan-details-mark">{{benlv.chgdetails1}}</mark></span>
+            <span class="form-control2" ng-if="syscfg.benefitlevel_readonly || Selected.PendingChangeBenefitLevel_">{{Selected.BenefitLevel}} &#160;&#160;<mark class="change-plan-details-mark" ng-if="Selected.PendingChangeBenefitLevel_">{{benlv.chgdetails1}}</mark></span>
 
         </div>
        

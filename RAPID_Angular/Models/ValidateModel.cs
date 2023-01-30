@@ -334,4 +334,12 @@ namespace RAPID_Angular.Models
         [StringLength(2550)]
         public string controller { get; set; }
     }
+
+
+    // 2.2.3.0 (2022-11-28)
+    public partial class EncryptedStringModel
+    {
+        [StringLength(100000)]
+        public string rec { get; set; }
+    }
 }

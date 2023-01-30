@@ -138,7 +138,7 @@ namespace RAPID_Angular.Controllers
 
                 // Screen Data
                 var db = new RL2_Entities();
-                var data = db.Scr_UserLog.OrderByDescending(c => c.Created).Take(500).ToList();
+                var data = db.Scr_UserLog.OrderByDescending(c => c.LogId).Take(500).ToList();       // 2.2.4.0 (2023-1-19)
                 DoEncryptTextFieldList(data);   // 2.1.5.0 (2021-9-8)    AppScan Fix: Unencrypted Connection
 
                 var count = data.Count();
@@ -154,6 +154,8 @@ namespace RAPID_Angular.Controllers
             catch (Exception ex) {
                 return new HttpStatusCodeResult(HttpStatusCode.BadRequest);  // 2.1.5.0 (2021-8-25)  Fix Pen Test: APPLICATION ERROR
             }
+
+
 
         }
         #endregion
@@ -200,7 +202,7 @@ namespace RAPID_Angular.Controllers
                 ObjectContext objContext = ((IObjectContextAdapter)db).ObjectContext;
                 ObjectQuery<Scr_UserLog> query = new ObjectQuery<Scr_UserLog>("RL2_Entities.Scr_UserLog", objContext);
                 IOrderedQueryable<Scr_UserLog> ioq = Entity_SimpleSearchQuery(query, par.field, par.parameter, par.type);
-                ioq = ioq.OrderByDescending(c => c.Created);
+                ioq = ioq.OrderByDescending(c => c.LogId);      // 2.2.4.0 (2023-1-19)
 
 
                 var data = GetQueryData(ioq, 0).Take(500);
@@ -278,19 +280,24 @@ namespace RAPID_Angular.Controllers
                     //LogFile_WriteSearchQuery_AdvancedSearch(Permission.UserSetup, model.par.ToList());
                 }
 
-                var db = new RL2_Entities();
-                ObjectContext objContext = ((IObjectContextAdapter)db).ObjectContext;
-                ObjectQuery<Scr_UserLog> query = new ObjectQuery<Scr_UserLog>("RL2_Entities.Scr_UserLog", objContext);
-                IOrderedQueryable<Scr_UserLog> ioq = Entity_AdvancedSearchQuery(query, model.par.ToList());
-                ioq = ioq.OrderByDescending(c => c.Created);
-                var data = GetQueryData(ioq, 0).Take(500);
-                var count = data.Count();
-                var scr = new {
-                    paging = Paging.Calc(0, count),
-                    data = data,
-                    qry = string.Format(Resource.tooltip_AdvancedSearch, ParseAdvSearch(model.par.ToList()))
-                };
+            var db = new RL2_Entities();
+            ObjectContext objContext = ((IObjectContextAdapter)db).ObjectContext;
+            ObjectQuery<Scr_UserLog> query = new ObjectQuery<Scr_UserLog>("RL2_Entities.Scr_UserLog", objContext);
+            IOrderedQueryable<Scr_UserLog> ioq = Entity_AdvancedSearchQuery(query, model.par.ToList());
+            ioq = ioq.OrderByDescending(c => c.Created);
 
+            var data = GetQueryData(ioq, 0).Take(500);
+
+
+            var count = data.Count();
+
+            var scr = new
+            {
+                paging = Paging.Calc(0, count),
+                data = data,
+                qry = string.Format(Resource.tooltip_AdvancedSearch, ParseAdvSearch(model.par.ToList()))
+            };
+      
 
                 return new ContentResult { Content = JsonSerialization(scr), ContentType = "application/json" };
             }

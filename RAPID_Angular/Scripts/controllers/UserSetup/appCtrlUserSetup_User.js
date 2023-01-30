@@ -515,6 +515,8 @@ app.controller('appCtrlUserSetup_User', ['$interval','$filter', '$controller', '
         // -------------------------------------------------------------------------------------------------------------------
         // Get DefaultForms
         $scope.getDefaultForms = function (user_id) {
+
+            $('html, body').css("cursor", "wait");  // 1.9.7.0 (2018-7-27)
             $http({
                 url: "UserSetup/GetDefaultForms",
                 method: "POST",
@@ -523,11 +525,13 @@ app.controller('appCtrlUserSetup_User', ['$interval','$filter', '$controller', '
             })
              .then(function (response) {
                  var data = response.data;
-                 if (data.default_forms) {
-                     $scope.lov_defaultforms = data.default_forms;
+                 if (data.default_forms && data.user_id && $scope.Selected) {
+                     if (data.user_id == $scope.Selected.UserID_)
+                         $scope.lov_defaultforms = data.default_forms;          // 2.2.4.0 (2023-1-18)
                  }
              })
-             .finally(function (response) {
+                .finally(function (response) {
+                    $('html, body').css("cursor", "auto");  // 1.9.7.0 (2018-7-27)
              });
         };
 
@@ -552,8 +556,9 @@ app.controller('appCtrlUserSetup_User', ['$interval','$filter', '$controller', '
             })
              .then(function (response) {
                  var data = response.data;
-                 if (data.permissions) {
-                     $scope.cvPermission = new wijmo.collections.CollectionView(data.permissions); // data.permissions;
+                 if (data.permissions && data.user_id && $scope.Selected) {
+                     if($scope.Selected.UserID_ == data.user_id)
+                         $scope.cvPermission = new wijmo.collections.CollectionView(data.permissions);   // 2.2.4.0 (2023-1-18)
                  }
              })
              .finally(function (response) {
@@ -580,13 +585,18 @@ app.controller('appCtrlUserSetup_User', ['$interval','$filter', '$controller', '
                 headers: $scope.tokenHeader,
                 data: { user_id: user_id }
             })
-             .then(function (response) {
+                .then(function (response) {
+                 // 2.2.4.0 (2023-1-18)
                  var data = response.data;
-                 if (data.correspondences) {
-                     $scope.cvCorrespondence = new wijmo.collections.CollectionView(data.correspondences);
-                 }
-                 if (data.reports) {
-                     $scope.cvReport = new wijmo.collections.CollectionView(data.reports);
+                 if (data.user_id && $scope.Selected) {
+                     if (data.user_id == $scope.Selected.UserID_) {
+                         if (data.correspondences) {
+                             $scope.cvCorrespondence = new wijmo.collections.CollectionView(data.correspondences);
+                         }
+                         if (data.reports) {
+                             $scope.cvReport = new wijmo.collections.CollectionView(data.reports);
+                         }
+                     }
                  }
              })
              .finally(function (response) {
@@ -616,9 +626,11 @@ app.controller('appCtrlUserSetup_User', ['$interval','$filter', '$controller', '
                 data: { user_id: user_id }
             })
              .then(function (response) {
+                 // 2.2.4.0 (2023-1-18)
                  var data = response.data;
-                 if (data.roles) {
-                     $scope.cvRole = new wijmo.collections.CollectionView(data.roles); 
+                 if (data.roles && data.user_id && $scope.Selected.UserID_) {
+                     if(data.user_id == $scope.Selected.UserID_)
+                         $scope.cvRole = new wijmo.collections.CollectionView(data.roles); 
                  }
              })
              .finally(function (response) {

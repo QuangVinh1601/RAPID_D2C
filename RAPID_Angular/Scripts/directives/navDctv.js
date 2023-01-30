@@ -86,11 +86,20 @@ app.directive('navTab', ['$compile', function ($compile) {
                 template += 'data-toggle="tab" ';
 
                 //if (scope.x.isMaster)
-                template += 'ng-click="onClickTab(\'' + scope.x.id + '\')" ';       // 1.9.1.0 (2018-4-13)
+                template += 'ng-click="onClickTab(\'' + scope.x.id + '\')" >';       // 1.9.1.0 (2018-4-13)
 
-                template += '><span>' + scope.x.name + '</span></a> ';
+                // 2.2.4.0 (2023-01-12)
+                template += '<span';
+                if (scope.x.spanNgBindFunc) {
+                    template += ' ng-bind="' + scope.x.spanNgBindFunc + '" ';
+                }
+                template += '>' + scope.x.name + '</span></a> ';
                 template += '</li> ';
+
+                //template += '<span id="s_' + scope.x.id + '" >' + scope.x.name + '</span></a> ';        // 2.2.4.0 (2023-01-12)
+                //template += '</li> ';
             } else {
+
                 template = '<li id="' + li_id + '"';
                 if (scope.x.liNgShowFunc) {
                     template += 'ng-show="' + scope.x.liNgShowFunc + '" ';
@@ -101,7 +110,15 @@ app.directive('navTab', ['$compile', function ($compile) {
                 if (scope.x.aNgClassFunc) {
                     template += 'ng-class="' + scope.x.aNgClassFunc + '" ';
                 }
-                template += 'data-toggle="tab" ng-click="onClickTab(\'' + scope.x.id + '\')"><span>' + scope.x.name + '</span></a> ';
+                
+                template += 'data-toggle="tab" ng-click="onClickTab(\'' + scope.x.id + '\')">';         
+
+                // 2.2.4.0 (2023-01-12)
+                template += '<span';
+                if (scope.x.spanNgBindFunc) {
+                    template += ' ng-bind="' + scope.x.spanNgBindFunc + '" ';
+                }
+                template += '>' + scope.x.name + '</span></a> ';       
                 template += '</li> ';
             }
 

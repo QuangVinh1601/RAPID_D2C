@@ -173,6 +173,15 @@ namespace RAPID_Angular.Controllers
         }
         #endregion
 
+        // 2.2.4.0 (2023-01-05)
+        #region "LOV"
+        private dynamic Load_LOV(List<Scr_Role> items = null)
+        {
+            var lovs = new LoadLOV();
+            return lovs.LOV_Role(items);
+        }
+        #endregion
+
         #region"LoadDgcInfo_Permission"
         static public List<dgcInfo> LoadDgcInfo_Permission()
         {
@@ -356,7 +365,7 @@ namespace RAPID_Angular.Controllers
                 // Screen Data
                 var db = new RL2_Entities();
 
-                var data = db.Scr_Role.OrderBy(c => c.RoleName);
+                var data = db.Scr_Role.OrderBy(c => c.RoleName).ToList();       // 2.2.4.0 (2023-01-05)
                 DoEncryptTextFieldList(data);           // 2.1.5.0 (2021-9-8)    AppScan Fix: Unencrypted Connection
 
                 var count = data.Count();
@@ -366,8 +375,10 @@ namespace RAPID_Angular.Controllers
                     data = data,
                     qry = Resource.tooltip_AllRecords
                 };
+                dynamic lov = Load_LOV(data);                                   // 2.2.4.0 (2023-01-05)
+                dynamic result = TypeMerger.Merger.Merge(scr, lov);
 
-                return new ContentResult { Content = JsonSerialization(scr), ContentType = "application/json" };
+                return new ContentResult { Content = JsonSerialization(result), ContentType = "application/json" };
 
             }
             catch (Exception ex) {
@@ -428,7 +439,12 @@ namespace RAPID_Angular.Controllers
                     data = data,
                     qry = string.Format(Resource.tooltip_SimpleSearch, par.display_field, par.display_parameter)
                 };
-                return new ContentResult { Content = JsonSerialization(scr), ContentType = "application/json" };
+
+                dynamic lov = Load_LOV(data);                                   // 2.2.4.0 (2023-01-05)
+                dynamic result = TypeMerger.Merger.Merge(scr, lov);
+
+
+                return new ContentResult { Content = JsonSerialization(result), ContentType = "application/json" };
 
 
             }
@@ -509,7 +525,10 @@ namespace RAPID_Angular.Controllers
                     qry = string.Format(Resource.tooltip_AdvancedSearch, ParseAdvSearch(model.par.ToList()))
                 };
 
-                return new ContentResult { Content = JsonSerialization(scr), ContentType = "application/json" };
+                dynamic lov = Load_LOV(data);                                   // 2.2.4.0 (2023-01-05)
+                dynamic result = TypeMerger.Merger.Merge(scr, lov);
+
+                return new ContentResult { Content = JsonSerialization(result), ContentType = "application/json" };
             }
             catch (Exception ex) {
                 return new HttpStatusCodeResult(HttpStatusCode.BadRequest);  // 2.1.5.0 (2021-8-25)  Fix Pen Test: APPLICATION ERROR
@@ -978,6 +997,7 @@ namespace RAPID_Angular.Controllers
         #endregion
 
         // 2.1.5.0 (2021-8-25)  Fix Pen Test: APPLICATION ERROR
+        // 2.2.4.0 (2023-1-18)  Add role_id on response
         #region "Default Forms"
         [ValidateFormToken]
         public ActionResult GetDefaultForms(int? role_id)
@@ -992,6 +1012,7 @@ namespace RAPID_Angular.Controllers
                 var all_forms = lv.LOV_DefaultEditForms.OrderBy(c => c.EditForm).Select(c => new { id = c.Id, value = c.EditForm }).ToList();
 
                 var result = new {
+                    role_id = role_id,
                     default_forms = all_forms.Where(c => forms.Contains(c.value)).ToList()
                 };
                 return new ContentResult { Content = JsonSerialization(result), ContentType = "application/json" };
@@ -1005,6 +1026,7 @@ namespace RAPID_Angular.Controllers
         #endregion
 
         // 2.1.5.0 (2021-8-25)  Fix Pen Test: APPLICATION ERROR
+        // 2.2.4.0 (2024-1-18)  Add role_id at response
         #region "Permissions"
         [ValidateFormToken]
         public ActionResult GetPermissions(int? role_id)
@@ -1036,6 +1058,7 @@ namespace RAPID_Angular.Controllers
                 }
 
                 var result = new {
+                    role_id = role_id,
                     permissions = permissions.OrderBy(c => c.EditForm).ToList()
                 };
                 return new ContentResult { Content = JsonSerialization(result), ContentType = "application/json" };
@@ -1156,6 +1179,7 @@ namespace RAPID_Angular.Controllers
 
         // 1.9.1.0 (2018-4-11)
         // 2.1.5.0 (2021-8-25)  Fix Pen Test: APPLICATION ERROR
+        // 2.2.4.0 (2023-1-18)  Add role_id at response
         #region "GetData"
         [ValidateFormToken]
         public ActionResult GetCorrespondencesReports(int? role_id)
@@ -1186,7 +1210,6 @@ namespace RAPID_Angular.Controllers
                             CRUD = "c"                  // Add New
                         });
                     }
-
                 }
 
                 // -------------------------------------------------------------------------------------------
@@ -1214,6 +1237,7 @@ namespace RAPID_Angular.Controllers
 
 
                 var result = new {
+                    role_id = role_id,
                     correspondences = correspondences.OrderBy(c => c.CorrespondenceType).ThenBy(c => c.ProductType).ToList(),    // 2.2.1.0 (2021-12-15)
                     reports = reports.OrderBy(c => c.ReportName).ToList()
                 };
@@ -1344,6 +1368,7 @@ namespace RAPID_Angular.Controllers
         #region "Members"
 
         // 2.1.5.0 (2021-8-25)  Fix Pen Test: APPLICATION ERROR
+        // 2.2.4.0 (2023-1-18)  Add role_id at response
         #region "GetData"
         [ValidateFormToken]
         public ActionResult GetMembers(int? role_id)
@@ -1368,6 +1393,7 @@ namespace RAPID_Angular.Controllers
                 DoEncryptTextFieldList(members);   // 2.1.5.0 (2021-9-8)    AppScan Fix: Unencrypted Connection
 
                 var result = new {
+                    role_id = role_id,
                     members = members.OrderBy(c => c.UserName).ToList()
                 };
 

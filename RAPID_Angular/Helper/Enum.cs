@@ -122,6 +122,12 @@
         PromotionSchedule,              // 2.1.4.0 (2021-8-16)
         ChangeRequest,                  // 2.0.2.0 (2018-9-5)
         Hierarchy,                      // 2.2.2.0 (2022-6-6)
+        Hierarchy_Employee,             // 2.2.4.0 (2023-1-27)
+        Hierarchy_Branch,
+        Hierarchy_SaleTeam,
+        Hierarchy_Channel,
+        Hierarchy_MovementRequest,
+        Hierarchy_MovementRequestApprove,
         ServicePrincipal,               // 2.2.2.0 (2022-6-23)
         Dummy
     }
@@ -296,6 +302,8 @@
         public const string Policy_Reinstatement_Calc = "Policy: Reinstatement - Calculation";          // 1.3.3.245 (2015-6-16)
         public const string Policy_HomeContentAddress = "Policy: Home Content Address";                 // 1.4.0.301 (2016-4-15)  D2C
         public const string Policy_PrintInvoice = "Policy: PrintInvoice";
+        public const string Policy_Hierarchy = "Policy: Hierarchy";                                     // 2.2.3.0 (2022-12-5)
+        
         // Export Import Files
         public const string ExportPolicyFiles = "Export / Import Policy Files";
 
@@ -437,6 +445,7 @@
     // 2.0.4.0 (2019-1-10)
     // 2.1.5.0 (2021-9-7)
     // 2.2.1.0 (2021-10-19)
+    // 2.2.4.0 (2023-1-6)
     #region "SQLStatement"
     public partial class SQLStatement
     {
@@ -445,8 +454,17 @@
         public const string ProcesssLog_top250 = "select top 250 * from r2_Scr_ProcessLog where [LookupKey] in ({0}) order by Created desc";
         public const string StoredProc = "[{0}] ";
         public const string StoredProc_P = "@{0} = @{1}, ";
+
+        // 2.2.4.0 (2023-1-6)
+        public const string AccessLevel_SQL = "select top 1 AccessLevel from UserName where UserId = {0}";
+        //        public const string LOV_Generic = @"select a.LookupId as [id], a.LookupValue as [value], a.LookupKey as [key], a.SortOrder as [order] 
+        //from LookupList a inner join LookupListType b on a.LookupListTypeID = b.LookupListTypeID where b.LookupListTypeName = '{0}' 
+        //and a.LookupVisible = 1 ";
+
         //public const string ProcesssLog_top250 = "select top 250 * from r2_Scr_ProcessLog where [LookupKey] in ({0}) and [ProcessStatus] <> 'Completed'  order by Created desc";
 
+
+       
 
     }
     #endregion

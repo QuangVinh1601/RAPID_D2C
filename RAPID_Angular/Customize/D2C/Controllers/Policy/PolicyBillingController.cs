@@ -14,7 +14,8 @@ namespace RAPID_Angular.Controllers
     public partial class PolicyBillingController
     {
 
-        // 2.2.1.0 (2022-2-9)   EII
+        // 2.2.1.0 (2022-2-9)       EII
+        // 2.2.3.0 (2022-11-1)      EII Add AccountHolder Name
         #region "NewRecord"
         partial void Customize_NewRecord(int policyId, ref Scr_PolicyBilling rec)
         {
@@ -34,6 +35,13 @@ namespace RAPID_Angular.Controllers
                 if (rs._OperatingClient.ToLower() == "eii") {
                     rec.OriginalAmount = 0.0;
                     rec.EndorsementFee = 15000.0;       // Endorsement Fee
+
+                    // 2.2.3.0 (2022-11-1)
+                    var pol = db.Scr_Policy.Where(c => c.PolicyId == policyId).FirstOrDefault();
+                    if (pol != null) {
+                        rec.AccountHolder = pol.AccountHolder;
+                    }
+
                 }
             }
             else {

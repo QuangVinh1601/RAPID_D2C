@@ -518,7 +518,7 @@ namespace RAPID_Angular.Helper
                             tps.progressDescription = Resource.status_UploadData_Completed;
                             tps.percentage = 100.0;
                             tps.isCompleted = true;
-                            DeleteServerFile("ServeReconFilePath", rec.ProcessPath);
+                            DeleteServerFile("ServerReconFilePath", rec.ProcessPath);           // WC 2022-9-21  Typo Error
                             break;
                         case PROC_STATUS.CompletedWithError:
                             tps.processStatus = Resource.status_CompletedWithError;
@@ -533,7 +533,7 @@ namespace RAPID_Angular.Helper
                                                         Resource.msg_msg_ImportReconFile_Fail,
                                                         wi.db_proc_logs.ProcessPath);
 
-                            DeleteServerFile("ServeReconFilePath", rec.ProcessPath);
+                            DeleteServerFile("ServerReconFilePath", rec.ProcessPath);         // WC 2022-9-21 Type Error
                             break;
                         default:
                             tps.processStatus = Resource.status_InProgress + " " + TimeSpanWithNow(wi.proc_created_date.Value);

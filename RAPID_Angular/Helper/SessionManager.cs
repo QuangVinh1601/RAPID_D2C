@@ -221,9 +221,9 @@ namespace RAPID_Angular.Helper
         // 1.9.1.0 (2018-4-10)   Support Role Based
         // 2.0.4.0 (2019-1-10)   _Is_Encrypt_AccountNum
         // 2.1.0.0 (2020-9-8)    _JWT_Secret
+        // 2.2.4.0 (2023-1-6)    _AccessLevel
         private void LoadSession(string user_name, bool bAltProvider)
         {
-
 
             // ----------------------------------------------------------------------
             // Authenication Mode
@@ -358,15 +358,24 @@ namespace RAPID_Angular.Helper
             // 2.1.5.0 (2021-9-2)   
             rs._PassPhrase = GetUniqueKey(48);
 
+            // 2.2.4.0 (2023-1-6)
+            try {
+                if (rs._UserId.HasValue) {
+                    var sql = string.Format(SQLStatement.AccessLevel_SQL, rs._UserId);
+                    rs._AccessLevel = db_r.Database.SqlQuery<int?>(sql).FirstOrDefault();
+                }
+            } catch(Exception ex) {
+
+            }
+
+
             // ------------------------------------------------------------------------
             // Customization
             Customize_LoadSession(ref rs);
 
-
             // ------------------------------------------------------------------------
             // Save Session
             SessionManager.Save<RapidSession>("rapid_session", rs);
-
            
         }
 

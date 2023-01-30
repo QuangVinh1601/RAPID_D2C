@@ -1459,6 +1459,7 @@ namespace RAPID_Angular.Controllers
         #endregion
 
         // 2.1.5.0 (2021-8-25)  Fix Pen Test: APPLICATION ERROR
+        // 2.2.4.0 (2023-1-18)  Add user_id on response
         #region "Default Forms"
         [ValidateFormToken]
         public ActionResult GetDefaultForms(int? user_id)
@@ -1473,6 +1474,7 @@ namespace RAPID_Angular.Controllers
                 var all_forms = lv.LOV_DefaultEditForms.OrderBy(c => c.EditForm).Select(c => new { id = c.Id, value = c.EditForm }).ToList();
 
                 var result = new {
+                    user_id = user_id,
                     default_forms = all_forms.Where(c => forms.Contains(c.value)).ToList()
                 };
                 return new ContentResult { Content = JsonSerialization(result), ContentType = "application/json" };
@@ -1485,6 +1487,7 @@ namespace RAPID_Angular.Controllers
         #endregion
 
         // 2.1.5.0 (2021-8-25)  Fix Pen Test: APPLICATION ERROR
+        // 2.2.4.0 (2023-1-18)  Add user_id at response
         #region "Permissions"
         [ValidateFormToken]
         public ActionResult GetPermissions(int? user_id)
@@ -1515,6 +1518,7 @@ namespace RAPID_Angular.Controllers
                 }
 
                 var result = new {
+                    user_id = user_id,
                     permissions = permissions.OrderBy(c => c.EditForm).ToList()
                 };
                 return new ContentResult { Content = JsonSerialization(result), ContentType = "application/json" };
@@ -1618,6 +1622,7 @@ namespace RAPID_Angular.Controllers
         #region "Correspondences and Reports"
         // 1.9.1.0 (2018-4-11)
         // 2.1.5.0 (2021-8-25)  Fix Pen Test: APPLICATION ERROR
+        // 2.2.4.0 (2023-1-18)  Add user_id at response
         [ValidateFormToken]
         public ActionResult GetCorrespondencesReports(int? user_id)
         {
@@ -1678,6 +1683,7 @@ namespace RAPID_Angular.Controllers
 
 
                 var result = new {
+                    user_id = user_id,
                     correspondences = correspondences.OrderBy(c => c.CorrespondenceType).ThenBy(c => c.ProductType).ToList(),       // 2.2.1.0 (2021-12-15)
                     reports = reports.OrderBy(c => c.ReportName).ToList()
                 };
@@ -1712,6 +1718,7 @@ namespace RAPID_Angular.Controllers
         }
 
         // 2.1.5.0 (2021-8-25)  Fix Pen Test: APPLICATION ERROR
+        // 2.2.4.0 (2023-1-18)  Add user_id at response
         [ValidateFormToken]
         public ActionResult GetRoles(int? user_id)
         {
@@ -1728,6 +1735,7 @@ namespace RAPID_Angular.Controllers
                     r.RoleId_Org = r.RoleId;
                 }
                 var result = new {
+                    user_id = user_id,
                     roles = roles.OrderBy(c => c.RoleId).ToList()
                 };
                 return new ContentResult { Content = JsonSerialization(result), ContentType = "application/json" };

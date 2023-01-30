@@ -131,6 +131,11 @@ app.controller('navCtrl', [ '$timeout', '$interval', '$rootScope', '$scope', '$h
                 $scope.enc_fields = _widget_config.enc_fields;
             }
 
+            // 2.2.3.0 (2022-12-7)
+            if (_widget_config.timezone) {
+                $scope.timezone = _widget_config.timezone;
+            }
+
         }
 
 

@@ -186,9 +186,7 @@
                 // 2.2.1.0 (2022-2-11)      EII
                 if ($scope.client.toLowerCase() == "eii") {
                     $scope.SubSelected.OriginalAmount = amount;
-                    $scope.SubSelected.Amount = $scope.SubSelected.OriginalAmount - $scope.SubSelected.EndorsementFee;
-                    if ($scope.SubSelected.Amount < 0)
-                        $scope.SubSelected.Amount = 0;
+                    $scope.updateAmounts_EII();         // 2.2.3.0 (2022-11-2)
                 } else {
                     $scope.SubSelected.Amount = amount;
                     $scope.SubSelected.TaxablePremiumAmount = taxable_premium;
@@ -201,6 +199,16 @@
             }
 
         };
+
+        // 2.2.3.0 (2022-11-2)
+        $scope.updateAmounts_EII = function () {
+            if ($scope.SubSelected.EndorsementFee < 0)
+                $scope.SubSelected.EndorsementFee = 0;
+            $scope.SubSelected.Amount = $scope.SubSelected.OriginalAmount - $scope.SubSelected.EndorsementFee;
+            if ($scope.SubSelected.Amount < 0)
+                $scope.SubSelected.Amount = 0;
+        };
+
 
         // ---------------------------------------------------------------------------------------------------
         // Select All

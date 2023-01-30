@@ -236,23 +236,24 @@ namespace RAPID_Angular.Helper
             return Enumerable.Range(0, hex.Length).Where(x => x % 2 == 0).Select(x => Convert.ToByte(hex.Substring(x, 2), 16)).ToArray();
         }
 
-        static public string GetSalt()
-        {
+        // 2.2.3.0 (2022-12-20)     Veracode Fix: Use of a Broken or Risky Cryptographic Algorithm (CWE ID 327)
+        //static public string GetSalt()
+        //{
 
-            //var enc = Encoding.ASCII.GetEncoder();
+        //    //var enc = Encoding.ASCII.GetEncoder();
 
-            byte[] data = new byte[9];
-            using (RNGCryptoServiceProvider rngCsp = new RNGCryptoServiceProvider()) {
-                rngCsp.GetBytes(data);
-            }
+        //    byte[] data = new byte[9];
+        //    using (RNGCryptoServiceProvider rngCsp = new RNGCryptoServiceProvider()) {
+        //        rngCsp.GetBytes(data);
+        //    }
 
-            // This is one implementation of the abstract class MD5.
-            var md5 = new MD5CryptoServiceProvider();
-            byte[] result = md5.ComputeHash(data);
+        //    // This is one implementation of the abstract class MD5.
+        //    //var md5 = new MD5CryptoServiceProvider();
+        //    //byte[] result = md5.ComputeHash(data);
 
-            return BitConverter.ToString(result).Replace("-", "").ToLower();
+        //    return BitConverter.ToString(result).Replace("-", "").ToLower();
 
-        }
+        //}
 
         // 2.2.2.0 (2022-1-29)  Veracode Fix: Improper Resource Shutdown or Release (CWE ID 404)
         static public string Encrypt(string data, string salt_hex, string pwd)

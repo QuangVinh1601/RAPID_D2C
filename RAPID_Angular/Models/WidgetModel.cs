@@ -50,8 +50,10 @@ namespace RAPID_Angular.Models
         public string liNgShowFunc { get; set; }                        // Specify li tag ng-show function if need
         //public string liNgClickFunc { get; set; }                       // Specify li tab ng-click function if need
 
-
         public string aNgClassFunc { get; set; }                        // Specify a tag ng-class function if need
+
+        // 2.2.4.0 (2022-01-10)
+        public string spanNgBindFunc { get; set; }                      // Specify span tab ng-bind function if need
 
         #region "Contact"
         public List<tabInfo> Load_Contact()

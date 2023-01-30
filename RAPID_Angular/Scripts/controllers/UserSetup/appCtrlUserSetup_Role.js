@@ -237,7 +237,9 @@ app.controller('appCtrlUserSetup_Role', ['$interval','$filter', '$controller', '
         // Common Private Function
 
         function Validate(urlValidate, urlSave, rec) {
+
             $('html, body').css("cursor", "wait");  // 1.9.7.0 (2018-7-27)
+
             // 2.1.5.0 (2021-9-8)    AppScan Fix: Unencrypted Connection
             var data = {
                 rec1: _service.encryptRecordFields(rec),
@@ -267,6 +269,8 @@ app.controller('appCtrlUserSetup_Role', ['$interval','$filter', '$controller', '
 
         function Save(urlSave, rec) {
 
+            $('html, body').css("cursor", "wait");  // 1.9.7.0 (2018-7-27)
+
             // 2.1.5.0 (2021-9-8)    AppScan Fix: Unencrypted Connection
             var data = {
                 rec1: _service.encryptRecordFields(rec),
@@ -280,6 +284,9 @@ app.controller('appCtrlUserSetup_Role', ['$interval','$filter', '$controller', '
                 headers: $scope.tokenHeader,
                 data: data
             }).then(function (response) {
+
+                $('html, body').css("cursor", "auto");  // 1.9.7.0 (2018-7-27)
+
                 if (angular.equals($scope.operMode, _enum.CRUD.Create)) {
                     $scope.callback_AddNew(response.data);
                 } else {
@@ -287,7 +294,7 @@ app.controller('appCtrlUserSetup_Role', ['$interval','$filter', '$controller', '
                 }
 
             }, function (response) {
-
+                $('html, body').css("cursor", "auto");  // 1.9.7.0 (2018-7-27)
             });
 
         };
@@ -464,6 +471,7 @@ app.controller('appCtrlUserSetup_Role', ['$interval','$filter', '$controller', '
         // -------------------------------------------------------------------------------------------------------------------
         // Get DefaultForms
         $scope.getDefaultForms = function (role_id) {
+            $('html, body').css("cursor", "wait");  // 1.9.7.0 (2018-7-27)
             $http({
                 url: "Role/GetDefaultForms",
                 method: "POST",
@@ -472,11 +480,13 @@ app.controller('appCtrlUserSetup_Role', ['$interval','$filter', '$controller', '
             })
              .then(function (response) {
                  var data = response.data;
-                 if (data.default_forms) {
-                     $scope.lov_defaultforms = data.default_forms;
+                 if (data.default_forms && data.role_id && $scope.Selected) {
+                     if(data.role_id == $scope.Selected.RoleId)
+                        $scope.lov_defaultforms = data.default_forms;       // 2.2.4.0 (2023-1-18)
                  }
              })
-             .finally(function (response) {
+                .finally(function (response) {
+                    $('html, body').css("cursor", "auto");  // 1.9.7.0 (2018-7-27)
              });
         };
 
@@ -489,6 +499,7 @@ app.controller('appCtrlUserSetup_Role', ['$interval','$filter', '$controller', '
 
             // Loading Data.....
             //$scope.loadingStatus = _service.loadResourceString("status_LoadingData");
+            $('html, body').css("cursor", "wait");  // 1.9.7.0 (2018-7-27)
 
             // Clean previous data
             $scope.cvPermission = [];
@@ -501,12 +512,15 @@ app.controller('appCtrlUserSetup_Role', ['$interval','$filter', '$controller', '
             })
              .then(function (response) {
                  var data = response.data;
-                 if (data.permissions) {
-                     $scope.cvPermission = new wijmo.collections.CollectionView(data.permissions); // data.permissions;
+                 if (data.permissions && data.role_id && $scope.Selected) {
+                     if (data.role_id == $scope.Selected.RoleId)
+                        $scope.cvPermission = new wijmo.collections.CollectionView(data.permissions);     // 2.2.4.0 (2023-1-18)
                  }
+                 $('html, body').css("cursor", "auto");  // 1.9.7.0 (2018-7-27)
              })
              .finally(function (response) {
                  //$scope.loadingStatus = "";          // Loading Status
+                 $('html, body').css("cursor", "auto");  // 1.9.7.0 (2018-7-27)
                  $scope.$broadcast($scope.eventMainGridScrollIntoView, "role");   // Main Datagrid Record Scroll into view  (1.9.3.0 (2018-5-16))
              });
         };
@@ -529,14 +543,18 @@ app.controller('appCtrlUserSetup_Role', ['$interval','$filter', '$controller', '
                 headers: $scope.tokenHeader,
                 data: { role_id: role_id }
             })
-             .then(function (response) {
+                .then(function (response) {
+                 // 2.2.4.0 (2023-1-18)
                  var data = response.data;
-                 if (data.correspondences) {
-                     $scope.cvCorrespondence = new wijmo.collections.CollectionView(data.correspondences);
+                 if (data.role_id && $scope.Selected) {
+                     if ((data.correspondences) && (data.role_id == $scope.Selected.RoleId)) {
+                         $scope.cvCorrespondence = new wijmo.collections.CollectionView(data.correspondences);
+                     }
+                     if ((data.reports) && (data.role_id == $scope.Selected.RoleId)) {
+                         $scope.cvReport = new wijmo.collections.CollectionView(data.reports);
+                     }
                  }
-                 if (data.reports) {
-                     $scope.cvReport = new wijmo.collections.CollectionView(data.reports);
-                 }
+                
              })
              .finally(function (response) {
                  //$scope.loadingStatus = "";          // Loading Status
@@ -626,7 +644,6 @@ app.controller('appCtrlUserSetup_Role', ['$interval','$filter', '$controller', '
             }
         };
 
-
         // -------------------------------------------------------------------------------------------------------
         // Cancel Button (Correspondence and Report)
 
@@ -666,7 +683,6 @@ app.controller('appCtrlUserSetup_Role', ['$interval','$filter', '$controller', '
             $scope.operMode = _enum.CRUD.Read;                        // Enter Edit Mode
         });
 
-
         // ----------------------------------------------------------------------------------------------------------
         // Confirm Button (Correspondence and Report)
 
@@ -695,8 +711,6 @@ app.controller('appCtrlUserSetup_Role', ['$interval','$filter', '$controller', '
                         $scope.getCorrespondencesReports($scope.Selected.RoleId);
                     }
 
-                   
-
                     $scope.editItem.id = -1;
                     $scope.editItem.oldVal = null;
                     $scope.isEnabled = {
@@ -712,7 +726,6 @@ app.controller('appCtrlUserSetup_Role', ['$interval','$filter', '$controller', '
                 $('html, body').css("cursor", "auto");  // 1.9.7.0 (2018-7-27)
             });
         };
-
 
         // -------------------------------------------------------------------------------------------------------------------
         // Get Members
@@ -731,11 +744,14 @@ app.controller('appCtrlUserSetup_Role', ['$interval','$filter', '$controller', '
                 headers: $scope.tokenHeader,
                 data: { role_id: role_id }
             })
-             .then(function (response) {
+                .then(function (response) {
+                 // 2.2.4.0 (2023-1-18)
                  var data = response.data;
-                 if (data.members) {
-                     _service.decryptFields(data.members);      // 2.1.5.0 (2021-9-8)    AppScan Fix: Unencrypted Connection
-                     $scope.cvMember = new wijmo.collections.CollectionView(data.members);
+                 if (data.members && data.role_id && $scope.Selected) {
+                     if (data.role_id == $scope.Selected.RoleId) {
+                         _service.decryptFields(data.members);      // 2.1.5.0 (2021-9-8)    AppScan Fix: Unencrypted Connection
+                         $scope.cvMember = new wijmo.collections.CollectionView(data.members);
+                     }
                  }
              })
              .finally(function (response) {
@@ -743,7 +759,6 @@ app.controller('appCtrlUserSetup_Role', ['$interval','$filter', '$controller', '
                  $scope.$broadcast($scope.eventMainGridScrollIntoView, "role");   // Main Datagrid Record Scroll into view  (1.9.3.0 (2018-5-16))
              });
         };
-
 
         // ------------------------------------------------------------------------------------------------------
         // Context Menu (Member)
@@ -870,11 +885,9 @@ app.controller('appCtrlUserSetup_Role', ['$interval','$filter', '$controller', '
             }
         });
 
-
         // -------------------------------------------------------------------------------------------------------
         // Cancel Button (edit member)
         $scope.onClickCancel_Member = function (s, e) {
-
 
             // Refresh Data
             if ($scope.Selected) {
@@ -1019,7 +1032,6 @@ app.controller('appCtrlUserSetup_Role', ['$interval','$filter', '$controller', '
             }
         });
 
-
         // ---------------------------------------------------------------------------------------------------------------------
         // Init Load  (Overload)
         $scope.initLoad = function () {
@@ -1036,10 +1048,8 @@ app.controller('appCtrlUserSetup_Role', ['$interval','$filter', '$controller', '
             $scope.$emit('mainform:loaded', e_m);
         };
 
-
         // -------------------------------------------------------------------------------------------------------------------
         // Run Init Event Listener
         $scope.initEvtListener();
-
 
     }]);

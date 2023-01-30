@@ -160,6 +160,7 @@ app.controller('appCtrlPolicy', ['$interval', '$filter', '$controller', '$rootSc
         // Policy Status Changed
         // 2.0.12.0 (2020-5-27)
         // 2.1.0.0  (2020-8-25)
+        // 2.2.3.0  (2022-11-28)    AppScan Fix: Blind Xpath Injection
         $scope.changePolicyStatus = function() {
             if (!angular.equals($scope.Selected.Status, $scope.editItem.oldVal.Status)) {
 
@@ -181,11 +182,17 @@ app.controller('appCtrlPolicy', ['$interval', '$filter', '$controller', '$rootSc
                     rec2: $scope.editItem.options
                 };
                 if ($scope.changePolicyStatusIsAllow(data) == true) {
+
+                    // 2.2.3.0 (2022-11-28)  AppScan Fix: Blind Xpath Injection
+                    var data_enc = {
+                        rec: CryptoJS.AES.encrypt(JSON.stringify(data), $scope.secret).toString()
+                    };
+
                     $http({
                         method: 'POST',
                         url: 'Policy/ChangePolicyStatus',
                         headers: $scope.tokenHeader,
-                        data: data
+                        data: data_enc                      // 2.2.3.0 (2022-11-28)
                     }).then(function (response) {
                         if (response.data) {
                             var data = response.data;
@@ -419,11 +426,17 @@ app.controller('appCtrlPolicy', ['$interval', '$filter', '$controller', '$rootSc
                 rec2: $scope.editItem.options
             };
 
+            // 2.2.3.0 (2022-12-10)    AppScan Fix: Blind Xpath Injection
+            var data_enc = {
+                rec: CryptoJS.AES.encrypt(JSON.stringify(data), $scope.secret).toString()
+            };
+
+
             $http({
                 method: 'POST',
                 url: $scope.urlReCalcPrem,
                 headers: $scope.tokenHeader,
-                data: data
+                data: data_enc
             }).then(function (response) {
                 if (response.data) {
                     var data = _service.parseDateFormat(response.data);

@@ -471,14 +471,17 @@ namespace RAPID_Angular.Controllers
 
         }
 
-        // 2.2.2.3 (2022-9-1)
-        // Try Exact Parse json Body into Input Parameter Model
-        // If not exact, throw Exception.
+
+
+        // 2.2.3.0 (2022-9-1)     Try Exact Parse json Body into Input Parameter Model. If not exact, throw Exception.
+        // 2.2.3.0 (2022-9-6)     VeraCode Fix: Improper Resource Shutdown or Release (CWE ID 404)
         private T TryExactParseInputModel<T>() 
         {
             var req = Request.InputStream;
             req.Seek(0, SeekOrigin.Begin);
-            string json = new StreamReader(req).ReadToEnd();
+            var sr = new StreamReader(req);
+            string json = sr.ReadToEnd();
+            sr.Close();
             T p = JsonConvert.DeserializeObject<T>(json, new JsonSerializerSettings {
                 MissingMemberHandling = MissingMemberHandling.Error
             });
