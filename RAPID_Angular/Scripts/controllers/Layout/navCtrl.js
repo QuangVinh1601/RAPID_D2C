@@ -676,13 +676,17 @@ app.controller('navCtrl', [ '$timeout', '$interval', '$rootScope', '$scope', '$h
 
         // 2.1.3.0 (2021-7-1)   Add controller
         // 2.1.4.0 (2021-7-25)  CheckPermission
+        // 2.2.4.0 (2023-1-31)  Change to $scope.currentChild().mvcController
         function LoadAutoComplete(field, filter, timeoutPromise) {
-            var controller = null;
-            if (typeof $scope.url !== 'undefined') {
-                if (typeof $scope.url.controller !== 'undefined') {
-                    controller = $scope.url.controller;
-                }
-            }
+            //var controller = null;
+            //if (typeof $scope.url !== 'undefined') {
+            //    if (typeof $scope.url.controller !== 'undefined') {
+            //        controller = $scope.url.controller;
+            //    }
+            //}
+            var controller =$scope.currentChild().mvcController;  // $scope.url.controller
+            
+
             var url = $scope.url.appPath + "Home/LoadAutoComplete";
             var param = {
                 field: field,
@@ -760,7 +764,12 @@ app.controller('navCtrl', [ '$timeout', '$interval', '$rootScope', '$scope', '$h
                 url: url
             }).then(function successCallback(response) {
                 if (response.data.result) {
-                    window.location = $scope.url.appPath;
+                    // 2.2.4.0 (2023-2-1)
+                    if ($scope.alt_provider) {
+                        window.location = $scope.url.appPath + '?provider=alt';
+                    } else {
+                        window.location = $scope.url.appPath;
+                    }
                 }
             }, function errorCallback(response) {
 

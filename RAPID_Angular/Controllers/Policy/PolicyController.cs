@@ -1002,6 +1002,7 @@ namespace RAPID_Angular.Controllers
         // 2.2.2.0 (2022-2-22)      Vercode Fix: ASP.NET Misconfiguration: Improper Model Validation (CWE ID 1174)
         // 2.2.3.0 (2022-12-10)     AppScan Fix: API Mass Assignment
         // 2.2.3.0 (2022-12-10)     AppScan Fix: Blind XPath Injection
+        // 2.2.4.0 (2023-05-03)     Fix Bug that DateTime is not correct due to sonConvert.DeserializeObject()
         [ValidateFormToken]
         [SchudulerJobRunning]
         public ActionResult ReCalculatePremium([Bind(Include = "rec")] EncryptedStringModel model)
@@ -1016,15 +1017,20 @@ namespace RAPID_Angular.Controllers
                 // 2.2.3.0 (2022-8-31)   AppScan Fix: API Mass Assignment
                 var parseData = TryExactParseInputModel<EncryptedStringModel>();
 
-                //
+                
                 // 2.2.3.0 (2022-12-10)   
-                //
-                // Note: DateTime Field may not parse correct by JsonConvert.DeserializeObject but we don't use datetime field here.
-                //
+                // 2.2.4.0 (2023-05-03)   Fix Bug that DateTime is not correct due to sonConvert.DeserializeObject()
                 var cjs = new CryptoJS();
                 var rs = SessionManager.Get<RapidSession>("rapid_session");
                 var json_text = cjs.OpenSSLDecrypt(model.rec, rs._JWT_Secret);
-                var data = JsonConvert.DeserializeObject<ValidateModel<Scr_Policy, IEnumerable<Options>>>(json_text);
+                var data = JsonConvert.DeserializeObject<ValidateModel<Scr_Policy, IEnumerable<Options>>>(
+                                    json_text,
+                                    new JsonSerializerSettings {
+                                        DateFormatHandling = DateFormatHandling.IsoDateFormat,
+                                        DateTimeZoneHandling = DateTimeZoneHandling.Local,
+                                        DateParseHandling = DateParseHandling.DateTimeOffset
+                                    }
+                                );
 
                 bool isOK = true;
                 string err_msg = string.Empty;
@@ -1215,6 +1221,7 @@ namespace RAPID_Angular.Controllers
         // 2.1.5.0 (2021-8-25)      Fix Pen Test: APPLICATION ERROR
         // 2.2.1.0 (2021-10-27)     Fix App Scan: Blind XPath Injection
         // 2.2.3.0 (2022-12-19)     VeraCode Scan: ASP.NET Misconfiguration: Improper Model Validation (CWE ID 1174)
+        // 2.2.4.0 (2023-05-03)     Fix Bug that DateTime is not correct due to sonConvert.DeserializeObject()
         #region "ChangeBenefitLevel"
 
         [ValidateFormToken]
@@ -1234,13 +1241,19 @@ namespace RAPID_Angular.Controllers
 
                 //
                 // 2.2.1.0 (2021-10-27)   
-                //
-                // Note: DateTime Field may not parse correct by JsonConvert.DeserializeObject but we don't use datetime field here.
-                //
+                // 2.2.4.0 (2023-05-03)      Fix Bug that DateTime is not correct due to sonConvert.DeserializeObject()
+
                 var cjs = new CryptoJS();
                 var rs = SessionManager.Get<RapidSession>("rapid_session");
                 var json_text = cjs.OpenSSLDecrypt(model.rec, rs._JWT_Secret);
-                var pol = JsonConvert.DeserializeObject<Scr_Policy>(json_text);
+                var pol = JsonConvert.DeserializeObject<Scr_Policy>(
+                                json_text,
+                                new JsonSerializerSettings {
+                                    DateFormatHandling = DateFormatHandling.IsoDateFormat,
+                                    DateTimeZoneHandling = DateTimeZoneHandling.Local,
+                                    DateParseHandling = DateParseHandling.DateTimeOffset
+                                }
+                          );
                 
 
                 DoDecryptTextField(pol);   // 2.1.5.0 (2021-9-8)    AppScan Fix: Unencrypted Connection
@@ -1332,6 +1345,7 @@ namespace RAPID_Angular.Controllers
         // 2.2.2.0 (2022-02-22)      Vercode Fix: ASP.NET Misconfiguration: Improper Model Validation (CWE ID 1174)
         // 2.2.3.0 (2022-11-17)      AppScan Fix: API Mass Assignment
         // 2.2.3.0 (2022-11-28)      AppScan Fix: Blind Xpath Injection
+        // 2.2.4.0 (2023-05-03)      Fix Bug that DateTime is not correct due to sonConvert.DeserializeObject()
         [ValidateFormToken]
         [SchudulerJobRunning]
         public ActionResult ChangePolicyStatus([Bind(Include = "rec")] EncryptedStringModel model)
@@ -1347,15 +1361,18 @@ namespace RAPID_Angular.Controllers
                 var parseData = TryExactParseInputModel<EncryptedStringModel>();
 
                 // 2.2.1.0 (2021-10-27)   
-                //
-                // Note: DateTime Field may not parse correct by JsonConvert.DeserializeObject but we don't use datetime field here.
-                //
+                // 2.2.4.0 (2023-05-03)   Fix Bug that DateTime is not correct due to sonConvert.DeserializeObject()
                 var cjs = new CryptoJS();
                 var rs = SessionManager.Get<RapidSession>("rapid_session");
                 var json_text = cjs.OpenSSLDecrypt(model.rec, rs._JWT_Secret);
-                var data = JsonConvert.DeserializeObject<ValidateModel<Scr_Policy, IEnumerable<Options>>>(json_text);
-
-
+                var data = JsonConvert.DeserializeObject<ValidateModel<Scr_Policy, IEnumerable<Options>>>(
+                                    json_text,
+                                    new JsonSerializerSettings {
+                                        DateFormatHandling = DateFormatHandling.IsoDateFormat,
+                                        DateTimeZoneHandling = DateTimeZoneHandling.Local,
+                                        DateParseHandling = DateParseHandling.DateTimeOffset
+                                    }
+                                );
 
                 DoDecryptTextField(data.rec1);   // 2.1.5.0 (2021-9-8)    AppScan Fix: Unencrypted Connection
 
