@@ -166,7 +166,8 @@ app.directive("gridWrapper", ["$compile", "$http", "$parse", "$filter" ,function
             if (scope.timeZone != undefined) {
                 var localTimeZone = new Date().toString().match(/([-\+][0-9]+)\s/)[1];
                 var serverTimeZone = scope.timeZone.replace(":", "");
-                bChangeTimeZone = (localTimeZone !== serverTimeZone) ? true : false;
+                /*bChangeTimeZone = (localTimeZone !== serverTimeZone) ? true : false;*/
+                bChangeTimeZone = true;  // WC 2024-6-14   Parse DateTime by our own.
             }
 
          
