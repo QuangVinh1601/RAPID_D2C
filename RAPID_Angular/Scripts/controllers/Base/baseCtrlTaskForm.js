@@ -429,6 +429,7 @@
         };
 
         // 2.1.4.0 (2021-7-23)      add token
+        // 2.2.4.0 (2024-7-12)      Rename Request Header from .U_JWT to _u_jwt
         $scope.uploadFile = function (jwt) {
             if ($scope.files) {
                 if ($scope.files.length > 0) {
@@ -443,7 +444,8 @@
                     var headers = [];
                     headers["__RequestVerificationToken"] = $scope.tokenHeader["__RequestVerificationToken"];
                     if (jwt) {
-                        headers[".U_JWT"] = jwt;
+                        /*headers[".U_JWT"] = jwt;*/
+                        headers["_u_jwt"] = jwt;            // 2.2.4.0 (2024-7-12)
                     }
 
                     // using ng-file-upload for uploading

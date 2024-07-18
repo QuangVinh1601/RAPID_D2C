@@ -45,7 +45,7 @@ using System.Linq.Expressions;
 using System.Data.Linq.SqlClient;
 using System.Data.Entity.SqlServer;
 using Microsoft.Security.Application;
-using Ganss.XSS;
+using Ganss.Xss;
 using Veracode.Attributes;
 
 // This Rapid Base Controller to wrap up some common functions here.

@@ -298,6 +298,7 @@ app.controller('baseCtrlAttachment', ['Upload', '$timeout', '$controller', '$sco
         // 2.0.8.0 (2019-7-10)
         // 2.1.3.0 (2021-7-8)       Pen Test fix: File Path Traversal
         // 2.1.4.0 (2021-7-22)      add token
+        // 2.2.4.0 (2024-7-12)      REQUEST HEADER from .U_JWT to _u_jwt
         $scope.ngFileUpload = function (file, cur, total, jwt) {
 
             $scope.isUploadFile = true;  // Start to update progress
@@ -308,7 +309,8 @@ app.controller('baseCtrlAttachment', ['Upload', '$timeout', '$controller', '$sco
             var headers = [];
             headers["__RequestVerificationToken"] = $scope.tokenHeader["__RequestVerificationToken"];
             if (jwt) {
-                headers[".U_JWT"] = jwt;
+                /*headers[".U_JWT"] = jwt;*/
+                headers["_u_jwt"] = jwt;      // 2.2.4.0 (2024-7-12)
             }
 
             var data = {

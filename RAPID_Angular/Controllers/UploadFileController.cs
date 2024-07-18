@@ -17,6 +17,10 @@ using RAPID_Angular.Models;
 using System.Text.RegularExpressions;
 using RAPID_Angular.Resources;
 using System.Text;
+using System.Text.Json;
+using AngleSharp.Io;
+using static Microsoft.ApplicationInsights.MetricDimensionNames.TelemetryContext;
+using Microsoft.AspNet.SignalR;
 
 namespace RAPID_Angular.Controllers
 {
@@ -30,6 +34,7 @@ namespace RAPID_Angular.Controllers
         // 2.2.0.0 (2021-9-30)      Add Customize_Post_CheckPermission()
         // 2.2.2.0 (2022-5-10)      HOST HEADER ISSUE: Check if HOST HEADER EXISTS
         // 2.2.3.0 (2022-9-1)       CheckURI
+        // 2.2.4.0 (2024-7-12)      REQUEST HEADER from .U_JWT to _u_jwt
         public async Task<HttpResponseMessage> Post()
         {
             string err = "";
@@ -94,14 +99,47 @@ namespace RAPID_Angular.Controllers
             try {
                 if (Request.Headers != null) {
                     bool perm = false;
-                    string jwt = Request.Headers.GetValues(".U_JWT").FirstOrDefault();
+
+
+                    //// Get all the request headers
+                    //IEnumerable<KeyValuePair<string, IEnumerable<string>>> headers = Request.Headers;
+
+                    //// Create a dictionary to store the headers
+                    ////Dictionary<string, IEnumerable<string>> headerDict = new Dictionary<string, IEnumerable<string>>();
+
+                    //// Populate the dictionary with the headers
+                    //string log = "";
+                    //foreach (KeyValuePair<string, IEnumerable<string>> header in headers)
+                    //{
+                    //    //headerDict[header.Key] = header.Value;
+                    //    log += string.Format("key= {0}; ", header.Key);
+                    //}
+                    ////Debug.WriteLine(log);
+                    //throw new RapidException(log);
+
+
+                    //string jwt = "";
+                    //IEnumerable<string> headerValues;
+                    //if (Request.Headers.TryGetValues(".U_JWT", out headerValues))
+                    //{
+                    //    jwt = headerValues.FirstOrDefault();
+                    //}
+
+                    //string jwt = Request.Headers.GetValues(".U_JWT").FirstOrDefault();
+                    string jwt = Request.Headers.GetValues("_u_jwt").FirstOrDefault();        // 2.2.4.0 (2024-7-12)      REQUEST HEADER from .U_JWT to _u_jwt
                     var jwt_vr = RapidBaseController.VerifyJWT(jwt);
                     if (jwt_vr.is_ok) {
                         if (jwt_vr.payload != null) {
-                            object value;
-                            if(jwt_vr.payload.TryGetValue("controller", out value)) {
-                                module = ((string)value).ToLower();
-                                switch (module) {
+                            if (jwt_vr.payload.TryGetValue("controller", out object value))
+                            {
+                                //module = ((string)value).ToLower();
+
+                                // 2.2.4.0 (2024-7-4) output object is changed to JsonElement (but not string). ?
+                                if (value.GetType() != typeof(JsonElement)) throw new RapidException("wrong JsonElement Type."); 
+                                JsonElement je = (JsonElement)value;
+                                module = je.ToString().ToLower();
+                                switch (module)
+                                {
                                     case "policyattachment":
                                         perm = SessionManager.CheckPermission(Permission.Policy_Attachment, CRUD.Create);
                                         break;

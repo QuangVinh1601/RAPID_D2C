@@ -10,7 +10,7 @@ using System.Runtime.InteropServices;
 [assembly: AssemblyConfiguration("")]
 [assembly: AssemblyCompany("ReMark International B.V.")]
 [assembly: AssemblyProduct("RAPID_Angular")]
-[assembly: AssemblyCopyright("Copyright ©  2009-2023")]
+[assembly: AssemblyCopyright("Copyright ©  2009-2024")]
 [assembly: AssemblyTrademark("")]
 [assembly: AssemblyCulture("")]
 
@@ -31,5 +31,5 @@ using System.Runtime.InteropServices;
 //
 // You can specify all the values or you can default the Revision and Build Numbers
 // by using the '*' as shown below:
-[assembly: AssemblyVersion("2.2.4.976")]
-[assembly: AssemblyFileVersion("2.2.4.976")]
+[assembly: AssemblyVersion("2.2.4.1018")]
+[assembly: AssemblyFileVersion("2.2.4.1018")]

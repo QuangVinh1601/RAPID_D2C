@@ -1,0 +1,8 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<parameters>
+  <setParameter name="IIS Web Application Name" value="Default Web Site/rapid" />
+  <setParameter name="Responder2_SV-Web.config Connection String" value="Data Source=20.2.224.48;Initial Catalog=RAPID_EII;User ID=rapid_db_azure;Password=dipar_bd!_Azure" />
+  <setParameter name="RL2_Entities-Web.config Connection String" value="metadata=res://*/;provider=System.Data.SqlClient;provider connection string=&quot;Data Source=20.2.224.48;Initial Catalog=RAPID_EII;Persist Security Info=True;User ID=rapid_db_azure;Password=dipar_bd!_Azure;MultipleActiveResultSets=False&quot;" />
+  <setParameter name="LOV_Entities-Web.config Connection String" value="metadata=res://*/;provider=System.Data.SqlClient;provider connection string=&quot;Data Source=20.2.224.48;Initial Catalog=RAPID_EII;User ID=rapid_db_azure;Password=dipar_bd!_Azure;MultipleActiveResultSets=False&quot;" />
+  <setParameter name="DefaultConnection-Web.config Connection String" value="DefaultConnection_ConnectionString" />
+</parameters>

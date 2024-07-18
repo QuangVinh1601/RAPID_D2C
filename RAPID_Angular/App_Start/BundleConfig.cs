@@ -74,7 +74,7 @@ namespace RAPID_Angular
 
             // JQUERY
             bundles.Add(new ScriptBundle("~/Scripts/jquery.js")
-                  .Include("~/Scripts/jquery-3.6.0.js"));
+                  .Include("~/Scripts/jquery-3.7.1.js"));           // WC 2024-6-28 jquery 3.6.0 => 3.7.1
 
             // Bootstrap
             bundles.Add(new ScriptBundle("~/Scripts/bootstrap.js")
@@ -82,7 +82,7 @@ namespace RAPID_Angular
 
             // SignalR
             bundles.Add(new ScriptBundle("~/Scripts/signalr.js")
-                .Include("~/Scripts/jquery.signalR-2.4.2.js")
+                .Include("~/Scripts/jquery.signalR-2.4.3.js")         // WC 2024-6-28 signalR 2.4.2 => 2.4.3
                 .Include("~/Scripts/signalr_hub.js")
             );
 
