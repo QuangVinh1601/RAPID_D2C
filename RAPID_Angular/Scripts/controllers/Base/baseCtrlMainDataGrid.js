@@ -659,7 +659,12 @@ app.controller('baseCtrlMainDataGrid', ['$interval', '$filter', '$scope', '$root
 
         $scope.onClickContextMenu = function (s, e) {
             var action = s.selectedItem.action;
-            var row = s.selectedItem.row;
+            
+            //var row = s.selectedItem.row;
+            var row = $scope.cvPaging.sourceCollection.indexOf($scope.Selected);
+
+            //  console.log(row);
+
             switch (action) {
                 case "addnew":
                     $scope.onClickAddNew();
