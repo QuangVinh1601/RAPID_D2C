@@ -53,12 +53,17 @@ catch (Exception ex) {
 
     @*2.2.1.0 (2021-10-20) AppScan Fix*@
     @*please load jquery before angularjs*@
-    @if (@RapidHelper.IsDebug()) {
+    @if (@RapidHelper.IsDebug())
+    {
 
 
-        @Scripts.Render("~/Scripts/jquery.js")
-        @Scripts.Render("~/Scripts/aes.js")
-        @Scripts.Render("~/Scripts/bootstrap.js")
+        @*@Scripts.Render("~/Scripts/jquery.js")
+            @Scripts.Render("~/Scripts/aes.js")
+            @Scripts.Render("~/Scripts/bootstrap.js")*@
+
+        <script src="~/scripts/jquery.js"></script>
+        <script src="~/scripts/aes.js"></script>
+        <script src="~/Scripts/bootstrap.bundle.min.js"></script>
 
         <script src="~/scripts/angular.js"></script>
         <script src="~/Scripts/angular-animate.js"></script>
@@ -73,12 +78,15 @@ catch (Exception ex) {
         @Scripts.Render("~/Scripts/angularjs_base.js")
 
     }
-    else {
+    else
+    {
 
 
         <script src="~/scripts/jquery.js"></script>
         <script src="~/scripts/aes.js"></script>
-        <script src="~/scripts/bootstrap.js"></script>
+        @*<script src="~/scripts/bootstrap.js"></script>*@
+        <script src="~/Scripts/bootstrap.bundle.min.js"></script>
+
 
         <script src="~/scripts/angular.min.js"></script>
         <script src="~/Scripts/angular-animate.min.js"></script>
@@ -115,20 +123,24 @@ catch (Exception ex) {
     </script>
 
     @*2.2.0.0 (2021-10-2)*@
-    @try {
-        if (ViewBag.PartialViews != null) {
-            foreach (string view in ViewBag.PartialViews) {
+    @try
+    {
+        if (ViewBag.PartialViews != null)
+        {
+            foreach (string view in ViewBag.PartialViews)
+            {
                 <script type="text/ng-template" id="@view">
                     @Html.Partial(view)
                 </script>
             }
         }
     }
-    catch (Exception ex) {
+    catch (Exception ex)
+    {
         System.Diagnostics.Debug.WriteLine("PartialView: " + ex.Message);
     }
 
-<style>
+    <style>
          @@media not all and (min-resolution:.001dpcm) {
                 @@media {
 		         select {
@@ -361,7 +373,18 @@ catch (Exception ex) {
            color: rgb(200,200,200);
        }
 
-</style>
+    /*trick*/
+    .nav-tabs > li > a.active,
+    .nav-tabs > li > a.active:hover,
+    .nav-tabs > li > a.active:focus {
+        color: #555555;
+        cursor: default;
+        background-color: #fff;
+        border: 1px solid #ddd;
+        border-bottom-color: transparent;
+    }
+
+    </style>
 
     <script>
 
@@ -471,7 +494,7 @@ catch (Exception ex) {
     <nav class="navbar navbar-custom navbar-fixed-top" id="navContainer">
         <div class="container-fluid">
             <div class="navbar-header">
-                <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#myNavbar">
+                <button type="button" class="navbar-toggle" data-bs-toggle="collapse" data-target="#myNavbar">
                     <span class="icon-bar"></span>
                     <span class="icon-bar"></span>
                     <span class="icon-bar"></span>
@@ -488,7 +511,7 @@ catch (Exception ex) {
                 <ul class="nav navbar-nav">
                     @*Main Menu*@
                     <li class="dropdown">
-                        <a class="dropdown-toggle" data-toggle="dropdown" href="#" style="font-size:14px;">
+                        <a class="dropdown-toggle" data-bs-toggle="dropdown" href="#" style="font-size:14px;">
                             @Resource.menu_Main
                         </a>
                         <ul class="dropdown-menu">
@@ -497,7 +520,7 @@ catch (Exception ex) {
                     </li>
                     @*Billing Menu*@
                     <li class="dropdown">
-                        <a class="dropdown-toggle" data-toggle="dropdown" href="#" style="font-size:14px;">
+                        <a class="dropdown-toggle" data-bs-toggle="dropdown" href="#" style="font-size:14px;">
                             @Resource.menu_Billing
                         </a>
                         <ul class="dropdown-menu">
@@ -506,7 +529,7 @@ catch (Exception ex) {
                     </li>
                     @*Admin Menu*@
                     <li class="dropdown">
-                        <a class="dropdown-toggle" data-toggle="dropdown" href="#" style="font-size:14px;">
+                        <a class="dropdown-toggle" data-bs-toggle="dropdown" href="#" style="font-size:14px;">
                             @Resource.menu_Admin
                         </a>
                         <ul class="dropdown-menu">

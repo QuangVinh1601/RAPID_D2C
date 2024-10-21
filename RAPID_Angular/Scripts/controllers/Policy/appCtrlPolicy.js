@@ -1131,9 +1131,10 @@ app.controller('appCtrlPolicy', ['$interval', '$filter', '$controller', '$rootSc
             if ($scope.Selected.PendingChangeBenefitLevel_) {
                 ret = true;
             } else {
-                var tab = $('#MainTab li.active');
-                if (tab) {
-                    if (tab[0].id === "tab_change_plan_details") {
+                // 2.3.0 Bootstrap upgrade 5  (li.active => a.active)
+                var anchor = $('#MainTab a.active');
+                if (anchor) {
+                    if (anchor[0].id === "a_tab_change_plan_details") {
                         $('#MainTab li:eq(0) a').tab('show');
                     }
                 }

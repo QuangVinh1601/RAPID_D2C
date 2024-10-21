@@ -31,10 +31,10 @@
         <div class="modal-body">
             <div class="container" style="padding-right:0px" ng-class="{ 'container-add-contact-mode':  SearchContact.addContactMode }" >
                 <div>
-                    <!-- Contact Search Mode -->
+                     @*Contact Search Mode*@ 
                     <div ng-if="!SearchContact.addContactMode">
                         <div>
-                            <!-- row 1 -->
+                             @*row 1*@ 
                             <div class="row">
                                 <div class="col-sm-3">
                                     <span class="form-caption">
@@ -56,12 +56,12 @@
                                         @Resource.btn_Search
                                     </button>
 
-                                    <button type="button" tabindex="-1" class="close wj-hide" ng-click="">&times;</button>
+                                    @*<button type="button" tabindex="-1" class="close wj-hide" ng-click="">&times;</button>*@
                                 </div>
 
                             </div>
 
-                            <!-- row 2 -->
+                             @*row 2*@ 
                             <div class="row">
                                 <div class="col-sm-3">
                                     <span class="form-caption">@Resource.lbl_IntegrationId</span>
@@ -74,7 +74,7 @@
                                            ng-model="SearchContact.data.ID"
                                            ng-keydown="onPressKeySearchContact($event)" />
 
-                                    <!-- IntegrationID  loaded dynamically -->
+                                     @*IntegrationID  loaded dynamically*@ 
                                     <datalist id="list_ID">
                                         @*<option ng-repeat="x in lov_ID track by x.value" value="{{x.value}}">*@
                                     </datalist>
@@ -91,14 +91,14 @@
                                 </div>
                             </div>
 
-                            <!-- row 3 -->
+                             @*row 3*@ 
                             <div class="row">
                                 <div class="col-sm-12">
                                     <span class="form-caption">@Resource.lbl_ContactNameListBox</span>
                                 </div>
                             </div>
 
-                            <!-- row 4 -->
+                             @*row 4*@ 
                             <div class="row">
                                 <div class="col-sm-12">
                                     <wj-list-box ng-dblclick="onDblClickContactList($event)"
@@ -127,7 +127,7 @@
                         </div>
                     </div>
 
-                    <!-- Insert Mode  -->
+                     @*Insert Mode*@  
                     <div ng-if="SearchContact.addContactMode">
                         <div id="contact_details" ng-app="app" ng-controller="searchContactInsertMode">
 
@@ -179,7 +179,6 @@
             </div>
         </div>
     </form>
-
     @*<link href="~/Content/contact_module.css" rel="stylesheet" />*@
 </body>
 </html>

@@ -32,16 +32,16 @@
 
                 <div id="tabcontent" class="container" style="width:100%;padding-left:0px; padding-right:0px">
                     <ul class="nav nav-tabs" id="InsuredTab" style="margin-left:-15px">
-                        <li >
-                            <a href="#add_insured_person" data-toggle="tab" ng-click="onClickAddInsuredTab()" >@Resource.str_AddInsuredPerson</a>
+                        <li class="nav-item">
+                            <a href="#add_insured_person" data-bs-toggle="tab" class="active" ng-click="onClickAddInsuredTab()" >@Resource.str_AddInsuredPerson</a>
                         </li>
-                        <li>
-                            <a href="#remove_insured_person" data-toggle="tab" ng-click="onClickRemoveInsuredTab()" >@Resource.str_RemoveInsuredPerson</a>
+                        <li class="nav-item">
+                            <a href="#remove_insured_person" data-bs-toggle="tab" ng-click="onClickRemoveInsuredTab()" >@Resource.str_RemoveInsuredPerson</a>
                         </li>
                     </ul>
                     <div class="tab-content">
-                        <!-- Add Insured Person -->
-                        <div class="tab-pane" id="add_insured_person">
+                         @*Add Insured Person*@ 
+                        <div class="tab-pane show active" id="add_insured_person">
                             <div class="row">
                                 @Resource.msg_msg_InsertInsuredPerson
                             </div>
@@ -60,12 +60,12 @@
                                 </grid-wrapper>
                             </div>
 
-                            <!-- hr -->
+                            @*hr*@
                             <div class="row">
                                 <hr style="margin:5px 0px" />
                             </div>
 
-                            <!-- row 1 -->
+                            @*row 1*@
                             <div class="row">
                                 <div class="col-sm-2">
                                     <span class="form-caption">@Resource.lbl_InsuredName</span>
@@ -88,7 +88,7 @@
                                         </span>
                                     </div>
 
-                                    <!-- Search Contact  -->
+                                     @*Search Contact*@  
                                     <wj-popup show-trigger="Click"
                                               owner="#searchInsuredBtnGrp"
                                               control="SearchContact.insured"
@@ -135,7 +135,7 @@
                             </div>
                         </div>
 
-                        <!-- Remove Insured Person -->
+                         @*Remove Insured Person*@ 
                         <div class="tab-pane" id="remove_insured_person">
                             <div class="row">
                                 @Resource.msg_msg_RemoveInsuredPerson
@@ -160,12 +160,12 @@
                 </div>
 
               
-                <!-- hr -->
+                @*hr*@
                 <div class="row">
                     <hr style="margin:5px 0px" />
                 </div>
 
-                <!-- row 1 -->
+                @*row 1*@
                 <div class="row">
                     <div class="col-sm-2">
                         <span class="form-caption">@Resource.lbl_BenefitLevel</span>
@@ -209,7 +209,7 @@
                     </div>
                 </div>
 
-                <!-- row 3 -->
+                @*row 3*@
                 <div class="row">
                     
                     <div class="col-sm-2">
@@ -238,7 +238,7 @@
                     </div>
                 </div>
 
-                <!-- row 4 -->
+                @*row 4*@
                 <div class="row">
                     <div class="col-sm-12" style="padding-top: 7px">
                         <spa class="gray-text">
@@ -252,7 +252,7 @@
         </div>
 
 
-        <!--Footer -->
+        @*Footer*@
         <div class="modal-footer">
             <div class="row">
                 <div class="col-sm-9">

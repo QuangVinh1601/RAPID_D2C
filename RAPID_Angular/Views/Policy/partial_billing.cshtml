@@ -1,87 +1,98 @@
 ﻿
 @using RAPID_Angular.Resources
 @using RAPID_Angular.Helper
+<style>
+    .accordion-header {
+        color: #333;
+        background-color: #f5f5f5;
+        border-color: #ddd;
+        padding: 5px 8px;
+        border-top-left-radius: 3px;
+        border-top-right-radius: 3px;
+        border-bottom: 0;
+    }
+</style>
 
-
- @*This is D2C Version*@ 
-    <div class="panel-group" id="accordion_billing">
-        <div class="panel panel-default" ng-app="app" ng-controller="appCtrlPolicyBilling_D2C" ng-class="{ 'pointer-disabled':  isZeroRecord() }">
-            <div class="panel-heading">
+@*This is D2C version*@
+    <div class="accordion accordion-flush" id="accordion_billing">
+        <div class="accordion-item" ng-app="app" ng-controller="appCtrlPolicyBilling_D2C" ng-class="{ 'pointer-disabled':  isZeroRecord() }">
+            <div class="accordion-header">
                  <a id="accordion_billing_anchor"
                     class="glyphicon glyphicon-menu-up togglepanel not-active" 
-                    data-toggle="collapse" 
-                    data-parent="#accordion_billing" 
+                    data-bs-toggle="collapse" data-bs-target="#billing_collapse_panel" aria-expanded="true" aria-controls="billing_collapse_panel"
                     href="#billing_collapse_panel">
                      <span class="accordion-panel-caption">@Resource.aci_Billing</span>
                  </a>
             </div>
-            <div id="billing_collapse_panel" class="panel-collapse collapse in panel-padding"  shown-bs-collapse="onShownCollapse()" >
-                <!-- Billing -->
-                <div>
-                    <div class="line-header">
-                        <span>@Resource.lbl_BillingDetails</span>
-                    </div>
-                    <grid-wrapper time-zone="@ValueFormat.TimeZone"
-                                    context-menu="mnu_billing"
-                                    menu-itm-fmt="menuItemFormatter(row)"
-                                    items="cvBilling"
-                                    ctrl-name="dgBilling"
-                                    dg-setup="dgSetup"
-                                    column-definitions="partial_billing.dgc"
-                                    form-name="partial_billing.perm.form"
-                                    app-path="url.appPath"
-                                    token-header="tokenHeader"
-                                    itm-fmt="dgItemFormatter(panel, r, c, cell)"
-                                    dbl-click="dgDblClick(s, e)">
-                    </grid-wrapper>
+            <div id="billing_collapse_panel" class="accordion-collapse collapse show" data-bs-parent="#accordion_billing" shown-bs-collapse="onShownCollapse()" >
+                <div class="accordion-body">
+                    @*Billing*@
                     <div>
-                        <p class="loading-status pull-left" style="margin-left:10px;" ng-if="loadingStatus">
-                            <span class="glyphicon glyphicon-refresh glyphicon-refresh-animate"></span> 
-                            <span style="margin-left:5px;" ng-bind="loadingStatus"></span>
-                        </p>
-                        <div class="pull-right add-btn-width">
-                            <button class="btn btn-xs btn-block" ng-click="onClickAddNew()" ng-disabled="!partial_billing.perm.c">
-                                @Resource.btn_AddNew
-                            </button>
+                        <div class="line-header">
+                            <span>@Resource.lbl_BillingDetails</span>
                         </div>
-                    </div>
-                    <br />
-                    <br />
-                            
-                        <!-- Context Menu -->
+                        <grid-wrapper time-zone="@ValueFormat.TimeZone"
+                                      context-menu="mnu_billing"
+                                      menu-itm-fmt="menuItemFormatter(row)"
+                                      items="cvBilling"
+                                      ctrl-name="dgBilling"
+                                      dg-setup="dgSetup"
+                                      column-definitions="partial_billing.dgc"
+                                      form-name="partial_billing.perm.form"
+                                      app-path="url.appPath"
+                                      token-header="tokenHeader"
+                                      itm-fmt="dgItemFormatter(panel, r, c, cell)"
+                                      dbl-click="dgDblClick(s, e)">
+                        </grid-wrapper>
+                        <div>
+                            <p class="loading-status pull-left" style="margin-left:10px;" ng-if="loadingStatus">
+                                <span class="glyphicon glyphicon-refresh glyphicon-refresh-animate"></span>
+                                <span style="margin-left:5px;" ng-bind="loadingStatus"></span>
+                            </p>
+                            <div class="pull-right add-btn-width">
+                                <button class="btn btn-xs btn-block" ng-click="onClickAddNew()" ng-disabled="!partial_billing.perm.c">
+                                    @Resource.btn_AddNew
+                                </button>
+                            </div>
+                        </div>
+                        <br />
+                        <br />
+
+                        @*Context Menu*@
                         <wj-menu id="mnu_billing"
-                                    ng-show="false"
-                                    display-member-path="header"
-                                    item-clicked="onClickContextMenu(s, e)">
+                                 ng-show="false"
+                                 display-member-path="header"
+                                 item-clicked="onClickContextMenu(s, e)">
                         </wj-menu>
 
 
-                    <!-- Billing -->
-                    <!--Edit Form-->
-                    <wj-popup show-trigger="None"
-                                control="edit_billing"
-                                hide-trigger="None"
-                                fade-in="false"
-                                fade-out="false">
-                        <ng-include src="'@Url.Content("~/Policy/LoadPartialView?form=edit_billing")'"></ng-include>
-                    </wj-popup>
+                        @*Billing*@
+                        @*Edit Form*@
+                        <wj-popup show-trigger="None"
+                                  control="edit_billing"
+                                  hide-trigger="None"
+                                  fade-in="false"
+                                  fade-out="false">
+                            <ng-include src="'@Url.Content("~/Policy/LoadPartialView?form=edit_billing")'"></ng-include>
+                        </wj-popup>
 
+                    </div>
                 </div>
+
             </div>
         </div>
-        <div class="panel panel-default"  ng-app="app" ng-controller="appCtrlPolicyTakafulAllocation" ng-class="{ 'pointer-disabled':  isZeroRecord() }" >
-            <div class="panel-heading">
+        <div class="accordion-item"  ng-app="app" ng-controller="appCtrlPolicyTakafulAllocation" ng-class="{ 'pointer-disabled':  isZeroRecord() }" >
+            <div class="accordion-header">
                  <a id="accordion_takafulallocation_anchor"
                     class="glyphicon glyphicon-menu-right togglepanel" 
-                    data-toggle="collapse" 
-                    data-parent="#accordion_billing" 
+                    data-bs-toggle="collapse" data-bs-target="#takafulallocation_collapse_panel" aria-expanded="true" aria-controls="takafulallocation_collapse_panel"
                     href="#takafulallocation_collapse_panel">
                      <span class="accordion-panel-caption">@Resource.aci_TakafulAllocation</span>
                  </a>
             </div>
-            <div id="takafulallocation_collapse_panel" class="panel-collapse collapse panel-padding"  shown-bs-collapse="onShownCollapse()"  >
-                <!--Takaful Allocation-->
-                <div  >
+            <div id="takafulallocation_collapse_panel" class="accordion-collapse collapse" data-bs-parent="#accordion_billing" shown-bs-collapse="onShownCollapse()"  >
+                @*Takaful Allocation*@
+                <div class="accordion-body" >
                     <div class="line-header">
                         <span>@Resource.lbl_TakafulAllocationDetails</span>
                     </div>

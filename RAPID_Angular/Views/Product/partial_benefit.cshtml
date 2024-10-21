@@ -2,8 +2,16 @@
 @using RAPID_Angular.Helper
 
 <style>
-   
 
+    .accordion-header {
+        color: #333;
+        background-color: #f5f5f5;
+        border-color: #ddd;
+        padding: 5px 8px;
+        border-top-left-radius: 3px;
+        border-top-right-radius: 3px;
+        border-bottom: 0;
+    }
 </style>
 
 <div  ng-app="app" ng-controller="appCtrlProductBenefitLevel" ng-class="{ 'pointer-disabled':  isZeroRecord() }">
@@ -45,7 +53,7 @@
                 <br />
                 <br />
 
-                 @*Context Menu*@ 
+                @*Context Menu*@
                 <wj-menu id="mnu_benefitlevel"
                          ng-show="false"
                          display-member-path="header"
@@ -70,147 +78,151 @@
 
          @*Benefit Accordion*@ 
         <div  id="BenefitPanelBottom" class="panel-bottom">
-            <div class="panel-group" id="accordion_benefit">
+
+            <div class="accordion accordion-flush" id="accordion_benefit">
 
                  @*Coverage Option / Individual Rate*@ 
-                <div id="rate_panel" class="panel panel-default" ng-app="app" ng-controller="appCtrlProductCoverageOption">
-                    <div id="headerlinemark" class="panel-heading">
+                <div id="rate_panel" class="accordion-item" ng-app="app" ng-controller="appCtrlProductCoverageOption">
+                    
+                    <div id="headerlinemark" class="accordion-header">
                         <a id="rate_link"
                            class="glyphicon glyphicon-menu-up togglepanel not-active"
                            ng-class="{ 'pointer-disabled': lockScreen, 'pointer-enabled': !lockScreen }"
-                           data-toggle="collapse"
-                           data-parent="#accordion_benefit"
+                           data-bs-toggle="collapse" data-bs-target="#rate_collapse_panel" aria-expanded="true" aria-controls="rate_collapse_panel"
                            href="#rate_collapse_panel">
                             <span class="accordion-panel-caption">@Resource.aci_Rate</span>
                         </a>
                     </div>
 
-                    <div id="rate_collapse_panel" class="panel-collapse collapse in" shown-bs-collapse="onShownCollapse()">
-                        <div id="ProductRatePanel" class="panel-container">
-                            <div id="ProductRatePanelLeft" class="panel-left">
+                    <div id="rate_collapse_panel" class="accordion-collapse collapse show" data-bs-parent="#accordion_benefit" shown-bs-collapse="onShownCollapse()">
 
-                                <div class="line-header">
-                                    <span>@Resource.lbl_CoverageOptionDetails</span>
-                                </div>
-                                <grid-wrapper time-zone="@ValueFormat.TimeZone"
-                                              items="cvCoverage"
-                                              ctrl-name="dgCoverage"
-                                              context-menu="mnu_coverage"
-                                              menu-itm-fmt="menuItemFormatter(row)"
-                                              dg-setup="dgSetup"
-                                              column-definitions="partial_coverage.dgc"
-                                              form-name="partial_coverage.perm.form"
-                                              app-path="url.appPath"
-                                              token-header="tokenHeader"
-                                              itm-fmt="dgItemFormatter(panel, r, c, cell)"
-                                              dbl-click="dgDblClick(s, e)"
-                                              sel-changed="dgSelectionChanged(s,e)">
-                                </grid-wrapper>
-                                <div>
-                                    <p class="loading-status pull-left" style="margin-left:10px;" ng-if="loadingStatus">
-                                        <span class="glyphicon glyphicon-refresh glyphicon-refresh-animate"></span>
-                                        <span style="margin-left:5px;" ng-bind="loadingStatus"></span>
-                                    </p>
-                                    <div class="pull-right add-btn-width">
-                                        <button class="btn btn-xs btn-block" ng-click="onClickAddNew()" ng-disabled="!partial_coverage.perm.u">
-                                            @Resource.btn_AddNew 
-                                        </button>
+                        <div class="accordion-body">
+                            <div id="ProductRatePanel" class="panel-container">
+                                <div id="ProductRatePanelLeft" class="panel-left">
+
+                                    <div class="line-header">
+                                        <span>@Resource.lbl_CoverageOptionDetails</span>
                                     </div>
-                                </div>
-                                <br />
-                                <br />
-
-                                 @*Context Menu*@ 
-                                <wj-menu id="mnu_coverage"
-                                         ng-show="false"
-                                         display-member-path="header"
-                                         item-clicked="onClickContextMenu(s, e)">
-                                </wj-menu>
-
-                                @*Edit Form*@
-                                <wj-popup show-trigger="None"
-                                          control="edit_coverage"
-                                          hide-trigger="None"
-                                          fade-in="false"
-                                          fade-out="false">
-                                    <ng-include src="'@Url.Content("~/Product/LoadPartialView?form=edit_coverage")'"></ng-include>
-                                </wj-popup>
-
-
-                            </div>
-                            <div id="RateSpitter" class="splitter">
-
-                            </div>
-                            <div id="ProductRatePanelRight" class="panel-right" ng-app="app" ng-controller="appCtrlProductIndividualRate">
-
-                                <div class="line-header">
-                                    <span>@Resource.lbl_IndividualRatesDetails</span>
-                                </div>
-                                <grid-wrapper time-zone="@ValueFormat.TimeZone"
-                                              enabled="isIndividualProduct()"
-                                              items="cvIndividualRate"
-                                              ctrl-name="dgIndividualRate"
-                                              context-menu="mnu_individualrate"
-                                              menu-itm-fmt="menuItemFormatter(row)"
-                                              dg-setup="dgSetup"
-                                              column-definitions="partial_individual.dgc"
-                                              form-name="partial_individual.perm.form"
-                                              app-path="url.appPath"
-                                              token-header="tokenHeader"
-                                              itm-fmt="dgItemFormatter(panel, r, c, cell)"
-                                              dbl-click="dgDblClick(s, e)">
-                                </grid-wrapper>
-                                <div>
-                                    <p class="loading-status pull-left" style="margin-left:10px;" ng-if="loadingStatus">
-                                        <span class="glyphicon glyphicon-refresh glyphicon-refresh-animate"></span>
-                                        <span style="margin-left:5px;" ng-bind="loadingStatus"></span>
-                                    </p>
-                                    <div class="pull-right add-btn-width">
-                                        <button class="btn btn-xs btn-block" ng-click="onClickAddNew()" ng-disabled="!partial_individual.perm.u || !isIndividualProduct()">
-                                            @Resource.btn_AddNew
-                                        </button>
+                                    <grid-wrapper time-zone="@ValueFormat.TimeZone"
+                                                  items="cvCoverage"
+                                                  ctrl-name="dgCoverage"
+                                                  context-menu="mnu_coverage"
+                                                  menu-itm-fmt="menuItemFormatter(row)"
+                                                  dg-setup="dgSetup"
+                                                  column-definitions="partial_coverage.dgc"
+                                                  form-name="partial_coverage.perm.form"
+                                                  app-path="url.appPath"
+                                                  token-header="tokenHeader"
+                                                  itm-fmt="dgItemFormatter(panel, r, c, cell)"
+                                                  dbl-click="dgDblClick(s, e)"
+                                                  sel-changed="dgSelectionChanged(s,e)">
+                                    </grid-wrapper>
+                                    <div>
+                                        <p class="loading-status pull-left" style="margin-left:10px;" ng-if="loadingStatus">
+                                            <span class="glyphicon glyphicon-refresh glyphicon-refresh-animate"></span>
+                                            <span style="margin-left:5px;" ng-bind="loadingStatus"></span>
+                                        </p>
+                                        <div class="pull-right add-btn-width">
+                                            <button class="btn btn-xs btn-block" ng-click="onClickAddNew()" ng-disabled="!partial_coverage.perm.u">
+                                                @Resource.btn_AddNew
+                                            </button>
+                                        </div>
                                     </div>
+                                    <br />
+                                    <br />
+
+                                    @*Context Menu*@
+                                    <wj-menu id="mnu_coverage"
+                                             ng-show="false"
+                                             display-member-path="header"
+                                             item-clicked="onClickContextMenu(s, e)">
+                                    </wj-menu>
+
+                                    @*Edit Form*@
+                                    <wj-popup show-trigger="None"
+                                              control="edit_coverage"
+                                              hide-trigger="None"
+                                              fade-in="false"
+                                              fade-out="false">
+                                        <ng-include src="'@Url.Content("~/Product/LoadPartialView?form=edit_coverage")'"></ng-include>
+                                    </wj-popup>
+
+
                                 </div>
-                                <br />
-                                <br />
+                                <div id="RateSpitter" class="splitter">
 
-                                 @*Context Menu*@ 
-                                <wj-menu id="mnu_individualrate"
-                                         ng-show="false"
-                                         display-member-path="header"
-                                         item-clicked="onClickContextMenu(s, e)">
-                                </wj-menu>
+                                </div>
+                                <div id="ProductRatePanelRight" class="panel-right" ng-app="app" ng-controller="appCtrlProductIndividualRate">
 
-                                @*Edit Form*@
-                                <wj-popup show-trigger="None"
-                                          control="edit_individualrate"
-                                          hide-trigger="None"
-                                          fade-in="false"
-                                          fade-out="false">
-                                    <ng-include src="'@Url.Content("~/Product/LoadPartialView?form=edit_individualrate")'"></ng-include>
-                                </wj-popup>
+                                    <div class="line-header">
+                                        <span>@Resource.lbl_IndividualRatesDetails</span>
+                                    </div>
+                                    <grid-wrapper time-zone="@ValueFormat.TimeZone"
+                                                  enabled="isIndividualProduct()"
+                                                  items="cvIndividualRate"
+                                                  ctrl-name="dgIndividualRate"
+                                                  context-menu="mnu_individualrate"
+                                                  menu-itm-fmt="menuItemFormatter(row)"
+                                                  dg-setup="dgSetup"
+                                                  column-definitions="partial_individual.dgc"
+                                                  form-name="partial_individual.perm.form"
+                                                  app-path="url.appPath"
+                                                  token-header="tokenHeader"
+                                                  itm-fmt="dgItemFormatter(panel, r, c, cell)"
+                                                  dbl-click="dgDblClick(s, e)">
+                                    </grid-wrapper>
+                                    <div>
+                                        <p class="loading-status pull-left" style="margin-left:10px;" ng-if="loadingStatus">
+                                            <span class="glyphicon glyphicon-refresh glyphicon-refresh-animate"></span>
+                                            <span style="margin-left:5px;" ng-bind="loadingStatus"></span>
+                                        </p>
+                                        <div class="pull-right add-btn-width">
+                                            <button class="btn btn-xs btn-block" ng-click="onClickAddNew()" ng-disabled="!partial_individual.perm.u || !isIndividualProduct()">
+                                                @Resource.btn_AddNew
+                                            </button>
+                                        </div>
+                                    </div>
+                                    <br />
+                                    <br />
+
+                                    @*Context Menu*@
+                                    <wj-menu id="mnu_individualrate"
+                                             ng-show="false"
+                                             display-member-path="header"
+                                             item-clicked="onClickContextMenu(s, e)">
+                                    </wj-menu>
+
+                                    @*Edit Form*@
+                                    <wj-popup show-trigger="None"
+                                              control="edit_individualrate"
+                                              hide-trigger="None"
+                                              fade-in="false"
+                                              fade-out="false">
+                                        <ng-include src="'@Url.Content("~/Product/LoadPartialView?form=edit_individualrate")'"></ng-include>
+                                    </wj-popup>
 
 
+                                </div>
                             </div>
                         </div>
+                       
                     </div>
                 </div>
 
                  @*Benefit Code Desc*@ 
-                <div id="benefits_panel" class="panel panel-default" ng-app="app" ng-controller="appCtrlProductBenefitCodeDesc">
-                    <div class="panel-heading">
+                <div id="benefits_panel" class="accordion-item" ng-app="app" ng-controller="appCtrlProductBenefitCodeDesc">
+                    <div class="accordion-header">
                         <a id="benefits_link"
                            class="glyphicon glyphicon-menu-right togglepanel"
                            ng-class="{ 'pointer-disabled': lockScreen, 'pointer-enabled': !lockScreen }"
-                           data-toggle="collapse"
-                           data-parent="#accordion_benefit"
+                           data-bs-toggle="collapse" data-bs-target="#benefits_collapse_panel" aria-expanded="false" aria-controls="benefits_collapse_panel"
                            href="#benefits_collapse_panel">
                             <span class="accordion-panel-caption">@Resource.aci_Benefits</span>
                         </a>
                     </div>
 
-                    <div id="benefits_collapse_panel" class="panel-collapse collapse panel-padding" shown-bs-collapse="onShownCollapse()">
-                        <div>
+                    <div id="benefits_collapse_panel" class="accordion-collapse collapse"  data-bs-parent="#accordion_benefit" shown-bs-collapse="onShownCollapse()">
+                        <div class="accordion-body">
                             <div class="line-header">
                                 <span>@Resource.lbl_BenefitCodeDescDetails</span>
                             </div>
@@ -241,7 +253,7 @@
                                 </div>
 
 
-                                 @*Context Menu*@ 
+                                @*Context Menu*@
                                 <wj-menu id="mnu_benefitcode"
                                          ng-show="false"
                                          display-member-path="header"
@@ -265,20 +277,19 @@
                 </div>
 
                  @*Takaful*@ 
-                <div id="takaful_panel" class="panel panel-default" ng-app="app" ng-controller="appCtrlProductTakaful" ng-show="Selected.Takaful">
-                    <div class="panel-heading">
+                <div id="takaful_panel" class="accordion-item" ng-app="app" ng-controller="appCtrlProductTakaful" ng-show="Selected.Takaful">
+                    <div class="accordion-header">
                         <a id="takaful_link"
                            class="glyphicon glyphicon-menu-right togglepanel"
                            ng-class="{ 'pointer-disabled': lockScreen, 'pointer-enabled': !lockScreen }"
-                           data-toggle="collapse"
-                           data-parent="#accordion_benefit"
+                           data-bs-toggle="collapse" data-bs-target="#takaful_collapse_panel" aria-expanded="false" aria-controls="takaful_collapse_panel"
                            href="#takaful_collapse_panel">
                             <span class="accordion-panel-caption">@Resource.aci_Takaful</span>
                         </a>
                     </div>
 
-                    <div id="takaful_collapse_panel" class="panel-collapse collapse panel-padding" shown-bs-collapse="onShownCollapse()">
-                        <div>
+                    <div id="takaful_collapse_panel" class="accordion-collapse collapse" data-bs-parent="#accordion_benefit" shown-bs-collapse="onShownCollapse()">
+                        <div class="accordion-body">
                             <div class="line-header">
                                 <span>@Resource.lbl_TakafulDetails</span>
                             </div>
@@ -311,7 +322,7 @@
                                 <br />
                                 <br />
 
-                                 @*Context Menu*@ 
+                                @*Context Menu*@
                                 <wj-menu id="mnu_takaful"
                                          ng-show="false"
                                          display-member-path="header"

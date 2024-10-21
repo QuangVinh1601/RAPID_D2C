@@ -1,123 +1,137 @@
 ﻿
 @using RAPID_Angular.Resources
 @using RAPID_Angular.Helper
+<style>
+    .accordion-header {
+        color: #333;
+        background-color: #f5f5f5;
+        border-color: #ddd;
+        padding: 5px 8px;
+        border-top-left-radius: 3px;
+        border-top-right-radius: 3px;
+        border-bottom: 0;
+    }
+</style>
 
 <div>
 
-    <div class="panel-group" id="accordion_printinvoice">
+    <div class="accordion accordion-flush" id="accordion_printinvoice">
 
-        <div class="panel panel-default" ng-app="app" ng-controller="appCtrlPolicyPrintInvoiceTaxInvoice" ng-class="{ 'pointer-disabled':  isZeroRecord() }">
+        <div class="accordion-item" ng-app="app" ng-controller="appCtrlPolicyPrintInvoiceTaxInvoice" ng-class="{ 'pointer-disabled':  isZeroRecord() }">
             <div class="panel-heading">
                 <a id="accordion_taxinvoice_anchor"
                    ng-class="{ 'pointer-disabled': lockScreen, 'pointer-enabled': !lockScreen }"
                    class="glyphicon glyphicon-menu-up togglepanel not-active"
-                   data-toggle="collapse"
-                   data-parent="#accordion_printinvoice"
+                   data-bs-toggle="collapse" data-bs-target="#taxinvoice_collapse_panel" aria-expanded="true" aria-controls="taxinvoice_collapse_panel"
                    href="#taxinvoice_collapse_panel">
                     <span class="accordion-panel-caption">@Resource.aci_TaxInvoice</span>
                 </a>
             </div>
-            <div id="taxinvoice_collapse_panel" class="panel-collapse collapse in panel-padding" shown-bs-collapse="onShownCollapse()">
+            <div id="taxinvoice_collapse_panel" class="accordion-collapse collapse show" data-bs-parent="#accordion_printinvoice" shown-bs-collapse="onShownCollapse()">
+                <div class="accordion-body">
+                    <div class="line-header">
+                        <span>@Resource.aci_TaxInvoice</span>
+                    </div>
 
-                <div class="line-header">
-                    <span>@Resource.aci_TaxInvoice</span>
-                </div>
+                    <div>
+                        <grid-wrapper items="cvTaxInvoice"
+                                      ctrl-name="dgTaxInvoice"
+                                      dg-setup="dgSetup"
+                                      column-definitions="partial_tax.dgc"
+                                      form-name="partial_tax.perm.form"
+                                      app-path="url.appPath"
+                                      token-header="tokenHeader"
+                                      cell-edit-ended="cellEditEnded(s,e)"
+                                      itm-fmt="dgItemFormatter(panel, r, c, cell)">
+                        </grid-wrapper>
 
-                <div>
-                    <grid-wrapper items="cvTaxInvoice"
-                                  ctrl-name="dgTaxInvoice"
-                                  dg-setup="dgSetup"
-                                  column-definitions="partial_tax.dgc"
-                                  form-name="partial_tax.perm.form"
-                                  app-path="url.appPath"
-                                  token-header="tokenHeader"
-                                  cell-edit-ended="cellEditEnded(s,e)"
-                                  itm-fmt="dgItemFormatter(panel, r, c, cell)">
-                    </grid-wrapper>
-                    
-                    <div class="row">
-                        <div class="col-sm-12">
-                            <p class="loading-status pull-left" ng-if="loadingStatus" style="padding-left:15px;">
-                                <span class="glyphicon glyphicon-refresh glyphicon-refresh-animate"></span>
-                                <span style="margin-left:5px;" ng-bind="loadingStatus"></span>
-                            </p>
+                        <div class="row">
+                            <div class="col-sm-12">
+                                <p class="loading-status pull-left" ng-if="loadingStatus" style="padding-left:15px;">
+                                    <span class="glyphicon glyphicon-refresh glyphicon-refresh-animate"></span>
+                                    <span style="margin-left:5px;" ng-bind="loadingStatus"></span>
+                                </p>
 
 
-                            <div class="pull-right" style="width:125px;">
-                                <div class="btn-group-justified" role="group" id="cc_btn_grp">
-                                    <div id="btn_confirm" class="btn-group" role="group">
-                                        <button type="button" class="btn btn-xs" ng-disabled="!isEnabled.confirm" ng-click="onClickConfirm()">
-                                            @Resource.btn_Confirm
-                                        </button>
-                                    </div>
-                                    <div id="btn_cancel" class="btn-group" role="group">
-                                        <button type="button" class="btn btn-xs" ng-disabled="!isEnabled.cancel" ng-click="onClickCancel()">
-                                            @Resource.btn_Cancel
-                                        </button>
+                                <div class="pull-right" style="width:125px;">
+                                    <div class="btn-group-justified" role="group" id="cc_btn_grp">
+                                        <div id="btn_confirm" class="btn-group" role="group">
+                                            <button type="button" class="btn btn-xs" ng-disabled="!isEnabled.confirm" ng-click="onClickConfirm()">
+                                                @Resource.btn_Confirm
+                                            </button>
+                                        </div>
+                                        <div id="btn_cancel" class="btn-group" role="group">
+                                            <button type="button" class="btn btn-xs" ng-disabled="!isEnabled.cancel" ng-click="onClickCancel()">
+                                                @Resource.btn_Cancel
+                                            </button>
+                                        </div>
                                     </div>
                                 </div>
                             </div>
                         </div>
-                    </div>
 
+                    </div>
                 </div>
+            
 
             </div>
         </div>
 
-        <div class="panel panel-default" ng-app="app" ng-controller="appCtrlPolicyPrintInvoiceCreditNote" ng-class="{ 'pointer-disabled':  isZeroRecord() }">
-            <div class="panel-heading">
+        <div class="accordion-item" ng-app="app" ng-controller="appCtrlPolicyPrintInvoiceCreditNote" ng-class="{ 'pointer-disabled':  isZeroRecord() }">
+            <div class="accordion-header">
                 <a id="accordion_creditnote_anchor"
                    ng-class="{ 'pointer-disabled': lockScreen, 'pointer-enabled': !lockScreen }"
                    class="glyphicon glyphicon-menu-right togglepanel"
-                   data-toggle="collapse"
-                   data-parent="#accordion_printinvoice"
+                   data-bs-toggle="collapse" data-bs-target="#creditnote_collapse_panel" aria-expanded="true" aria-controls="creditnote_collapse_panel"
                    href="#creditnote_collapse_panel">
                     <span class="accordion-panel-caption">@Resource.aci_CreditNote</span>
                 </a>
             </div>
-            <div id="creditnote_collapse_panel" class="panel-collapse collapse panel-padding"  shown-bs-collapse="onShownCollapse()">
+            <div id="creditnote_collapse_panel" class="accordion-collapse collapse" data-bs-parent="#accordion_printinvoice" shown-bs-collapse="onShownCollapse()">
+                <div class="accordion-body">
 
-                <div class="line-header">
-                    <span>@Resource.aci_CreditNote</span>
-                </div>
+                    <div class="line-header">
+                        <span>@Resource.aci_CreditNote</span>
+                    </div>
 
-                <div>
-                    <grid-wrapper items="cvCreditNote"
-                                  ctrl-name="dgCreditNote"
-                                  dg-setup="dgSetup"
-                                  column-definitions="partial_creditnote.dgc"
-                                  form-name="partial_creditnote.perm.form"
-                                  app-path="url.appPath"
-                                  token-header="tokenHeader"
-                                  cell-edit-ended="cellEditEnded(s,e)"
-                                  itm-fmt="dgItemFormatter(panel, r, c, cell)"
-                                  @*sel-changing="dgSelectionChanging(s,e)"*@>
-                    </grid-wrapper>
-                    <div class="row">
-                        <div class="col-sm-12">
-                            <p class="loading-status pull-left" ng-if="loadingStatus" style="padding-left:15px;">
-                                <span class="glyphicon glyphicon-refresh glyphicon-refresh-animate"></span>
-                                <span style="margin-left:5px;" ng-bind="loadingStatus"></span>
-                            </p>
-                            <div class="pull-right" style="width:125px;">
-                                <div class="btn-group-justified" role="group" id="cc_btn_grp">
-                                    <div id="btn_confirm" class="btn-group" role="group">
-                                        <button type="button" class="btn btn-xs" ng-disabled="!isEnabled.confirm" ng-click="onClickConfirm()">
-                                            @Resource.btn_Confirm
-                                        </button>
-                                    </div>
-                                    <div id="btn_cancel" class="btn-group" role="group">
-                                        <button type="button" class="btn btn-xs" ng-disabled="!isEnabled.cancel" ng-click="onClickCancel()">
-                                            @Resource.btn_Cancel
-                                        </button>
+                    <div>
+                        <grid-wrapper items="cvCreditNote"
+                                      ctrl-name="dgCreditNote"
+                                      dg-setup="dgSetup"
+                                      column-definitions="partial_creditnote.dgc"
+                                      form-name="partial_creditnote.perm.form"
+                                      app-path="url.appPath"
+                                      token-header="tokenHeader"
+                                      cell-edit-ended="cellEditEnded(s,e)"
+                                      itm-fmt="dgItemFormatter(panel, r, c, cell)"
+                                      @*sel-changing="dgSelectionChanging(s,e)"*@>
+                        </grid-wrapper>
+                        <div class="row">
+                            <div class="col-sm-12">
+                                <p class="loading-status pull-left" ng-if="loadingStatus" style="padding-left:15px;">
+                                    <span class="glyphicon glyphicon-refresh glyphicon-refresh-animate"></span>
+                                    <span style="margin-left:5px;" ng-bind="loadingStatus"></span>
+                                </p>
+                                <div class="pull-right" style="width:125px;">
+                                    <div class="btn-group-justified" role="group" id="cc_btn_grp">
+                                        <div id="btn_confirm" class="btn-group" role="group">
+                                            <button type="button" class="btn btn-xs" ng-disabled="!isEnabled.confirm" ng-click="onClickConfirm()">
+                                                @Resource.btn_Confirm
+                                            </button>
+                                        </div>
+                                        <div id="btn_cancel" class="btn-group" role="group">
+                                            <button type="button" class="btn btn-xs" ng-disabled="!isEnabled.cancel" ng-click="onClickCancel()">
+                                                @Resource.btn_Cancel
+                                            </button>
+                                        </div>
                                     </div>
                                 </div>
                             </div>
                         </div>
-                    </div>
 
+                    </div>
                 </div>
+
 
             </div>
         </div>

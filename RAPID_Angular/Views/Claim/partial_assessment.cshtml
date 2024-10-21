@@ -18,6 +18,16 @@
         text-align: right;
         width: 65%;
     }
+
+    .accordion-header {
+        color: #333;
+        background-color: #f5f5f5;
+        border-color: #ddd;
+        padding: 5px 8px;
+        border-top-left-radius: 3px;
+        border-top-right-radius: 3px;
+        border-bottom: 0;
+    }
 </style>
 
 @*This is D2C Version that only implement Assessment and Policy Information*@
@@ -50,24 +60,23 @@
 
 
 
-    <div class="panel-group" id="accordion_assessment">
+    <div class="accordion accordion-flush" id="accordion_assessment">
 
         @*Assessment*@
-        <div class="panel panel-default" ng-app="app" ng-controller="appCtrlClaimAssessment_D2C">
-            <div class="panel-heading">
+        <div class="accordion-item" ng-app="app" ng-controller="appCtrlClaimAssessment_D2C">
+            <div class="accordion-header">
                 <a id="assessment_anchor"
                    class="glyphicon glyphicon-menu-up togglepanel not-active"
-                   ng-class="{ 'pointer-disabled': lockScreen, 'pointer-enabled': !lockScreen }"
-                   data-toggle="collapse"
-                   data-parent="#accordion_assessment"
+                   ng-class="{ 'pointer-disabled': lockScreen, 'pointer-enabled': !lockScreen }"                 
+                   data-bs-toggle="collapse" data-bs-target="#assessment_collapse_panel" aria-expanded="true" aria-controls="assessment_collapse_panel"
                    href="#assessment_collapse_panel">
                     <span class="accordion-panel-caption">@Resource.aci_Assessment</span>
                 </a>
             </div>
 
-            <div id="assessment_collapse_panel" class="panel-collapse collapse in panel-padding" shown-bs-collapse="onShownCollapse()">
+            <div id="assessment_collapse_panel" class="accordion-collapse collapse show" data-bs-parent="#accordion_assessment" shown-bs-collapse="onShownCollapse()">
                 @*Assessment Panel*@
-                <div>
+                <div class="accordion-body">
                     <div class="line-header">
                         <span>@Resource.lbl_AssessmentDetails</span>
                     </div>
@@ -315,20 +324,19 @@
         </div>
 
         @*Payment*@
-        <div class="panel panel-default" ng-app="app" ng-controller="appCtrlClaimPayment_D2C">
-            <div class="panel-heading">
+        <div class="accordion-item" ng-app="app" ng-controller="appCtrlClaimPayment_D2C">
+            <div class="accordion-header">
                 <a id="payment_anchor"
-                   class="glyphicon glyphicon-menu-right togglepanel"
-                   data-toggle="collapse"
-                   ng-class="{ 'pointer-disabled': lockScreen, 'pointer-enabled': !lockScreen }"
-                   data-parent="#accordion_assessment"
+                   class="glyphicon glyphicon-menu-right togglepanel"             
+                   ng-class="{ 'pointer-disabled': lockScreen, 'pointer-enabled': !lockScreen }"                   
+                   data-bs-toggle="collapse" data-bs-target="#payment_collapse_panel" aria-expanded="false" aria-controls="payment_collapse_panel"
                    href="#payment_collapse_panel">
                     <span class="accordion-panel-caption">@Resource.aci_Payment</span>
                 </a>
             </div>
-            <div id="payment_collapse_panel" class="panel-collapse collapse panel-padding" shown-bs-collapse="onShownCollapse()">
+            <div id="payment_collapse_panel" class="accordion-collapse collapse"  data-bs-parent="#accordion_assessment" shown-bs-collapse="onShownCollapse()">
                 @*Payment Panel*@
-                <div>
+                <div class="accordion-body">
 
                     <div class="line-header">
                         <span>@Resource.lbl_PaymentDetails</span>
@@ -445,20 +453,19 @@
 
 
         @*Policy Information*@
-        <div class="panel panel-default" ng-app="app" ng-controller="appCtrlClaimPolicyInformation">
-            <div class="panel-heading">
+        <div class="accordion-item" ng-app="app" ng-controller="appCtrlClaimPolicyInformation">
+            <div class="accordion-header">
                 <a id="policy_anchor"
                    class="glyphicon glyphicon-menu-right togglepanel"
                    ng-class="{ 'pointer-disabled': lockScreen, 'pointer-enabled': !lockScreen }"
-                   data-toggle="collapse"
-                   data-parent="#accordion_assessment"
+                   data-bs-toggle="collapse" data-bs-target="#policy_collapse_panel" aria-expanded="false" aria-controls="policy_collapse_panel"
                    href="#policy_collapse_panel">
                     <span class="accordion-panel-caption">@Resource.aci_PolicyInfo</span>
                 </a>
             </div>
-            <div id="policy_collapse_panel" class="panel-collapse collapse panel-padding" shown-bs-collapse="onShownCollapse()">
+            <div id="policy_collapse_panel" class="accordion-collapse collapse" data-bs-parent="#accordion_assessment" shown-bs-collapse="onShownCollapse()">
                 @*Policy Information*@
-                <div>
+                <div class="accordion-body">
                     <div class="line-header">
                         <span>@Resource.aci_PolicyInfo</span>
                     </div>

@@ -71,19 +71,19 @@ app.directive('navTab', ['$compile', function ($compile) {
 
             // Element HTML 
             if (scope.x.order == 1) {
-                template = '<li id="' + li_id + '" class="active" ';
+                template = '<li id="' + li_id + '" class="nav-item" ';
                 if (scope.x.liNgShowFunc) {
                     template += 'ng-show="' + scope.x.liNgShowFunc + '" ';
                 }
                 template += ' > ';
 
-                template += '<a id="a_' + scope.x.id + '" href="#' + href + '" ';
+                template += '<a id="a_' + scope.x.id + '" href="#' + href + '" class="active" ';
                 if (scope.x.aNgClassFunc) {
                     template += 'ng-class="' + scope.x.aNgClassFunc + '" ';
                 }
 
 
-                template += 'data-toggle="tab" ';
+                template += 'data-bs-toggle="tab" ';
 
                 //if (scope.x.isMaster)
                 template += 'ng-click="onClickTab(\'' + scope.x.id + '\')" >';       // 1.9.1.0 (2018-4-13)
@@ -100,7 +100,7 @@ app.directive('navTab', ['$compile', function ($compile) {
                 //template += '</li> ';
             } else {
 
-                template = '<li id="' + li_id + '"';
+                template = '<li id="' + li_id + '" class="nav-item" ';
                 if (scope.x.liNgShowFunc) {
                     template += 'ng-show="' + scope.x.liNgShowFunc + '" ';
                 }
@@ -111,7 +111,7 @@ app.directive('navTab', ['$compile', function ($compile) {
                     template += 'ng-class="' + scope.x.aNgClassFunc + '" ';
                 }
                 
-                template += 'data-toggle="tab" ng-click="onClickTab(\'' + scope.x.id + '\')">';         
+                template += 'data-bs-toggle="tab" ng-click="onClickTab(\'' + scope.x.id + '\')">';         
 
                 // 2.2.4.0 (2023-01-12)
                 template += '<span';
@@ -181,7 +181,8 @@ app.directive('optionsClass', [ '$parse', function ($parse) {
                 if (token == "for") {
                     var itemParts = optionsArray[index - 1].split('.');
                     labelField = (itemParts.length == 2) ? itemParts[1] : optionsArray[index - 1];
-                    return false;
+                    return;
+                    //return false;
                 }
             });
 
@@ -710,7 +711,8 @@ app.directive('ofsSelectHandler', function () {
             if (attrs.ofsSelectHandler) {
                 scope.$watch(attrs.ofsSelectHandler, function () {
                     scope.$evalAsync(function () {
-                        updateElements(scope, elem, attrs, ngModel);
+                        updateElements(scope, elem, attrs);
+                        // updateElements(scope, elem, attrs, ngModel);
                     });
                 });
             }

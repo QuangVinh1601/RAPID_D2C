@@ -750,9 +750,11 @@ app.controller('appCtrlSalesFileUpload_StagingTable', ['$interval', '$filter', '
             } else {
                 // As Product Tab will be hidden, turn to Details Tab if current active tab is "tab_products".
                 ret = false;
-                var tab = $('#MainTab li.active');
-                if (tab) {
-                    if (tab[0].id === "tab_products") {
+
+                // 2.3.0 Bootstrap upgrade 5  (li.active => a.active)
+                var anchor = $('#MainTab a.active');
+                if (anchor) {
+                    if (anchor[0].id === "a_tab_products") {     
                            $('#MainTab li:eq(0) a').tab('show');       
                     }
                 }

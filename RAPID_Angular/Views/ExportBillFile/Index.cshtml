@@ -13,14 +13,14 @@
     <br />
     <div class="container" style="width:100%;padding-left:0px; padding-right:0px">
         <ul class="nav nav-tabs" id="sfuTab" ng-class="{ 'pointer-disabled': lockScreen, 'pointer-enabled': !lockScreen }">
-            <li class="active"><a data-toggle="tab" href="#tab_export_event" ng-click="onClickTab('tab_export_event')"><span>@Resource.tab_Export</span></a></li>
-            <li><a data-toggle="tab" href="#tab_temp_storage" ng-click="onClickTab('tab_temp_storage')"><span>@Resource.tab_TempStorage</span></a></li>
+            <li class="nav-item"><a data-bs-toggle="tab" class="active" href="#tab_export_event" ng-click="onClickTab('tab_export_event')"><span>@Resource.tab_Export</span></a></li>
+            <li class="nav-item"><a data-bs-toggle="tab" href="#tab_temp_storage" ng-click="onClickTab('tab_temp_storage')"><span>@Resource.tab_TempStorage</span></a></li>
         </ul>
 
         <div class="tab-content">
 
             @*Export Event*@
-            <div id="tab_export_event" class="tab-pane active" ng-app="app" ng-controller="appCtrlExportBillFileEvent">
+            <div id="tab_export_event" class="tab-pane show active" ng-app="app" ng-controller="appCtrlExportBillFileEvent">
                 <div class="container" style="width:100%;padding-right:0px;">
 
                     <div class="row" id="processtype_and_status">

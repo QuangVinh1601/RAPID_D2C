@@ -14,9 +14,11 @@ app.controller('appCtrlClaim_D2C', ['$interval', '$filter', '$controller', '$roo
             } else {
                 // As the Tab will be hidden, turn to Details Tab if current active tab is "tab_home_content_addr".
                 ret = false;
-                var tab = $('#MainTab li.active');
-                if (tab) {
-                    if (tab[0].id === "tab_home_content_addr") {
+
+                // 2.3.0 Bootstrap upgrade 5  (li.active => a.active)
+                var anchor = $('#MainTab a.active');
+                if (anchor) {
+                    if (anchor[0].id === "a_tab_home_content_addr") {
                         $('#MainTab li:eq(0) a').tab('show');
                     }
                 }
