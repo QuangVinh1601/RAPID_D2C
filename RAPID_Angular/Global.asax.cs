@@ -223,11 +223,19 @@ namespace RAPID_Angular
             }
         }
 
+        // 2.3.0 (20024-10-23)
         private void RemoveUnwantHeaders(HttpResponse response) 
         {
             response.Headers.Remove("Server");
             response.Headers.Remove("X-AspNet-Version");
             response.Headers.Remove("X-AspNetMvc-Version");
+
+            // 2.3.0 (2024-10-23)
+            response.Headers.Remove("X-Frame-Options");
+            response.Headers.Remove("X-Xss-Protection");
+            //response.Headers.Remove("Expires");
+            //response.Headers.Remove("Pragma");
+
         }
 
         // 2.2.1.0 (2021-11-9)      AppScan Fix:  Hidden Directory Detected ..home/

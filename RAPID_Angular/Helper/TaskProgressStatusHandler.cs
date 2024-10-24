@@ -745,6 +745,7 @@ namespace RAPID_Angular.Helper
 
                 tps = new TaskProgressStatus();
 
+               
                 if (process_status != null) {
                     switch (wi.proc_status) {
                         case PROC_STATUS.Completed:
@@ -765,12 +766,18 @@ namespace RAPID_Angular.Helper
 #endif
                             break;
                         case PROC_STATUS.CompletedWithError:
+                            
+                            // 2.3.0 (2024-10-23) Not display Real Error Message to the screen
+                            var ex = new Exception(wi.proc_result);
+                            string err_msg = RapidBaseController.ParseException(ex, RapidBaseController.GetMethodName());
+                            
                             tps.percentage = 100.0;
                             tps.isCompleted = true;
                             tps.isOK = false;
                             tps.icon = "error";
                             tps.title = Resource.msg_title_GenerateReport;          // Change
-                            tps.content = RapidBaseController.TextToHtml(FilterDescrition(wi.proc_result));    // 2.2.0.0 (2021-9-29)
+                            tps.content = err_msg;    // 2.3.0.0 (2024-10-23)
+                            //tps.content = RapidBaseController.TextToHtml(FilterDescrition(wi.proc_result));    // 2.2.0.0 (2021-9-29)
                             tps.button1 = Resource.btn_OK;
 #if !DEBUG
                                 WS_RemoveWorkInformation(wi.proc_id);
@@ -810,12 +817,19 @@ namespace RAPID_Angular.Helper
 #endif
                             break;
                         case PROC_STATUS.CompletedWithError:
+
+                            // 2.3.0 (2024-10-23) Not display Real Error Message to the screen
+                            var ex = new Exception(wi.proc_result);
+                            string err_msg = RapidBaseController.ParseException(ex, RapidBaseController.GetMethodName());
+
+
                             tps.percentage = 100.0;
                             tps.isCompleted = true;
                             tps.isOK = false;
                             tps.icon = "error";
                             tps.title = Resource.msg_title_Correspondence;          // Change
-                            tps.content = RapidBaseController.TextToHtml(FilterDescrition(wi.proc_result));    // 2.2.0.0 (2021-9-29)
+                            tps.content = err_msg;    // 2.3.0.0 (2024-10-23)
+                            //tps.content = RapidBaseController.TextToHtml(FilterDescrition(wi.proc_result));    // 2.2.0.0 (2021-9-29)
                             tps.button1 = Resource.btn_OK;
 #if !DEBUG
                                 WS_RemoveWorkInformation(wi.proc_id);
