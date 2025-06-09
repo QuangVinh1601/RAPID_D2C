@@ -19,7 +19,7 @@ namespace RAPID_Angular.Resources {
     // class via a tool like ResGen or Visual Studio.
     // To add or remove a member, edit your .ResX file then rerun ResGen
     // with the /str option, or rebuild your VS project.
-    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "16.0.0.0")]
+    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "17.0.0.0")]
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
     [global::System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
     public class Resource {
@@ -1501,6 +1501,15 @@ namespace RAPID_Angular.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Bill Reference Number.
+        /// </summary>
+        public static string dgc_BillReferenceNumber {
+            get {
+                return ResourceManager.GetString("dgc_BillReferenceNumber", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Bill Type.
         /// </summary>
         public static string dgc_BillType {
@@ -1578,6 +1587,24 @@ namespace RAPID_Angular.Resources {
         public static string dgc_CampaignStatus {
             get {
                 return ResourceManager.GetString("dgc_CampaignStatus", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Cancel Date.
+        /// </summary>
+        public static string dgc_CancelDate {
+            get {
+                return ResourceManager.GetString("dgc_CancelDate", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Cancel Reason.
+        /// </summary>
+        public static string dgc_CancelReason {
+            get {
+                return ResourceManager.GetString("dgc_CancelReason", resourceCulture);
             }
         }
         
@@ -2149,6 +2176,15 @@ namespace RAPID_Angular.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Document UUID.
+        /// </summary>
+        public static string dgc_DocumentUUID {
+            get {
+                return ResourceManager.GetString("dgc_DocumentUUID", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Edit.
         /// </summary>
         public static string dgc_Edit {
@@ -2172,6 +2208,33 @@ namespace RAPID_Angular.Resources {
         public static string dgc_EffectiveDate {
             get {
                 return ResourceManager.GetString("dgc_EffectiveDate", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to eInvoice Number.
+        /// </summary>
+        public static string dgc_eInvoiceNumber {
+            get {
+                return ResourceManager.GetString("dgc_eInvoiceNumber", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to eInvoice Status.
+        /// </summary>
+        public static string dgc_eInvoiceStatus {
+            get {
+                return ResourceManager.GetString("dgc_eInvoiceStatus", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to eInvoice Status Date.
+        /// </summary>
+        public static string dgc_eInvoiceStatusDate {
+            get {
+                return ResourceManager.GetString("dgc_eInvoiceStatusDate", resourceCulture);
             }
         }
         
@@ -2550,6 +2613,15 @@ namespace RAPID_Angular.Resources {
         public static string dgc_IntegrationID {
             get {
                 return ResourceManager.GetString("dgc_IntegrationID", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Invalid Message.
+        /// </summary>
+        public static string dgc_InvalidMessage {
+            get {
+                return ResourceManager.GetString("dgc_InvalidMessage", resourceCulture);
             }
         }
         
@@ -4300,6 +4372,15 @@ namespace RAPID_Angular.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Transaction Date.
+        /// </summary>
+        public static string dgc_TransactionDate {
+            get {
+                return ResourceManager.GetString("dgc_TransactionDate", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Transaction Fee.
         /// </summary>
         public static string dgc_TransactionFee {
@@ -4377,6 +4458,15 @@ namespace RAPID_Angular.Resources {
         public static string dgc_UserName {
             get {
                 return ResourceManager.GetString("dgc_UserName", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Validated Date.
+        /// </summary>
+        public static string dgc_ValidatedDate {
+            get {
+                return ResourceManager.GetString("dgc_ValidatedDate", resourceCulture);
             }
         }
         
@@ -5740,6 +5830,15 @@ namespace RAPID_Angular.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Bill Reference Number:.
+        /// </summary>
+        public static string lbl_BillReferenceNumber {
+            get {
+                return ResourceManager.GetString("lbl_BillReferenceNumber", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Bill To Date:.
         /// </summary>
         public static string lbl_BillToDate {
@@ -7072,6 +7171,15 @@ namespace RAPID_Angular.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Document UUID:.
+        /// </summary>
+        public static string lbl_DocumentUUID {
+            get {
+                return ResourceManager.GetString("lbl_DocumentUUID", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Double Income:.
         /// </summary>
         public static string lbl_DoubleHospitalization {
@@ -7104,6 +7212,33 @@ namespace RAPID_Angular.Resources {
         public static string lbl_EffectiveDate {
             get {
                 return ResourceManager.GetString("lbl_EffectiveDate", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to eInvoice Number:.
+        /// </summary>
+        public static string lbl_eInvoiceNumber {
+            get {
+                return ResourceManager.GetString("lbl_eInvoiceNumber", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to eInvoice Status:.
+        /// </summary>
+        public static string lbl_eInvoiceStatus {
+            get {
+                return ResourceManager.GetString("lbl_eInvoiceStatus", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to eInvoice Status Date:.
+        /// </summary>
+        public static string lbl_eInvoiceStatusDate {
+            get {
+                return ResourceManager.GetString("lbl_eInvoiceStatusDate", resourceCulture);
             }
         }
         
@@ -7968,6 +8103,15 @@ namespace RAPID_Angular.Resources {
         public static string lbl_InterestRate {
             get {
                 return ResourceManager.GetString("lbl_InterestRate", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Invalid Message:.
+        /// </summary>
+        public static string lbl_InvalidMessage {
+            get {
+                return ResourceManager.GetString("lbl_InvalidMessage", resourceCulture);
             }
         }
         
@@ -11410,6 +11554,15 @@ namespace RAPID_Angular.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Transaction Date:.
+        /// </summary>
+        public static string lbl_TransactionDate {
+            get {
+                return ResourceManager.GetString("lbl_TransactionDate", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Transaction Details.
         /// </summary>
         public static string lbl_TransactionDetails {
@@ -11640,6 +11793,15 @@ namespace RAPID_Angular.Resources {
         public static string lbl_UWStatus {
             get {
                 return ResourceManager.GetString("lbl_UWStatus", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Validated Date:.
+        /// </summary>
+        public static string lbl_ValidatedDate {
+            get {
+                return ResourceManager.GetString("lbl_ValidatedDate", resourceCulture);
             }
         }
         

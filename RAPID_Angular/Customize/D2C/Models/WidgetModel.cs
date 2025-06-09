@@ -87,15 +87,16 @@ namespace RAPID_Angular.Models
 
                     }
                     else if (rs._OperatingClient.ToLower() == "bsompo") {
-                        // 2.1.3.0 (2021-5-4)  BSOMPO
+                        // 2.3.2 (2025-6-7) BSOMPO NOT USE
+                        //// 2.1.3.0 (2021-5-4)  BSOMPO
                         
-                        if (tab_details != null) {
-                            tab_details.pane = "partial_details_bsompo";
-                        }
-                        var tab_benefit = lst.Where(c => c.id == "tab_benefit").FirstOrDefault();
-                        if (tab_benefit != null) {
-                            tab_benefit.pane = "partial_benefit_bsompo";
-                        }
+                        //if (tab_details != null) {
+                        //    tab_details.pane = "partial_details_bsompo";
+                        //}
+                        //var tab_benefit = lst.Where(c => c.id == "tab_benefit").FirstOrDefault();
+                        //if (tab_benefit != null) {
+                        //    tab_benefit.pane = "partial_benefit_bsompo";
+                        //}
                     }
                     else if (rs._OperatingClient.ToLower() == "eii") {
                         if (tab_details != null) {
@@ -159,21 +160,21 @@ namespace RAPID_Angular.Models
                     };
                     lst.Add(tab_sms);
 
-
-                    // ------------------------------------------------------------------------------------------
-                    // 2.1.3.0 (2021-4-14)     BSOMPO
-                    if (rs._OperatingClient.ToLower() == "bsompo") {
-                        var tab_changeplandetails = new tabInfo {
-                            order = 0,
-                            id = "tab_change_plan_details",
-                            name = Resource.tab_ChangePlanDetails,
-                            pane = "partial_change_plan_details",
-                            aNgClassFunc = "getTabChangePlanDetailsClass()",
-                            liNgShowFunc = "showTabChangePlanDetails()",
-                            evnts = new List<string> { "policychangeplan:getdata" }
-                        };
-                        lst.Add(tab_changeplandetails);
-                    }
+                    // 2.3.2 (2025-6-7) BSOMPO NOT USE
+                    //// ------------------------------------------------------------------------------------------
+                    //// 2.1.3.0 (2021-4-14)     BSOMPO
+                    //if (rs._OperatingClient.ToLower() == "bsompo") {
+                    //    var tab_changeplandetails = new tabInfo {
+                    //        order = 0,
+                    //        id = "tab_change_plan_details",
+                    //        name = Resource.tab_ChangePlanDetails,
+                    //        pane = "partial_change_plan_details",
+                    //        aNgClassFunc = "getTabChangePlanDetailsClass()",
+                    //        liNgShowFunc = "showTabChangePlanDetails()",
+                    //        evnts = new List<string> { "policychangeplan:getdata" }
+                    //    };
+                    //    lst.Add(tab_changeplandetails);
+                    //}
 
                 }
 

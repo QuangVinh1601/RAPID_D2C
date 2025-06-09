@@ -9022,4 +9022,75 @@ Click "Cancel" Button: Cancel Operation and Undo All Changes.</value>
     <value>Sales Source:</value>
     <comment>2.2.2.0 (EII)</comment>
   </data>
+  <data name="dgc_BillReferenceNumber" xml:space="preserve">
+    <value>Bill Reference Number</value>
+    <comment>2.3.2 (BSOMPO)</comment>
+  </data>
+  <data name="lbl_BillReferenceNumber" xml:space="preserve">
+    <value>Bill Reference Number:</value>
+    <comment>2.3.2 (BSOMPO)</comment>
+  </data>
+  <data name="dgc_eInvoiceNumber" xml:space="preserve">
+    <value>eInvoice Number</value>
+    <comment>2.3.2 (BSOMPO)</comment>
+  </data>
+  <data name="lbl_eInvoiceNumber" xml:space="preserve">
+    <value>eInvoice Number:</value>
+    <comment>2.3.2 (BSOMPO)</comment>
+  </data>
+  <data name="dgc_eInvoiceStatus" xml:space="preserve">
+    <value>eInvoice Status</value>
+    <comment>2.3.2 (BSOMPO)</comment>
+  </data>
+  <data name="lbl_eInvoiceStatus" xml:space="preserve">
+    <value>eInvoice Status:</value>
+    <comment>2.3.2 (BSOMPO)</comment>
+  </data>
+  <data name="dgc_eInvoiceStatusDate" xml:space="preserve">
+    <value>eInvoice Status Date</value>
+    <comment>2.3.2 (BSOMPO)</comment>
+  </data>
+  <data name="lbl_eInvoiceStatusDate" xml:space="preserve">
+    <value>eInvoice Status Date:</value>
+    <comment>2.3.2 (BSOMPO)</comment>
+  </data>
+  <data name="dgc_InvalidMessage" xml:space="preserve">
+    <value>Invalid Message</value>
+    <comment>2.3.2 (BSOMPO)</comment>
+  </data>
+  <data name="lbl_InvalidMessage" xml:space="preserve">
+    <value>Invalid Message:</value>
+    <comment>2.3.2 (BSOMPO)</comment>
+  </data>
+  <data name="dgc_DocumentUUID" xml:space="preserve">
+    <value>Document UUID</value>
+    <comment>2.3.2 (BSOMPO)</comment>
+  </data>
+  <data name="dgc_ValidatedDate" xml:space="preserve">
+    <value>Validated Date</value>
+    <comment>2.3.2 (BSOMPO)</comment>
+  </data>
+  <data name="lbl_ValidatedDate" xml:space="preserve">
+    <value>Validated Date:</value>
+    <comment>2.3.2 (BSOMPO)</comment>
+  </data>
+  <data name="dgc_TransactionDate" xml:space="preserve">
+    <value>Transaction Date</value>
+    <comment>2.3.2 (BSOMPO)</comment>
+  </data>
+  <data name="lbl_TransactionDate" xml:space="preserve">
+    <value>Transaction Date:</value>
+    <comment>2.3.2 (BSOMPO)</comment>
+  </data>
+  <data name="dgc_CancelDate" xml:space="preserve">
+    <value>Cancel Date</value>
+    <comment>2.3.2 (BSOMPO)</comment>
+  </data>
+  <data name="dgc_CancelReason" xml:space="preserve">
+    <value>Cancel Reason</value>
+    <comment>2.3.2 (BSOMPO)</comment>
+  </data>
+  <data name="lbl_DocumentUUID" xml:space="preserve">
+    <value>Document UUID:</value>
+  </data>
 </root>

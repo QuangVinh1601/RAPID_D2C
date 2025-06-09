@@ -160,11 +160,12 @@
         // 2.1.3.0 (2021-4-23) BSOMPO
         // Filter value which cannot change Plan
         $scope.ddl_benefitlevel = function (lov, value, prod_code) {
-            if ($scope.client.toLowerCase() == "bsompo") {
-                $scope.ddl_benefitlevel_bsompo(lov, value, prod_code);
-            } else {
-                $scope.ddl_benefitlevel_org(lov, value, prod_code);
-            }
+            //if ($scope.client.toLowerCase() == "bsompo") {
+            //    $scope.ddl_benefitlevel_bsompo(lov, value, prod_code);
+            //} else {
+            //    $scope.ddl_benefitlevel_org(lov, value, prod_code);
+            //}
+            $scope.ddl_benefitlevel_org(lov, value, prod_code);     // 2025-6-7
         }
 
         $scope.ddl_benefitlevel_bsompo = function (lov, value, prod_code) {

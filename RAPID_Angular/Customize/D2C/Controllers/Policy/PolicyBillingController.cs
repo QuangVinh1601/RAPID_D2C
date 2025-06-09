@@ -3,6 +3,7 @@ using RAPID_Angular.Models;
 using RAPID_Angular.Resources;
 using System;
 using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
 using System.Linq;
 using System.Net;
 using System.Text;
@@ -355,12 +356,12 @@ namespace RAPID_Angular.Controllers
         #endregion
 
         // 2.2.2.0 (2022-7-5)    EII
+        // 2.3.2.0 (2025-6-6)    BSOMPO
         #region"LoadDgcInfo"
         static partial void Customize_LoadDgcInfo(ref List<dgcInfo> dgci)
         {
             var rs = SessionManager.Get<RapidSession>("rapid_session");
             if (rs._OperatingClient.ToLower() == "eii") {
-                
                 if (dgci != null) {
 
                     var col = dgci.Where(c => c.binding == "AdjustmentReason").FirstOrDefault();
@@ -393,7 +394,192 @@ namespace RAPID_Angular.Controllers
                     }
                 }
             }
+            else if (rs._OperatingClient.ToLower() == "bsompo")
+            {
+                if (dgci != null)
+                {
+
+                    var col = dgci.Where(c => c.binding == "AdjustmentReason").FirstOrDefault();
+                    int pos = (col != null) ? col.order.Value : dgci.Count;
+
+                    pos++;
+                    dgci.Insert(pos, new dgcInfo { order = pos, header = Resource.dgc_BillReferenceNumber, binding = "BillReferenceNumber", width = "175", readOnly = "true" });
+
+                    pos++;
+                    dgci.Insert(pos, new dgcInfo { order = pos, header = Resource.dgc_TransactionDate, binding = "TransactionDate", width = "150", readOnly = "true" });
+
+                    pos++;
+                    dgci.Insert(pos, new dgcInfo { order = pos, header = Resource.dgc_eInvoiceNumber, binding = "eInvoiceNumber", width = "150", readOnly = "true" });
+
+                    pos++;
+                    dgci.Insert(pos, new dgcInfo { order = pos, header = Resource.dgc_eInvoiceStatus, binding = "eInvoiceStatus", width = "100", readOnly = "true" });
+
+                    pos++;
+                    dgci.Insert(pos, new dgcInfo { order = pos, header = Resource.dgc_eInvoiceStatusDate, binding = "eInvoiceStatusDate", width = "150", readOnly = "true", datatype = "Date", format = ValueFormat.LongDate });
+
+                    pos++;
+                    dgci.Insert(pos, new dgcInfo { order = pos, header = Resource.dgc_InvalidMessage, binding = "InvalidMessage", width = "200", readOnly = "true" });
+
+                    pos++;
+                    dgci.Insert(pos, new dgcInfo { order = pos, header = Resource.dgc_DocumentUUID, binding = "DocumentUUID", width = "250", readOnly = "true" });
+
+                    pos++;
+                    dgci.Insert(pos, new dgcInfo { order = pos, header = Resource.dgc_ValidatedDate, binding = "ValdatedDate", width = "150", readOnly = "true", datatype = "Date", format = ValueFormat.LongDate });
+
+                    pos++;
+                    dgci.Insert(pos, new dgcInfo { order = pos, header = Resource.dgc_CancelDate, binding = "CancelDate", width = "150", readOnly = "true", datatype = "Date", format = ValueFormat.LongDate });
+
+                    pos++;
+                    dgci.Insert(pos, new dgcInfo { order = pos, header = Resource.dgc_CancelReason, binding = "CancelReason", width = "200", readOnly = "true" });
+
+                    int i = 0;
+                    foreach (dgcInfo r in dgci)
+                    {
+                        r.order = i;
+                        i++;
+                    }
+                }
+            }
         }
+        #endregion
+
+
+        // --------------------------------------------------------------------------------------
+        // 2.3.2.0 (2025-6-6)  BSOMPO
+        #region "GetData_BSOMPO"
+        [ValidateFormToken]
+        public ActionResult GetData_BSOMPO(int? policyId)
+        {
+            try
+            {
+
+                if (!policyId.HasValue || policyId.Value < 0) throw new ArgumentOutOfRangeException();  // 2.1.5.0 (2021-8-25)  Fix Pen Test: APPLICATION ERROR
+
+                ContentResult result = null;
+
+                using (var db = new RL2_Entities())
+                {
+                    using (var tx = db.Database.BeginTransaction())
+                    {
+                        // Open Symmetric Key
+                        OpenSymKeyPAN(db);
+
+                        // Query Request
+                        var tp = new PolicyBilling_BSOMPO_Param
+                        {
+                            PolicyId = policyId
+                        };
+
+                        var lst = EfSqlQuery<PolicyBilling_BSOMPO_Param, PolicyBilling_BSOMPO_Result>(db, "r2_PolicyBilling_BSOMPO_Query", tp)
+                                     .OrderByDescending(c => c.Created)
+                                     .ToList();
+
+
+                        // Set default Value = 0.0 if null value
+                        List<DefaultValues> d_lst = new List<DefaultValues>();
+                        d_lst.Add(new DefaultValues("BillAmount", typeof(double), 0.00, true));
+                        d_lst.Add(new DefaultValues("TaxablePremiumAmount", typeof(double), 0.00, true));           // For D2C and SLM
+                        d_lst.Add(new DefaultValues("TaxAmount", typeof(double), 0.00, true));                      // For D2C and SLM 
+
+                        foreach (var r in lst)
+                        {
+
+                            if (d_lst != null)                           // 2.1.5.0 (2021-8-30)
+                                DoSetRecordDefaultValue(r, d_lst);
+
+                            //if (!string.IsNullOrEmpty(r.BankCode) && !string.IsNullOrEmpty(r.BranchCode))
+                            //{
+                            //    r.BankCodeValue = string.Format("{0} ({1})", r.BankCode, r.BranchCode);
+                            //}
+
+                            DoEncryptTextField(r);                      // 2.1.5.0 (2021-8-30)
+                        }
+
+                        result = new ContentResult { Content = JsonSerialization(lst), ContentType = "application/json" };
+
+                        // Close Symmetric Key
+                        CloseSymKeyPAN(db);
+                    }
+                }
+
+                return result;
+            }
+            catch (Exception ex)
+            {
+                return new HttpStatusCodeResult(HttpStatusCode.BadRequest);  // 2.1.5.0 (2021-8-25)  Fix Pen Test: APPLICATION ERROR
+            }
+
+        }
+
+        public partial class PolicyBilling_BSOMPO_Param
+        {
+            public int? PolicyId { get; set; }
+        }
+
+        public partial class PolicyBilling_BSOMPO_Result
+        {
+            public int BillingId { get; set; }
+            public Nullable<System.DateTime> PremiumDateFrom { get; set; }
+            public Nullable<System.DateTime> PremiumDateTo { get; set; }
+            public Nullable<bool> RebillFlag { get; set; }
+            [StringLength(2500)]
+            public string Notes { get; set; }
+            [StringLength(3000)]
+            public string PaymentFrequency { get; set; }
+            public Nullable<double> Amount { get; set; }
+            [StringLength(3000)]
+            public string BillMethod { get; set; }
+            [StringLength(3000)]
+            public string AdjustmentReason { get; set; }
+            public Nullable<System.DateTime> Created { get; set; }
+            [StringLength(500)]
+            public string CreatedBy { get; set; }
+            public Nullable<System.DateTime> Updated { get; set; }
+            [StringLength(500)]
+            public string UpdatedBy { get; set; }
+            [StringLength(3000)]
+            public string BillingType { get; set; }
+            public Nullable<int> PolicyId { get; set; }
+            public int C_AddLog { get; set; }
+            public Nullable<double> TaxAmount { get; set; }
+            [StringLength(300)]
+            public string AccountNumber { get; set; }
+            [StringLength(500)]
+            public string BankCode { get; set; }
+            [StringLength(500)]
+            public string BranchCode { get; set; }
+            [StringLength(2550)]
+            public string AccountHolder { get; set; }
+            [StringLength(5000)]
+            public string BankAddress { get; set; }
+            [StringLength(3000)]
+            public string PaymentMedia { get; set; }
+            public Nullable<double> TaxablePremiumAmount { get; set; }
+            public Nullable<bool> PartialPremium { get; set; }
+
+            // -------------------------------------------------------------------
+            // 2025-6-6  EINVOICE
+            [StringLength(1500)]
+            public string BillReferenceNumber { get; set; }
+            [StringLength(200)]
+            public string TransactionDate { get; set; }
+            [StringLength(500)]
+            public string eInvoiceNumber { get; set; }
+            [StringLength(1000)]
+            public string eInvoiceStatus { get; set; }
+            public DateTime? eInvoiceStatusDate { get; set; }
+            [StringLength(40000)]
+            public string InvalidMessage { get; set; }
+            [StringLength(500)]
+            public string DocumentUUID { get; set; }
+            public DateTime? ValdatedDate { get; set; }
+            public DateTime? CancelDate { get; set; }
+            [StringLength(40000)]
+            public string CancelReason { get; set; }
+
+
+        }
+
         #endregion
 
     }

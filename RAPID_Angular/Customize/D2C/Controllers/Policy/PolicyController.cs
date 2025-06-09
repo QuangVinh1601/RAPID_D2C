@@ -699,44 +699,45 @@ namespace RAPID_Angular.Controllers
         #endregion
 
         // 2.1.2.0 (2021-4-1)  BSOMPO Enhancement
+        // 2.3.2.0 (2025-6-7)  Not Use
         #region "Customize_ValidateBenefitLevel"
         static partial void Customize_ValidateBenefitLevel(Scr_Policy rec, ValidateBenefitLevelResult ret)
         {
-            if (rec != null && ret != null) {
-                if (ret.is_ok) {
-                    var rs = SessionManager.Get<RapidSession>("rapid_session");
-                    if (rs != null) {
-                        if (rs._OperatingClient.ToLower() == "bsompo") {
+            //if (rec != null && ret != null) {
+            //    if (ret.is_ok) {
+            //        var rs = SessionManager.Get<RapidSession>("rapid_session");
+            //        if (rs != null) {
+            //            if (rs._OperatingClient.ToLower() == "bsompo") {
 
-                            // 1. Check Claim Sum Insured Less than 10% at current anniversary year
-                            var db = new RL2_Entities();
-                            var tp1 = new CheckClaimExcess_Parameter {
-                                PolicyId = rec.PolicyId
-                            };
-                            var clex = EfSqlQuery<CheckClaimExcess_Parameter, CheckClaimExcess_Result>(db, "r2_Policy_CheckClaimExcess", tp1).FirstOrDefault();
-                            if (clex.IsExcess.Value) {
-                                ret.is_ok = false;
-                                ret.is_back = true;
-                                ret.err_msg = clex.Result;
-                            }
+            //                // 1. Check Claim Sum Insured Less than 10% at current anniversary year
+            //                var db = new RL2_Entities();
+            //                var tp1 = new CheckClaimExcess_Parameter {
+            //                    PolicyId = rec.PolicyId
+            //                };
+            //                var clex = EfSqlQuery<CheckClaimExcess_Parameter, CheckClaimExcess_Result>(db, "r2_Policy_CheckClaimExcess", tp1).FirstOrDefault();
+            //                if (clex.IsExcess.Value) {
+            //                    ret.is_ok = false;
+            //                    ret.is_back = true;
+            //                    ret.err_msg = clex.Result;
+            //                }
 
-                            // 2. Check whenever Benefit Level can be changed
-                            if (ret.is_ok) {
-                                var tp2 = new CheckBL_Parameter {
-                                    PolicyId = rec.PolicyId,
-                                    BenefitLevel_New = rec.BenefitLevel
-                                };
-                                var result2 = EfSqlQuery<CheckBL_Parameter, CheckBL_Result>(db, "r2_Policy_ChangePlan_Check_BL_BSOMPO", tp2).FirstOrDefault();
-                                if (!result2.is_ok.Value) {
-                                    ret.is_ok = false;
-                                    ret.is_back = true;
-                                    ret.err_msg = result2.err_msg;
-                                }
-                            }
-                        }
-                    }
-                }
-            }
+            //                // 2. Check whenever Benefit Level can be changed
+            //                if (ret.is_ok) {
+            //                    var tp2 = new CheckBL_Parameter {
+            //                        PolicyId = rec.PolicyId,
+            //                        BenefitLevel_New = rec.BenefitLevel
+            //                    };
+            //                    var result2 = EfSqlQuery<CheckBL_Parameter, CheckBL_Result>(db, "r2_Policy_ChangePlan_Check_BL_BSOMPO", tp2).FirstOrDefault();
+            //                    if (!result2.is_ok.Value) {
+            //                        ret.is_ok = false;
+            //                        ret.is_back = true;
+            //                        ret.err_msg = result2.err_msg;
+            //                    }
+            //                }
+            //            }
+            //        }
+            //    }
+            //}
         }
 
         public partial class CheckBL_Parameter
@@ -768,31 +769,32 @@ namespace RAPID_Angular.Controllers
         #endregion
 
         // 2.1.3.0 (2021-5-6)  BSOMPO Enhancement
+        // 2.3.2.0 (2025-6-7)  No USE
         #region "Customize_ChangePlanDetails"
         partial void Customize_ChangePlanDetails(RL2_Entities db, Scr_Policy pol, PendingBenefitLevelResult pblr, ref string sum_assured)
         {
-            var rs = SessionManager.Get<RapidSession>("rapid_session");
-            if (rs != null) {
-                if (rs._OperatingClient.ToLower() == "bsompo") {
-                    if (pol != null && pblr != null && db != null) {
-                        if (pol.ProductCode == "PSD2") {
+            //var rs = SessionManager.Get<RapidSession>("rapid_session");
+            //if (rs != null) {
+            //    if (rs._OperatingClient.ToLower() == "bsompo") {
+            //        if (pol != null && pblr != null && db != null) {
+            //            if (pol.ProductCode == "PSD2") {
 
-                            var tp = new CP_ItemSize_P {
-                                PolicyId = pol.PolicyId
-                            };
+            //                var tp = new CP_ItemSize_P {
+            //                    PolicyId = pol.PolicyId
+            //                };
 
-                            var tr = EfSqlQuery<CP_ItemSize_P, CP_ItemSize_R>(db, "r2_Policy_ChangePlan_ItemSize", tp).FirstOrDefault();
-                            if (tr != null) {
-                                if (tr.ItemSize_Old.HasValue && tr.ItemSize_New.HasValue) {
-                                    sum_assured = (tr.ItemSize_Old.Value != tr.ItemSize_New.Value) ?
-                                            string.Format(Resource.str_Change_Plan_Details4_NCB, tr.ItemSize_Old, tr.ItemSize_New) :
-                                            string.Format(Resource.str_Change_Plan_Details4_NCB_Single, tr.ItemSize_New);
-                                }
-                            }
-                        }
-                    }
-                }
-            }
+            //                var tr = EfSqlQuery<CP_ItemSize_P, CP_ItemSize_R>(db, "r2_Policy_ChangePlan_ItemSize", tp).FirstOrDefault();
+            //                if (tr != null) {
+            //                    if (tr.ItemSize_Old.HasValue && tr.ItemSize_New.HasValue) {
+            //                        sum_assured = (tr.ItemSize_Old.Value != tr.ItemSize_New.Value) ?
+            //                                string.Format(Resource.str_Change_Plan_Details4_NCB, tr.ItemSize_Old, tr.ItemSize_New) :
+            //                                string.Format(Resource.str_Change_Plan_Details4_NCB_Single, tr.ItemSize_New);
+            //                    }
+            //                }
+            //            }
+            //        }
+            //    }
+            //}
    
 
         }

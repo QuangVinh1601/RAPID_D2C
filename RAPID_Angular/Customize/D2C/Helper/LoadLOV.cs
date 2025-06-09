@@ -279,43 +279,44 @@ namespace RAPID_Angular.Helper
 
             // 2.0.9.0 (2019-11-14)     BSOMPO: Send SMS
             // 2.2.1.0 (2022-2-8)       EII:  Xendit
+            // 2.3.2.0 (2025-6-7)       BSOMPO: Mark NOT USE Code
             var rs = SessionManager.Get<RapidSession>("rapid_session");
             if (rs != null) {
 
                 if (rs._OperatingClient.ToLower() == "bsompo") {
 
-                    // 2.1.3.0 (2021-4-23)      BSOMPO: Change Plan Rule      
-                    var lov_chgplan_rule = lv.LOV_ChangePlanRule
-                                             .Where(c => pbs.Contains(c.PB))
-                                             .Select(c => new {
-                                                 p = c.ProductCode,
-                                                 bo = c.BL_Prev,
-                                                 bn = c.BL_Curr
-                                             }).ToList();
+                    //// 2.1.3.0 (2021-4-23)      BSOMPO: Change Plan Rule      
+                    //var lov_chgplan_rule = lv.LOV_ChangePlanRule
+                    //                         .Where(c => pbs.Contains(c.PB))
+                    //                         .Select(c => new {
+                    //                             p = c.ProductCode,
+                    //                             bo = c.BL_Prev,
+                    //                             bn = c.BL_Curr
+                    //                         }).ToList();
 
-                    // 2.1.3.0 (2021-5-7)       BSOMPO: Change Plan Rule
-                    var lov_chgplan_rule_prod = lv.LOV_ChangePlanRule.Select(c => c.ProductCode).Distinct();
+                    //// 2.1.3.0 (2021-5-7)       BSOMPO: Change Plan Rule
+                    //var lov_chgplan_rule_prod = lv.LOV_ChangePlanRule.Select(c => c.ProductCode).Distinct();
 
-                    var lovs_bsompo = new {
+                    //var lovs_bsompo = new {
                        
-                        lov_chgplan_rule = lov_chgplan_rule,
-                        lov_chgplan_rule_prod = lov_chgplan_rule_prod               // 2.1.3.0 (2021-5-7)
-                    };
-                    lovs = TypeMerger.Merger.Merge(lovs, lovs_bsompo);
+                    //    lov_chgplan_rule = lov_chgplan_rule,
+                    //    lov_chgplan_rule_prod = lov_chgplan_rule_prod               // 2.1.3.0 (2021-5-7)
+                    //};
+                    //lovs = TypeMerger.Merger.Merge(lovs, lovs_bsompo);
 
-                    //if (lov_smstype != null) {
-                    //    var lovs_bsompo = new {
-                    //        lov_smstype = lov_smstype.Select(c => new 
-                    //        {
-                    //            id = c.LookupId,
-                    //            value = c.LookupValue,
-                    //            key = c.LookupKey,
-                    //            order = c.SortOrder
-                    //        })
+                    ////if (lov_smstype != null) {
+                    ////    var lovs_bsompo = new {
+                    ////        lov_smstype = lov_smstype.Select(c => new 
+                    ////        {
+                    ////            id = c.LookupId,
+                    ////            value = c.LookupValue,
+                    ////            key = c.LookupKey,
+                    ////            order = c.SortOrder
+                    ////        })
 
-                    //    };
-                    //    lovs = TypeMerger.Merger.Merge(lovs, lovs_bsompo);
-                    //}
+                    ////    };
+                    ////    lovs = TypeMerger.Merger.Merge(lovs, lovs_bsompo);
+                    ////}
 
 
 

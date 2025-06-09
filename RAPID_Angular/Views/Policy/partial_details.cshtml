@@ -221,14 +221,14 @@
         <div class="col-sm-2"><span class="form-control2" ng-bind="Selected.IssueDate | date: '@ValueFormat.AngularShortDate'  : '@ValueFormat.TimeZone'"></span> </div>
         <div class="col-sm-1"><span class="form-caption">@Resource.lbl_BenefitLevel</span></div>
         <div class="col-sm-5">
-             @*2.0.1.0 (2018-8-28) Remove Filter*@ 
+            @*2.0.1.0 (2018-8-28) Remove Filter*@
             @*<select class="form-control2"
-                    ng-if="!syscfg.benefitlevel_readonly"
-                    ng-class="{ 'select-item-not-match': nm_benefitlevel}"
-                    ng-model="Selected.BenefitLevel"
-                    ng-disabled="!perm.u"
-                    ng-options="x as x for x in lov_benefitlevel_f"></select>
-            <span class="form-control2" ng-if="syscfg.benefitlevel_readonly" ng-bind="Selected.BenefitLevel"></span>*@
+                ng-if="!syscfg.benefitlevel_readonly"
+                ng-class="{ 'select-item-not-match': nm_benefitlevel}"
+                ng-model="Selected.BenefitLevel"
+                ng-disabled="!perm.u"
+                ng-options="x as x for x in lov_benefitlevel_f"></select>
+        <span class="form-control2" ng-if="syscfg.benefitlevel_readonly" ng-bind="Selected.BenefitLevel"></span>*@
 
             <select class="form-control2"
                     ng-if="!syscfg.benefitlevel_readonly && !Selected.PendingChangeBenefitLevel_"
@@ -237,7 +237,7 @@
                     ng-disabled="!perm.u"
                     ng-options="x as x for x in lov_benefitlevel_f"></select>
             <span class="form-control2" ng-if="syscfg.benefitlevel_readonly || Selected.PendingChangeBenefitLevel_">{{Selected.BenefitLevel}} &#160;&#160;<mark class="change-plan-details-mark">{{benlv.chgdetails1}}</mark></span>
-
+           
         </div>
        
         <div class="col-sm-1"><span class="form-caption">@Resource.lbl_CardExpDate</span></div>

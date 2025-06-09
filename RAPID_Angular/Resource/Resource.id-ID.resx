@@ -112,10 +112,10 @@
     <value>2.0</value>
   </resheader>
   <resheader name="reader">
-    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <resheader name="writer">
-    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <data name="info_Policy" xml:space="preserve">
     <value>Policy</value>
@@ -2081,12 +2081,6 @@ Click "No" : Cancel Change Coverage.</value>
   <data name="msg_title_Delete_PolicyInsured" xml:space="preserve">
     <value>Delete Insured Person Record</value>
   </data>
-  <data name="msg_title_Insert_PolicyInsured" xml:space="preserve">
-    <value>Insert Insured Person Record</value>
-  </data>
-  <data name="msg_title_Update_PolicyInsured" xml:space="preserve">
-    <value>Update Insured Person Record</value>
-  </data>
   <data name="msg_title_Delete_PolicyBeneficiary" xml:space="preserve">
     <value>Delete Beneficiary Record</value>
   </data>
@@ -3379,6 +3373,12 @@ Please continue to fill in other claim information.</value>
   <data name="tab_Takaful" xml:space="preserve">
     <value>Takaful</value>
   </data>
+  <data name="dgc_Tabarru" xml:space="preserve">
+    <value>Tabarru (Amount/%)</value>
+  </data>
+  <data name="dgc_Wakalah" xml:space="preserve">
+    <value>Wakalah (Amount/%)</value>
+  </data>
   <data name="lbl_TakafulDetails" xml:space="preserve">
     <value>Takaful Details</value>
   </data>
@@ -3721,14 +3721,8 @@ Please continue to fill in other claim information.</value>
   <data name="dgc_AdminFee" xml:space="preserve">
     <value>Admin Fee</value>
   </data>
-  <data name="dgc_Tabarru" xml:space="preserve">
-    <value>Tabarru (Amount/%)</value>
-  </data>
   <data name="dgc_Tabarru_FixedAmount" xml:space="preserve">
     <value>Tabarru Fixed Amt ?</value>
-  </data>
-  <data name="dgc_Wakalah" xml:space="preserve">
-    <value>Wakalah (Amount/%)</value>
   </data>
   <data name="dgc_Wakalah_FixedAmount" xml:space="preserve">
     <value>Wakalah Fixed Amt ?</value>
@@ -3823,11 +3817,11 @@ Please continue to fill in other claim information.</value>
   <data name="status_ExportDDAFile_ZeroRecord" xml:space="preserve">
     <value>None</value>
   </data>
-  <data name="msg_msg_ExportDDAFile_Fail" xml:space="preserve">
-    <value>DDA File cannot be exported and the following reason(s):-</value>
-  </data>
   <data name="msg_msg_ExportDDAFile" xml:space="preserve">
     <value>Exporting DDA File is completed successfully. Please click the following links for downloading DDA file.</value>
+  </data>
+  <data name="msg_msg_ExportDDAFile_Fail" xml:space="preserve">
+    <value>DDA File cannot be exported and the following reason(s):-</value>
   </data>
   <data name="msg_msg_ExportDDAFile_Reminder" xml:space="preserve">
     <value>Please make sure that you have to download DDA file before closing this message box.</value>
@@ -3874,6 +3868,12 @@ Please continue to fill in other claim information.</value>
   <data name="dgc_PremiumInstallmentNumber" xml:space="preserve">
     <value>Installment No.</value>
   </data>
+  <data name="aci_Billing" xml:space="preserve">
+    <value>Billing</value>
+  </data>
+  <data name="aci_TakafulAllocation" xml:space="preserve">
+    <value>Takaful Allocation</value>
+  </data>
   <data name="dgc_ParticipantAmount" xml:space="preserve">
     <value>Participant Amount</value>
   </data>
@@ -3882,12 +3882,6 @@ Please continue to fill in other claim information.</value>
   </data>
   <data name="dgc_WakalahAmount" xml:space="preserve">
     <value>Wakalah Amount</value>
-  </data>
-  <data name="aci_Billing" xml:space="preserve">
-    <value>Billing</value>
-  </data>
-  <data name="aci_TakafulAllocation" xml:space="preserve">
-    <value>Takaful Allocation</value>
   </data>
   <data name="lbl_NoClaimBonus" xml:space="preserve">
     <value>No Claim Bonus:</value>
@@ -3915,7 +3909,67 @@ Click "No" : Cancel for performing Refund by manual.</value>
   <data name="lbl_State" xml:space="preserve">
     <value>State:</value>
   </data>
+  <data name="msg_title_Insert_PolicyInsured" xml:space="preserve">
+    <value>Insert Insured Person Record</value>
+  </data>
+  <data name="msg_title_Update_PolicyInsured" xml:space="preserve">
+    <value>Update Insured Person Record</value>
+  </data>
+  <data name="dgc_BillReferenceNumber" xml:space="preserve">
+    <value />
+  </data>
+  <data name="lbl_BillReferenceNumber" xml:space="preserve">
+    <value />
+  </data>
+  <data name="dgc_eInvoiceNumber" xml:space="preserve">
+    <value />
+  </data>
+  <data name="lbl_eInvoiceNumber" xml:space="preserve">
+    <value />
+  </data>
+  <data name="dgc_eInvoiceStatus" xml:space="preserve">
+    <value />
+  </data>
+  <data name="lbl_eInvoiceStatus" xml:space="preserve">
+    <value />
+  </data>
+  <data name="dgc_eInvoiceStatusDate" xml:space="preserve">
+    <value />
+  </data>
+  <data name="lbl_eInvoiceStatusDate" xml:space="preserve">
+    <value />
+  </data>
+  <data name="dgc_InvalidMessage" xml:space="preserve">
+    <value />
+  </data>
+  <data name="lbl_InvalidMessage" xml:space="preserve">
+    <value />
+  </data>
+  <data name="dgc_DocumentUUID" xml:space="preserve">
+    <value />
+  </data>
+  <data name="dgc_ValidatedDate" xml:space="preserve">
+    <value />
+  </data>
+  <data name="lbl_ValidatedDate" xml:space="preserve">
+    <value />
+  </data>
+  <data name="dgc_TransactionDate" xml:space="preserve">
+    <value />
+  </data>
+  <data name="lbl_TransactionDate" xml:space="preserve">
+    <value />
+  </data>
+  <data name="dgc_CancelDate" xml:space="preserve">
+    <value />
+  </data>
+  <data name="dgc_CancelReason" xml:space="preserve">
+    <value />
+  </data>
   <data name="String1" xml:space="preserve">
+    <value />
+  </data>
+  <data name="lbl_DocumentUUID" xml:space="preserve">
     <value />
   </data>
 </root>

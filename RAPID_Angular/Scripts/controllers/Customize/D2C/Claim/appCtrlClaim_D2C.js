@@ -31,9 +31,10 @@ app.controller('appCtrlClaim_D2C', ['$interval', '$filter', '$controller', '$roo
         // 2.0.12.0 (2020-1-17)
         // 2.1.2.0  (2021-3-1)    BSOMPO Customization
         $scope.getDetailsData_Customize = function (rec, bForceToGet) {
-            if (rec) {
-                $scope.getIndemnity(rec.ClaimId);
-            }
+            // 2.3.2.0 (2025-6-7) BSOMPO NOT USE
+            //if (rec) {
+            //    $scope.getIndemnity(rec.ClaimId);
+            //}
         };
 
         // ------------------------------------------------------------------------------------------------------------------------

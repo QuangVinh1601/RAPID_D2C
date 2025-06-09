@@ -5,8 +5,11 @@
         // 1.9.4.0 (2018-5-31)  Bug fix : collectionView use "items" instead of "sourceCollection"
 
         // 2.2.1.0 (2022-1-14)  EII
+        // 2.3.2.0 (2025-6-6)   BSOMPO
         if ($scope.client.toLowerCase() == "eii") {
             $scope.urlGetData = "PolicyBilling/GetData_EII";
+        } else if ($scope.client.toLowerCase() == "bsompo") {
+            $scope.urlGetData = "PolicyBilling/GetData_BSOMPO";
         }
 
         // -------------------------------------------------------------------------------------------------

@@ -109,23 +109,23 @@ namespace RAPID_Angular.Controllers
 
                 // ------------------------------------------------------------------------------------------------
                 // 2.1.3.0 (2021-4-12)
-                DateTime? pol_anniversary_date = null;
+                //DateTime? pol_anniversary_date = null;
                 string str_pol_annv = string.Empty;
-                var rs = SessionManager.Get<RapidSession>("rapid_session");
-                if (rs != null) {
-                    if (rs._OperatingClient.ToLower() == "bsompo") {
-                        string sql = string.Format("SELECT [PolicyAnniversaryDate] FROM [Claim] where ClaimId = {0}", claimId);
-                        try {
-                            pol_anniversary_date = db.Database.SqlQuery<DateTime?>(sql).FirstOrDefault();
-                            if (pol_anniversary_date.HasValue) {
-                                str_pol_annv = string.Format("{0:d} - {1:d}", pol_anniversary_date.Value, pol_anniversary_date.Value.AddYears(1));
-                            }
-                        }
-                        catch (Exception ex) {
+                //var rs = SessionManager.Get<RapidSession>("rapid_session");
+                //if (rs != null) {
+                //    if (rs._OperatingClient.ToLower() == "bsompo") {
+                //        string sql = string.Format("SELECT [PolicyAnniversaryDate] FROM [Claim] where ClaimId = {0}", claimId);
+                //        try {
+                //            pol_anniversary_date = db.Database.SqlQuery<DateTime?>(sql).FirstOrDefault();
+                //            if (pol_anniversary_date.HasValue) {
+                //                str_pol_annv = string.Format("{0:d} - {1:d}", pol_anniversary_date.Value, pol_anniversary_date.Value.AddYears(1));
+                //            }
+                //        }
+                //        catch (Exception ex) {
 
-                        }
-                    }
-                }
+                //        }
+                //    }
+                //}
 
 
                 // -----------------------------------------------------------------------------------------------
