@@ -487,10 +487,8 @@ namespace RAPID_Angular.Controllers
                             if (d_lst != null)                           // 2.1.5.0 (2021-8-30)
                                 DoSetRecordDefaultValue(r, d_lst);
 
-                            //if (!string.IsNullOrEmpty(r.BankCode) && !string.IsNullOrEmpty(r.BranchCode))
-                            //{
-                            //    r.BankCodeValue = string.Format("{0} ({1})", r.BankCode, r.BranchCode);
-                            //}
+                            r.InvalidMessage = TextToHtml(r.InvalidMessage);
+                            r.CancelReason = TextToHtml(r.CancelReason);
 
                             DoEncryptTextField(r);                      // 2.1.5.0 (2021-8-30)
                         }
