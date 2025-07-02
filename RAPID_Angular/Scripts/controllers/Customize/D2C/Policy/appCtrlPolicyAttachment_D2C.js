@@ -73,6 +73,7 @@
         };
 
         // 2.0.6.0 (2019-3-26)  Support eCorrespondence
+        // 2.3.2.0 (2026-6-26)  Support e-Invoice
         $scope.popUpMenu_Send_eMail = function (send_mode) {
             var ret = null;
             switch (send_mode) {
@@ -82,28 +83,36 @@
                 case 2:
                     ret = _service.loadResourceString("popup_menu_eCorrespondenceSend");
                     break;
-
+                case 3:
+                    ret = _service.loadResourceString("popup_menu_eInvoiceSend");
+                    break;
             }
             return ret;
         }
 
-        $scope.getSendMode = function (comments) {
+        // 2.3.2.0 (2026-6-26)  Support e-Invoice
+        $scope.getSendMode = function (comments) {          
             var ret = 0; // _enum.att_send.None;
             if (!_service.isNullOrWhitespace(comments)) {
                 if (comments.indexOf(_service.loadResourceString("str_ePolicyDocument")) > -1) {
                     ret = 1; //_enum.att_send.ePolicy;
                 } else if (comments.indexOf(_service.loadResourceString("str_eCorrespondence")) > -1) {
                     ret = 2;// _enum.att_send.eCorrespondence;
+                } else if (comments.indexOf(_service.loadResourceString("str_eInvoice")) > -1) {
+                    ret = 3;
                 }
             }
             return ret;
         };
+
+      
 
 
         // --------------------------------------------------------------------------------------------------------------------------------
         //
 
         // 2.0.6.0 (2019-3-26)  Support eCorrespondence
+        // 2.3.2.0 (2026-6-26)  Support e-Invoice
         $scope.email = null;
         $scope.send_mode = null;
         $scope.msgSend_eMailDetails = null;
@@ -122,9 +131,14 @@
             if (send_mode == 1) {
                 title =  'msg_title_Send_ePolicy';
                 content = 'msg_msg_Confirm_Send_ePolicy';
-            } else if (send_mode == 2) {
+            }
+            else if (send_mode == 2) {
                 title = 'msg_title_Send_eCorrespondence';
                 content = 'msg_msg_Confirm_Send_eCorrespondence';
+            }
+            else if (send_mode == 3) {
+                title = 'msg_title_Send_eInvoiceDocument';
+                content = 'msg_msg_Confirm_Send_eInvoiceDocument';
             }
 
             $scope.$emit("messageBox:show",
@@ -180,10 +194,13 @@
 
                             if (e.send_mode == 1) {
                                 $scope.msgSend_eMailDetails = _service.loadResourceString("msg_msg_Send_ePolicy_Details");
-                            } else if (e.send_mode == 2) {
+                            }
+                            else if (e.send_mode == 2) {
                                 $scope.msgSend_eMailDetails = _service.loadResourceString("msg_msg_Send_eCorrespondence_Details");
                             }
-
+                            else if (e.send_mode == 3) {
+                                $scope.msgSend_eMailDetails = _service.loadResourceString("msg_msg_Send_eInvoiceDocument_Details");
+                            }
 
                             _service.showPopup($scope.edit_send_email);     
                         }
@@ -315,11 +332,15 @@
             if (!_service.isNullOrWhitespace(comments)) {
                 if (comments.indexOf(_service.loadResourceString("str_ePolicyDocument")) > -1) {
                     ret = 1; //_enum.att_send.ePolicy;
-                } else if (comments.indexOf(_service.loadResourceString("str_ePolicy")) > -1) {
+                }
+                else if (comments.indexOf(_service.loadResourceString("str_ePolicy")) > -1) {
                     ret = 1; //_enum.att_send.ePolicy;;
                 }
                 else if (comments.indexOf(_service.loadResourceString("str_eCorrespondence")) > -1) {
                     ret = 2;// _enum.att_send.eCorrespondence;
+                }
+                else if (comments.indexOf(_service.loadResourceString("str_eInvoice")) > -1) {
+                    ret = 3;
                 }
             }
             return ret;

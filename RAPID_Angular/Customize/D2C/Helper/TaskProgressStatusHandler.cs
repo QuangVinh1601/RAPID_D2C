@@ -36,8 +36,21 @@ namespace RAPID_Angular.Helper
                 tps = new TaskProgressStatus();
                 tps.updateEvent = "policyattachment:hub_update_event";      // 2.0.1.0 (2018-8-11)
 
-                // 2.0.6.0 (2019-3-26)
-                string title = (wi.proc_parameters == "2") ? Resource.msg_title_Send_eCorrespondence : Resource.msg_title_Send_ePolicy;
+                // 2.3.2.0 (2025-6-26)
+                string title = "";
+                switch (wi.proc_parameters)
+                {
+                    case "1":
+                        title = Resource.msg_title_Send_ePolicy;
+                        break;
+                    case "2":
+                        title = Resource.msg_title_Send_eCorrespondence;
+                        break;
+                    case "3":
+                        title = Resource.msg_title_Send_eInvoiceDocument;
+                        break;           
+                }
+
 
                 switch (ret) {
                     case PROC_STATUS.Completed:
@@ -45,7 +58,18 @@ namespace RAPID_Angular.Helper
                         tps.isCompleted = true;
                         tps.title = title;
                         tps.icon = "info";
-                        tps.content = (wi.proc_parameters == "2") ? Resource.msg_msg_Send_eCorrespondence_Success : Resource.msg_msg_Send_ePolicy_Success; 
+                        switch (wi.proc_parameters)         // 2.3.2.0 (2025-6-26)
+                        {
+                            case "1":
+                                tps.content = Resource.msg_msg_Send_ePolicy_Success;
+                                break;
+                            case "2":
+                                tps.content = Resource.msg_msg_Send_eCorrespondence_Success;
+                                break;
+                            case "3":
+                                tps.content = Resource.msg_msg_Send_eInvoiceDocument_Success;
+                                break;
+                        }
                         tps.button1 = Resource.btn_OK;
                         break;
                     case PROC_STATUS.CompletedWithError:

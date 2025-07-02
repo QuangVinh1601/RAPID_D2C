@@ -1277,7 +1277,7 @@ namespace RAPID_Angular.Helper
             public int? policy_id { get; set; }
             public string file_path { get; set; }
             public int? user_id { get; set; }
-            public int? send_mode { get; set; } = 1;            // 1: ePolicy; 2: eCorrespondence
+            public int? send_mode { get; set; } = 1;            // 1: ePolicy; 2: eCorrespondence; 3: e-Invoice
         }
         #endregion
 

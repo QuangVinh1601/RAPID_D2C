@@ -13,12 +13,17 @@
 </head>
 <body>
     <form class="modal-content" style="width:800px;  font-size:12px;">
-        <div class="modal-header" >
-            <span>
-                {{send_mode == 1 ? "@Resource.msg_title_Send_ePolicy" : "@Resource.msg_title_Send_eCorrespondence"  }}
-               
+        <div class="modal-header">
+            <span ng-if="send_mode == 1">
+                @Resource.msg_title_Send_ePolicy
             </span>
-            <button type="button" tabindex="-1" class="close" ng-click="onCancelSend(s,e)" ng-disabled="isRunning" >&times;</button>
+            <span ng-if="send_mode == 2">
+                @Resource.msg_title_Send_eCorrespondence
+            </span>
+            <span ng-if="send_mode == 3">
+                @Resource.msg_title_Send_eInvoiceDocument
+            </span>
+            <button type="button" tabindex="-1" class="close" ng-click="onCancelSend(s,e)" ng-disabled="isRunning">&times;</button>
         </div>
         <div class="modal-body">
             <div class="container" style="padding-right:0px">

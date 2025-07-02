@@ -13503,6 +13503,15 @@ namespace RAPID_Angular.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Are you sure to send attached e-Invoice Document to Policyholder ?.
+        /// </summary>
+        public static string msg_msg_Confirm_Send_eInvoiceDocument {
+            get {
+                return ResourceManager.GetString("msg_msg_Confirm_Send_eInvoiceDocument", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Are you sure to send attached ePolicy Document to Policyholder?.
         /// </summary>
         public static string msg_msg_Confirm_Send_ePolicy {
@@ -17043,6 +17052,25 @@ namespace RAPID_Angular.Resources {
         
         /// <summary>
         ///   Looks up a localized string similar to Make sure that policyholder&apos;s email address is correct otherwise you have to edit email address from Contact Screen.
+        ///Click &quot;Send&quot; button to send e-Invoice Document to the email address..
+        /// </summary>
+        public static string msg_msg_Send_eInvoiceDocument_Details {
+            get {
+                return ResourceManager.GetString("msg_msg_Send_eInvoiceDocument_Details", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to e-Invoice Document is sent..
+        /// </summary>
+        public static string msg_msg_Send_eInvoiceDocument_Success {
+            get {
+                return ResourceManager.GetString("msg_msg_Send_eInvoiceDocument_Success", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Make sure that policyholder&apos;s email address is correct otherwise you have to edit email address from Contact Screen.
         ///Click &quot;Send&quot; button to send ePolicy Document to the email address..
         /// </summary>
         public static string msg_msg_Send_ePolicy_Details {
@@ -19478,6 +19506,15 @@ namespace RAPID_Angular.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Send e-Invoice Document.
+        /// </summary>
+        public static string msg_title_Send_eInvoiceDocument {
+            get {
+                return ResourceManager.GetString("msg_title_Send_eInvoiceDocument", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Send Email.
         /// </summary>
         public static string msg_title_Send_Email {
@@ -20176,6 +20213,15 @@ namespace RAPID_Angular.Resources {
         public static string popup_menu_eCorrespondenceSend {
             get {
                 return ResourceManager.GetString("popup_menu_eCorrespondenceSend", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Send e-Invoice Document ....
+        /// </summary>
+        public static string popup_menu_eInvoiceSend {
+            get {
+                return ResourceManager.GetString("popup_menu_eInvoiceSend", resourceCulture);
             }
         }
         
@@ -21949,6 +21995,15 @@ namespace RAPID_Angular.Resources {
         public static string str_eCorrespondence {
             get {
                 return ResourceManager.GetString("str_eCorrespondence", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to e-Invoice.
+        /// </summary>
+        public static string str_eInvoice {
+            get {
+                return ResourceManager.GetString("str_eInvoice", resourceCulture);
             }
         }
         

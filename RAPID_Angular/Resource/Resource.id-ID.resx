@@ -3966,10 +3966,25 @@ Click "No" : Cancel for performing Refund by manual.</value>
   <data name="dgc_CancelReason" xml:space="preserve">
     <value />
   </data>
-  <data name="String1" xml:space="preserve">
+  <data name="lbl_DocumentUUID" xml:space="preserve">
     <value />
   </data>
-  <data name="lbl_DocumentUUID" xml:space="preserve">
+  <data name="str_eInvoice" xml:space="preserve">
+    <value />
+  </data>
+  <data name="popup_menu_eInvoiceSend" xml:space="preserve">
+    <value />
+  </data>
+  <data name="msg_title_Send_eInvoiceDocument" xml:space="preserve">
+    <value />
+  </data>
+  <data name="msg_msg_Confirm_Send_eInvoiceDocument" xml:space="preserve">
+    <value />
+  </data>
+  <data name="msg_msg_Send_eInvoiceDocument_Details" xml:space="preserve">
+    <value />
+  </data>
+  <data name="msg_msg_Send_eInvoiceDocument_Success" xml:space="preserve">
     <value />
   </data>
 </root>

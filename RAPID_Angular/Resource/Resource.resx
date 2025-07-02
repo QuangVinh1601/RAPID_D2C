@@ -9093,4 +9093,27 @@ Click "Cancel" Button: Cancel Operation and Undo All Changes.</value>
   <data name="lbl_DocumentUUID" xml:space="preserve">
     <value>Document UUID:</value>
   </data>
+  <data name="str_eInvoice" xml:space="preserve">
+    <value>e-Invoice</value>
+  </data>
+  <data name="popup_menu_eInvoiceSend" xml:space="preserve">
+    <value>Send e-Invoice Document ...</value>
+    <comment>BSOMPO (2.3.2)</comment>
+  </data>
+  <data name="msg_title_Send_eInvoiceDocument" xml:space="preserve">
+    <value>Send e-Invoice Document</value>
+    <comment>BSOMPO (2.3.2)</comment>
+  </data>
+  <data name="msg_msg_Confirm_Send_eInvoiceDocument" xml:space="preserve">
+    <value>Are you sure to send attached e-Invoice Document to Policyholder ?</value>
+    <comment>2.3.2.0 (BSOMPO)</comment>
+  </data>
+  <data name="msg_msg_Send_eInvoiceDocument_Details" xml:space="preserve">
+    <value>Make sure that policyholder's email address is correct otherwise you have to edit email address from Contact Screen.
+Click "Send" button to send e-Invoice Document to the email address.</value>
+  </data>
+  <data name="msg_msg_Send_eInvoiceDocument_Success" xml:space="preserve">
+    <value>e-Invoice Document is sent.</value>
+    <comment>2.3.2 (BSOMPO)</comment>
+  </data>
 </root>

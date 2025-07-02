@@ -657,6 +657,7 @@ namespace RAPID_Angular.Controllers
         // 2.0.9.0 (2019-11-14) BSOMPO: Send SMS
         // 2.1.1.0 (2020-11-3)
         // 2.2.1.0 (2022-2-18)  Generate Correspondece
+        // 2.3.2.0 (2026-6-26)  E-INVOICE
         #region "Customize_LoadRsx"
         partial void Customize_LoadRsx(ref dynamic rsx)
         {
@@ -671,7 +672,11 @@ namespace RAPID_Angular.Controllers
                 msg_msg_Send_eCorrespondence_Details = TextToHtml(Resource.msg_msg_Send_eCorrespondence_Details),
                 str_SendSMS_InProgress = Resource.str_SendSMS_InProgress,
                 str_Regen_eCorr_InProgress = Resource.str_Regen_eCorr_InProgress,
-                str_NominationForm = Resource.str_NominationForm
+                str_NominationForm = Resource.str_NominationForm,
+
+                str_eInvoice = Resource.str_eInvoice,
+                popup_menu_eInvoiceSend = Resource.popup_menu_eInvoiceSend,
+                msg_msg_Send_eInvoiceDocument_Details = TextToHtml(Resource.msg_msg_Send_eInvoiceDocument_Details),
             };
             rsx = TypeMerger.Merger.Merge(rsx, d2c);
         }

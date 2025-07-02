@@ -97,6 +97,7 @@ namespace RAPID_Angular.Helper
 
             }
             catch (Exception ex) {
+                Debug.WriteLine(ex.Message);
                 filterContext.Result = new HttpStatusCodeResult(403);
             }
             
