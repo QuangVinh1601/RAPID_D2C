@@ -9116,4 +9116,8 @@ Click "Send" button to send e-Invoice Document to the email address.</value>
     <value>e-Invoice Document is sent.</value>
     <comment>2.3.2 (BSOMPO)</comment>
   </data>
+  <data name="lbl_TIN" xml:space="preserve">
+    <value>TIN:</value>
+    <comment>2.3.2 (BSOMPO)</comment>
+  </data>
 </root>

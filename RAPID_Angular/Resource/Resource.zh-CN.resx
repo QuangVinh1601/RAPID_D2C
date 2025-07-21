@@ -3955,4 +3955,7 @@ You should continue to insert the related Benefit Level, Coverage, Campaign and 
   <data name="msg_msg_Send_eInvoiceDocument_Success" xml:space="preserve">
     <value />
   </data>
+  <data name="lbl_TIN" xml:space="preserve">
+    <value />
+  </data>
 </root>

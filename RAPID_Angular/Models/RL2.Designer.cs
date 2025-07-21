@@ -1,4 +1,4 @@
-﻿// T4 code generation is enabled for model 'C:\Users\wchang\source\Workspaces\RAPID_2\RAPID_D2C\RAPID_Angular\Models\RL2.edmx'. 
+﻿// T4 code generation is enabled for model 'C:\Users\william.chan\source\repos\rsgrouptech\RAPID_D2C_V2\RAPID_Angular\Models\RL2.edmx'. 
 // To enable legacy code generation, change the value of the 'Code Generation Strategy' designer
 // property to 'Legacy ObjectContext'. This property is available in the Properties Window when the model
 // is open in the designer.

@@ -128,7 +128,7 @@ namespace RAPID_Angular.Models
         public Nullable<double> RecordTypeId { get; set; }
         [StringLength(200)]
         public string Contact_AltID { get; set; }
-        [StringLength(500)]
+        [StringLength(300)]
         public string Policy_RefCode1 { get; set; }
         [StringLength(300)]
         public string Policy_RefCode2 { get; set; }
@@ -244,9 +244,9 @@ namespace RAPID_Angular.Models
         public string DecQ09Answer { get; set; }
         [StringLength(5000)]
         public string DecQ09Comments { get; set; }
-        [StringLength(200)]
+        [StringLength(100)]
         public string DiscountedPremium { get; set; }
-        [StringLength(200)]
+        [StringLength(100)]
         public string DiscountValidFor { get; set; }
         [StringLength(200)]
         public string FirstPremiumAmount { get; set; }

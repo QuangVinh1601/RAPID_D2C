@@ -11347,6 +11347,15 @@ namespace RAPID_Angular.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to TIN:.
+        /// </summary>
+        public static string lbl_TIN {
+            get {
+                return ResourceManager.GetString("lbl_TIN", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Title:.
         /// </summary>
         public static string lbl_Title {

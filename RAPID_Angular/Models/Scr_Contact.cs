@@ -119,5 +119,7 @@ namespace RAPID_Angular.Models
         public Nullable<int> ServiceRequestId_ { get; set; }
         [StringLength(3000)]
         public string DisclosureIndicator { get; set; }
+        [StringLength(500)]
+        public string TIN { get; set; }
     }
 }

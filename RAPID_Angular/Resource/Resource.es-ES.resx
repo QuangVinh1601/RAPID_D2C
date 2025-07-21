@@ -5832,6 +5832,9 @@ Please go to Product Screen to check up Premium Setup for this specified Product
   <data name="msg_msg_Send_eInvoiceDocument_Details" xml:space="preserve">
     <value />
   </data>
+  <data name="msg_msg_Send_eInvoiceDocument_Success" xml:space="preserve">
+    <value />
+  </data>
   <data name="lbl_Password1" xml:space="preserve">
     <value>Contraseña:</value>
     <comment>Password:</comment>
@@ -5840,7 +5843,7 @@ Please go to Product Screen to check up Premium Setup for this specified Product
     <value>Búsqueda Avanzada ...</value>
     <comment>Advanced Search ...</comment>
   </data>
-  <data name="msg_msg_Send_eInvoiceDocument_Success" xml:space="preserve">
+  <data name="lbl_TIN" xml:space="preserve">
     <value />
   </data>
 </root>

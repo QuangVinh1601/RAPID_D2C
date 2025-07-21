@@ -110,8 +110,8 @@ namespace RAPID_Angular.Models
         public virtual DbSet<Scr_PolicyActivity> Scr_PolicyActivity { get; set; }
         public virtual DbSet<Scr_PolicyTransaction> Scr_PolicyTransaction { get; set; }
         public virtual DbSet<Scr_PaymentExpressLog> Scr_PaymentExpressLog { get; set; }
-        public virtual DbSet<Scr_ChangeRequest> Scr_ChangeRequest { get; set; }
         public virtual DbSet<Scr_PolicyInsuredPending> Scr_PolicyInsuredPending { get; set; }
+        public virtual DbSet<Scr_ChangeRequest> Scr_ChangeRequest { get; set; }
     
         public virtual int r2_PolicyPrintInvoice_CreditNote_Delete(Nullable<int> printId)
         {

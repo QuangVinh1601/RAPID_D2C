@@ -37,7 +37,7 @@ namespace RAPID_Angular.Models
         [StringLength(500)]
         public string UpdatedBy { get; set; }
         public Nullable<System.DateTime> TransEffDate_ { get; set; }
-        [StringLength(3000)]
+        [StringLength(2550)]
         public string OccupationClass { get; set; }
         [StringLength(3000)]
         public string ReligionStatus { get; set; }

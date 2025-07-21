@@ -54,6 +54,7 @@ namespace RAPID_Angular.Controllers
         #endregion
 
         // 2.2.1.0 (2022-3-11)  EII
+        // 2.3.2.0 (2023-7-3)   BSOMPO
         #region "Customize_LoadEntity_DataField"
         partial void Customize_LoadEntity_DataField(ref List<string> exclude_lst, ref List<RenameDisplayNameModel> rename_lst)
         {
@@ -73,6 +74,13 @@ namespace RAPID_Angular.Controllers
                     exclude_lst.Add("Address3");
                     exclude_lst.Add("County");
                 }
+
+                // Remove TIN for Non_BSOMPO
+                if (rs._OperatingClient != "BSOMPO")
+                {
+                    exclude_lst.Add("TIN");
+                }
+
 
             }
 

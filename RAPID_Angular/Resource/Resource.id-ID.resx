@@ -3987,4 +3987,7 @@ Click "No" : Cancel for performing Refund by manual.</value>
   <data name="msg_msg_Send_eInvoiceDocument_Success" xml:space="preserve">
     <value />
   </data>
+  <data name="lbl_TIN" xml:space="preserve">
+    <value />
+  </data>
 </root>

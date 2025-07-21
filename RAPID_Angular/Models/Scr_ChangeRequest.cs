@@ -24,8 +24,12 @@ namespace RAPID_Angular.Models
         [StringLength(1000)]
         public string PolicyNumber { get; set; }
         public Nullable<int> RecStatusID { get; set; }
+        [StringLength(800)]
+        public string OverWrittenByRecID { get; set; }
         [StringLength(3000)]
         public string SubmissionStatus { get; set; }
+        [StringLength(2550)]
+        public string SubmissionStatus_lk { get; set; }
         public System.DateTime SubmitDate { get; set; }
         public Nullable<System.DateTime> AssessmentDate { get; set; }
         public Nullable<int> ApproverID { get; set; }
@@ -37,9 +41,5 @@ namespace RAPID_Angular.Models
         [StringLength(500)]
         public string UpdatedBy { get; set; }
         public Nullable<System.DateTime> Updated { get; set; }
-        [StringLength(2550)]
-        public string SubmissionStatus_lk { get; set; }
-        [StringLength(800)]
-        public string OverWrittenByRecID { get; set; }
     }
 }

@@ -6,7 +6,7 @@
     <edmx:StorageModels>
     <Schema Namespace="RL2Model.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2008" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
         <!--Errors Found During Generation:
-warning 6002: The table/view 'RAPID_D2C.dbo.PaymentExpressLog' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+warning 6002: The table/view 'RAPID_BSOMPO.dbo.PaymentExpressLog' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
         <EntityType Name="PaymentExpressLog">
           <Key>
             <PropertyRef Name="id" />
@@ -38,7 +38,7 @@ warning 6002: The table/view 'RAPID_D2C.dbo.PaymentExpressLog' does not have a p
           <Property Name="IsMasking" Type="bit" />
         </EntityType>
         <!--Errors Found During Generation:
-warning 6002: The table/view 'RAPID_D2C.dbo.QuickFind_Users' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+warning 6002: The table/view 'RAPID_BSOMPO.dbo.QuickFind_Users' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
         <EntityType Name="QuickFind_Users">
           <Key>
             <PropertyRef Name="UserID" />
@@ -56,13 +56,13 @@ warning 6002: The table/view 'RAPID_D2C.dbo.QuickFind_Users' does not have a pri
           <Property Name="UpdatedBy" Type="nvarchar" MaxLength="50" />
         </EntityType>
         <!--Errors Found During Generation:
-warning 6002: The table/view 'RAPID_D2C.dbo.r2_Scr_ChangeRequest' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+warning 6002: The table/view 'RAPID_BSOMPO.dbo.r2_Scr_ChangeRequest' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
         <EntityType Name="r2_Scr_ChangeRequest">
           <Key>
             <PropertyRef Name="RowID" />
-            
-            
-            
+            <PropertyRef Name="PolicyId" />
+            <PropertyRef Name="SubmitDate" />
+            <PropertyRef Name="Created" />
           </Key>
           <Property Name="RowID" Type="bigint" Nullable="false" />
           <Property Name="RecID" Type="nvarchar" MaxLength="80" />
@@ -83,7 +83,7 @@ warning 6002: The table/view 'RAPID_D2C.dbo.r2_Scr_ChangeRequest' does not have 
           <Property Name="Updated" Type="datetime" />
         </EntityType>
         <!--Errors Found During Generation:
-warning 6002: The table/view 'RAPID_D2C.dbo.r2_Scr_Claim' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+warning 6002: The table/view 'RAPID_BSOMPO.dbo.r2_Scr_Claim' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
         <EntityType Name="r2_Scr_Claim">
           <Key>
             <PropertyRef Name="ClaimId" />
@@ -120,7 +120,7 @@ warning 6002: The table/view 'RAPID_D2C.dbo.r2_Scr_Claim' does not have a primar
           <Property Name="IsPaidPremium_" Type="bit" />
         </EntityType>
         <!--Errors Found During Generation:
-warning 6002: The table/view 'RAPID_D2C.dbo.r2_Scr_ClaimActivity' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+warning 6002: The table/view 'RAPID_BSOMPO.dbo.r2_Scr_ClaimActivity' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
         <EntityType Name="r2_Scr_ClaimActivity">
           <Key>
             <PropertyRef Name="ActivityId" />
@@ -142,7 +142,7 @@ warning 6002: The table/view 'RAPID_D2C.dbo.r2_Scr_ClaimActivity' does not have 
           <Property Name="UpdatedBy" Type="nvarchar" MaxLength="50" />
         </EntityType>
         <!--Errors Found During Generation:
-warning 6002: The table/view 'RAPID_D2C.dbo.r2_Scr_ClaimAssessment' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+warning 6002: The table/view 'RAPID_BSOMPO.dbo.r2_Scr_ClaimAssessment' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
         <EntityType Name="r2_Scr_ClaimAssessment">
           <Key>
             <PropertyRef Name="AssessmentId" />
@@ -181,7 +181,7 @@ warning 6002: The table/view 'RAPID_D2C.dbo.r2_Scr_ClaimAssessment' does not hav
           <Property Name="ModificationNum_" Type="int" />
         </EntityType>
         <!--Errors Found During Generation:
-warning 6002: The table/view 'RAPID_D2C.dbo.r2_Scr_ClaimAttachment' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+warning 6002: The table/view 'RAPID_BSOMPO.dbo.r2_Scr_ClaimAttachment' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
         <EntityType Name="r2_Scr_ClaimAttachment">
           <Key>
             <PropertyRef Name="ClaimAttachmentId" />
@@ -198,7 +198,7 @@ warning 6002: The table/view 'RAPID_D2C.dbo.r2_Scr_ClaimAttachment' does not hav
           <Property Name="Location" Type="nvarchar" MaxLength="250" />
         </EntityType>
         <!--Errors Found During Generation:
-warning 6002: The table/view 'RAPID_D2C.dbo.r2_Scr_ClaimBenefitCode' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+warning 6002: The table/view 'RAPID_BSOMPO.dbo.r2_Scr_ClaimBenefitCode' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
         <EntityType Name="r2_Scr_ClaimBenefitCode">
           <Key>
             <PropertyRef Name="ClaimId" />
@@ -214,7 +214,7 @@ warning 6002: The table/view 'RAPID_D2C.dbo.r2_Scr_ClaimBenefitCode' does not ha
           <Property Name="ClaimAmountFactor" Type="float" />
         </EntityType>
         <!--Errors Found During Generation:
-warning 6002: The table/view 'RAPID_D2C.dbo.r2_Scr_ClaimBenefitCodeInsert' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+warning 6002: The table/view 'RAPID_BSOMPO.dbo.r2_Scr_ClaimBenefitCodeInsert' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
         <EntityType Name="r2_Scr_ClaimBenefitCodeInsert">
           <Key>
             <PropertyRef Name="ClaimBenefitCodeId" />
@@ -240,7 +240,7 @@ warning 6002: The table/view 'RAPID_D2C.dbo.r2_Scr_ClaimBenefitCodeInsert' does 
           <Property Name="HasSubType" Type="bit" />
         </EntityType>
         <!--Errors Found During Generation:
-warning 6002: The table/view 'RAPID_D2C.dbo.r2_Scr_ClaimClaimant' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+warning 6002: The table/view 'RAPID_BSOMPO.dbo.r2_Scr_ClaimClaimant' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
         <EntityType Name="r2_Scr_ClaimClaimant">
           <Key>
             <PropertyRef Name="ClaimantId" />
@@ -278,7 +278,7 @@ warning 6002: The table/view 'RAPID_D2C.dbo.r2_Scr_ClaimClaimant' does not have 
           <Property Name="PolicyId" Type="int" />
         </EntityType>
         <!--Errors Found During Generation:
-warning 6002: The table/view 'RAPID_D2C.dbo.r2_Scr_ClaimDetails' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+warning 6002: The table/view 'RAPID_BSOMPO.dbo.r2_Scr_ClaimDetails' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
         <EntityType Name="r2_Scr_ClaimDetails">
           <Key>
             <PropertyRef Name="ClaimId" />
@@ -319,7 +319,7 @@ warning 6002: The table/view 'RAPID_D2C.dbo.r2_Scr_ClaimDetails' does not have a
           <Property Name="SignDate" Type="datetime" />
         </EntityType>
         <!--Errors Found During Generation:
-warning 6002: The table/view 'RAPID_D2C.dbo.r2_Scr_ClaimDetailsBeneficiary' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+warning 6002: The table/view 'RAPID_BSOMPO.dbo.r2_Scr_ClaimDetailsBeneficiary' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
         <EntityType Name="r2_Scr_ClaimDetailsBeneficiary">
           <Key>
             <PropertyRef Name="ClaimPaymentId" />
@@ -354,7 +354,7 @@ warning 6002: The table/view 'RAPID_D2C.dbo.r2_Scr_ClaimDetailsBeneficiary' does
           <Property Name="BeneficiaryAccountNum" Type="nvarchar" MaxLength="70" />
         </EntityType>
         <!--Errors Found During Generation:
-warning 6002: The table/view 'RAPID_D2C.dbo.r2_Scr_ClaimExpenseItem' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+warning 6002: The table/view 'RAPID_BSOMPO.dbo.r2_Scr_ClaimExpenseItem' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
         <EntityType Name="r2_Scr_ClaimExpenseItem">
           <Key>
             <PropertyRef Name="ClaimExpenseItemId" />
@@ -371,7 +371,7 @@ warning 6002: The table/view 'RAPID_D2C.dbo.r2_Scr_ClaimExpenseItem' does not ha
           <Property Name="UpdatedBy" Type="nvarchar" MaxLength="50" />
         </EntityType>
         <!--Errors Found During Generation:
-warning 6002: The table/view 'RAPID_D2C.dbo.r2_Scr_ClaimHomeContent' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+warning 6002: The table/view 'RAPID_BSOMPO.dbo.r2_Scr_ClaimHomeContent' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
         <EntityType Name="r2_Scr_ClaimHomeContent">
           <Key>
             <PropertyRef Name="ClaimHomeContentId" />
@@ -395,7 +395,7 @@ warning 6002: The table/view 'RAPID_D2C.dbo.r2_Scr_ClaimHomeContent' does not ha
           <Property Name="UpdatedBy" Type="nvarchar" MaxLength="50" />
         </EntityType>
         <!--Errors Found During Generation:
-warning 6002: The table/view 'RAPID_D2C.dbo.r2_Scr_ClaimPayment' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+warning 6002: The table/view 'RAPID_BSOMPO.dbo.r2_Scr_ClaimPayment' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
         <EntityType Name="r2_Scr_ClaimPayment">
           <Key>
             <PropertyRef Name="ClaimPaymentId" />
@@ -433,7 +433,7 @@ warning 6002: The table/view 'RAPID_D2C.dbo.r2_Scr_ClaimPayment' does not have a
           <Property Name="ModificationNum_" Type="int" />
         </EntityType>
         <!--Errors Found During Generation:
-warning 6002: The table/view 'RAPID_D2C.dbo.r2_Scr_ClaimPolicy' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+warning 6002: The table/view 'RAPID_BSOMPO.dbo.r2_Scr_ClaimPolicy' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
         <EntityType Name="r2_Scr_ClaimPolicy">
           <Key>
             <PropertyRef Name="ClaimPolicyId" />
@@ -459,7 +459,7 @@ warning 6002: The table/view 'RAPID_D2C.dbo.r2_Scr_ClaimPolicy' does not have a 
           <Property Name="PolicyStatus" Type="nvarchar" MaxLength="300" />
         </EntityType>
         <!--Errors Found During Generation:
-warning 6002: The table/view 'RAPID_D2C.dbo.r2_Scr_ClaimRelatedCase' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+warning 6002: The table/view 'RAPID_BSOMPO.dbo.r2_Scr_ClaimRelatedCase' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
         <EntityType Name="r2_Scr_ClaimRelatedCase">
           <Key>
             <PropertyRef Name="ClaimId" />
@@ -486,7 +486,7 @@ warning 6002: The table/view 'RAPID_D2C.dbo.r2_Scr_ClaimRelatedCase' does not ha
           <Property Name="PeriodStartDate" Type="datetime" />
         </EntityType>
         <!--Errors Found During Generation:
-warning 6002: The table/view 'RAPID_D2C.dbo.r2_Scr_ClaimServiceRequest' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+warning 6002: The table/view 'RAPID_BSOMPO.dbo.r2_Scr_ClaimServiceRequest' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
         <EntityType Name="r2_Scr_ClaimServiceRequest">
           <Key>
             <PropertyRef Name="ServiceRequestId" />
@@ -515,7 +515,7 @@ warning 6002: The table/view 'RAPID_D2C.dbo.r2_Scr_ClaimServiceRequest' does not
           <Property Name="ReceivedDate" Type="datetime" />
         </EntityType>
         <!--Errors Found During Generation:
-warning 6002: The table/view 'RAPID_D2C.dbo.r2_Scr_ClearCorrespondence' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+warning 6002: The table/view 'RAPID_BSOMPO.dbo.r2_Scr_ClearCorrespondence' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
         <EntityType Name="r2_Scr_ClearCorrespondence">
           <Key>
             <PropertyRef Name="PolicyId" />
@@ -538,7 +538,7 @@ warning 6002: The table/view 'RAPID_D2C.dbo.r2_Scr_ClearCorrespondence' does not
           <Property Name="BranchCode" Type="nvarchar" MaxLength="50" />
         </EntityType>
         <!--Errors Found During Generation:
-warning 6002: The table/view 'RAPID_D2C.dbo.r2_Scr_Contact' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+warning 6002: The table/view 'RAPID_BSOMPO.dbo.r2_Scr_Contact' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
         <EntityType Name="r2_Scr_Contact">
           <Key>
             <PropertyRef Name="ContactId" />
@@ -603,9 +603,10 @@ warning 6002: The table/view 'RAPID_D2C.dbo.r2_Scr_Contact' does not have a prim
           <Property Name="Modification_Num_" Type="int" />
           <Property Name="ServiceRequestId_" Type="int" />
           <Property Name="DisclosureIndicator" Type="nvarchar" MaxLength="300" />
+          <Property Name="TIN" Type="nvarchar" MaxLength="50" />
         </EntityType>
         <!--Errors Found During Generation:
-warning 6002: The table/view 'RAPID_D2C.dbo.r2_Scr_Contact_Activities' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+warning 6002: The table/view 'RAPID_BSOMPO.dbo.r2_Scr_Contact_Activities' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
         <EntityType Name="r2_Scr_Contact_Activities">
           <Key>
             <PropertyRef Name="ActivityId" />
@@ -629,7 +630,7 @@ warning 6002: The table/view 'RAPID_D2C.dbo.r2_Scr_Contact_Activities' does not 
           <Property Name="UpdatedBy" Type="nvarchar" MaxLength="50" />
         </EntityType>
         <!--Errors Found During Generation:
-warning 6002: The table/view 'RAPID_D2C.dbo.r2_Scr_Contact_Addresses' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+warning 6002: The table/view 'RAPID_BSOMPO.dbo.r2_Scr_Contact_Addresses' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
         <EntityType Name="r2_Scr_Contact_Addresses">
           <Key>
             <PropertyRef Name="ContactAddressId" />
@@ -658,7 +659,7 @@ warning 6002: The table/view 'RAPID_D2C.dbo.r2_Scr_Contact_Addresses' does not h
           <Property Name="ServiceRequestId_" Type="int" />
         </EntityType>
         <!--Errors Found During Generation:
-warning 6002: The table/view 'RAPID_D2C.dbo.r2_Scr_Contact_Attachment' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+warning 6002: The table/view 'RAPID_BSOMPO.dbo.r2_Scr_Contact_Attachment' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
         <EntityType Name="r2_Scr_Contact_Attachment">
           <Key>
             <PropertyRef Name="ContactAttachmentId" />
@@ -674,7 +675,7 @@ warning 6002: The table/view 'RAPID_D2C.dbo.r2_Scr_Contact_Attachment' does not 
           <Property Name="Location" Type="nvarchar" MaxLength="250" />
         </EntityType>
         <!--Errors Found During Generation:
-warning 6002: The table/view 'RAPID_D2C.dbo.r2_Scr_Contact_Billings' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+warning 6002: The table/view 'RAPID_BSOMPO.dbo.r2_Scr_Contact_Billings' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
         <EntityType Name="r2_Scr_Contact_Billings">
           <Key>
             <PropertyRef Name="BillingId" />
@@ -698,7 +699,7 @@ warning 6002: The table/view 'RAPID_D2C.dbo.r2_Scr_Contact_Billings' does not ha
           <Property Name="UpdatedBy" Type="nvarchar" MaxLength="50" />
         </EntityType>
         <!--Errors Found During Generation:
-warning 6002: The table/view 'RAPID_D2C.dbo.r2_Scr_Contact_Claims' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+warning 6002: The table/view 'RAPID_BSOMPO.dbo.r2_Scr_Contact_Claims' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
         <EntityType Name="r2_Scr_Contact_Claims">
           <Key>
             <PropertyRef Name="ClaimId" />
@@ -724,7 +725,7 @@ warning 6002: The table/view 'RAPID_D2C.dbo.r2_Scr_Contact_Claims' does not have
           <Property Name="UpdatedBy" Type="nvarchar" MaxLength="50" />
         </EntityType>
         <!--Errors Found During Generation:
-warning 6002: The table/view 'RAPID_D2C.dbo.r2_Scr_Contact_Policies' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+warning 6002: The table/view 'RAPID_BSOMPO.dbo.r2_Scr_Contact_Policies' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
         <EntityType Name="r2_Scr_Contact_Policies">
           <Key>
             <PropertyRef Name="PolicyContactsId" />
@@ -747,7 +748,7 @@ warning 6002: The table/view 'RAPID_D2C.dbo.r2_Scr_Contact_Policies' does not ha
           <Property Name="Updated" Type="datetime" />
         </EntityType>
         <!--Errors Found During Generation:
-warning 6002: The table/view 'RAPID_D2C.dbo.r2_Scr_Contact_RelatedContacts' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+warning 6002: The table/view 'RAPID_BSOMPO.dbo.r2_Scr_Contact_RelatedContacts' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
         <EntityType Name="r2_Scr_Contact_RelatedContacts">
           <Key>
             <PropertyRef Name="ContactRelationshipsId" />
@@ -771,7 +772,7 @@ warning 6002: The table/view 'RAPID_D2C.dbo.r2_Scr_Contact_RelatedContacts' does
           <Property Name="Updated" Type="datetime" />
         </EntityType>
         <!--Errors Found During Generation:
-warning 6002: The table/view 'RAPID_D2C.dbo.r2_Scr_Contact_SegmentationData' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+warning 6002: The table/view 'RAPID_BSOMPO.dbo.r2_Scr_Contact_SegmentationData' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
         <EntityType Name="r2_Scr_Contact_SegmentationData">
           <Key>
             <PropertyRef Name="ContactSegmentationId" />
@@ -791,14 +792,14 @@ warning 6002: The table/view 'RAPID_D2C.dbo.r2_Scr_Contact_SegmentationData' doe
           <Property Name="Updated" Type="datetime" />
           <Property Name="UpdatedBy" Type="nvarchar" MaxLength="50" />
           <Property Name="_TransEffDate" Type="datetime" />
-          <Property Name="OccupationClass" Type="nvarchar" MaxLength="300" />
+          <Property Name="OccupationClass" Type="nvarchar" MaxLength="255" />
           <Property Name="SmokingStatus" Type="nvarchar" MaxLength="300" />
           <Property Name="ReligionStatus" Type="nvarchar" MaxLength="300" />
           <Property Name="Modification_Num" Type="int" />
           <Property Name="ServiceRequestId_" Type="int" />
         </EntityType>
         <!--Errors Found During Generation:
-warning 6002: The table/view 'RAPID_D2C.dbo.r2_Scr_Contact_ServiceRequests' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+warning 6002: The table/view 'RAPID_BSOMPO.dbo.r2_Scr_Contact_ServiceRequests' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
         <EntityType Name="r2_Scr_Contact_ServiceRequests">
           <Key>
             <PropertyRef Name="ServiceRequestId" />
@@ -827,7 +828,7 @@ warning 6002: The table/view 'RAPID_D2C.dbo.r2_Scr_Contact_ServiceRequests' does
           <Property Name="ReceivedDate" Type="datetime" />
         </EntityType>
         <!--Errors Found During Generation:
-warning 6002: The table/view 'RAPID_D2C.dbo.r2_Scr_Contact_Transactions' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+warning 6002: The table/view 'RAPID_BSOMPO.dbo.r2_Scr_Contact_Transactions' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
         <EntityType Name="r2_Scr_Contact_Transactions">
           <Key>
             <PropertyRef Name="TransactionId" />
@@ -867,7 +868,7 @@ warning 6002: The table/view 'RAPID_D2C.dbo.r2_Scr_Contact_Transactions' does no
           <Property Name="UpdatedBy" Type="nvarchar" MaxLength="50" />
         </EntityType>
         <!--Errors Found During Generation:
-warning 6002: The table/view 'RAPID_D2C.dbo.r2_Scr_CorrespondenceHistory' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+warning 6002: The table/view 'RAPID_BSOMPO.dbo.r2_Scr_CorrespondenceHistory' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
         <EntityType Name="r2_Scr_CorrespondenceHistory">
           <Key>
             <PropertyRef Name="ID" />
@@ -884,7 +885,7 @@ warning 6002: The table/view 'RAPID_D2C.dbo.r2_Scr_CorrespondenceHistory' does n
           <Property Name="Updated" Type="datetime" />
         </EntityType>
         <!--Errors Found During Generation:
-warning 6002: The table/view 'RAPID_D2C.dbo.r2_Scr_DDProcess_NewAdded' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+warning 6002: The table/view 'RAPID_BSOMPO.dbo.r2_Scr_DDProcess_NewAdded' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
         <EntityType Name="r2_Scr_DDProcess_NewAdded">
           <Key>
             <PropertyRef Name="DDPAId" />
@@ -912,7 +913,7 @@ warning 6002: The table/view 'RAPID_D2C.dbo.r2_Scr_DDProcess_NewAdded' does not 
           <Property Name="UpdatedBy" Type="nvarchar" MaxLength="50" />
         </EntityType>
         <!--Errors Found During Generation:
-warning 6002: The table/view 'RAPID_D2C.dbo.r2_Scr_DDProcess_StagingTable' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+warning 6002: The table/view 'RAPID_BSOMPO.dbo.r2_Scr_DDProcess_StagingTable' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
         <EntityType Name="r2_Scr_DDProcess_StagingTable">
           <Key>
             <PropertyRef Name="DDProcessTxID" />
@@ -943,7 +944,7 @@ warning 6002: The table/view 'RAPID_D2C.dbo.r2_Scr_DDProcess_StagingTable' does 
           <Property Name="ProcessingMethod_Key" Type="nvarchar" MaxLength="255" />
         </EntityType>
         <!--Errors Found During Generation:
-warning 6002: The table/view 'RAPID_D2C.dbo.r2_Scr_Followup' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+warning 6002: The table/view 'RAPID_BSOMPO.dbo.r2_Scr_Followup' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
         <EntityType Name="r2_Scr_Followup">
           <Key>
             <PropertyRef Name="FollowupId" />
@@ -964,7 +965,7 @@ warning 6002: The table/view 'RAPID_D2C.dbo.r2_Scr_Followup' does not have a pri
           <Property Name="UpdatedBy" Type="nvarchar" MaxLength="50" />
         </EntityType>
         <!--Errors Found During Generation:
-warning 6002: The table/view 'RAPID_D2C.dbo.r2_Scr_LookupValue' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+warning 6002: The table/view 'RAPID_BSOMPO.dbo.r2_Scr_LookupValue' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
         <EntityType Name="r2_Scr_LookupValue">
           <Key>
             <PropertyRef Name="LookupListTypeID" />
@@ -978,7 +979,7 @@ warning 6002: The table/view 'RAPID_D2C.dbo.r2_Scr_LookupValue' does not have a 
           <Property Name="UpdatedBy" Type="nvarchar" MaxLength="50" />
         </EntityType>
         <!--Errors Found During Generation:
-warning 6002: The table/view 'RAPID_D2C.dbo.r2_Scr_LookupValue_Details' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+warning 6002: The table/view 'RAPID_BSOMPO.dbo.r2_Scr_LookupValue_Details' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
         <EntityType Name="r2_Scr_LookupValue_Details">
           <Key>
             <PropertyRef Name="LookupId" />
@@ -992,7 +993,7 @@ warning 6002: The table/view 'RAPID_D2C.dbo.r2_Scr_LookupValue_Details' does not
           <Property Name="UpdatedBy" Type="nvarchar" MaxLength="50" />
         </EntityType>
         <!--Errors Found During Generation:
-warning 6002: The table/view 'RAPID_D2C.dbo.r2_Scr_Policy' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+warning 6002: The table/view 'RAPID_BSOMPO.dbo.r2_Scr_Policy' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
         <EntityType Name="r2_Scr_Policy">
           <Key>
             <PropertyRef Name="PolicyId" />
@@ -1102,7 +1103,7 @@ warning 6002: The table/view 'RAPID_D2C.dbo.r2_Scr_Policy' does not have a prima
           <Property Name="PromotionCode" Type="nvarchar" MaxLength="30" />
         </EntityType>
         <!--Errors Found During Generation:
-warning 6002: The table/view 'RAPID_D2C.dbo.r2_Scr_Policy_BenefitCode' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+warning 6002: The table/view 'RAPID_BSOMPO.dbo.r2_Scr_Policy_BenefitCode' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
         <EntityType Name="r2_Scr_Policy_BenefitCode">
           <Key>
             <PropertyRef Name="BenefitCodeId" />
@@ -1118,7 +1119,7 @@ warning 6002: The table/view 'RAPID_D2C.dbo.r2_Scr_Policy_BenefitCode' does not 
           <Property Name="BenefitAmount" Type="float" />
         </EntityType>
         <!--Errors Found During Generation:
-warning 6002: The table/view 'RAPID_D2C.dbo.r2_Scr_Policy_UnderWriting' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+warning 6002: The table/view 'RAPID_BSOMPO.dbo.r2_Scr_Policy_UnderWriting' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
         <EntityType Name="r2_Scr_Policy_UnderWriting">
           <Key>
             <PropertyRef Name="PolicyId" />
@@ -1141,7 +1142,7 @@ warning 6002: The table/view 'RAPID_D2C.dbo.r2_Scr_Policy_UnderWriting' does not
           <Property Name="ServiceRequestId_" Type="int" />
         </EntityType>
         <!--Errors Found During Generation:
-warning 6002: The table/view 'RAPID_D2C.dbo.r2_Scr_Policy_UnderWriting_InsuredDetails' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+warning 6002: The table/view 'RAPID_BSOMPO.dbo.r2_Scr_Policy_UnderWriting_InsuredDetails' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
         <EntityType Name="r2_Scr_Policy_UnderWriting_InsuredDetails">
           <Key>
             <PropertyRef Name="PolicyContactsUWId" />
@@ -1187,7 +1188,7 @@ warning 6002: The table/view 'RAPID_D2C.dbo.r2_Scr_Policy_UnderWriting_InsuredDe
           <Property Name="InsuredTypeId" Type="int" />
         </EntityType>
         <!--Errors Found During Generation:
-warning 6002: The table/view 'RAPID_D2C.dbo.r2_Scr_PolicyActivity' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+warning 6002: The table/view 'RAPID_BSOMPO.dbo.r2_Scr_PolicyActivity' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
         <EntityType Name="r2_Scr_PolicyActivity">
           <Key>
             <PropertyRef Name="ActivityId" />
@@ -1210,9 +1211,16 @@ warning 6002: The table/view 'RAPID_D2C.dbo.r2_Scr_PolicyActivity' does not have
           <Property Name="ProcessedTimeStamp" Type="datetime" />
           <Property Name="SupervisorCode" Type="nvarchar" MaxLength="255" />
           <Property Name="SupervisorName" Type="nvarchar" MaxLength="500" />
+          <Property Name="WS_SMS_Sent_Id" Type="nvarchar" MaxLength="50" />
+          <Property Name="WS_SMS_Sent_Result" Type="nvarchar" MaxLength="50" />
+          <Property Name="WS_SMS_Return_Process_Date" Type="datetime" />
+          <Property Name="WS_SMS_Return_Status" Type="nvarchar" MaxLength="50" />
+          <Property Name="WS_SMS_Return_Result" Type="nvarchar" MaxLength="50" />
+          <Property Name="WS_SMS_Return_Attempt" Type="int" />
+          <Property Name="MailMergeMessage" Type="nvarchar" MaxLength="160" />
         </EntityType>
         <!--Errors Found During Generation:
-warning 6002: The table/view 'RAPID_D2C.dbo.r2_Scr_PolicyAttachment' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+warning 6002: The table/view 'RAPID_BSOMPO.dbo.r2_Scr_PolicyAttachment' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
         <EntityType Name="r2_Scr_PolicyAttachment">
           <Key>
             <PropertyRef Name="PolicyAttachmentId" />
@@ -1228,7 +1236,7 @@ warning 6002: The table/view 'RAPID_D2C.dbo.r2_Scr_PolicyAttachment' does not ha
           <Property Name="Location" Type="nvarchar" MaxLength="250" />
         </EntityType>
         <!--Errors Found During Generation:
-warning 6002: The table/view 'RAPID_D2C.dbo.r2_Scr_PolicyBeneficiary' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+warning 6002: The table/view 'RAPID_BSOMPO.dbo.r2_Scr_PolicyBeneficiary' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
         <EntityType Name="r2_Scr_PolicyBeneficiary">
           <Key>
             <PropertyRef Name="BeneficiaryId" />
@@ -1258,7 +1266,7 @@ warning 6002: The table/view 'RAPID_D2C.dbo.r2_Scr_PolicyBeneficiary' does not h
           <Property Name="ServiceRequestId_" Type="int" />
         </EntityType>
         <!--Errors Found During Generation:
-warning 6002: The table/view 'RAPID_D2C.dbo.r2_Scr_PolicyBilling' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+warning 6002: The table/view 'RAPID_BSOMPO.dbo.r2_Scr_PolicyBilling' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
         <EntityType Name="r2_Scr_PolicyBilling">
           <Key>
             <PropertyRef Name="BillingId" />
@@ -1291,7 +1299,7 @@ warning 6002: The table/view 'RAPID_D2C.dbo.r2_Scr_PolicyBilling' does not have 
           <Property Name="PaymentMedia" Type="nvarchar" MaxLength="300" />
         </EntityType>
         <!--Errors Found During Generation:
-warning 6002: The table/view 'RAPID_D2C.dbo.r2_Scr_PolicyBilling_PaidDebit' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+warning 6002: The table/view 'RAPID_BSOMPO.dbo.r2_Scr_PolicyBilling_PaidDebit' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
         <EntityType Name="r2_Scr_PolicyBilling_PaidDebit">
           <Key>
             <PropertyRef Name="BillingId" />
@@ -1316,7 +1324,7 @@ warning 6002: The table/view 'RAPID_D2C.dbo.r2_Scr_PolicyBilling_PaidDebit' does
           <Property Name="RefundAmount" Type="float" />
         </EntityType>
         <!--Errors Found During Generation:
-warning 6002: The table/view 'RAPID_D2C.dbo.r2_Scr_PolicyClaims' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+warning 6002: The table/view 'RAPID_BSOMPO.dbo.r2_Scr_PolicyClaims' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
         <EntityType Name="r2_Scr_PolicyClaims">
           <Key>
             <PropertyRef Name="ClaimId" />
@@ -1339,7 +1347,7 @@ warning 6002: The table/view 'RAPID_D2C.dbo.r2_Scr_PolicyClaims' does not have a
           <Property Name="UpdatedBy" Type="nvarchar" MaxLength="50" />
         </EntityType>
         <!--Errors Found During Generation:
-warning 6002: The table/view 'RAPID_D2C.dbo.r2_Scr_PolicyContract' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+warning 6002: The table/view 'RAPID_BSOMPO.dbo.r2_Scr_PolicyContract' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
         <EntityType Name="r2_Scr_PolicyContract">
           <Key>
             <PropertyRef Name="PolicyContractId" />
@@ -1354,7 +1362,7 @@ warning 6002: The table/view 'RAPID_D2C.dbo.r2_Scr_PolicyContract' does not have
           <Property Name="BasicBenefit" Type="bit" />
         </EntityType>
         <!--Errors Found During Generation:
-warning 6002: The table/view 'RAPID_D2C.dbo.r2_Scr_PolicyInsured' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+warning 6002: The table/view 'RAPID_BSOMPO.dbo.r2_Scr_PolicyInsured' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
         <EntityType Name="r2_Scr_PolicyInsured">
           <Key>
             <PropertyRef Name="InsuredId" />
@@ -1388,7 +1396,7 @@ warning 6002: The table/view 'RAPID_D2C.dbo.r2_Scr_PolicyInsured' does not have 
           <Property Name="RelationToPolicyholder" Type="nvarchar" MaxLength="300" />
         </EntityType>
         <!--Errors Found During Generation:
-warning 6002: The table/view 'RAPID_D2C.dbo.r2_Scr_PolicyInsuredPending' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+warning 6002: The table/view 'RAPID_BSOMPO.dbo.r2_Scr_PolicyInsuredPending' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
         <EntityType Name="r2_Scr_PolicyInsuredPending">
           <Key>
             <PropertyRef Name="InsuredId" />
@@ -1412,7 +1420,7 @@ warning 6002: The table/view 'RAPID_D2C.dbo.r2_Scr_PolicyInsuredPending' does no
           <Property Name="UpdatedBy" Type="nvarchar" MaxLength="50" />
         </EntityType>
         <!--Errors Found During Generation:
-warning 6002: The table/view 'RAPID_D2C.dbo.r2_Scr_PolicyPrintInvoice_CreditNote' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+warning 6002: The table/view 'RAPID_BSOMPO.dbo.r2_Scr_PolicyPrintInvoice_CreditNote' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
         <EntityType Name="r2_Scr_PolicyPrintInvoice_CreditNote">
           <Key>
             <PropertyRef Name="TransactionId" />
@@ -1441,7 +1449,7 @@ warning 6002: The table/view 'RAPID_D2C.dbo.r2_Scr_PolicyPrintInvoice_CreditNote
           <Property Name="UpdatedBy" Type="nvarchar" MaxLength="50" />
         </EntityType>
         <!--Errors Found During Generation:
-warning 6002: The table/view 'RAPID_D2C.dbo.r2_Scr_PolicyPrintInvoice_TaxInvoice' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+warning 6002: The table/view 'RAPID_BSOMPO.dbo.r2_Scr_PolicyPrintInvoice_TaxInvoice' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
         <EntityType Name="r2_Scr_PolicyPrintInvoice_TaxInvoice">
           <Key>
             <PropertyRef Name="TransactionId" />
@@ -1470,7 +1478,7 @@ warning 6002: The table/view 'RAPID_D2C.dbo.r2_Scr_PolicyPrintInvoice_TaxInvoice
           <Property Name="UpdatedBy" Type="nvarchar" MaxLength="50" />
         </EntityType>
         <!--Errors Found During Generation:
-warning 6002: The table/view 'RAPID_D2C.dbo.r2_Scr_PolicyServiceRequest' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+warning 6002: The table/view 'RAPID_BSOMPO.dbo.r2_Scr_PolicyServiceRequest' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
         <EntityType Name="r2_Scr_PolicyServiceRequest">
           <Key>
             <PropertyRef Name="ServiceRequestId" />
@@ -1498,7 +1506,7 @@ warning 6002: The table/view 'RAPID_D2C.dbo.r2_Scr_PolicyServiceRequest' does no
           <Property Name="ReceivedDate" Type="datetime" />
         </EntityType>
         <!--Errors Found During Generation:
-warning 6002: The table/view 'RAPID_D2C.dbo.r2_Scr_PolicyTakafulAllocation' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+warning 6002: The table/view 'RAPID_BSOMPO.dbo.r2_Scr_PolicyTakafulAllocation' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
         <EntityType Name="r2_Scr_PolicyTakafulAllocation">
           <Key>
             <PropertyRef Name="TakafulAllocationId" />
@@ -1534,7 +1542,7 @@ warning 6002: The table/view 'RAPID_D2C.dbo.r2_Scr_PolicyTakafulAllocation' does
           <Property Name="PaidOn" Type="datetime" />
         </EntityType>
         <!--Errors Found During Generation:
-warning 6002: The table/view 'RAPID_D2C.dbo.r2_Scr_PolicyTransaction' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+warning 6002: The table/view 'RAPID_BSOMPO.dbo.r2_Scr_PolicyTransaction' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
         <EntityType Name="r2_Scr_PolicyTransaction">
           <Key>
             <PropertyRef Name="TransactionId" />
@@ -1572,7 +1580,7 @@ warning 6002: The table/view 'RAPID_D2C.dbo.r2_Scr_PolicyTransaction' does not h
           <Property Name="CreatedBy" Type="nvarchar" MaxLength="50" />
           <Property Name="Updated" Type="datetime" />
           <Property Name="UpdatedBy" Type="nvarchar" MaxLength="50" />
-          <Property Name="ORNumber" Type="nvarchar" MaxLength="30" />
+          <Property Name="ORNumber" Type="nvarchar" MaxLength="70" />
           <Property Name="ApprovalCode" Type="nvarchar" MaxLength="300" />
           <Property Name="PaymentNumber" Type="nvarchar" MaxLength="30" />
           <Property Name="PaymentSubmitted" Type="datetime" />
@@ -1580,7 +1588,7 @@ warning 6002: The table/view 'RAPID_D2C.dbo.r2_Scr_PolicyTransaction' does not h
           <Property Name="PaymentVoucherNumber" Type="nvarchar" MaxLength="100" />
         </EntityType>
         <!--Errors Found During Generation:
-warning 6002: The table/view 'RAPID_D2C.dbo.r2_Scr_ProcessLog' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+warning 6002: The table/view 'RAPID_BSOMPO.dbo.r2_Scr_ProcessLog' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
         <EntityType Name="r2_Scr_ProcessLog">
           <Key>
             <PropertyRef Name="ProcessLogId" />
@@ -1617,7 +1625,7 @@ warning 6002: The table/view 'RAPID_D2C.dbo.r2_Scr_ProcessLog' does not have a p
           <Property Name="Tabarru_Credit" Type="int" />
         </EntityType>
         <!--Errors Found During Generation:
-warning 6002: The table/view 'RAPID_D2C.dbo.r2_Scr_Product' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+warning 6002: The table/view 'RAPID_BSOMPO.dbo.r2_Scr_Product' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
         <EntityType Name="r2_Scr_Product">
           <Key>
             <PropertyRef Name="ProductId" />
@@ -1694,7 +1702,7 @@ warning 6002: The table/view 'RAPID_D2C.dbo.r2_Scr_Product' does not have a prim
           <Property Name="ProductTaxCategory" Type="nvarchar" MaxLength="300" />
         </EntityType>
         <!--Errors Found During Generation:
-warning 6002: The table/view 'RAPID_D2C.dbo.r2_Scr_Product_BenefitCodeDesc' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+warning 6002: The table/view 'RAPID_BSOMPO.dbo.r2_Scr_Product_BenefitCodeDesc' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
         <EntityType Name="r2_Scr_Product_BenefitCodeDesc">
           <Key>
             <PropertyRef Name="BenefitCodeId" />
@@ -1716,7 +1724,7 @@ warning 6002: The table/view 'RAPID_D2C.dbo.r2_Scr_Product_BenefitCodeDesc' does
           <Property Name="InsuredBasicBenefitIndicator" Type="int" />
         </EntityType>
         <!--Errors Found During Generation:
-warning 6002: The table/view 'RAPID_D2C.dbo.r2_Scr_Product_BenefitLevel' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+warning 6002: The table/view 'RAPID_BSOMPO.dbo.r2_Scr_Product_BenefitLevel' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
         <EntityType Name="r2_Scr_Product_BenefitLevel">
           <Key>
             <PropertyRef Name="BenefitLevelId" />
@@ -1734,7 +1742,7 @@ warning 6002: The table/view 'RAPID_D2C.dbo.r2_Scr_Product_BenefitLevel' does no
           <Property Name="BenefitLevelType" Type="nvarchar" MaxLength="50" />
         </EntityType>
         <!--Errors Found During Generation:
-warning 6002: The table/view 'RAPID_D2C.dbo.r2_Scr_Product_Campaign' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+warning 6002: The table/view 'RAPID_BSOMPO.dbo.r2_Scr_Product_Campaign' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
         <EntityType Name="r2_Scr_Product_Campaign">
           <Key>
             <PropertyRef Name="CampaignId" />
@@ -1753,7 +1761,7 @@ warning 6002: The table/view 'RAPID_D2C.dbo.r2_Scr_Product_Campaign' does not ha
           <Property Name="DataSourceCode" Type="nvarchar" MaxLength="100" />
         </EntityType>
         <!--Errors Found During Generation:
-warning 6002: The table/view 'RAPID_D2C.dbo.r2_Scr_Product_CampaignQuestions' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+warning 6002: The table/view 'RAPID_BSOMPO.dbo.r2_Scr_Product_CampaignQuestions' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
         <EntityType Name="r2_Scr_Product_CampaignQuestions">
           <Key>
             <PropertyRef Name="CampaignQuestionId" />
@@ -1768,7 +1776,7 @@ warning 6002: The table/view 'RAPID_D2C.dbo.r2_Scr_Product_CampaignQuestions' do
           <Property Name="UpdatedBy" Type="nvarchar" MaxLength="50" />
         </EntityType>
         <!--Errors Found During Generation:
-warning 6002: The table/view 'RAPID_D2C.dbo.r2_Scr_Product_ClaimSetup' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+warning 6002: The table/view 'RAPID_BSOMPO.dbo.r2_Scr_Product_ClaimSetup' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
         <EntityType Name="r2_Scr_Product_ClaimSetup">
           <Key>
             <PropertyRef Name="BenefitCodeClaimId" />
@@ -1802,7 +1810,7 @@ warning 6002: The table/view 'RAPID_D2C.dbo.r2_Scr_Product_ClaimSetup' does not 
           <Property Name="Updated" Type="datetime" />
         </EntityType>
         <!--Errors Found During Generation:
-warning 6002: The table/view 'RAPID_D2C.dbo.r2_Scr_Product_CoverageOption' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+warning 6002: The table/view 'RAPID_BSOMPO.dbo.r2_Scr_Product_CoverageOption' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
         <EntityType Name="r2_Scr_Product_CoverageOption">
           <Key>
             <PropertyRef Name="CoverageId" />
@@ -1818,7 +1826,7 @@ warning 6002: The table/view 'RAPID_D2C.dbo.r2_Scr_Product_CoverageOption' does 
           <Property Name="UpdatedBy" Type="nvarchar" MaxLength="50" />
         </EntityType>
         <!--Errors Found During Generation:
-warning 6002: The table/view 'RAPID_D2C.dbo.r2_Scr_Product_IndividualRate' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+warning 6002: The table/view 'RAPID_BSOMPO.dbo.r2_Scr_Product_IndividualRate' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
         <EntityType Name="r2_Scr_Product_IndividualRate">
           <Key>
             <PropertyRef Name="IndividualRateId" />
@@ -1842,7 +1850,7 @@ warning 6002: The table/view 'RAPID_D2C.dbo.r2_Scr_Product_IndividualRate' does 
           <Property Name="Gender" Type="nvarchar" MaxLength="300" />
         </EntityType>
         <!--Errors Found During Generation:
-warning 6002: The table/view 'RAPID_D2C.dbo.r2_Scr_Product_NCBSchedule' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+warning 6002: The table/view 'RAPID_BSOMPO.dbo.r2_Scr_Product_NCBSchedule' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
         <EntityType Name="r2_Scr_Product_NCBSchedule">
           <Key>
             <PropertyRef Name="ProdNCBId" />
@@ -1861,7 +1869,7 @@ warning 6002: The table/view 'RAPID_D2C.dbo.r2_Scr_Product_NCBSchedule' does not
           <Property Name="UpdatedBy" Type="nvarchar" MaxLength="50" />
         </EntityType>
         <!--Errors Found During Generation:
-warning 6002: The table/view 'RAPID_D2C.dbo.r2_Scr_Product_PaymentMethod' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+warning 6002: The table/view 'RAPID_BSOMPO.dbo.r2_Scr_Product_PaymentMethod' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
         <EntityType Name="r2_Scr_Product_PaymentMethod">
           <Key>
             <PropertyRef Name="PaymentMethodId" />
@@ -1884,7 +1892,7 @@ warning 6002: The table/view 'RAPID_D2C.dbo.r2_Scr_Product_PaymentMethod' does n
           <Property Name="DefaultPaymentType" Type="bit" />
         </EntityType>
         <!--Errors Found During Generation:
-warning 6002: The table/view 'RAPID_D2C.dbo.r2_Scr_Product_ProductComponent' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+warning 6002: The table/view 'RAPID_BSOMPO.dbo.r2_Scr_Product_ProductComponent' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
         <EntityType Name="r2_Scr_Product_ProductComponent">
           <Key>
             <PropertyRef Name="ProductComponentId" />
@@ -1911,7 +1919,7 @@ warning 6002: The table/view 'RAPID_D2C.dbo.r2_Scr_Product_ProductComponent' doe
           <Property Name="PLOB" Type="nvarchar" MaxLength="20" />
         </EntityType>
         <!--Errors Found During Generation:
-warning 6002: The table/view 'RAPID_D2C.dbo.r2_Scr_Product_RefundableSchedule' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+warning 6002: The table/view 'RAPID_BSOMPO.dbo.r2_Scr_Product_RefundableSchedule' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
         <EntityType Name="r2_Scr_Product_RefundableSchedule">
           <Key>
             <PropertyRef Name="ProdRefundId" />
@@ -1927,7 +1935,7 @@ warning 6002: The table/view 'RAPID_D2C.dbo.r2_Scr_Product_RefundableSchedule' d
           <Property Name="Updated" Type="datetime" />
         </EntityType>
         <!--Errors Found During Generation:
-warning 6002: The table/view 'RAPID_D2C.dbo.r2_Scr_Product_Reinsurance' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+warning 6002: The table/view 'RAPID_BSOMPO.dbo.r2_Scr_Product_Reinsurance' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
         <EntityType Name="r2_Scr_Product_Reinsurance">
           <Key>
             <PropertyRef Name="ProductId" />
@@ -1962,7 +1970,7 @@ warning 6002: The table/view 'RAPID_D2C.dbo.r2_Scr_Product_Reinsurance' does not
           <Property Name="UpdatedBy" Type="nvarchar" MaxLength="50" />
         </EntityType>
         <!--Errors Found During Generation:
-warning 6002: The table/view 'RAPID_D2C.dbo.r2_Scr_Product_TransactionCharges' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+warning 6002: The table/view 'RAPID_BSOMPO.dbo.r2_Scr_Product_TransactionCharges' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
         <EntityType Name="r2_Scr_Product_TransactionCharges">
           <Key>
             <PropertyRef Name="TransactionChargeId" />
@@ -1981,7 +1989,7 @@ warning 6002: The table/view 'RAPID_D2C.dbo.r2_Scr_Product_TransactionCharges' d
           <Property Name="UpdatedBy" Type="nvarchar" MaxLength="50" />
         </EntityType>
         <!--Errors Found During Generation:
-warning 6002: The table/view 'RAPID_D2C.dbo.r2_Scr_PSC_ErrorList' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+warning 6002: The table/view 'RAPID_BSOMPO.dbo.r2_Scr_PSC_ErrorList' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
         <EntityType Name="r2_Scr_PSC_ErrorList">
           <Key>
             <PropertyRef Name="ID" />
@@ -1999,7 +2007,7 @@ warning 6002: The table/view 'RAPID_D2C.dbo.r2_Scr_PSC_ErrorList' does not have 
           <Property Name="Updated" Type="datetime" />
         </EntityType>
         <!--Errors Found During Generation:
-warning 6002: The table/view 'RAPID_D2C.dbo.r2_Scr_Reconciliation' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+warning 6002: The table/view 'RAPID_BSOMPO.dbo.r2_Scr_Reconciliation' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
         <EntityType Name="r2_Scr_Reconciliation">
           <Key>
             <PropertyRef Name="TransactionId" />
@@ -2042,7 +2050,7 @@ warning 6002: The table/view 'RAPID_D2C.dbo.r2_Scr_Reconciliation' does not have
           <Property Name="CashInCompanyAccountDate" Type="datetime" />
         </EntityType>
         <!--Errors Found During Generation:
-warning 6002: The table/view 'RAPID_D2C.dbo.r2_Scr_Role' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+warning 6002: The table/view 'RAPID_BSOMPO.dbo.r2_Scr_Role' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
         <EntityType Name="r2_Scr_Role">
           <Key>
             <PropertyRef Name="RoleId" />
@@ -2057,7 +2065,7 @@ warning 6002: The table/view 'RAPID_D2C.dbo.r2_Scr_Role' does not have a primary
           <Property Name="DefaultForms" Type="nvarchar" MaxLength="50" />
         </EntityType>
         <!--Errors Found During Generation:
-warning 6002: The table/view 'RAPID_D2C.dbo.r2_Scr_Role_Correspondence' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+warning 6002: The table/view 'RAPID_BSOMPO.dbo.r2_Scr_Role_Correspondence' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
         <EntityType Name="r2_Scr_Role_Correspondence">
           <Key>
             <PropertyRef Name="RoleId" />
@@ -2075,7 +2083,7 @@ warning 6002: The table/view 'RAPID_D2C.dbo.r2_Scr_Role_Correspondence' does not
           <Property Name="Updated" Type="datetime" />
         </EntityType>
         <!--Errors Found During Generation:
-warning 6002: The table/view 'RAPID_D2C.dbo.r2_Scr_Role_Permission' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+warning 6002: The table/view 'RAPID_BSOMPO.dbo.r2_Scr_Role_Permission' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
         <EntityType Name="r2_Scr_Role_Permission">
           <Key>
             <PropertyRef Name="EditFormId" />
@@ -2094,7 +2102,7 @@ warning 6002: The table/view 'RAPID_D2C.dbo.r2_Scr_Role_Permission' does not hav
           <Property Name="UpdatedBy" Type="nvarchar" MaxLength="50" />
         </EntityType>
         <!--Errors Found During Generation:
-warning 6002: The table/view 'RAPID_D2C.dbo.r2_Scr_Role_Report' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+warning 6002: The table/view 'RAPID_BSOMPO.dbo.r2_Scr_Role_Report' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
         <EntityType Name="r2_Scr_Role_Report">
           <Key>
             <PropertyRef Name="RoleId" />
@@ -2111,7 +2119,7 @@ warning 6002: The table/view 'RAPID_D2C.dbo.r2_Scr_Role_Report' does not have a 
           <Property Name="Updated" Type="datetime" />
         </EntityType>
         <!--Errors Found During Generation:
-warning 6002: The table/view 'RAPID_D2C.dbo.r2_Scr_SalesFileUpload_ErrorList' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+warning 6002: The table/view 'RAPID_BSOMPO.dbo.r2_Scr_SalesFileUpload_ErrorList' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
         <EntityType Name="r2_Scr_SalesFileUpload_ErrorList">
           <Key>
             <PropertyRef Name="SFU_ErrorId" />
@@ -2121,7 +2129,7 @@ warning 6002: The table/view 'RAPID_D2C.dbo.r2_Scr_SalesFileUpload_ErrorList' do
           <Property Name="ErrorMessage" Type="nvarchar" MaxLength="255" />
         </EntityType>
         <!--Errors Found During Generation:
-warning 6002: The table/view 'RAPID_D2C.dbo.r2_Scr_SalesUpload_StagingTable' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+warning 6002: The table/view 'RAPID_BSOMPO.dbo.r2_Scr_SalesUpload_StagingTable' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
         <EntityType Name="r2_Scr_SalesUpload_StagingTable">
           <Key>
             <PropertyRef Name="SalesFileUploadId" />
@@ -2189,7 +2197,7 @@ warning 6002: The table/view 'RAPID_D2C.dbo.r2_Scr_SalesUpload_StagingTable' doe
           <Property Name="OccupationalCategory" Type="nvarchar" MaxLength="300" />
           <Property Name="CustomerValueIndicator" Type="nvarchar" MaxLength="50" />
           <Property Name="ReferenceCode3" Type="nvarchar" MaxLength="30" />
-          <Property Name="Policy_RefCode1" Type="nvarchar" MaxLength="50" />
+          <Property Name="Policy_RefCode1" Type="nvarchar" MaxLength="30" />
           <Property Name="Policy_RefCode2" Type="nvarchar" MaxLength="30" />
           <Property Name="Policy_RefCode3" Type="nvarchar" MaxLength="30" />
           <Property Name="Race" Type="nvarchar" MaxLength="20" />
@@ -2247,8 +2255,8 @@ warning 6002: The table/view 'RAPID_D2C.dbo.r2_Scr_SalesUpload_StagingTable' doe
           <Property Name="DecQ09Answer" Type="nvarchar" MaxLength="20" />
           <Property Name="DecQ09Comments" Type="nvarchar" MaxLength="500" />
           <Property Name="FirstPremiumAmount" Type="nvarchar" MaxLength="20" />
-          <Property Name="DiscountedPremium" Type="nvarchar" MaxLength="20" />
-          <Property Name="DiscountValidFor" Type="nvarchar" MaxLength="20" />
+          <Property Name="DiscountedPremium" Type="nvarchar" MaxLength="10" />
+          <Property Name="DiscountValidFor" Type="nvarchar" MaxLength="10" />
           <Property Name="Init_Payment_Settled" Type="nvarchar" MaxLength="20" />
           <Property Name="Init_Payment_Settled_Date" Type="datetime" />
           <Property Name="Init_ApprovalCode" Type="nvarchar" MaxLength="20" />
@@ -2257,7 +2265,7 @@ warning 6002: The table/view 'RAPID_D2C.dbo.r2_Scr_SalesUpload_StagingTable' doe
           <Property Name="SalesSource" Type="nvarchar" MaxLength="500" />
         </EntityType>
         <!--Errors Found During Generation:
-warning 6002: The table/view 'RAPID_D2C.dbo.r2_Scr_ScheduledTask' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+warning 6002: The table/view 'RAPID_BSOMPO.dbo.r2_Scr_ScheduledTask' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
         <EntityType Name="r2_Scr_ScheduledTask">
           <Key>
             <PropertyRef Name="ProcessLogId" />
@@ -2291,7 +2299,7 @@ warning 6002: The table/view 'RAPID_D2C.dbo.r2_Scr_ScheduledTask' does not have 
           <Property Name="AllMethods" Type="bit" />
         </EntityType>
         <!--Errors Found During Generation:
-warning 6002: The table/view 'RAPID_D2C.dbo.r2_Scr_SystemSetting' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+warning 6002: The table/view 'RAPID_BSOMPO.dbo.r2_Scr_SystemSetting' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
         <EntityType Name="r2_Scr_SystemSetting">
           <Key>
             <PropertyRef Name="SysConfId" />
@@ -2308,7 +2316,7 @@ warning 6002: The table/view 'RAPID_D2C.dbo.r2_Scr_SystemSetting' does not have 
           <Property Name="UpdatedBy" Type="nvarchar" MaxLength="50" />
         </EntityType>
         <!--Errors Found During Generation:
-warning 6002: The table/view 'RAPID_D2C.dbo.r2_Scr_Takaful' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+warning 6002: The table/view 'RAPID_BSOMPO.dbo.r2_Scr_Takaful' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
         <EntityType Name="r2_Scr_Takaful">
           <Key>
             <PropertyRef Name="TakafulId" />
@@ -2333,7 +2341,7 @@ warning 6002: The table/view 'RAPID_D2C.dbo.r2_Scr_Takaful' does not have a prim
           <Property Name="Gender" Type="nvarchar" MaxLength="300" />
         </EntityType>
         <!--Errors Found During Generation:
-warning 6002: The table/view 'RAPID_D2C.dbo.r2_Scr_User_Correspondence' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+warning 6002: The table/view 'RAPID_BSOMPO.dbo.r2_Scr_User_Correspondence' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
         <EntityType Name="r2_Scr_User_Correspondence">
           <Key>
             <PropertyRef Name="UserId" />
@@ -2351,7 +2359,7 @@ warning 6002: The table/view 'RAPID_D2C.dbo.r2_Scr_User_Correspondence' does not
           <Property Name="Updated" Type="datetime" />
         </EntityType>
         <!--Errors Found During Generation:
-warning 6002: The table/view 'RAPID_D2C.dbo.r2_Scr_User_Permission' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+warning 6002: The table/view 'RAPID_BSOMPO.dbo.r2_Scr_User_Permission' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
         <EntityType Name="r2_Scr_User_Permission">
           <Key>
             <PropertyRef Name="EditFormId" />
@@ -2370,7 +2378,7 @@ warning 6002: The table/view 'RAPID_D2C.dbo.r2_Scr_User_Permission' does not hav
           <Property Name="UpdatedBy" Type="nvarchar" MaxLength="50" />
         </EntityType>
         <!--Errors Found During Generation:
-warning 6002: The table/view 'RAPID_D2C.dbo.r2_Scr_User_Report' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+warning 6002: The table/view 'RAPID_BSOMPO.dbo.r2_Scr_User_Report' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
         <EntityType Name="r2_Scr_User_Report">
           <Key>
             <PropertyRef Name="UserId" />
@@ -2388,7 +2396,7 @@ warning 6002: The table/view 'RAPID_D2C.dbo.r2_Scr_User_Report' does not have a 
           <Property Name="Updated" Type="datetime" />
         </EntityType>
         <!--Errors Found During Generation:
-warning 6002: The table/view 'RAPID_D2C.dbo.r2_Scr_User_Role' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+warning 6002: The table/view 'RAPID_BSOMPO.dbo.r2_Scr_User_Role' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
         <EntityType Name="r2_Scr_User_Role">
           <Key>
             <PropertyRef Name="UserId" />
@@ -2407,7 +2415,7 @@ warning 6002: The table/view 'RAPID_D2C.dbo.r2_Scr_User_Role' does not have a pr
           <Property Name="NewRoleId" Type="int" />
         </EntityType>
         <!--Errors Found During Generation:
-warning 6002: The table/view 'RAPID_D2C.dbo.r2_Scr_UserLog' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+warning 6002: The table/view 'RAPID_BSOMPO.dbo.r2_Scr_UserLog' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
         <EntityType Name="r2_Scr_UserLog">
           <Key>
             <PropertyRef Name="LogId" />
@@ -2425,7 +2433,7 @@ warning 6002: The table/view 'RAPID_D2C.dbo.r2_Scr_UserLog' does not have a prim
           <Property Name="ProcessBy" Type="nvarchar" MaxLength="50" />
         </EntityType>
         <!--Errors Found During Generation:
-warning 6002: The table/view 'RAPID_D2C.dbo.r2_Scr_Users' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+warning 6002: The table/view 'RAPID_BSOMPO.dbo.r2_Scr_Users' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
         <EntityType Name="r2_Scr_Users">
           <Key>
             <PropertyRef Name="UserID" />
@@ -2711,6 +2719,7 @@ warning 6002: The table/view 'RAPID_D2C.dbo.r2_Scr_Users' does not have a primar
           <Parameter Name="ClientNumber" Type="nvarchar" Mode="In" />
           <Parameter Name="CIFNumber" Type="nvarchar" Mode="In" />
           <Parameter Name="County" Type="nvarchar" Mode="In" />
+          <Parameter Name="TIN" Type="nvarchar" Mode="In" />
         </Function>
         <Function Name="r2_Contact_Update" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
           <Parameter Name="ContactId" Type="int" Mode="In" />
@@ -2756,6 +2765,7 @@ warning 6002: The table/view 'RAPID_D2C.dbo.r2_Scr_Users' does not have a primar
           <Parameter Name="ModificationNum" Type="int" Mode="In" />
           <Parameter Name="ServiceRequestId" Type="int" Mode="In" />
           <Parameter Name="DisclosureIndicator" Type="nvarchar" Mode="In" />
+          <Parameter Name="TIN" Type="nvarchar" Mode="In" />
         </Function>
         <Function Name="r2_ContactAddress_Delete" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
           <Parameter Name="ContactAddressId" Type="int" Mode="In" />
@@ -3546,9 +3556,6 @@ warning 6002: The table/view 'RAPID_D2C.dbo.r2_Scr_Users' does not have a primar
           <Parameter Name="PremiumRateProductIndicator" Type="bit" Mode="In" />
           <Parameter Name="WaitingPeriod" Type="int" Mode="In" />
           <Parameter Name="ProductTaxCategory" Type="nvarchar" Mode="In" />
-          <Parameter Name="MaxNumberOfChild" Type="int" Mode="In" />
-          <Parameter Name="PremiumRoundRule" Type="int" Mode="In" />
-          <Parameter Name="ProductUnderwritingType" Type="nvarchar" Mode="In" />
         </Function>
         <Function Name="r2_Product_NCBSchedule_Delete" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
           <Parameter Name="ProdNCBId" Type="int" Mode="In" />
@@ -4595,7 +4602,8 @@ FROM [dbo].[r2_Scr_ClearCorrespondence] AS [r2_Scr_ClearCorrespondence]</Definin
 [r2_Scr_Contact].[AddrModification_Num_] AS [AddrModification_Num_], 
 [r2_Scr_Contact].[Modification_Num_] AS [Modification_Num_], 
 [r2_Scr_Contact].[ServiceRequestId_] AS [ServiceRequestId_], 
-[r2_Scr_Contact].[DisclosureIndicator] AS [DisclosureIndicator]
+[r2_Scr_Contact].[DisclosureIndicator] AS [DisclosureIndicator], 
+[r2_Scr_Contact].[TIN] AS [TIN]
 FROM [dbo].[r2_Scr_Contact] AS [r2_Scr_Contact]</DefiningQuery>
           </EntitySet>
           <EntitySet Name="r2_Scr_Contact_Activities" EntityType="Self.r2_Scr_Contact_Activities" store:Type="Views" store:Schema="dbo">
@@ -5136,7 +5144,14 @@ FROM [dbo].[r2_Scr_Policy_UnderWriting_InsuredDetails] AS [r2_Scr_Policy_UnderWr
 [r2_Scr_PolicyActivity].[TSRName] AS [TSRName], 
 [r2_Scr_PolicyActivity].[ProcessedTimeStamp] AS [ProcessedTimeStamp], 
 [r2_Scr_PolicyActivity].[SupervisorCode] AS [SupervisorCode], 
-[r2_Scr_PolicyActivity].[SupervisorName] AS [SupervisorName]
+[r2_Scr_PolicyActivity].[SupervisorName] AS [SupervisorName], 
+[r2_Scr_PolicyActivity].[WS_SMS_Sent_Id] AS [WS_SMS_Sent_Id], 
+[r2_Scr_PolicyActivity].[WS_SMS_Sent_Result] AS [WS_SMS_Sent_Result], 
+[r2_Scr_PolicyActivity].[WS_SMS_Return_Process_Date] AS [WS_SMS_Return_Process_Date], 
+[r2_Scr_PolicyActivity].[WS_SMS_Return_Status] AS [WS_SMS_Return_Status], 
+[r2_Scr_PolicyActivity].[WS_SMS_Return_Result] AS [WS_SMS_Return_Result], 
+[r2_Scr_PolicyActivity].[WS_SMS_Return_Attempt] AS [WS_SMS_Return_Attempt], 
+[r2_Scr_PolicyActivity].[MailMergeMessage] AS [MailMergeMessage]
 FROM [dbo].[r2_Scr_PolicyActivity] AS [r2_Scr_PolicyActivity]</DefiningQuery>
           </EntitySet>
           <EntitySet Name="r2_Scr_PolicyAttachment" EntityType="Self.r2_Scr_PolicyAttachment" store:Type="Views" store:Schema="dbo">
@@ -6356,8 +6371,8 @@ FROM [dbo].[r2_Scr_Users] AS [r2_Scr_Users]</DefiningQuery>
           <EntitySet Name="Scr_PolicyActivity" EntityType="RL2Model.Scr_PolicyActivity" />
           <EntitySet Name="Scr_PolicyTransaction" EntityType="RL2Model.Scr_PolicyTransaction" />
           <EntitySet Name="Scr_PaymentExpressLog" EntityType="RL2Model.Scr_PaymentExpressLog" />
-          <EntitySet Name="Scr_ChangeRequest" EntityType="RL2Model.Scr_ChangeRequest" />
           <EntitySet Name="Scr_PolicyInsuredPending" EntityType="RL2Model.Scr_PolicyInsuredPending" />
+          <EntitySet Name="Scr_ChangeRequest" EntityType="RL2Model.Scr_ChangeRequest" />
           </EntityContainer>
         <EntityType Name="Scr_Policy">
           <Key>
@@ -6615,7 +6630,7 @@ FROM [dbo].[r2_Scr_Users] AS [r2_Scr_Users]</DefiningQuery>
           <Property Name="CustomerValueIndicator" Type="String" Nullable="true" MaxLength="50" Unicode="true" FixedLength="false" />
           <Property Name="RecordTypeId" Type="Double" Nullable="true" />
           <Property Name="Contact_AltID" Type="String" Nullable="true" MaxLength="20" Unicode="true" FixedLength="false" />
-          <Property Name="Policy_RefCode1" Type="String" Nullable="true" MaxLength="50" Unicode="true" FixedLength="false" />
+          <Property Name="Policy_RefCode1" Type="String" Nullable="true" MaxLength="30" Unicode="true" FixedLength="false" />
           <Property Name="Policy_RefCode2" Type="String" Nullable="true" MaxLength="30" Unicode="true" FixedLength="false" />
           <Property Name="Policy_RefCode3" Type="String" Nullable="true" MaxLength="30" Unicode="true" FixedLength="false" />
           <Property Name="Race" Type="String" Nullable="true" MaxLength="20" Unicode="true" FixedLength="false" />
@@ -6674,8 +6689,8 @@ FROM [dbo].[r2_Scr_Users] AS [r2_Scr_Users]</DefiningQuery>
           <Property Type="String" Name="AddressCountryType2" MaxLength="50" FixedLength="false" Unicode="true" />
           <Property Type="String" Name="DecQ09Answer" MaxLength="20" FixedLength="false" Unicode="true" />
           <Property Type="String" Name="DecQ09Comments" MaxLength="500" FixedLength="false" Unicode="true" />
-          <Property Type="String" Name="DiscountedPremium" MaxLength="20" FixedLength="false" Unicode="true" />
-          <Property Type="String" Name="DiscountValidFor" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Type="String" Name="DiscountedPremium" MaxLength="10" FixedLength="false" Unicode="true" />
+          <Property Type="String" Name="DiscountValidFor" MaxLength="10" FixedLength="false" Unicode="true" />
           <Property Type="String" Name="FirstPremiumAmount" MaxLength="20" FixedLength="false" Unicode="true" />
           <Property Type="String" Name="Init_Payment_Settled" MaxLength="20" FixedLength="false" Unicode="true" />
           <Property Type="DateTime" Name="Init_Payment_Settled_Date" Precision="3" />
@@ -7041,7 +7056,7 @@ FROM [dbo].[r2_Scr_Users] AS [r2_Scr_Users]</DefiningQuery>
           <Property Name="Updated" Type="DateTime" Precision="3" />
           <Property Name="UpdatedBy" Type="String" Nullable="true" MaxLength="50" Unicode="true" FixedLength="false" />
           <Property Name="TransEffDate_" Type="DateTime" Nullable="true" Precision="3" />
-          <Property Name="OccupationClass" Type="String" Nullable="true" MaxLength="300" Unicode="true" FixedLength="false" />
+          <Property Name="OccupationClass" Type="String" Nullable="true" MaxLength="255" Unicode="true" FixedLength="false" />
           <Property Name="ReligionStatus" Type="String" Nullable="true" MaxLength="300" Unicode="true" FixedLength="false" />
           <Property Name="SmokingStatus" Type="String" Nullable="true" MaxLength="300" Unicode="true" FixedLength="false" />
           <Property Name="Modification_Num" Type="Int32" Nullable="true" />
@@ -7864,7 +7879,8 @@ FROM [dbo].[r2_Scr_Users] AS [r2_Scr_Users]</DefiningQuery>
           <Property Name="AddrModification_Num_" Type="Int32" Nullable="true" />
           <Property Name="Modification_Num_" Type="Int32" Nullable="true" />
           <Property Name="ServiceRequestId_" Type="Int32" Nullable="true" />
-          <Property Name="DisclosureIndicator" Type="String" Nullable="true" MaxLength="300" Unicode="true" FixedLength="false" /></EntityType>
+          <Property Name="DisclosureIndicator" Type="String" Nullable="true" MaxLength="300" Unicode="true" FixedLength="false" />
+          <Property Name="TIN" Type="String" MaxLength="50" FixedLength="false" Unicode="true" /></EntityType>
         <EntityType Name="Scr_ClearCorrespondence">
           <Key>
             <PropertyRef Name="PolicyId_" /></Key>
@@ -8347,6 +8363,13 @@ FROM [dbo].[r2_Scr_Users] AS [r2_Scr_Users]</DefiningQuery>
           <Property Name="ProcessedTimeStamp" Type="DateTime" Precision="3" />
           <Property Name="SupervisorCode" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
           <Property Name="SupervisorName" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+          <Property Name="WS_SMS_Sent_Id" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="WS_SMS_Sent_Result" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="WS_SMS_Return_Process_Date" Type="DateTime" Precision="3" />
+          <Property Name="WS_SMS_Return_Status" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="WS_SMS_Return_Result" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="WS_SMS_Return_Attempt" Type="Int32" />
+          <Property Name="MailMergeMessage" Type="String" MaxLength="160" FixedLength="false" Unicode="true" />
         </EntityType>
         <EntityType Name="Scr_PolicyTransaction">
           <Key>
@@ -8385,7 +8408,7 @@ FROM [dbo].[r2_Scr_Users] AS [r2_Scr_Users]</DefiningQuery>
           <Property Name="CreatedBy" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
           <Property Name="Updated" Type="DateTime" Precision="3" />
           <Property Name="UpdatedBy" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
-          <Property Name="ORNumber" Type="String" MaxLength="30" FixedLength="false" Unicode="true" />
+          <Property Name="ORNumber" Type="String" MaxLength="70" FixedLength="false" Unicode="true" />
           <Property Name="PaymentNumber" Type="String" MaxLength="30" FixedLength="false" Unicode="true" />
           <Property Name="PaymentSubmitted" Type="DateTime" Precision="3" />
           <Property Name="PaymentProcessed" Type="DateTime" Precision="3" />
@@ -8404,28 +8427,6 @@ FROM [dbo].[r2_Scr_Users] AS [r2_Scr_Users]</DefiningQuery>
           <Property Name="ProcessType" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
           <Property Name="ProcessResult" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
           <Property Name="ReferenceCode" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
-        </EntityType>
-        <EntityType Name="Scr_ChangeRequest">
-          <Key>
-            <PropertyRef Name="RowID" />
-          </Key>
-          <Property Name="RowID" Type="Int64" Nullable="false" />
-          <Property Name="RecID" Type="String" MaxLength="80" FixedLength="false" Unicode="true" />
-          <Property Name="SubmissionID" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
-          <Property Name="PolicyId" Type="Int32" Nullable="false" />
-          <Property Name="PolicyNumber" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
-          <Property Name="RecStatusID" Type="Int32" />
-          <Property Name="SubmissionStatus" Type="String" MaxLength="300" FixedLength="false" Unicode="true" />
-          <Property Name="SubmitDate" Type="DateTime" Nullable="false" Precision="3" />
-          <Property Name="AssessmentDate" Type="DateTime" Precision="3" />
-          <Property Name="ApproverID" Type="Int32" />
-          <Property Name="AssessorBy" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
-          <Property Name="CreatedBy" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
-          <Property Name="Created" Type="DateTime" Nullable="false" Precision="3" />
-          <Property Name="UpdatedBy" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
-          <Property Name="Updated" Type="DateTime" Precision="3" />
-          <Property Name="SubmissionStatus_lk" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
-          <Property Name="OverWrittenByRecID" Type="String" MaxLength="80" FixedLength="false" Unicode="true" />
         </EntityType>
         <EntityType Name="Scr_PolicyInsuredPending">
           <Key>
@@ -8448,6 +8449,31 @@ FROM [dbo].[r2_Scr_Users] AS [r2_Scr_Users]</DefiningQuery>
           <Property Name="Updated" Type="DateTime" Precision="3" />
           <Property Name="UpdatedBy" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
           <Property Name="ModeId" Type="Int32" />
+        </EntityType>
+        <EntityType Name="Scr_ChangeRequest">
+          <Key>
+            <PropertyRef Name="RowID" />
+            <PropertyRef Name="PolicyId" />
+            <PropertyRef Name="SubmitDate" />
+            <PropertyRef Name="Created" />
+          </Key>
+          <Property Name="RowID" Type="Int64" Nullable="false" />
+          <Property Name="RecID" Type="String" MaxLength="80" FixedLength="false" Unicode="true" />
+          <Property Name="SubmissionID" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="PolicyId" Type="Int32" Nullable="false" />
+          <Property Name="PolicyNumber" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="RecStatusID" Type="Int32" />
+          <Property Name="OverWrittenByRecID" Type="String" MaxLength="80" FixedLength="false" Unicode="true" />
+          <Property Name="SubmissionStatus" Type="String" MaxLength="300" FixedLength="false" Unicode="true" />
+          <Property Name="SubmissionStatus_lk" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="SubmitDate" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="AssessmentDate" Type="DateTime" Precision="3" />
+          <Property Name="ApproverID" Type="Int32" />
+          <Property Name="AssessorBy" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="CreatedBy" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Created" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="UpdatedBy" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Updated" Type="DateTime" Precision="3" />
         </EntityType>
         </Schema>
     </edmx:ConceptualModels>
@@ -9171,9 +9197,6 @@ FROM [dbo].[r2_Scr_Users] AS [r2_Scr_Users]</DefiningQuery>
             <EntityTypeMapping TypeName="RL2Model.Scr_Product">
               <ModificationFunctionMapping>
                 <InsertFunction FunctionName="RL2Model.Store.r2_Product_Insert">
-                  <ScalarProperty Name="ProductUnderwritingType" ParameterName="ProductUnderwritingType" />
-                  <ScalarProperty Name="PremiumRoundRule" ParameterName="PremiumRoundRule" />
-                  <ScalarProperty Name="MaxNumberOfChild" ParameterName="MaxNumberOfChild" />
                   <ScalarProperty Name="ProductTaxCategory" ParameterName="ProductTaxCategory" />
                   <ScalarProperty Name="WaitingPeriod" ParameterName="WaitingPeriod" />
                   <ScalarProperty Name="PremiumRateProductIndicator" ParameterName="PremiumRateProductIndicator" />
@@ -11173,6 +11196,7 @@ FROM [dbo].[r2_Scr_Users] AS [r2_Scr_Users]</DefiningQuery>
           <EntitySetMapping Name="Scr_Contact">
             <EntityTypeMapping TypeName="IsTypeOf(RL2Model.Scr_Contact)">
               <MappingFragment StoreEntitySet="r2_Scr_Contact">
+                <ScalarProperty Name="TIN" ColumnName="TIN" />
                 <ScalarProperty Name="DisclosureIndicator" ColumnName="DisclosureIndicator" />
                 <ScalarProperty Name="ServiceRequestId_" ColumnName="ServiceRequestId_" />
                 <ScalarProperty Name="Modification_Num_" ColumnName="Modification_Num_" />
@@ -11236,6 +11260,7 @@ FROM [dbo].[r2_Scr_Users] AS [r2_Scr_Users]</DefiningQuery>
             <EntityTypeMapping TypeName="RL2Model.Scr_Contact">
               <ModificationFunctionMapping>
                 <InsertFunction FunctionName="RL2Model.Store.r2_Contact_Insert">
+                  <ScalarProperty Name="TIN" ParameterName="TIN" />
                   <ScalarProperty Name="County" ParameterName="County" />
                   <ScalarProperty Name="CIFNumber_" ParameterName="CIFNumber" />
                   <ScalarProperty Name="ClientNumber_" ParameterName="ClientNumber" />
@@ -11287,6 +11312,7 @@ FROM [dbo].[r2_Scr_Users] AS [r2_Scr_Users]</DefiningQuery>
                   <ScalarProperty Name="WholeName" ParameterName="WholeName" />
                   <ResultBinding Name="ContactId" ColumnName="ContactId" /></InsertFunction>
                 <UpdateFunction FunctionName="RL2Model.Store.r2_Contact_Update">
+                  <ScalarProperty Name="TIN" ParameterName="TIN" Version="Current" />
                   <ScalarProperty Name="DisclosureIndicator" ParameterName="DisclosureIndicator" Version="Current" />
                   <ScalarProperty Name="ServiceRequestId_" ParameterName="ServiceRequestId" Version="Current" />
                   <ScalarProperty Name="Modification_Num_" ParameterName="ModificationNum" Version="Current" />
@@ -12014,6 +12040,13 @@ FROM [dbo].[r2_Scr_Users] AS [r2_Scr_Users]</DefiningQuery>
           <EntitySetMapping Name="Scr_PolicyActivity">
             <EntityTypeMapping TypeName="RL2Model.Scr_PolicyActivity">
               <MappingFragment StoreEntitySet="r2_Scr_PolicyActivity">
+                <ScalarProperty Name="MailMergeMessage" ColumnName="MailMergeMessage" />
+                <ScalarProperty Name="WS_SMS_Return_Attempt" ColumnName="WS_SMS_Return_Attempt" />
+                <ScalarProperty Name="WS_SMS_Return_Result" ColumnName="WS_SMS_Return_Result" />
+                <ScalarProperty Name="WS_SMS_Return_Status" ColumnName="WS_SMS_Return_Status" />
+                <ScalarProperty Name="WS_SMS_Return_Process_Date" ColumnName="WS_SMS_Return_Process_Date" />
+                <ScalarProperty Name="WS_SMS_Sent_Result" ColumnName="WS_SMS_Sent_Result" />
+                <ScalarProperty Name="WS_SMS_Sent_Id" ColumnName="WS_SMS_Sent_Id" />
                 <ScalarProperty Name="SupervisorName" ColumnName="SupervisorName" />
                 <ScalarProperty Name="SupervisorCode" ColumnName="SupervisorCode" />
                 <ScalarProperty Name="ProcessedTimeStamp" ColumnName="ProcessedTimeStamp" />
@@ -12094,29 +12127,6 @@ FROM [dbo].[r2_Scr_Users] AS [r2_Scr_Users]</DefiningQuery>
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
-          <EntitySetMapping Name="Scr_ChangeRequest">
-            <EntityTypeMapping TypeName="RL2Model.Scr_ChangeRequest">
-              <MappingFragment StoreEntitySet="r2_Scr_ChangeRequest">
-                <ScalarProperty Name="OverWrittenByRecID" ColumnName="OverWrittenByRecID" />
-                <ScalarProperty Name="SubmissionStatus_lk" ColumnName="SubmissionStatus_lk" />
-                <ScalarProperty Name="Updated" ColumnName="Updated" />
-                <ScalarProperty Name="UpdatedBy" ColumnName="UpdatedBy" />
-                <ScalarProperty Name="Created" ColumnName="Created" />
-                <ScalarProperty Name="CreatedBy" ColumnName="CreatedBy" />
-                <ScalarProperty Name="AssessorBy" ColumnName="AssessorBy" />
-                <ScalarProperty Name="ApproverID" ColumnName="ApproverID" />
-                <ScalarProperty Name="AssessmentDate" ColumnName="AssessmentDate" />
-                <ScalarProperty Name="SubmitDate" ColumnName="SubmitDate" />
-                <ScalarProperty Name="SubmissionStatus" ColumnName="SubmissionStatus" />
-                <ScalarProperty Name="RecStatusID" ColumnName="RecStatusID" />
-                <ScalarProperty Name="PolicyNumber" ColumnName="PolicyNumber" />
-                <ScalarProperty Name="PolicyId" ColumnName="PolicyId" />
-                <ScalarProperty Name="SubmissionID" ColumnName="SubmissionID" />
-                <ScalarProperty Name="RecID" ColumnName="RecID" />
-                <ScalarProperty Name="RowID" ColumnName="RowID" />
-              </MappingFragment>
-            </EntityTypeMapping>
-          </EntitySetMapping>
           <EntitySetMapping Name="Scr_PolicyInsuredPending">
             <EntityTypeMapping TypeName="RL2Model.Scr_PolicyInsuredPending">
               <MappingFragment StoreEntitySet="r2_Scr_PolicyInsuredPending">
@@ -12137,6 +12147,29 @@ FROM [dbo].[r2_Scr_Users] AS [r2_Scr_Users]</DefiningQuery>
                 <ScalarProperty Name="PolicyId" ColumnName="PolicyId" />
                 <ScalarProperty Name="ContactId" ColumnName="ContactId" />
                 <ScalarProperty Name="InsuredId" ColumnName="InsuredId" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Scr_ChangeRequest">
+            <EntityTypeMapping TypeName="RL2Model.Scr_ChangeRequest">
+              <MappingFragment StoreEntitySet="r2_Scr_ChangeRequest">
+                <ScalarProperty Name="Updated" ColumnName="Updated" />
+                <ScalarProperty Name="UpdatedBy" ColumnName="UpdatedBy" />
+                <ScalarProperty Name="Created" ColumnName="Created" />
+                <ScalarProperty Name="CreatedBy" ColumnName="CreatedBy" />
+                <ScalarProperty Name="AssessorBy" ColumnName="AssessorBy" />
+                <ScalarProperty Name="ApproverID" ColumnName="ApproverID" />
+                <ScalarProperty Name="AssessmentDate" ColumnName="AssessmentDate" />
+                <ScalarProperty Name="SubmitDate" ColumnName="SubmitDate" />
+                <ScalarProperty Name="SubmissionStatus_lk" ColumnName="SubmissionStatus_lk" />
+                <ScalarProperty Name="SubmissionStatus" ColumnName="SubmissionStatus" />
+                <ScalarProperty Name="OverWrittenByRecID" ColumnName="OverWrittenByRecID" />
+                <ScalarProperty Name="RecStatusID" ColumnName="RecStatusID" />
+                <ScalarProperty Name="PolicyNumber" ColumnName="PolicyNumber" />
+                <ScalarProperty Name="PolicyId" ColumnName="PolicyId" />
+                <ScalarProperty Name="SubmissionID" ColumnName="SubmissionID" />
+                <ScalarProperty Name="RecID" ColumnName="RecID" />
+                <ScalarProperty Name="RowID" ColumnName="RowID" />
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
@@ -12162,7 +12195,7 @@ FROM [dbo].[r2_Scr_Users] AS [r2_Scr_Users]</DefiningQuery>
     </edmx:Options>
     <!-- Diagram content (shape and connector positions) -->
     <edmx:Diagrams>
-      <edmx:Diagram DiagramId="f6edb74523c44b418c906d2878c54489" Name="Diagram1" ZoomLevel="31">
+      <edmx:Diagram DiagramId="f6edb74523c44b418c906d2878c54489" Name="Diagram1" ZoomLevel="44">
         <edmx:EntityTypeShape EntityType="RL2Model.Scr_Policy" Width="1.5" PointX="0.75" PointY="1.75" IsExpanded="true" />
         <edmx:EntityTypeShape EntityType="RL2Model.Scr_PolicyBilling" Width="1.5" PointX="5.75" PointY="0.75" IsExpanded="true" />
         <edmx:EntityTypeShape EntityType="RL2Model.Scr_PolicyAttachment" Width="1.5" PointX="2.75" PointY="0.75" IsExpanded="true" />
@@ -12246,8 +12279,8 @@ FROM [dbo].[r2_Scr_Users] AS [r2_Scr_Users]</DefiningQuery>
         <edmx:EntityTypeShape EntityType="RL2Model.Scr_PolicyActivity" Width="1.5" PointX="32.375" PointY="24.75" />
         <edmx:EntityTypeShape EntityType="RL2Model.Scr_PolicyTransaction" Width="1.5" PointX="32.375" PointY="30.75" />
         <edmx:EntityTypeShape EntityType="RL2Model.Scr_PaymentExpressLog" Width="1.5" PointX="0.75" PointY="33.75" />
-        <edmx:EntityTypeShape EntityType="RL2Model.Scr_ChangeRequest" Width="1.5" PointX="17.375" PointY="33.75" />
         <edmx:EntityTypeShape EntityType="RL2Model.Scr_PolicyInsuredPending" Width="1.5" PointX="34.375" PointY="0.75" />
+        <edmx:EntityTypeShape EntityType="RL2Model.Scr_ChangeRequest" Width="1.5" PointX="17.375" PointY="33.75" />
       </edmx:Diagram>
     </edmx:Diagrams>
   </edmx:Designer>

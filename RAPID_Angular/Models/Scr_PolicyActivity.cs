@@ -44,5 +44,17 @@ namespace RAPID_Angular.Models
         public string SupervisorCode { get; set; }
         [StringLength(5000)]
         public string SupervisorName { get; set; }
+        [StringLength(500)]
+        public string WS_SMS_Sent_Id { get; set; }
+        [StringLength(500)]
+        public string WS_SMS_Sent_Result { get; set; }
+        public Nullable<System.DateTime> WS_SMS_Return_Process_Date { get; set; }
+        [StringLength(500)]
+        public string WS_SMS_Return_Status { get; set; }
+        [StringLength(500)]
+        public string WS_SMS_Return_Result { get; set; }
+        public Nullable<int> WS_SMS_Return_Attempt { get; set; }
+        [StringLength(1600)]
+        public string MailMergeMessage { get; set; }
     }
 }

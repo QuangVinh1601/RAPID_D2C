@@ -353,6 +353,34 @@
         </div>
     </div>
 
+    <div class="row" ng-if="!isCreateMode() && client === 'BSOMPO'">
+        <div class="col-sm-1">
+        </div>
+        <div class="col-sm-2">
+           
+        </div>
+        <div class="col-sm-1" style="width:8.33%">
+            &nbsp;
+        </div>
+        <div class="col-sm-1" style="width:8.33%">
+            &nbsp;
+        </div>
+        <div class="col-sm-1">
+            <span class="form-caption">@Resource.lbl_TIN</span>
+        </div>
+        <div class="col-sm-3">
+            <!-- ALWAYS DISABLED -->
+            @*<input class="form-control2" ng-model="Selected.TIN" ng-trim="false" ng-model-options="{debounce: 200}" ng-disabled="true" />*@
+            <span class="form-control2" ng-bind="Selected.TIN"> </span>
+        </div>
+        <div class="col-sm-1">
+        </div>
+        <div class="col-sm-2">
+        </div>
+    </div>
+
+
+
     @*EII*@
     <div class="row" ng-if="isCreateMode() && client === 'EII'">
         <div class="col-sm-5">

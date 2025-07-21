@@ -59,7 +59,7 @@ namespace RAPID_Angular.Models
         public Nullable<System.DateTime> Updated { get; set; }
         [StringLength(500)]
         public string UpdatedBy { get; set; }
-        [StringLength(300)]
+        [StringLength(700)]
         public string ORNumber { get; set; }
         [StringLength(300)]
         public string PaymentNumber { get; set; }
